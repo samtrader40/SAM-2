@@ -1,0 +1,54 @@
+# Data Model and Persistence Design
+
+**Selected database: PostgreSQL.** It is the authoritative relational source of truth.
+
+## Design principles
+Use stable identifiers, foreign-key integrity, explicit lifecycle states, claim-level provenance, version history, and auditable changes. Preserve original extracted values alongside normalized values. Use PostgreSQL transactions for merges, review decisions, canonical updates, report creation, and delivery scheduling.
+
+## Identity boundaries
+- Source: a registered publisher, institution, website, feed, API, or monitored origin.
+- Source observation: an immutable record of what SAM collected or extracted from a source at a specific time, including URL, retrieval metadata, parser version, and evidence payload/reference.
+- Canonical item: the real-world opportunity, research work, event, policy, initiative, report, or development represented once in SAM.
+- Evidence/fact: a claim or field value supported by one or more source observations.
+
+One source can produce many observations. One canonical item can be supported by many observations from one or more sources. An observation may initially be unlinked, then associated with a canonical item after validation and matching.
+
+## Core PostgreSQL entities
+1. sources: source identity, canonical domain, class, authority tier, access method, terms/robots review, language, topics, geography, status, review dates.
+2. source_runs: run ID, source FK, start/end, status, counts, errors, adapter/parser version, checkpoint.
+3. source_observations: observation ID, source/run FKs, observed URL, canonical URL, retrieved timestamp, source publication/update date text, permitted evidence payload/reference, extracted payload, fingerprint, parser version.
+4. items: canonical ID, item type, original title/language, normalized title, Arabic title/summary, publisher/entity references, lifecycle state, first/last seen, created/updated timestamps.
+5. item_observations: many-to-many association between items and observations, with evidence role, linked-at timestamp, and decision reference.
+6. item_facts: typed facts for deadline, eligibility, funding, location, event dates, and organizer; store original and normalized values, evidence references, and fact status.
+7. item_versions: version snapshots or change sets, actor/process, timestamp, reason, and linked evidence.
+8. categories and item_categories: controlled taxonomy and multi-label assignments, taxonomy version, origin (model/rule/human), confidence, and override history.
+9. entities: organizations, institutions, locations, journals, and recurring event/opportunity series; personal data only when necessary.
+10. claim_verifications: fact reference, verification state, evidence, method, verifier, timestamp, rationale.
+11. review_tasks: reason, priority, assignee, state, timestamps, decision, and notes.
+12. duplicate_candidates and duplicate_decisions: candidate pairs, matching signals, decision, reviewer/rule version, merge/split history, and reversibility reference.
+13. analysis_results: provider/model/version, prompt/schema version, generated summary, classification suggestions, separate scores, rationale, and evidence references.
+14. reports and report_items: report type, coverage window/timezone, version, generated/published state, ordered item membership, correction linkage.
+15. delivery_destinations, delivery_jobs, and delivery_attempts: authorized destination, opt-in/status, idempotency key, report/item reference, attempt state, external message ID, retry metadata, timestamps.
+16. audit_events: actor/action/object, before/after references, timestamp, correlation ID, and reason.
+
+## Independent status dimensions
+Do not use one overloaded status field:
+- Source operational status: proposed, testing, active, degraded, paused, retired.
+- Observation processing status: captured, parsed, normalized, rejected, failed.
+- Claim verification: unverified, machine_checked, corroborated, human_verified, conflicted, rejected.
+- Human review: not_required, pending, approved, rejected, returned_for_changes.
+- Item lifecycle: active, expired, withdrawn, superseded, archived.
+- Delivery state: queued, sending, sent, retrying, failed, cancelled.
+
+Source reliability, extraction confidence, claim verification, review state, and lifecycle state are separately represented.
+
+## Time and provenance
+Store timestamps as timezone-aware PostgreSQL timestamptz values in UTC; retain source date text and explicit timezone where supplied. Keep publication time, source update time, deadline, event start/end, first-seen, last-seen, and retrieval time distinct. Unknown timezone remains unknown. Every material fact should point to supporting observation(s), with conflicting values retained until resolved.
+
+## Constraints and indexing
+Use primary/foreign keys, unique constraints for stable external identifiers where available, and a unique idempotency key per destination/action. Index canonical URLs, source IDs, item type, lifecycle/review/verification states, dates, taxonomy joins, and full-text search fields. Define deletion behavior explicitly; preserve evidence and audit history. Use transactions for merges and publication.
+
+## Schema evolution and retention
+Manage schema changes through reviewed, versioned migrations. Avoid destructive migrations without backup, compatibility plan, and rollback strategy. Define retention separately for raw captures, observations, canonical items, reports, delivery metadata, and audit records. Minimize personal data and restrict reviewer-only fields.
+
+This is a logical PostgreSQL design, not executable SQL or an implemented database. Validate physical schema, indexes, partitioning, and retention against measured workloads before deployment.
