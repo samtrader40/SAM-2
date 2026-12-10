@@ -1,0 +1,28 @@
+# Monitoring, Logging, and Observability
+
+## Goals
+Detect broken sources, stale data, processing failures, quality regressions, delivery problems, and security events before they materially affect users.
+
+## Structured logs
+Include timestamp, severity, environment, component, source/run/item/report IDs, correlation ID, event name, duration, and safe error details. Never log secrets, sensitive payloads, or unnecessary personal data.
+
+## Metrics
+- Source: last successful run, failure rate, latency, discovered items, parser-empty rate.
+- Pipeline: candidates processed, validation failures, review queue size/age, duplicate proposals/reversals.
+- Quality: freshness, required-field completeness, source-tier distribution, date conflicts, extraction-confidence distribution, claim-verification outcomes, review-state backlog, and separate score distributions.
+- PostgreSQL: connection saturation, query latency, storage growth, migration status, backup age, and restore-test results.
+- Reporting: reports generated, items included, publication delays.
+- Telegram: delivery success/failure, retries, rate limits, duplicate suppression.
+- Infrastructure: CPU, memory, disk, database connections, backup age.
+
+## Alerts
+Alert on prolonged source failures, collection-volume anomalies, parser/schema breakage, growing review backlog, missed reports, repeated Telegram failures, backup failures, and unusual authentication activity. Group alerts and use severity levels to avoid fatigue.
+
+## Health checks
+Provide liveness and readiness checks. Readiness verifies essential dependencies without exposing internals. Source health is separate so one unavailable site does not make the whole service appear offline.
+
+## Audit trail
+Record administrative changes, source status changes, reviewer decisions, merges/splits, manual edits, report approvals, publication actions, and configuration changes where safe. Audit events should be append-only to ordinary application roles.
+
+## Retention and review
+Set retention for operational logs, audit events, raw captures, and reports. Apply rotation and storage limits. Review source health, quality, delivery, costs, and incidents periodically.
