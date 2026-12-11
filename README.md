@@ -65,7 +65,7 @@ The specifications are maintained in the docs directory:
 | 08 | [Data Model](docs/08_DATA_MODEL.md) |
 | 09 | [AI Intelligence Engine](docs/09_AI_INTELLIGENCE_ENGINE.md) |
 | 10 | [Scoring and Classification](docs/10_SCORING_AND_CLASSIFICATION.md) |
-| — | [Unified Taxonomy and Classification Framework](docs/TAXONOMY_AND_CLASSIFICATION.md) |
+| — | [Unified Taxonomy and Classification Framework](docs/TAXONOMY_AND_CLASSIFICATION.md) |\n| 19 | [PostgreSQL Physical Schema Design](docs/19_POSTGRESQL_SCHEMA_DESIGN.md) |
 | 11 | [Reporting System](docs/11_REPORTING_SYSTEM.md) |
 | 12 | [Telegram Bot](docs/12_TELEGRAM_BOT.md) |
 | 13 | [Dashboard and Archive](docs/13_DASHBOARD_AND_ARCHIVE.md) |
