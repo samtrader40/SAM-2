@@ -23,7 +23,7 @@ Alert on prolonged source failures, collection-volume anomalies, parser/schema b
 Provide liveness and readiness checks. Readiness verifies essential dependencies without exposing internals. Source health is separate so one unavailable site does not make the whole service appear offline.
 
 ## Audit trail
-Record administrative changes, source status changes, reviewer decisions, merges/splits, manual edits, report approvals, publication actions, and configuration changes where safe. Taxonomy additions, edits, deprecations, merges, splits, and retirements must record actor, timestamp, reason, version, and affected mappings. Audit events should be append-only to ordinary application roles.
+Record administrative changes, source status changes, reviewer decisions, merges/splits, manual edits, report approvals, publication actions, and configuration changes where safe. Taxonomy additions, edits, deprecations, merges, splits, and retirements must follow the governance process in [TAXONOMY_AND_CLASSIFICATION.md](TAXONOMY_AND_CLASSIFICATION.md) and record actor, timestamp, reason, version, and affected mappings. Audit events should be append-only to ordinary application roles.
 
 ## Retention and review
 Set retention for operational logs, audit events, raw captures, and reports. Apply rotation and storage limits. Review source health, quality, delivery, costs, and incidents periodically.
