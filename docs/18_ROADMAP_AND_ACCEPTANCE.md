@@ -1,11 +1,11 @@
 # Roadmap and Acceptance Criteria
 
 ## Delivery phases
-0. Governance and scope: approve scope, taxonomy, roles, source policy, and decision log.
+0. Governance and scope: approve scope, initial taxonomy, roles, source policy, and decision log.
 1. Requirements and architecture: approve requirements, pipeline, data model, security boundaries, and technology choices.
 2. Source foundation: implement registry, a small representative set of compliant sources, run tracking, and raw candidate capture.
 3. Reliable processing: extraction, normalization, validation, provenance, and review queue.
-4. Canonical intelligence: deduplication, taxonomy, scoring, AI summaries, and evaluation.
+4. Canonical intelligence: deduplication, taxonomy resolution and versioning, scoring, AI summaries, and evaluation.
 5. Reporting: templates, quality gates, archive records, and preview workflow.
 6. Telegram: allowlisted access, scheduled briefs, search/detail commands, idempotent delivery, and operational controls.
 7. Dashboard/API: authenticated search, filters, record details, review tools, and archive.
@@ -25,8 +25,22 @@ Phases may overlap only when dependencies and acceptance evidence permit. Do not
 - Source, source observation, and canonical item are distinct entities with traceable evidence links.
 - Material facts and updates retain provenance and history.
 - Source reliability, extraction confidence, claim verification, review state, and lifecycle state are independent.
-- Relevance, source confidence, importance, and urgency remain separate score dimensions; no aggregate score is assumed.
+- Relevance, source confidence, importance, and urgency remain separate assessment dimensions; no aggregate score is assumed.
 - Telegram uses mixed publication: deterministic auto-publication for eligible low-risk records and human approval for uncertain, conflicting, high-impact, or flagged records.
+
+## Taxonomy baseline
+The controlled initial taxonomy is defined only in [TAXONOMY_AND_CLASSIFICATION.md](TAXONOMY_AND_CLASSIFICATION.md). It contains ten primary item types, ten opportunity subtypes, eighteen primary topic domains, subordinate subtopics, and four independent assessment dimensions. The taxonomy is a governed starting point, not a claim that every category is already implemented in software. It may be simplified, expanded, renamed, merged, split, deprecated, or retired through reviewed, versioned changes.
+
+## Taxonomy acceptance criteria
+- Every canonical item has exactly one active primary item type.
+- Opportunity subtypes are assigned only to records whose item type is opportunity.
+- Topic domains are multi-label where supported by evidence; they are not item types or assessment dimensions.
+- Every subtopic references a valid parent domain, and the parent is also assigned to the record.
+- All assignments retain stable identifiers, taxonomy version, origin, and rationale/evidence where available.
+- Unknown, retired, or mismatched identifiers are rejected or routed to review.
+- AI may suggest approved identifiers but cannot create or activate taxonomy entries.
+- Taxonomy additions, renames, merges, splits, deprecations, and removals require impact assessment, explicit mappings where needed, audit history, and migration tests.
+- Historical assignments remain interpretable; no silent destructive remapping is permitted.
 
 ## Acceptance criteria
 - Active sources are registered, reviewed, compliant, and monitored.
@@ -54,7 +68,7 @@ Phases may overlap only when dependencies and acceptance evidence permit. Do not
 A component is done only when requirements, design, implementation, tests, security implications, monitoring, documentation, and operational ownership are complete. A merged code change alone is insufficient.
 
 ## Governance
-Maintain decisions for scope changes, source exceptions, paid dependencies, public access, scoring thresholds, retention, and publication rules. Update all affected specifications together.
+Maintain decisions for scope changes, source exceptions, paid dependencies, public access, scoring thresholds, retention, and publication rules. Taxonomy governance follows the controlled process in the unified taxonomy document.
 
 ## Initial non-goals
 No broad scraping before source governance; no fully autonomous publication of ambiguous/high-impact claims; no paid dependency without approval; no microservices or advanced infrastructure without measured need; no mixing with unrelated projects or datasets.
