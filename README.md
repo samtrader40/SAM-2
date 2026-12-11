@@ -14,11 +14,17 @@ Its planned primary delivery channel is Telegram, supported by a searchable arch
 - Use AI as an assistive layer with schema validation and human oversight.
 - Deliver reliable Telegram reports and maintain an auditable archive.
 
-## Coverage baseline
+## Approved coverage and editorial baseline
 
-The proposed baseline is global coverage with attention to the Middle East and North Africa; Arabic and English collection; Arabic-first reporting with original titles retained; and editorial priority for opportunities and research, followed by significant environmental and scientific developments.
+The following project-level settings are approved:
 
-These are **provisional planning defaults**, not final user-approved configuration. They must be confirmed during requirements approval.
+- **Geography:** Global coverage, with priority attention to the Middle East and North Africa (MENA). This is a priority, not an exclusion of other regions.
+- **Collection languages:** Arabic and English.
+- **Reporting language:** Arabic first. Preserve original titles, organization names, official terminology, and source links alongside Arabic summaries.
+- **Editorial priority:** Opportunities and research first, followed by significant environmental and scientific developments. This is a ranking preference, not an exclusion rule.
+- **Source policy:** Prefer official and primary sources for authoritative facts. Other credible sources may be used for discovery and corroboration; they do not replace an available primary source.
+
+These settings are approved requirements and must be reflected consistently in affected specifications and implementation.
 
 ## Operating principles
 
