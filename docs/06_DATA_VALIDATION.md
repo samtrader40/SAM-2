@@ -22,6 +22,16 @@ Do not combine these into one status or confidence value:
 
 Suggested claim-verification states: unverified, machine_checked, corroborated, human_verified, conflicted, rejected. Suggested review states: not_required, pending, approved, rejected, returned_for_changes. Every transition records actor, timestamp, reason, and evidence.
 
+## Taxonomy validation
+Validate classification against the active, versioned taxonomy in [TAXONOMY_AND_CLASSIFICATION.md](TAXONOMY_AND_CLASSIFICATION.md):
+- The primary item type must be one active approved item type.
+- An opportunity subtype is allowed only when the item type is `opportunity`, and must be an active approved subtype.
+- Topic assignments may contain multiple active topic domains when supported by the record's content.
+- Every assigned subtopic must exist, be active, and reference a valid parent domain that is also assigned.
+- Unknown, deprecated, or mismatched identifiers must be rejected or routed for review; do not silently map them to a superficially similar category.
+- Store taxonomy version, assignment origin, confidence where available, and override history with each classification decision.
+- Taxonomy changes must be checked for affected assignments and migrated through an explicit, auditable mapping where needed.
+
 ## Evidence policy
 For opportunities, prioritize official call/provider pages; for research, the paper, journal, repository, or institution; for policy, official legal/institutional text. Independent sources may corroborate but do not override primary evidence without a documented reason.
 
