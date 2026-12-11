@@ -1,6 +1,6 @@
 # SAM — Project Vision and Scope
 
-**Status:** Design baseline | **Project:** Sustainability & Environmental Intelligence
+**Status:** Approved scope baseline | **Project:** Sustainability & Environmental Intelligence
 
 ## Vision
 SAM is an independent environmental and sustainability intelligence system that discovers, verifies, organizes, analyzes, and communicates useful opportunities and developments from traceable sources. Its primary output is an Arabic intelligence brief through Telegram, supported by a searchable archive and a future dashboard.
@@ -16,11 +16,16 @@ SAM is an independent environmental and sustainability intelligence system that 
 ## Domain coverage
 Climate change; sustainability and sustainable development; biodiversity and ecosystems; conservation; environmental science and innovation; environmental health and One Health intersections; environmental microbiology; pollution and waste; environmental policy and governance; academic and professional opportunities; conferences and initiatives.
 
-## Geography and language
-Coverage is global, with deliberate attention to the Middle East and North Africa. Collection may use Arabic and English. Reports are primarily Arabic; original titles, organization names, dates, and source links remain available. Translation must not alter eligibility, scientific meaning, or official terminology.
+## Approved geography and language
+- **Geography:** Global coverage, with priority attention to the Middle East and North Africa (MENA). MENA priority does not exclude other regions.
+- **Collection languages:** Arabic and English.
+- **Reporting language:** Arabic first. Preserve original titles, organization names, dates, official terminology, and source links. Translation must not alter eligibility, scientific meaning, or official terminology.
 
-## Prioritization
-Initial editorial priority is opportunities and research, followed by significant environmental and scientific developments. This is a ranking preference, not an exclusion rule. Relevance, credibility, urgency, and user value determine placement.
+## Approved editorial prioritization
+Opportunities and research receive the first editorial priority, followed by significant environmental and scientific developments. This is a ranking preference, not an exclusion rule. Relevant items outside the leading priorities remain eligible for inclusion according to relevance, credibility, urgency, and user value.
+
+## Approved source policy
+Prefer official and primary sources for authoritative facts, including original issuing organizations, official opportunity pages, policy texts, datasets, journal articles, and event organizers. Credible institutional and specialist sources may support discovery and corroboration. Aggregators and community sources are discovery aids and must not replace an available primary source for final consequential facts. Source authority must be evaluated in context; a tier label alone does not guarantee accuracy.
 
 ## Out of scope
 SAM does not perform financial-market intelligence, trading analysis, personal profiling, medical diagnosis, automated applications, or unauthorized website access. SAM is independent of every other project and must not import another project's datasets, schemas, prompts, credentials, or domain assumptions.
