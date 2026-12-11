@@ -14,7 +14,7 @@ SAM is an independent environmental and sustainability intelligence system that 
 - Deliver reliable reports and maintain an auditable archive.
 
 ## Domain coverage
-Climate change; sustainability and sustainable development; biodiversity and ecosystems; conservation; environmental science and innovation; environmental health and One Health intersections; environmental microbiology; pollution and waste; environmental policy and governance; academic and professional opportunities; conferences and initiatives.
+SAM-2 uses the controlled topic taxonomy defined in [TAXONOMY_AND_CLASSIFICATION.md](TAXONOMY_AND_CLASSIFICATION.md). Its initial primary domains cover climate; mitigation; adaptation; sustainability; biodiversity; ecosystems; conservation; pollution; waste; environmental health; One Health; environmental microbiology; water; energy; food systems; governance; education and capacity building; and environmental science and innovation. Marine and coastal environment, agriculture and land systems, and environmental biotechnology are represented through governed subtopics under relevant parent domains rather than as additional primary domains. Academic and professional opportunities, conferences, publications, and other record types are classified separately as item types, not topic domains.
 
 ## Approved geography and language
 - **Geography:** Global coverage, with priority attention to the Middle East and North Africa (MENA). MENA priority does not exclude other regions.
@@ -33,5 +33,8 @@ SAM does not perform financial-market intelligence, trading analysis, personal p
 ## Success criteria and principles
 A useful record is traceable, dated, correctly classified, non-duplicative, transparent about uncertainty, and actionable. Measure source coverage, freshness, verification quality, duplicate handling, delivery reliability, and review workload—not scraping volume. Principles: source quality first; provenance by default; explicit uncertainty; no fabricated fields; human oversight; responsible AI; least privilege; maintainability; cost awareness.
 
+## Taxonomy governance
+The initial taxonomy is intentionally extensible and may be simplified or expanded as SAM-2 develops. Additions, renames, merges, splits, deprecations, and removals require documented review, impact assessment, versioning, and traceable treatment of existing records. The unified taxonomy document is the authoritative definition; related specifications must remain consistent with it.
+
 ## Lifecycle
-Design → discuss → approve → document → implement. Scope changes require a recorded decision and updates to affected specifications.
+Design → discuss → approve → document → implement. Scope and taxonomy changes require a recorded decision and updates to affected specifications.
