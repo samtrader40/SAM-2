@@ -25,6 +25,9 @@ Human approval is required for conflicting or unclear deadlines/eligibility/fund
 
 Review decisions record reviewer, timestamp, decision, rationale, and evidence. A reviewer may approve, reject, request correction, or defer. Approval applies to the reviewed version; material subsequent changes re-enter the gate.
 
+## Classification in bot output
+Use the canonical item type and reader-friendly topic labels from the controlled taxonomy in [TAXONOMY_AND_CLASSIFICATION.md](TAXONOMY_AND_CLASSIFICATION.md). Show an opportunity subtype when useful and show subtopics only when they add meaningful context. Do not expose internal taxonomy identifiers by default. Search and filter commands must distinguish item types from topic domains; assessment dimensions and operational statuses must not be presented as content categories.
+
 ## Delivery channels and access
 Support private bot interactions and explicitly configured broadcast channels/groups. Private commands use enrollment/allowlist rules. Public-channel posting requires administrator authorization and a configured destination. Separate reader, reviewer, and administrator permissions. Users should opt in to non-essential alerts and be able to change or stop subscriptions.
 
@@ -43,7 +46,7 @@ Support private bot interactions and explicitly configured broadcast channels/gr
 Finalize command limits and destination model during implementation. Validate input and paginate results.
 
 ## Message design
-Arabic-first and mobile-readable. Each item shows type, original title, concise Arabic summary, verified key dates, eligibility/location when known, and original source link. Distinguish unknown or unverified details explicitly. Do not imply endorsement or guaranteed eligibility. Split long messages safely within Telegram limits.
+Arabic-first and mobile-readable. Each item shows type, original title, concise Arabic summary, verified key dates, eligibility/location when known, and original source link. Show relevant topic labels without overwhelming the message. Distinguish unknown or unverified details explicitly. Do not imply endorsement or guaranteed eligibility. Split long messages safely within Telegram limits.
 
 ## Delivery reliability and idempotency
 Persist report/item delivery jobs before sending. Use a stable idempotency key derived from content version, destination, and delivery purpose. Persist attempts, Telegram message IDs, timestamps, and errors. Handle rate limits and retry-after responses. Retry transient failures with bounded backoff; do not retry permanent failures indefinitely. A manual resend must be an explicit audited action and must not accidentally duplicate a successful delivery.
