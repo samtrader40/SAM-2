@@ -13,6 +13,13 @@
 
 Phases may overlap only when dependencies and acceptance evidence permit. Do not skip foundational gates for visible features.
 
+## Approved project scope baseline
+- Geography: global coverage, with priority attention to the Middle East and North Africa; no other region is excluded.
+- Collection languages: Arabic and English.
+- Reporting: Arabic first, retaining original titles, organization names, official terminology, dates, and source links.
+- Editorial priority: opportunities and research first, followed by significant environmental and scientific developments; this is a ranking preference, not an exclusion rule.
+- Source policy: prefer official and primary sources for authoritative facts; use credible secondary sources for discovery and corroboration without replacing an available primary source for consequential facts.
+
 ## Accepted architecture baseline
 - PostgreSQL is the authoritative relational database.
 - Source, source observation, and canonical item are distinct entities with traceable evidence links.
@@ -22,7 +29,9 @@ Phases may overlap only when dependencies and acceptance evidence permit. Do not
 - Telegram uses mixed publication: deterministic auto-publication for eligible low-risk records and human approval for uncertain, conflicting, high-impact, or flagged records.
 
 ## Acceptance criteria
-- Every active source is registered, reviewed, compliant, and monitored.
+- Active sources are registered, reviewed, compliant, and monitored.
+- Source selection and editorial ordering reflect the approved geographic, language, source-authority, and priority settings.
+- Arabic-first reports preserve original titles, organization names, official terminology, dates, and source links.
 - PostgreSQL schema migrations, constraints, transactions, backups, and restore procedures are tested.
 - A canonical item can link to multiple source observations without losing provenance or version history.
 - Independent status dimensions and separate score dimensions are stored and displayed without conflation.
