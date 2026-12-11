@@ -91,12 +91,13 @@ BEGIN
   END;
   IF NOT orphan_subtopic_rejected THEN RAISE EXCEPTION 'Orphan subtopic assignment was not rejected'; END IF;
 
-  -- Captured observations are immutable.
+  -- Processing annotations may change, but captured evidence may not.
+  UPDATE source_observations SET processing_status='parsed' WHERE id=observation_id;
   BEGIN
-    UPDATE source_observations SET processing_status='parsed' WHERE id=observation_id;
-    RAISE EXCEPTION 'Observation immutability trigger did not reject update';
+    UPDATE source_observations SET content_fingerprint='tampered-fingerprint' WHERE id=observation_id;
+    RAISE EXCEPTION 'Captured evidence immutability trigger did not reject update';
   EXCEPTION WHEN raise_exception THEN
-    IF SQLERRM = 'Observation immutability trigger did not reject update' THEN RAISE; END IF;
+    IF SQLERRM = 'Captured evidence immutability trigger did not reject update' THEN RAISE; END IF;
   END;
 END $$;
 
