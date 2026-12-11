@@ -2,7 +2,7 @@
 
 ## Delivery phases
 0. Governance and scope: approve scope, initial taxonomy, roles, source policy, and decision log.
-1. Requirements and architecture: approve requirements, pipeline, data model, security boundaries, and technology choices.
+1. Requirements and architecture: approve requirements, pipeline, data model, security boundaries, and technology choices; translate the logical data model into a physical PostgreSQL schema and migration plan (see [PostgreSQL Physical Schema Design](19_POSTGRESQL_SCHEMA_DESIGN.md)).
 2. Source foundation: implement registry, a small representative set of compliant sources, run tracking, and raw candidate capture.
 3. Reliable processing: extraction, normalization, validation, provenance, and review queue.
 4. Canonical intelligence: deduplication, taxonomy resolution and versioning, scoring, AI summaries, and evaluation.
@@ -46,7 +46,7 @@ The controlled initial taxonomy is defined only in [TAXONOMY_AND_CLASSIFICATION.
 - Active sources are registered, reviewed, compliant, and monitored.
 - Source selection and editorial ordering reflect the approved geographic, language, source-authority, and priority settings.
 - Arabic-first reports preserve original titles, organization names, official terminology, dates, and source links.
-- PostgreSQL schema migrations, constraints, transactions, backups, and restore procedures are tested.
+- PostgreSQL schema migrations, constraints, transactions, backups, and restore procedures are tested. The first core migration must pass the acceptance tests in [19_POSTGRESQL_SCHEMA_DESIGN.md](19_POSTGRESQL_SCHEMA_DESIGN.md).
 - A canonical item can link to multiple source observations without losing provenance or version history.
 - Independent status dimensions and separate score dimensions are stored and displayed without conflation.
 - Telegram publication gates are tested for both automatic and human-review paths.
