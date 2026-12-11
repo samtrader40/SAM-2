@@ -7,7 +7,7 @@ Represent one real-world opportunity, publication, event, policy, or development
 Exact duplicate: same canonical URL or stable identifier. Near duplicate: same item with minor URL/title/text changes. Syndicated copy: same announcement reproduced elsewhere. Related but distinct: annual calls, separate event editions, updates, or different opportunities from one provider; do not merge solely because titles resemble each other.
 
 ## Matching signals
-Canonical URL, provider/organizer, external ID, normalized title, dates/deadline, location, topic, description similarity, and source relationships. Apply deterministic rules first. Similarity models may propose candidates but must not silently merge ambiguous records.
+Canonical URL, provider/organizer, external ID, normalized title, dates/deadline, location, approved topic-domain and subtopic assignments, description similarity, and source relationships. Topic similarity is supporting evidence only; records must not be merged merely because they share a taxonomy label. Apply deterministic rules first. Similarity models may propose candidates but must not silently merge ambiguous records.
 
 ## Workflow
 Normalize URLs, titles, entities, and dates; check exact identifiers; retrieve candidate matches; compute explainable signals; apply thresholds calibrated on labeled examples; auto-link only high-certainty duplicates; route borderline cases to review; preserve all source links; record merge/split decisions and allow audited reversal.
