@@ -10,19 +10,20 @@ Include timestamp, severity, environment, component, source/run/item/report IDs,
 - Source: last successful run, failure rate, latency, discovered items, parser-empty rate.
 - Pipeline: candidates processed, validation failures, review queue size/age, duplicate proposals/reversals.
 - Quality: freshness, required-field completeness, source-tier distribution, date conflicts, extraction-confidence distribution, claim-verification outcomes, review-state backlog, and separate score distributions.
+- Taxonomy: assignments by taxonomy version and node; unknown/retired/mismatched identifier rejections; unclassified and review-required rates; reviewer override rate; migration failures; and deprecated-node usage in historical versus current records.
 - PostgreSQL: connection saturation, query latency, storage growth, migration status, backup age, and restore-test results.
 - Reporting: reports generated, items included, publication delays.
 - Telegram: delivery success/failure, retries, rate limits, duplicate suppression.
 - Infrastructure: CPU, memory, disk, database connections, backup age.
 
 ## Alerts
-Alert on prolonged source failures, collection-volume anomalies, parser/schema breakage, growing review backlog, missed reports, repeated Telegram failures, backup failures, and unusual authentication activity. Group alerts and use severity levels to avoid fatigue.
+Alert on prolonged source failures, collection-volume anomalies, parser/schema breakage, growing review backlog, missed reports, repeated Telegram failures, backup failures, taxonomy migration failures, and unusual authentication activity. Group alerts and use severity levels to avoid fatigue.
 
 ## Health checks
 Provide liveness and readiness checks. Readiness verifies essential dependencies without exposing internals. Source health is separate so one unavailable site does not make the whole service appear offline.
 
 ## Audit trail
-Record administrative changes, source status changes, reviewer decisions, merges/splits, manual edits, report approvals, publication actions, and configuration changes where safe. Audit events should be append-only to ordinary application roles.
+Record administrative changes, source status changes, reviewer decisions, merges/splits, manual edits, report approvals, publication actions, and configuration changes where safe. Taxonomy additions, edits, deprecations, merges, splits, and retirements must record actor, timestamp, reason, version, and affected mappings. Audit events should be append-only to ordinary application roles.
 
 ## Retention and review
 Set retention for operational logs, audit events, raw captures, and reports. Apply rotation and storage limits. Review source health, quality, delivery, costs, and incidents periodically.
