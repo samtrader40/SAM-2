@@ -1,6 +1,13 @@
 # Software Requirements Specification
 
-**Status:** Proposed baseline. Implementation must wait until requirements and architecture are approved.
+**Status:** Proposed baseline aligned with approved project scope. Implementation must wait until requirements and architecture are approved.
+
+## Approved scope requirements
+1. Geographic coverage is global, with priority attention to the Middle East and North Africa; other regions are not excluded.
+2. Collection supports Arabic and English source content.
+3. Reports are Arabic-first and retain original titles, organization names, official terminology, dates, and source links.
+4. Editorial ordering prioritizes opportunities and research, followed by significant environmental and scientific developments; this is not an exclusion rule.
+5. Official and primary sources are preferred for authoritative facts. Credible secondary sources may be used for discovery and corroboration, but must not displace an available primary source for consequential facts.
 
 ## Roles
 - Administrator: manages configuration, sources, schedules, access, and health.
@@ -13,29 +20,25 @@
 3. Material facts retain claim-level provenance and change history.
 4. Relevance, source confidence, importance, and urgency are stored as separate assessment dimensions; no aggregate score is required.
 5. Telegram uses mixed publication: eligible low-risk records may publish automatically after deterministic gates; uncertain, conflicting, high-impact, or flagged records require human review.
-
-
-1. Source registry: store identity, domain, type, language, topics, geography, access method, authority tier, status, terms/robots review, and review date.
-2. Collection: scheduled/manual runs with rate limits, retries, checkpoints, and run logs.
-3. Extraction: capture title, description, canonical URL, publisher, relevant dates, location, eligibility, deadlines, and metadata when available.
-4. Normalization: normalize text, dates, time zones, URLs, and controlled vocabularies while retaining original values.
-5. Validation: flag missing, conflicting, stale, or implausible data.
-6. Deduplication: identify exact/probable duplicates and preserve evidence in canonical records.
-7. Classification: assign item type and topic labels with confidence.
-8. Analysis: produce evidence-grounded summaries, relevance rationale, scores, and highlights.
-9. Review: queue uncertain, conflicting, high-impact, or policy-sensitive records.
-10. Reporting: daily/periodic digests, category digests, and priority alerts.
-11. Telegram: publish approved reports, support configured commands, prevent duplicate delivery, and log status.
-12. Archive/API: authorized search, filtering, item detail, source evidence, and report history.
-13. Audit/monitoring: record runs, changes, review decisions, errors, and delivery attempts.
+6. Source registry: store identity, domain, type, language, topics, geography, access method, authority tier, status, terms/robots review, and review date.
+7. Collection: scheduled/manual runs with rate limits, retries, checkpoints, and run logs.
+8. Extraction: capture title, description, canonical URL, publisher, relevant dates, location, eligibility, deadlines, and metadata when available.
+9. Normalization: normalize text, dates, time zones, URLs, and controlled vocabularies while retaining original values.
+10. Validation: flag missing, conflicting, stale, or implausible data.
+11. Deduplication: identify exact/probable duplicates and preserve evidence in canonical records.
+12. Classification: assign item type and topic labels with confidence.
+13. Analysis: produce evidence-grounded summaries, relevance rationale, scores, and highlights.
+14. Review: queue uncertain, conflicting, high-impact, or policy-sensitive records.
+15. Reporting: daily/periodic digests, category digests, and priority alerts.
+16. Telegram: publish approved reports, support configured commands, prevent duplicate delivery, and log status.
+17. Archive/API: authorized search, filtering, item detail, source evidence, and report history.
+18. Audit/monitoring: record runs, changes, review decisions, errors, and delivery attempts.
 
 ## Non-functional requirements
 Reliability through recoverable, idempotent jobs; security through secret isolation and least privilege; performance through bounded concurrency and pagination; maintainability through modular adapters and versioned schemas; observability through structured logs and health metrics; usability through mobile-readable reports and Arabic RTL support; portability through documented deployment.
 
 ## Data quality
-Every published item needs a stable ID, source URL, collection time, item type, lifecycle state, and clear distinction between source facts and generated interpretation. Each material fact must be traceable to supporting observations. Source reliability, extraction confidence, claim verification, review state, and lifecycle state remain separate.
-
-Every published item needs a stable ID, at least one source URL, collection time, item type, status, and clear distinction between source facts and generated interpretation. Deadline-bearing opportunities require a timezone or visible unknown-timezone warning.
+Every published item needs a stable ID, at least one source URL, collection time, item type, lifecycle state, and clear distinction between source facts and generated interpretation. Each material fact must be traceable to supporting observations. Source reliability, extraction confidence, claim verification, review state, and lifecycle state remain separate. Deadline-bearing opportunities require a timezone or a visible unknown-timezone warning.
 
 ## Constraints
 Prefer official public pages, feeds, and documented APIs. Respect terms, robots directives, rate limits, copyright, and privacy obligations. Paid dependencies require documented alternatives and cost review. Each requirement must map to a component and testable acceptance criterion; unresolved decisions remain OPEN.
