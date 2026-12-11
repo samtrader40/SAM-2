@@ -26,13 +26,21 @@
 9. Normalization: normalize text, dates, time zones, URLs, and controlled vocabularies while retaining original values.
 10. Validation: flag missing, conflicting, stale, or implausible data.
 11. Deduplication: identify exact/probable duplicates and preserve evidence in canonical records.
-12. Classification: assign item type and topic labels with confidence.
+12. Classification: assign exactly one primary item type, an opportunity subtype when applicable, and one or more approved topic domains/subtopics with taxonomy version, provenance, and confidence where applicable. Use the controlled taxonomy in [TAXONOMY_AND_CLASSIFICATION.md](TAXONOMY_AND_CLASSIFICATION.md); AI suggestions do not create or approve taxonomy entries.
 13. Analysis: produce evidence-grounded summaries, relevance rationale, scores, and highlights.
 14. Review: queue uncertain, conflicting, high-impact, or policy-sensitive records.
 15. Reporting: daily/periodic digests, category digests, and priority alerts.
 16. Telegram: publish approved reports, support configured commands, prevent duplicate delivery, and log status.
 17. Archive/API: authorized search, filtering, item detail, source evidence, and report history.
 18. Audit/monitoring: record runs, changes, review decisions, errors, and delivery attempts.
+
+## Classification requirements
+- Item type, opportunity subtype, topic domain, subtopic, assessment dimensions, and operational statuses must be represented as distinct concepts.
+- Every record has exactly one primary item type. Opportunity subtype is applicable only to opportunity records.
+- Multiple topic domains may be assigned when supported by the record; subtopics must reference valid parent domains.
+- Taxonomy entries use stable identifiers and versioned definitions. Assignments retain the taxonomy version used.
+- Taxonomy changes must be governed and must not silently rewrite historical classifications. Merges, deprecations, and removals require a migration or replacement-mapping plan where existing records are affected.
+- Uncertain classifications remain explicitly unclassified or require review; missing classification must not be fabricated.
 
 ## Non-functional requirements
 Reliability through recoverable, idempotent jobs; security through secret isolation and least privilege; performance through bounded concurrency and pagination; maintainability through modular adapters and versioned schemas; observability through structured logs and health metrics; usability through mobile-readable reports and Arabic RTL support; portability through documented deployment.
