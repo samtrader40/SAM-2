@@ -21,7 +21,7 @@ One source can produce many observations. One canonical item can be supported by
 5. item_observations: many-to-many association between items and observations, with evidence role, linked-at timestamp, and decision reference.
 6. item_facts: typed facts for deadline, eligibility, funding, location, event dates, and organizer; store original and normalized values, evidence references, and fact status.
 7. item_versions: version snapshots or change sets, actor/process, timestamp, reason, and linked evidence.
-8. categories and item_categories: controlled taxonomy and multi-label assignments, taxonomy version, origin (model/rule/human), confidence, and override history.
+8. taxonomy_nodes and item_taxonomy_assignments (logical entities; physical table names may be refined during schema design): controlled taxonomy entries and record assignments. Nodes store stable ID, machine key, display name, definition, node type (item_type, opportunity_subtype, topic_domain, or subtopic), parent reference where applicable, lifecycle state, and taxonomy version. Assignments store item reference, node reference, taxonomy version, origin (model/rule/human), confidence where available, rationale/evidence references, and override history. Enforce valid node types, active-state rules, opportunity-subtype applicability, and parent/subtopic integrity.
 9. entities: organizations, institutions, locations, journals, and recurring event/opportunity series; personal data only when necessary.
 10. claim_verifications: fact reference, verification state, evidence, method, verifier, timestamp, rationale.
 11. review_tasks: reason, priority, assignee, state, timestamps, decision, and notes.
@@ -30,6 +30,11 @@ One source can produce many observations. One canonical item can be supported by
 14. reports and report_items: report type, coverage window/timezone, version, generated/published state, ordered item membership, correction linkage.
 15. delivery_destinations, delivery_jobs, and delivery_attempts: authorized destination, opt-in/status, idempotency key, report/item reference, attempt state, external message ID, retry metadata, timestamps.
 16. audit_events: actor/action/object, before/after references, timestamp, correlation ID, and reason.
+
+## Taxonomy relationships and evolution
+The authoritative definitions are maintained in [TAXONOMY_AND_CLASSIFICATION.md](TAXONOMY_AND_CLASSIFICATION.md). The taxonomy is controlled data, not a set of free-text labels embedded in application code. Each record has one primary item type; an opportunity may have one applicable subtype; topic domains are multi-label; subtopics are linked to valid parent domains. Assessment dimensions and operational statuses are stored separately from taxonomy nodes.
+
+Taxonomy entries use stable identifiers that do not change when display labels are translated or edited. Retain the taxonomy version used for each assignment. A rename may preserve an identifier when meaning is unchanged; a semantic change, split, merge, or retirement requires a documented migration decision. Do not hard-delete nodes referenced by historical records. Use active/deprecated/retired lifecycle handling and explicit replacement mappings, preserving historical assignments and audit events.
 
 ## Independent status dimensions
 Do not use one overloaded status field:
