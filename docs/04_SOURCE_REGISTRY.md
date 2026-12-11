@@ -14,7 +14,10 @@ Official intergovernmental and government institutions; universities, research c
 Tier is a starting point, not a guarantee. Prefer Tier A for final facts.
 
 ## Required fields
-Source ID, name, canonical domain, source class, authority tier, language, topics, geography, access method, feed/API/page entry point, terms/robots review, rate limit, enabled status, last reviewed date, owner, and operational notes.
+Source ID, name, canonical domain, source class, authority tier, language, discovery topics, geography, access method, feed/API/page entry point, terms/robots review, rate limit, enabled status, last reviewed date, owner, and operational notes.
+
+## Source topic metadata
+Topics recorded against a source are discovery and monitoring hints only. They are not record-level taxonomy assignments and must not be copied automatically to every item collected from that source. Canonical item types, opportunity subtypes, topic domains, and subtopics are assigned to each record under the controlled, versioned framework in [TAXONOMY_AND_CLASSIFICATION.md](TAXONOMY_AND_CLASSIFICATION.md).
 
 ## Onboarding
 Identify source and owner; confirm relevance and stable attribution; review access rules, terms, robots directives, privacy and copyright; choose official feed/API or low-impact retrieval; define frequency, limits, extraction expectations, and failure handling; test representative pages; record limitations; approve and enable.
