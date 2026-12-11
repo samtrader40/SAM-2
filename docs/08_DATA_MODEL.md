@@ -56,4 +56,4 @@ Use primary/foreign keys, unique constraints for stable external identifiers whe
 ## Schema evolution and retention
 Manage schema changes through reviewed, versioned migrations. Avoid destructive migrations without backup, compatibility plan, and rollback strategy. Define retention separately for raw captures, observations, canonical items, reports, delivery metadata, and audit records. Minimize personal data and restrict reviewer-only fields.
 
-This is a logical PostgreSQL design, not executable SQL or an implemented database. Validate physical schema, indexes, partitioning, and retention against measured workloads before deployment.
+The physical implementation baseline is specified in [docs/19_POSTGRESQL_SCHEMA_DESIGN.md](19_POSTGRESQL_SCHEMA_DESIGN.md). This logical model remains the conceptual authority; physical migrations must implement its identity, provenance, taxonomy, and retention invariants. Database implementation is still pending until the migration and tests are committed.
