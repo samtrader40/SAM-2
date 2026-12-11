@@ -12,7 +12,7 @@ Prove records are traceable, correctly processed, non-duplicative, safely publis
 - Operational: restart recovery, retries, rate limits, backup restore, idempotent jobs.
 
 ## Fixtures
-Maintain sanitized, versioned fixtures for official calls, research, event pages, policies, Arabic/English sources, changed pages, malformed dates, near-duplicates, and taxonomy edge cases. Never include credentials or unnecessary personal data.
+Maintain sanitized, versioned fixtures for official calls, research, event pages, policies, Arabic/English sources, changed pages, malformed dates, near-duplicates, and taxonomy edge cases. Taxonomy test fixtures must reference the controlled definitions in [TAXONOMY_AND_CLASSIFICATION.md](TAXONOMY_AND_CLASSIFICATION.md). Never include credentials or unnecessary personal data.
 
 ## Critical invariants
 - Every published item has evidence; unknown fields are never fabricated.
