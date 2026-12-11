@@ -26,6 +26,10 @@ The following project-level settings are approved:
 
 These settings are approved requirements and must be reflected consistently in affected specifications and implementation.
 
+## Taxonomy baseline
+
+The initial controlled taxonomy is defined in [Taxonomy and Classification Framework](docs/TAXONOMY_AND_CLASSIFICATION.md). It separates 10 item types, 10 opportunity subtypes, 18 topic domains, subordinate subtopics, and four independent assessment dimensions. The taxonomy is versioned and may evolve through reviewed changes; the framework is not a claim that every category is already implemented in software.
+
 ## Operating principles
 
 1. Prefer primary, official, and authoritative sources.
@@ -61,6 +65,7 @@ The specifications are maintained in the docs directory:
 | 08 | [Data Model](docs/08_DATA_MODEL.md) |
 | 09 | [AI Intelligence Engine](docs/09_AI_INTELLIGENCE_ENGINE.md) |
 | 10 | [Scoring and Classification](docs/10_SCORING_AND_CLASSIFICATION.md) |
+| — | [Unified Taxonomy and Classification Framework](docs/TAXONOMY_AND_CLASSIFICATION.md) |
 | 11 | [Reporting System](docs/11_REPORTING_SYSTEM.md) |
 | 12 | [Telegram Bot](docs/12_TELEGRAM_BOT.md) |
 | 13 | [Dashboard and Archive](docs/13_DASHBOARD_AND_ARCHIVE.md) |
