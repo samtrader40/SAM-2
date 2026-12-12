@@ -110,7 +110,7 @@ class OpportunityHumanReviewIntegrationTests(unittest.TestCase):
         result = record_opportunity_review_decision(
             self.dsn,
             task_id=claimed["task_id"],
-            reviewer_ref="reviewer:ci-1",
+            reviewer_ref="reviewer:ci-1", claim_token=claimed["claim_token"],
             decision="approve_verified",
             rationale="All mandatory fields and their official evidence were reviewed.",
             field_decisions=self.confirmed_fields(persisted, rows),
@@ -137,7 +137,7 @@ class OpportunityHumanReviewIntegrationTests(unittest.TestCase):
             record_opportunity_review_decision(
                 self.dsn,
                 task_id=claimed["task_id"],
-                reviewer_ref="reviewer:ci-2",
+                reviewer_ref="reviewer:ci-2", claim_token=claimed["claim_token"],
                 decision="approve_verified",
                 rationale="Attempt to approve incomplete evidence.",
                 field_decisions=[{
@@ -150,7 +150,7 @@ class OpportunityHumanReviewIntegrationTests(unittest.TestCase):
         _item, persisted, _rows, _assessment = self.fixture()
         first_claim = claim_next_opportunity_review_task(self.dsn, reviewer_ref="reviewer:ci-3", task_id=persisted["review_task_id"])
         first = record_opportunity_review_decision(
-            self.dsn, task_id=first_claim["task_id"], reviewer_ref="reviewer:ci-3",
+            self.dsn, task_id=first_claim["task_id"], reviewer_ref="reviewer:ci-3", claim_token=first_claim["claim_token"],
             decision="return_for_changes", rationale="The deadline requires a fresher source capture.",
             field_decisions=[{
                 "field_key": "deadline", "disposition": "request_evidence",
@@ -164,7 +164,7 @@ class OpportunityHumanReviewIntegrationTests(unittest.TestCase):
         )
         second_claim = claim_next_opportunity_review_task(self.dsn, reviewer_ref="reviewer:ci-4", task_id=first_claim["task_id"])
         second = record_opportunity_review_decision(
-            self.dsn, task_id=second_claim["task_id"], reviewer_ref="reviewer:ci-4",
+            self.dsn, task_id=second_claim["task_id"], reviewer_ref="reviewer:ci-4", claim_token=second_claim["claim_token"],
             decision="defer", rationale="Awaiting a final cycle status update.",
         )
         self.assertEqual(second["supersedes_decision_id"], first["decision_id"])
@@ -180,7 +180,7 @@ class OpportunityHumanReviewIntegrationTests(unittest.TestCase):
         )
         with self.assertRaises(OpportunityReviewError):
             record_opportunity_review_decision(
-                self.dsn, task_id=claimed["task_id"], reviewer_ref="reviewer:other",
+                self.dsn, task_id=claimed["task_id"], reviewer_ref="reviewer:other", claim_token=claimed["claim_token"],
                 decision="defer", rationale="Wrong reviewer.",
             )
         with psycopg.connect(self.dsn) as conn, conn.cursor() as cur:
@@ -190,7 +190,7 @@ class OpportunityHumanReviewIntegrationTests(unittest.TestCase):
             )
         with self.assertRaises(OpportunityReviewError):
             record_opportunity_review_decision(
-                self.dsn, task_id=claimed["task_id"], reviewer_ref="reviewer:owner",
+                self.dsn, task_id=claimed["task_id"], reviewer_ref="reviewer:owner", claim_token=claimed["claim_token"],
                 decision="defer", rationale="Expired claim.",
             )
         reclaimed = claim_next_opportunity_review_task(
@@ -208,9 +208,9 @@ class OpportunityHumanReviewIntegrationTests(unittest.TestCase):
             with self.assertRaises(psycopg.errors.RaiseException):
                 cur.execute(
                     """INSERT INTO opportunity_review_decisions(
-                         review_task_id,assessment_id,reviewer_ref,decision,rationale
-                       ) VALUES (%s,%s,'reviewer:impostor','defer','Attempted identity spoof')""",
-                    (claimed["task_id"], claimed["assessment_id"]),
+                         review_task_id,assessment_id,reviewer_ref,claim_token,decision,rationale
+                       ) VALUES (%s,%s,'reviewer:impostor',%s,'defer','Attempted identity spoof')""",
+                    (claimed["task_id"], claimed["assessment_id"], claimed["claim_token"]),
                 )
 
     def test_database_rejects_evidence_link_for_another_field(self):
@@ -225,8 +225,8 @@ class OpportunityHumanReviewIntegrationTests(unittest.TestCase):
         with psycopg.connect(self.dsn) as conn, conn.cursor() as cur:
             cur.execute(
                 """INSERT INTO opportunity_review_decisions(
-                     review_task_id,assessment_id,reviewer_ref,decision,rationale
-                   ) VALUES (%s,%s,'reviewer:field-scope','defer','Field-scope guard test')
+                     review_task_id,assessment_id,reviewer_ref,claim_token,decision,rationale
+                   ) VALUES (%s,%s,'reviewer:field-scope',%s,'defer','Field-scope guard test')
                    RETURNING id""",
                 (claimed["task_id"], claimed["assessment_id"]),
             )
@@ -250,7 +250,7 @@ class OpportunityHumanReviewIntegrationTests(unittest.TestCase):
         _item, _persisted, _rows, _assessment = self.fixture()
         claimed = claim_next_opportunity_review_task(self.dsn, reviewer_ref="reviewer:ci-5", task_id=_persisted["review_task_id"])
         result = record_opportunity_review_decision(
-            self.dsn, task_id=claimed["task_id"], reviewer_ref="reviewer:ci-5",
+            self.dsn, task_id=claimed["task_id"], reviewer_ref="reviewer:ci-5", claim_token=claimed["claim_token"],
             decision="defer", rationale="Synthetic deferred review.",
         )
         with psycopg.connect(self.dsn) as conn, conn.cursor() as cur:
