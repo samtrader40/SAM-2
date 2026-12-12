@@ -15,8 +15,9 @@ from sam_runtime.reviewer_api import ReviewAPI, _MAX_BODY
 
 
 class ReviewerSecurityMiddleware:
-    def __init__(self, app):
+    def __init__(self, app, *, require_https=False):
         self.app = app
+        self.require_https = require_https
         self.allowed_hosts = {
             value.strip().lower() for value in os.getenv("SAM_REVIEW_ALLOWED_HOSTS", "").split(",")
             if value.strip()
@@ -45,13 +46,16 @@ class ReviewerSecurityMiddleware:
                 return self._reject(start_response, "413 Payload Too Large", "Request too large")
             if environ.get("CONTENT_TYPE", "").split(";", 1)[0].strip().lower() != "application/json":
                 return self._reject(start_response, "415 Unsupported Media Type", "JSON required")
+        if self.require_https and environ.get("wsgi.url_scheme") != "https":
+            return self._reject(start_response, "400 Bad Request", "HTTPS is required")
         origin = environ.get("HTTP_ORIGIN")
         if origin:
             try:
-                origin_host = (urlsplit(origin).hostname or "").lower()
+                origin_parts = urlsplit(origin)
             except ValueError:
-                origin_host = ""
-            if not host or origin_host != host:
+                origin_parts = None
+            if (not origin_parts or origin_parts.scheme != environ.get("wsgi.url_scheme")
+                    or origin_parts.netloc.lower() != host_header.lower()):
                 return self._reject(start_response, "403 Forbidden", "Cross-origin request rejected")
 
         def secured_start(status, headers, exc_info=None):
@@ -129,7 +133,7 @@ def main():
                 self.cfg.set(key, value)
 
         def load(self):
-            return ReviewerSecurityMiddleware(ReviewAPI(settings.database_url))
+            return ReviewerSecurityMiddleware(ReviewAPI(settings.database_url), require_https=not loopback)
 
     Application().run()
 
