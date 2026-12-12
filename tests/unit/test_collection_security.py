@@ -1,4 +1,5 @@
 """Security boundary and RSS/Atom parser regression tests."""
+import os
 import socket
 import unittest
 from unittest.mock import patch
@@ -231,11 +232,13 @@ class TransportTests(unittest.TestCase):
                 self.server_hostname = server_hostname
                 return raw
         context = Context()
-        with patch("sam_runtime.transport.socket.create_connection", return_value=RawSocket()), \
+        with patch.dict(os.environ, {"HTTPS_PROXY": "http://127.0.0.1:8080", "HTTP_PROXY": "http://127.0.0.1:8080"}), \
+             patch("sam_runtime.transport.socket.create_connection", return_value=RawSocket()) as create_connection, \
              patch("sam_runtime.transport.ssl.create_default_context", return_value=context):
             conn = _PinnedHTTPS("example.org", 443, "93.184.216.34", 5)
             conn.connect()
             self.assertEqual(context.server_hostname, "example.org")
+            self.assertEqual(create_connection.call_args.args[0], ("93.184.216.34", 443))
             conn.close()
 
     def test_tls_certificate_failure_is_terminal(self):
@@ -297,6 +300,23 @@ class TransportTests(unittest.TestCase):
             with self.assertRaises(FetchError) as raised:
                 fetch_bounded("https://example.org/feed", max_bytes=1024, timeout_seconds=5, resolver=lambda *a, **k: dns_answer("93.184.216.34"))
         self.assertEqual(raised.exception.failure_class, "timeout")
+
+    def test_actual_stream_overflow_is_rejected_without_content_length(self):
+        from sam_runtime.transport import fetch_bounded
+        response = self._response(200, {"Content-Type": "application/rss+xml"}, b"x" * 1500)
+        class Connection:
+            def __init__(self, *args):
+                self.sock = None
+            def request(self, *args, **kwargs):
+                pass
+            def getresponse(self):
+                return response
+            def close(self):
+                pass
+        with patch("sam_runtime.transport._PinnedHTTPS", side_effect=Connection):
+            with self.assertRaises(FetchError) as raised:
+                fetch_bounded("https://example.org/feed", max_bytes=1024, timeout_seconds=5, resolver=lambda *a, **k: dns_answer("93.184.216.34"))
+        self.assertEqual(raised.exception.failure_class, "response_too_large")
 
 if __name__ == "__main__":
     unittest.main()
