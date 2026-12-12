@@ -1,0 +1,12 @@
+[Unit]
+Description=Daily SAM-2 PostgreSQL backup schedule
+
+[Timer]
+OnCalendar=*-*-* 02:30:00
+Persistent=true
+RandomizedDelaySec=15m
+AccuracySec=1m
+Unit=sam2-backup.service
+
+[Install]
+WantedBy=timers.target
