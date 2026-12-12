@@ -130,13 +130,14 @@ DECLARE
   decision_value text;
   assessment_value uuid;
   field_status text;
+  field_disposition text;
   evidence_field text;
   evidence_authority text;
   evidence_cycle text;
   assessment_cycle text;
 BEGIN
-  SELECT f.field_key,d.decision,d.assessment_id
-    INTO field_key_value,decision_value,assessment_value
+  SELECT f.field_key,d.decision,d.assessment_id,f.disposition
+    INTO field_key_value,decision_value,assessment_value,field_disposition
     FROM opportunity_review_decision_fields f
     JOIN opportunity_review_decisions d ON d.id=f.decision_id
    WHERE f.id=NEW.decision_field_id;
@@ -159,9 +160,9 @@ BEGIN
   IF evidence_cycle IS DISTINCT FROM assessment_cycle THEN
     RAISE EXCEPTION 'Review evidence cycle must match the assessment cycle';
   END IF;
-  IF decision_value='approve_verified'
+  IF field_disposition='confirm'
      AND (evidence_authority<>'official_primary' OR field_status<>'verified') THEN
-    RAISE EXCEPTION 'Approved field evidence must be official-primary and machine verified';
+    RAISE EXCEPTION 'Confirmed field evidence must be official-primary and machine verified';
   END IF;
   RETURN NEW;
 END;
@@ -170,6 +171,24 @@ CREATE TRIGGER trg_validate_opportunity_review_field_evidence
 BEFORE INSERT ON opportunity_review_decision_evidence
 FOR EACH ROW EXECUTE FUNCTION validate_opportunity_review_field_evidence();
 
+
+CREATE FUNCTION validate_confirmed_review_field_has_evidence() RETURNS trigger
+LANGUAGE plpgsql AS $
+BEGIN
+  IF NEW.disposition='confirm' AND NOT EXISTS (
+    SELECT 1 FROM opportunity_review_decision_evidence
+     WHERE decision_field_id=NEW.id
+  ) THEN
+    RAISE EXCEPTION 'Confirmed field requires at least one linked evidence record';
+  END IF;
+  RETURN NULL;
+END;
+$;
+CREATE CONSTRAINT TRIGGER trg_confirmed_review_field_has_evidence
+AFTER INSERT ON opportunity_review_decision_fields
+DEFERRABLE INITIALLY DEFERRED
+FOR EACH ROW EXECUTE FUNCTION validate_confirmed_review_field_has_evidence();
+
 CREATE FUNCTION validate_opportunity_review_approval_complete() RETURNS trigger
 LANGUAGE plpgsql AS $$
 DECLARE
@@ -177,6 +196,12 @@ DECLARE
   confirmed_count integer;
   linked_count integer;
 BEGIN
+  IF NEW.decision='return_for_changes' AND NOT EXISTS (
+    SELECT 1 FROM opportunity_review_decision_fields
+     WHERE decision_id=NEW.id AND disposition IN ('challenge','request_evidence')
+  ) THEN
+    RAISE EXCEPTION 'Returned review must identify a challenged or evidence-needed field';
+  END IF;
   IF NEW.decision<>'approve_verified' THEN RETURN NULL; END IF;
   SELECT jsonb_object_length(field_results_json->'fields')
     INTO expected_count
