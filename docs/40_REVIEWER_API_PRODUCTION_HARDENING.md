@@ -46,7 +46,7 @@ Migration 0024 adds the observed peer IP field and supporting indexes. Existing 
 2. Install the project dependencies, including Gunicorn.
 3. Configure `SAM_DATABASE_URL`.
 4. For local development, run `sam2-review-api-dev`; it binds only to loopback.
-5. For a production-like private environment, run `sam2-review-api` behind a TLS-terminating reverse proxy with an explicit proxy IP/CIDR and allowed-host list. Keep the service network-restricted; do not expose the Gunicorn listener directly to the internet.
+5. For a production-like private environment, run `sam2-review-api` behind a TLS-terminating reverse proxy with exact trusted proxy IP addresses and an allowed-host list. Keep the service network-restricted; do not expose the Gunicorn listener directly to the internet.
 6. Rotate credentials and revoke reviewer sessions after suspected compromise. Monitor Gunicorn access/error logs and PostgreSQL availability through the host's existing operations stack.
 
 Gunicorn worker and thread counts can be set with `SAM_REVIEW_WORKERS` and `SAM_REVIEW_THREADS`. The defaults are two workers and four threads per worker.
