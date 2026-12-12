@@ -4,7 +4,7 @@ import json
 import os
 import sys
 
-from .database import connection
+from .database import connection, sync_operational_alert_state
 
 
 def collect_health(database_url: str, *, max_queue_age_seconds: int = 600,
@@ -72,6 +72,29 @@ def collect_health(database_url: str, *, max_queue_age_seconds: int = 600,
     }
 
 
+def build_operational_alerts(snapshot: dict) -> list[dict]:
+    """Map fixed health reasons to safe, destination-neutral alert records."""
+    severity_by_reason = {
+        "expired_leases": "high",
+        "queue_age": "warning",
+        "repeated_endpoint_failures": "warning",
+        "collection_security_failures": "critical",
+    }
+    queue = snapshot.get("queue", {})
+    payload = {
+        "status": snapshot.get("status"),
+        "expired_leases": int(queue.get("expired_leases", 0)),
+        "oldest_queued_age_seconds": int(queue.get("oldest_queued_age_seconds", 0)),
+        "degraded_active_endpoints": int(snapshot.get("degraded_active_endpoints", 0)),
+        "security_failures_24h": int(snapshot.get("security_failures_24h", 0)),
+    }
+    return [
+        {"key": reason, "severity": severity_by_reason[reason], "payload": payload}
+        for reason in sorted(set(snapshot.get("degradation_reasons", [])))
+        if reason in severity_by_reason
+    ]
+
+
 def main() -> None:
     database_url = os.environ.get("SAM_DATABASE_URL", "").strip()
     if not database_url:
@@ -84,6 +107,7 @@ def main() -> None:
             database_url, max_queue_age_seconds=max_age,
             failure_threshold=failure_threshold,
         )
+        sync_operational_alert_state(database_url, build_operational_alerts(payload))
     except Exception:
         print(json.dumps({"status": "unavailable", "error": "health_query_failed"}))
         raise SystemExit(2)
