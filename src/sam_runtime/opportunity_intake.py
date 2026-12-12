@@ -22,14 +22,15 @@ class OpportunityIntakeError(RuntimeError):
     """An observation could not be safely processed as an opportunity."""
 
 
-def _record_rejection(database_url: str, observation_id: UUID, reason: dict[str, Any]) -> None:
+def _record_rejection(database_url: str, observation_id: UUID, reason: dict[str, Any], *, mark_observation: bool = True) -> None:
     encoded = json.dumps(reason, ensure_ascii=False, sort_keys=True)
     with connection(database_url) as conn, conn.cursor() as cur:
-        cur.execute(
-            """UPDATE source_observations SET processing_status='rejected'
-               WHERE id=%s AND processing_status IN ('captured','parsed')""",
-            (observation_id,),
-        )
+        if mark_observation:
+            cur.execute(
+                """UPDATE source_observations SET processing_status='rejected'
+                   WHERE id=%s AND processing_status IN ('captured','parsed')""",
+                (observation_id,),
+            )
         cur.execute(
             """SELECT id FROM review_tasks
                WHERE observation_id=%s AND task_type='opportunity_intake_rejection'
@@ -104,6 +105,7 @@ def process_opportunity_observation(database_url: str, observation_id: str) -> d
                 database_url, observation_uuid,
                 {"code": "invalid_candidate_payload", "candidate_index": index,
                  "message": "Each opportunity candidate must be an object"},
+                mark_observation=not multiple,
             )
             results.append({"status": "rejected", "reason": "invalid_candidate_payload", "index": index})
             continue
@@ -134,6 +136,7 @@ def process_opportunity_observation(database_url: str, observation_id: str) -> d
                         for issue in validation.issues
                     ],
                 },
+                mark_observation=not multiple,
             )
             results.append({
                 "status": "rejected",
