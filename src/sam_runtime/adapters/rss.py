@@ -58,7 +58,10 @@ def parse_feed(payload: bytes, *, max_entries: int = 500, expected_format: str |
         raise FeedParseError("Response does not match the configured Atom format")
     if expected_format not in {None, "rss", "atom"}:
         raise ValueError("Unsupported feed format")
-    nodes = list(root.iter())\n    if len(nodes) > 100000:\n        raise FeedParseError("Feed contains too many XML nodes")\n    entries = [node for node in nodes if _local(node.tag) in {"item", "entry"}]
+    nodes = list(root.iter())
+    if len(nodes) > 100000:
+        raise FeedParseError("Feed contains too many XML nodes")
+    entries = [node for node in nodes if _local(node.tag) in {"item", "entry"}]
     result = []
     for node in entries[:max_entries]:
         title = _child_text(node, {"title"}, 1000)
