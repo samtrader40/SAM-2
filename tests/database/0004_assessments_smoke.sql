@@ -10,7 +10,7 @@ BEGIN
   VALUES('ASSESS-SMOKE-0001','Assessment smoke item','assessment smoke item')
   RETURNING id INTO v_item_id;
 
-  INSERT INTO item_assessments(v_item_id,assessment_dimension,score,rationale,assessment_origin)
+  INSERT INTO item_assessments(item_id,assessment_dimension,score,rationale,assessment_origin)
   VALUES
     (v_item_id,'relevance',88,'Directly matches the approved scope.','rule'),
     (v_item_id,'source_confidence',95,'Primary source with clear provenance.','human'),
@@ -22,7 +22,7 @@ BEGIN
 
   rejected := false;
   BEGIN
-    INSERT INTO item_assessments(v_item_id,assessment_dimension,score,rationale,assessment_origin)
+    INSERT INTO item_assessments(item_id,assessment_dimension,score,rationale,assessment_origin)
     VALUES(v_item_id,'combined_score',90,'Must not be aggregated.','rule');
   EXCEPTION WHEN check_violation THEN rejected := true;
   END;
