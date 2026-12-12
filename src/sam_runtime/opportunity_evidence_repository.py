@@ -11,7 +11,7 @@ class OpportunityEvidencePersistenceError(RuntimeError):
 
 def persist_opportunity_assessment(database_url: str, *, item_id: str,
     evidence: Iterable[Mapping[str, Any]], assessment: OpportunityEvidenceAssessment,
-    rationale: str, authority_reviewed: bool = False) -> dict[str, Any]:
+    rationale: str, authority_reviewer_ref: str | None = None, authority_review_note: str | None = None) -> dict[str, Any]:
     """Append evidence and an immutable assessment snapshot for one item/cycle.
 
     The caller must explicitly attest that any official_primary authority labels
@@ -54,7 +54,7 @@ def persist_opportunity_assessment(database_url: str, *, item_id: str,
                  json.dumps(row["claim_value"],ensure_ascii=False,sort_keys=True,default=str)
                    if "claim_value" in row else None,
                  row.get("opportunity_cycle"),row.get("quoted_text"),row.get("locator"),
-                 row.get("observed_at"),row.get("valid_until")),
+                 row.get("observed_at"),row.get("valid_until"),\n                 authority_reviewer_ref if row.get("source_authority")=="official_primary" else None,\n                 authority_reviewer_ref if row.get("source_authority")=="official_primary" else None,\n                 authority_review_note if row.get("source_authority")=="official_primary" else None),
             )
             inserted=cur.fetchone()
             if inserted:
