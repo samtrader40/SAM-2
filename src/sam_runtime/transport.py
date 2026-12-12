@@ -129,6 +129,9 @@ def fetch_bounded(url: str, *, max_bytes: int, timeout_seconds: int,
                         raise FetchError("response_too_large", "Response exceeds configured size limit")
                 except ValueError:
                     raise FetchError("invalid_response", "Invalid response length header")
+            content_encoding = response_headers.get("content-encoding", "identity").lower().strip()
+            if content_encoding not in ("", "identity"):
+                raise FetchError("unsupported_content_encoding", "Compressed source responses are not accepted")
             content_type = response_headers.get("content-type", "").lower()
             if not any(x in content_type for x in ("xml", "rss", "atom")):
                 raise FetchError("unsupported_content_type", "Response is not an XML feed")
