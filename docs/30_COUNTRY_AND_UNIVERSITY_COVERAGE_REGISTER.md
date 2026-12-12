@@ -301,3 +301,37 @@ These entries close the earlier discovery gap for national scholarship channels,
 | Kenya | Ministry of Education: https://education.go.ke/scholarships/ | Official noticeboard for bilateral/partner scholarship opportunities for Kenyan applicants. |
 | Kenya | Universities Fund: https://www.universitiesfund.go.ke/ | Domestic public-university student-centred government scholarships; not international funding. |
 | Namibia | NSFAF: https://www.nsfaf.na/ | Student loans, grants and scholarships for eligible Namibian tertiary students locally and abroad. |
+
+
+### 8.10 European research-funder and Pacific regional authority cross-check (2026-12-13)
+
+| Country / region | Official authority / directory | Role and coverage boundary |
+|---|---|---|
+| Austria | Austrian Science Fund (FWF): https://www.fwf.ac.at/ | National basic-research funder; scheme-specific applicant and host conditions apply. |
+| Belgium | F.R.S.-FNRS: https://www.frs-fnrs.be/ ; FWO: https://www.fwo.be/ | Separate French-speaking and Flemish research funding organisations. |
+| Bulgaria | Bulgarian National Science Fund: https://www.fni.bg/ | National research funding lead; verify current calls and eligible applicant types. |
+| Croatia | Croatian Science Foundation: https://hrzz.hr/ | National science and research funding foundation. |
+| Czechia | Czech Science Foundation: https://gacr.cz/ | Basic research funding organisation. |
+| Denmark | Independent Research Fund Denmark: https://dff.dk/ ; Danish National Research Foundation: https://dg.dk/ | Distinct public research funding organisations with different programme mandates. |
+| Estonia | Estonian Research Council: https://etag.ee/ | National R&D funding and researcher-support body. |
+| Finland | Research Council of Finland: https://www.aka.fi/ | National public research funder. |
+| Hungary | National Research, Development and Innovation Office: https://nkfih.gov.hu/ | National RDI funding/programme office. |
+| Iceland | Icelandic Centre for Research (Rannís): https://www.rannis.is/ | National research and innovation funding/administration lead. |
+| Ireland | Research Ireland: https://www.researchireland.ie/ ; Health Research Board: https://www.hrb.ie/ | National cross-disciplinary research funder and separate health-research funder. |
+| Italy | Ministry of University and Research: https://www.mur.gov.it/ ; National Research Council: https://www.cnr.it/ | Ministry and research-performing council have distinct roles; trace each call to the actual issuer. |
+| Latvia | Latvian Council of Science: https://lzp.gov.lv/ | National science and funding programme lead. |
+| Lithuania | Research Council of Lithuania: https://www.lmt.lt/ | National research funding organisation. |
+| Luxembourg | Luxembourg National Research Fund: https://www.fnr.lu/ | National research funder. |
+| Netherlands | Dutch Research Council: https://www.nwo.nl/ | National research funding organisation. |
+| Norway | Research Council of Norway: https://www.forskningsradet.no/en/ | National research and innovation funding organisation. |
+| Serbia | Science Fund of the Republic of Serbia: https://fondzanauku.gov.rs/ | National research funder; verify programme eligibility and current call status. |
+| Slovakia | Slovak Research and Development Agency: https://www.apvv.sk/ | National R&D funding lead. |
+| Slovenia | Slovenian Research and Innovation Agency: https://www.aris-rs.si/en/ | National research and innovation funding agency. |
+| Sweden | Swedish Research Council: https://www.vr.se/ ; FORMAS: https://formas.se/en/ ; Vinnova: https://www.vinnova.se/en/ | Distinct research, environment/agriculture and innovation funders. |
+| Switzerland | Swiss National Science Foundation: https://www.snf.ch/en | National research funder; check scheme-specific international eligibility. |
+| Ukraine | National Research Foundation of Ukraine: https://nrfu.org.ua/ | National research funder; current operational status and calls require fresh validation. |
+| Pacific regional | University of the South Pacific: https://www.usp.ac.fj/ | Regional tertiary institution jointly owned by 13 Pacific Island countries; not a national regulator or exhaustive university register. |
+| Pacific regional | Pacific Community: https://www.spc.int/ | Regional technical/scientific organisation and research/data source. |
+| Pacific regional | SPREP: https://www.sprep.org/ ; country profiles: https://prismss.sprep.org/country-profiles | Regional environment organisation and country-profile discovery; map national environment agencies separately. |
+
+**Coverage note:** the Science Europe member directory is a discovery cross-check for national research-system organisations, not proof of open calls or foreign applicant eligibility. USP, SPC and SPREP serve regional mandates with different membership boundaries; their regional coverage does not replace country-level education, scholarship, university, research and environmental authority mapping.
