@@ -238,3 +238,24 @@ The SGCI directory's 20-country membership is a useful regional completeness con
 | Libya | National Authority for Science and Technology: https://www.nast.ly/ | Website advertises grants, while its April 2026 notices describe the establishing law as awaiting final parliamentary approval. Keep legal establishment and authority status unresolved. |
 
 Bahrain and Yemen remain not-yet-verified for a national research grant portal. Palestine's Higher Council for Innovation and Excellence is an innovation-support lead and must not be treated as a general national research-grant issuer without scheme evidence.
+
+
+### 8.5 Latin American and European research authority leads (2026-12-13)
+
+| Country | Official authority | Coverage note |
+|---|---|---|
+| Argentina | https://www.argentina.gob.ar/ciencia | National science/technology policy and programme discovery; verify the actual issuer for each grant and map CONICET separately. |
+| Brazil | CNPq: https://www.gov.br/cnpq/pt-br ; CONFAP: https://confap.org.br/ | CNPq national scholarships/grants/calls; CONFAP coordinates state research foundations, which require individual mapping. |
+| Colombia | https://minciencias.gov.co/ | National science ministry and call discovery. |
+| Dominican Republic | https://mescyt.gob.do/ | Higher education, science and technology ministry; distinguish scholarships from research grants. |
+| Ecuador | https://www.educacionsuperior.gob.ec/ | SENESCYT national higher-education/science authority. |
+| Panama | https://www.senacyt.gob.pa/ | National science and technology authority. |
+| Peru | https://www.gob.pe/concytec | CONCYTEC national science/technology council. |
+| Uruguay | https://anii.org.uy/ | ANII national research and innovation agency. |
+| Poland | https://www.gov.pl/web/ncbr | National Centre for Research and Development. |
+| Portugal | https://www.fct.pt/ | Foundation for Science and Technology. |
+| Romania | https://uefiscdi.gov.ro/ | National higher education, research, development and innovation funding agency. |
+| Spain | https://www.aei.gob.es/ | State Research Agency; distinguish FECYT's supporting role from direct grant authority. |
+| Türkiye | https://tubitak.gov.tr/tr | National scientific and technological research council; preserve local-language calls. |
+
+The European and Latin American entries are initial national leads, not exhaustive university or national source inventories. Each programme must be checked for host-institution, citizenship, residency and career-stage eligibility.
