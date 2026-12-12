@@ -116,4 +116,4 @@ The source inventories now contain official environmental, education/scholarship
 
 ### Geographic scope control (2026-12-13)
 
-The active country-discovery scope is narrowed to the retained mainland coverage and the previously approved global workstreams. Exclude island-state/territory country candidates and region-specific programmes outside that scope from future inventories, matrices, roadmaps and source onboarding. Belize remains part of Central America. This scope control does not authorize source registration, live collection or Staging; the existing acceptance gates remain unchanged.
+The active country-discovery scope is narrowed to the retained mainland coverage and the previously approved global workstreams. Exclude country/territory candidates and region-specific programmes associated with the removed geographic scope from future inventories, matrices, roadmaps and source onboarding. Belize remains part of Central America. This scope control does not authorize source registration, live collection or Staging; the existing acceptance gates remain unchanged.
