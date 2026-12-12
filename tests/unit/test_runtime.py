@@ -83,9 +83,9 @@ class WorkerTests(unittest.TestCase):
     @patch("sam_runtime.worker.claim_one", return_value={
         "id": "run-3", "source_id": "source-1", "endpoint_id": "endpoint-1",
         "effective_config": {
-            "adapter_key": "rss-v1", "endpoint_url": "https://example.org/feed",
+            "adapter_key": "rss-v1", "parser_key": "rss", "endpoint_url": "https://example.org/feed",
             "config_revision": 1, "max_response_bytes": 4096,
-            "timeout_seconds": 10, "parser_version": "rss-v1"
+            "timeout_seconds": 10, "parser_version": "rss-atom-v1"
         }
     })
     def test_registered_feed_adapter_persists_one_immutable_observation(
