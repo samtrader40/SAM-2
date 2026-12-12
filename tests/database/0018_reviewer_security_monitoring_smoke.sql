@@ -22,7 +22,7 @@ DO $$
 DECLARE
   event_count integer;
   security_user uuid;
-  incident_id uuid;
+  v_incident_id uuid;
 BEGIN
   SELECT id INTO security_user FROM reviewer_users WHERE username='ci.security.admin';
   SELECT count(*) INTO event_count FROM reviewer_security_events
@@ -45,11 +45,11 @@ BEGIN
   ) VALUES (
     repeat('a',64),'login_account_threshold','high','open',
     'Synthetic login threshold incident',repeat('b',64),2,now(),now(),security_user
-  ) RETURNING id INTO incident_id;
+  ) RETURNING id INTO v_incident_id;
 
   INSERT INTO reviewer_security_incident_events(
     incident_id,actor_user_id,event_type,details,reason
-  ) VALUES (incident_id,security_user,'created','{}'::jsonb,'Synthetic SQL incident creation');
+  ) VALUES (v_incident_id,security_user,'created','{}'::jsonb,'Synthetic SQL incident creation');
 
   BEGIN
     UPDATE reviewer_security_events SET severity='critical'
@@ -61,7 +61,7 @@ BEGIN
   END;
 
   BEGIN
-    DELETE FROM reviewer_security_incident_events WHERE incident_id=incident_id;
+    DELETE FROM reviewer_security_incident_events WHERE reviewer_security_incident_events.incident_id=v_incident_id;
     RAISE EXCEPTION 'Incident event deletion unexpectedly succeeded';
   EXCEPTION WHEN raise_exception THEN
     IF SQLERRM='Incident event deletion unexpectedly succeeded' THEN RAISE; END IF;
