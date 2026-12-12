@@ -24,7 +24,7 @@ This stage adds named reviewer accounts, password authentication, revocable opaq
 - `POST /api/reviews/{task_id}/decision`: reviewer/admin record a decision; server injects authenticated reviewer identity.
 - `GET /api/reviews/{task_id}/history`: read immutable decision history.
 
-All API responses are JSON except the root console. Request bodies are limited to 256 KiB. Responses set no-store, nosniff, and a restrictive content security policy. No CORS policy is enabled. The built-in server binds to loopback by default. A public deployment must place it behind a correctly configured TLS-terminating reverse proxy and set the explicit non-loopback bind acknowledgement.
+All API responses are JSON except the root console. Request bodies are limited to 256 KiB. Responses set no-store, nosniff, and a restrictive content security policy. No CORS policy is enabled. The development server is loopback-only. Production uses the Gunicorn entrypoint documented in [Reviewer API Production Hardening](40_REVIEWER_API_PRODUCTION_HARDENING.md); non-loopback binding requires an explicit TLS-terminating proxy, trusted proxy IPs, and an allowed-host list. Do not expose the application listener directly to the internet.
 
 ## Reviewer Console
 
