@@ -76,10 +76,47 @@ jobs:
           SAM_BACKUP_DATABASE_URL: postgresql://sam2_backup_ci:sam2-ci-backup-only@localhost:5432/sam_test
         run: |
           python -m unittest discover -s tests/integration -v
-      - name: Install PostgreSQL client utilities
+      - name: Prepare PostgreSQL 16 client wrappers
         run: |
-          sudo apt-get update
-          sudo apt-get install -y postgresql-client
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/pg16-bin"
+          cat > "$RUNNER_TEMP/pg16-bin/pg_dump" <<'SH'
+          #!/usr/bin/env bash
+          set -euo pipefail
+          if [[ "${1:-}" == "--version" ]]; then
+            docker run --rm postgres:16 pg_dump --version
+            exit 0
+          fi
+          output=""
+          for ((i=1; i<=$#; i++)); do
+            if [[ "${!i}" == "--file" ]]; then
+              j=$((i+1))
+              output="${!j}"
+            fi
+          done
+          test -n "$output"
+          output_dir="$(dirname "$output")"
+          pass_dir="$(dirname "${PGPASSFILE:?}")"
+          extra_env=()
+          for key in PGCONNECT_TIMEOUT PGSSLMODE PGSSLROOTCERT PGSSLCERT PGSSLKEY; do
+            if [[ -n "${!key:-}" ]]; then extra_env+=(-e "$key=${!key}"); fi
+          done
+          docker run --rm --network host --user "$(id -u):$(id -g)" \
+            -v "$output_dir:$output_dir" -v "$pass_dir:$pass_dir:ro" \
+            -e "PGPASSFILE=$PGPASSFILE" "${extra_env[@]}" \
+            postgres:16 pg_dump "$@"
+          SH
+          cat > "$RUNNER_TEMP/pg16-bin/pg_restore" <<'SH'
+          #!/usr/bin/env bash
+          set -euo pipefail
+          archive="${@: -1}"
+          archive_dir="$(dirname "$archive")"
+          docker run --rm --network host --user "$(id -u):$(id -g)" \
+            -v "$archive_dir:$archive_dir:ro" \
+            postgres:16 pg_restore "$@"
+          SH
+          chmod 700 "$RUNNER_TEMP/pg16-bin/pg_dump" "$RUNNER_TEMP/pg16-bin/pg_restore"
+          echo "$RUNNER_TEMP/pg16-bin" >> "$GITHUB_PATH"
       - name: Create and verify backup using read-only backup identity
         env:
           SAM_BACKUP_DATABASE_URL: postgresql://sam2_backup_ci:sam2-ci-backup-only@localhost:5432/sam_test
@@ -100,7 +137,9 @@ jobs:
           set -euo pipefail
           archive=$(find "$SAM_BACKUP_DIR" -maxdepth 1 -type f -name 'sam2-*.dump' -print -quit)
           createdb -h localhost -U sam sam_restore
-          pg_restore --exit-on-error --no-owner --no-acl -h localhost -U sam -d sam_restore "$archive"
+          docker run --rm --network host --user "$(id -u):$(id -g)" \
+            -v "$SAM_BACKUP_DIR:$SAM_BACKUP_DIR:ro" -e PGPASSWORD="$PGPASSWORD" \
+            postgres:16 pg_restore --exit-on-error --no-owner --no-acl -h localhost -U sam -d sam_restore "$archive"
           for table in sources source_endpoints source_runs source_observations; do
             original=$(psql -v ON_ERROR_STOP=1 -h localhost -U sam -d sam_test -tA -c "SELECT count(*) FROM public.$table")
             restored=$(psql -v ON_ERROR_STOP=1 -h localhost -U sam -d sam_restore -tA -c "SELECT count(*) FROM public.$table")
