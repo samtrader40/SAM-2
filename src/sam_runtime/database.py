@@ -86,7 +86,7 @@ def save_endpoint_validators(database_url: str, endpoint_id: str, config_revisio
                              etag: str | None, last_modified: str | None) -> bool:
     with connection(database_url) as conn, conn.cursor() as cur:
         cur.execute(
-            """UPDATE source_endpoints SET etag=%s, last_modified=%s, updated_at=now()
+            """UPDATE source_endpoints SET etag=COALESCE(%s,etag), last_modified=COALESCE(%s,last_modified), updated_at=now()
                WHERE id=%s AND config_revision=%s AND lifecycle_state='active'
                  AND enabled=true AND operational_hold=false""",
             (etag[:1024] if etag else None, last_modified[:256] if last_modified else None,
@@ -97,7 +97,7 @@ def save_endpoint_validators(database_url: str, endpoint_id: str, config_revisio
 
 def persist_observation(database_url: str, *, source_id: str, run_id: str,
                         observed_url: str, http_status: int, content_type: str | None,
-                        fingerprint: str, parser_version: str, payload: dict) -> str | None:
+                        fingerprint: str, parser_version: str, payload: dict) -> tuple[str, bool] | None:
     import json
     with connection(database_url) as conn, conn.cursor() as cur:
         cur.execute(
@@ -119,4 +119,4 @@ def persist_observation(database_url: str, *, source_id: str, run_id: str,
             (source_id, fingerprint),
         )
         existing = cur.fetchone()
-        return str(existing[0]) if existing else None
+        return (str(existing[0]), False) if existing else None
