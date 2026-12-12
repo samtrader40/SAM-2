@@ -50,6 +50,8 @@ jobs:
           psql -v ON_ERROR_STOP=1 -h localhost -U sam -d sam_test -f ops/database_roles.sql
           psql -v ON_ERROR_STOP=1 -h localhost -U sam -d sam_test -c "CREATE ROLE sam2_runtime_ci LOGIN PASSWORD 'sam2-ci-runtime-only'"
           psql -v ON_ERROR_STOP=1 -h localhost -U sam -d sam_test -c "GRANT sam2_runtime TO sam2_runtime_ci"
+          psql -v ON_ERROR_STOP=1 -h localhost -U sam -d sam_test -c "CREATE ROLE sam2_backup_ci LOGIN PASSWORD 'sam2-ci-backup-only'"
+          psql -v ON_ERROR_STOP=1 -h localhost -U sam -d sam_test -c "GRANT sam2_backup TO sam2_backup_ci"
       - name: Apply migrations as migration role
         env:
           PGPASSWORD: sam_test_password
@@ -71,16 +73,30 @@ jobs:
       - name: Run collection database integration
         env:
           SAM_DATABASE_URL: postgresql://sam2_runtime_ci:sam2-ci-runtime-only@localhost:5432/sam_test
+          SAM_BACKUP_DATABASE_URL: postgresql://sam2_backup_ci:sam2-ci-backup-only@localhost:5432/sam_test
         run: |
           python -m unittest discover -s tests/integration -v
-      - name: Verify PostgreSQL backup and restore
+      - name: Create and verify backup using read-only backup identity
         env:
-          PGPASSWORD: sam_test_password
+          SAM_BACKUP_DATABASE_URL: postgresql://sam2_backup_ci:sam2-ci-backup-only@localhost:5432/sam_test
+          SAM_BACKUP_DIR: ${{ runner.temp }}/sam2-backups
+          SAM_BACKUP_RETENTION_DAYS: "30"
+          SAM_BACKUP_RETENTION_COUNT: "14"
         run: |
           set -euo pipefail
+          sam2-backup --prune
+          archive=$(find "$SAM_BACKUP_DIR" -maxdepth 1 -type f -name 'sam2-*.dump' -print -quit)
+          test -n "$archive"
+          sam2-backup --verify-only "$archive"
+      - name: Restore backup and compare core records
+        env:
+          PGPASSWORD: sam_test_password
+          SAM_BACKUP_DIR: ${{ runner.temp }}/sam2-backups
+        run: |
+          set -euo pipefail
+          archive=$(find "$SAM_BACKUP_DIR" -maxdepth 1 -type f -name 'sam2-*.dump' -print -quit)
           createdb -h localhost -U sam sam_restore
-          docker run --rm --network host -e PGPASSWORD="$PGPASSWORD" -v "$RUNNER_TEMP:/backup" postgres:16 pg_dump --format=custom --no-owner --no-acl -h localhost -U sam -d sam_test -f /backup/sam2-ci-backup.dump
-          docker run --rm --network host -e PGPASSWORD="$PGPASSWORD" -v "$RUNNER_TEMP:/backup" postgres:16 pg_restore --exit-on-error --no-owner --no-acl -h localhost -U sam -d sam_restore /backup/sam2-ci-backup.dump
+          pg_restore --exit-on-error --no-owner --no-acl -h localhost -U sam -d sam_restore "$archive"
           for table in sources source_endpoints source_runs source_observations; do
             original=$(psql -v ON_ERROR_STOP=1 -h localhost -U sam -d sam_test -tA -c "SELECT count(*) FROM public.$table")
             restored=$(psql -v ON_ERROR_STOP=1 -h localhost -U sam -d sam_restore -tA -c "SELECT count(*) FROM public.$table")
