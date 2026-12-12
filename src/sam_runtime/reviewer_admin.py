@@ -151,7 +151,7 @@ def update_reviewer(database_url: str, *, actor_id: str, target_id: str,
              role, enabled, salt, digest, target_id),
         )
         row = cur.fetchone()
-        security_change = (role is not None or enabled is not None or password is not None)
+        security_change = (next_role != current[1] or next_enabled != current[2] or password is not None)
         if security_change:
             cur.execute(
                 """UPDATE reviewer_sessions SET revoked_at=now()
