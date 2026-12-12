@@ -87,6 +87,9 @@ The specifications and implementation records are maintained in the docs directo
 | 29 | [Education Opportunity Source Candidates](docs/29_EDUCATION_OPPORTUNITY_SOURCE_CANDIDATES.md) |
 | 30 | [Country and University Coverage Register](docs/30_COUNTRY_AND_UNIVERSITY_COVERAGE_REGISTER.md) |
 | 31 | [Opportunity Intelligence Engine](docs/31_OPPORTUNITY_INTELLIGENCE_ENGINE.md) |
+| 32 | [Opportunity PostgreSQL Integration](docs/32_OPPORTUNITY_POSTGRESQL_INTEGRATION.md) |
+| 33 | [Opportunity Candidate Intake](docs/33_OPPORTUNITY_CANDIDATE_INTAKE.md) |
+| 34 | [Opportunity Feed Extraction](docs/34_OPPORTUNITY_FEED_EXTRACTION.md) |
 
 ## Project status
 
@@ -94,9 +97,9 @@ The specifications and implementation records are maintained in the docs directo
 
 **Next phase:** Operational Readiness & Controlled Source Onboarding ([plan](docs/26_OPERATIONAL_READINESS_AND_SOURCE_ONBOARDING.md)). The read-only health snapshot is implemented; production source activation remains disabled until monitoring/alert delivery, operational ownership, and source-specific governance are approved.
 
-The repository includes PostgreSQL migrations through 0017, the source registry and lifecycle control plane, a database-backed scheduler/run manager, a pinned-address HTTPS transport, strict RSS/Atom adapters, hardened XML parsing, lease- and governance-guarded idempotent observation persistence, conditional retrieval, bounded Retry-After retry scheduling, PostgreSQL collection-health/queue metrics views, and a read-only JSON healthcheck command.
+The repository includes PostgreSQL migrations through 0017, the source registry and lifecycle control plane, a database-backed scheduler/run manager, a pinned-address HTTPS transport, strict RSS/Atom adapters, hardened XML parsing, lease- and governance-guarded idempotent observation persistence, conditional retrieval, bounded Retry-After retry scheduling, PostgreSQL collection-health/queue metrics views, and a read-only JSON healthcheck command. The opportunity domain now includes deterministic normalization and validation, transactional PostgreSQL persistence, an explicit candidate-intake service, and conservative title-rule extraction from captured RSS/Atom entries. Extracted candidates remain discovery leads with incomplete fields visible and mandatory human review.
 
-The latest CI suite validates Python 3.11 and 3.12, PostgreSQL 16 migrations and SQL smoke tests, database ownership/idempotency checks, and a local HTTPS fixture that exercises the worker, real transport, parser, and PostgreSQL without contacting external sources. No production source endpoint is enabled. Monitoring exporters, alert delivery, dashboards, source-by-source production onboarding, and The deterministic opportunity normalization and validation component is implemented and CI-tested on Python 3.11 and 3.12; database persistence integration, source-specific live onboarding, broader analysis/reporting orchestration, and downstream delivery remain under development.
+The latest CI suite validates Python 3.11 and 3.12, PostgreSQL 16 migrations and SQL smoke tests, database ownership/idempotency checks, opportunity persistence/intake integration, and a local HTTPS fixture that exercises the worker, real transport, parser, extractor, and PostgreSQL without contacting external sources. No production source endpoint is enabled. Automatic intake orchestration, official issuer corroboration, source-by-source production onboarding, scoring/reporting orchestration, monitoring exporters, alert delivery, dashboards, and downstream delivery remain under development.
 
 This is not yet a live production intelligence service, Telegram bot, AI service, or dashboard.
 
