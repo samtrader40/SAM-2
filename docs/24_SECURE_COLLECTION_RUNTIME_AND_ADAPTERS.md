@@ -41,12 +41,34 @@ Send stored ETag and Last-Modified values as conditional request headers. A 304 
 - Response-size violations and parser-contract failures are terminal.
 - Logs include run ID, endpoint ID, adapter key, failure class, and fixed safe message only. Never include query strings, credentials, response bodies, or raw transport exceptions.
 
-## 6. Acceptance gates
+## 6. Current implementation status
+
+Implemented in SAM-2:
+- DNS A/AAAA validation, explicit rejection of private/reserved/special-purpose and mapped/transition addresses, numeric-IP pinning, and connected-peer verification.
+- HTTPS TLS verification with original-host SNI, manual redirect revalidation, downgrade refusal, cross-host conditional-header isolation, proxy-independent direct transport, bounded reads/timeouts, and compressed-body rejection.
+- Strict RSS/Atom adapter and parser allowlists, hardened XML parsing, document-format checks, feed size/node/entry bounds, and non-fetching treatment of discovered links.
+- Lease- and governance-guarded idempotent observation persistence and conditional validator writes.
+- PostgreSQL integration coverage for correct ownership, duplicate suppression, current endpoint revision, and non-owner rejection.
+
+Verified CI:
+- Python runtime tests on Python 3.11 and 3.12.
+- PostgreSQL 16 migrations, all SQL smoke tests, and the Python collection database integration test.
+
+Still outstanding before this phase can be accepted:
+- A full local-fixture HTTP-to-worker-to-PostgreSQL integration test that exercises the real pinned transport without external network access.
+- Bounded Retry-After handling for 429/503 and corresponding retry-policy tests.
+- Operational metrics, alerting, and collection runbooks.
+- Source-by-source governance and endpoint test approval before any live source is enabled.
+
+The implementation remains fail-closed. No live endpoint has been enabled or fetched.
+
+## 7. Acceptance gates
+
 
 - URL parser rejects credentials, fragments, IP literals, localhost, invalid schemes, non-standard ports, and control characters.
 - DNS tests cover IPv4, IPv6, mixed public/private answers, mapped addresses, and resolver failures.
 - Transport tests prove numeric-IP pinning, peer verification, TLS hostname verification, no proxy inheritance, redirect revalidation, downgrade refusal, redirect caps, timeouts, conditional headers, and byte limits.
 - Parser tests cover RSS/Atom namespaces, malformed XML, DTD/entity payloads, oversized input, excessive entries, missing titles, and unsafe link values.
 - Worker integration tests cover cancellation before fetch, lease renewal failure, configuration revision mismatch, 304, idempotent persistence, safe failure classes, and completion ownership.
-- CI runs Python 3.11 and 3.12 plus PostgreSQL 16 migrations and database smoke tests.
+- CI runs Python 3.11 and 3.12 plus PostgreSQL 16 migrations, SQL smoke tests, and the Python collection database integration.
 - Live endpoints remain disabled until every required security test and a separate operational source-review gate pass.
