@@ -107,7 +107,7 @@ The following official institutional surfaces extend the initial list beyond UN/
 
 The source map now has initial national environmental leads for Brazil and South Africa and a regional EU environmental publisher, in addition to the existing UN, FAO, UNEP, CBD, NOAA, WHO EMRO and UNFCCC surfaces. This is not a complete national environmental inventory. Each country still requires a separate scan of environment/climate ministry, meteorological and hydrological service, biodiversity authority, protected-area agency, environmental regulator, research institute, official data portal, and local-language channels. Missing rows mean **not yet mapped**, not that an agency or source does not exist.
 
-Priority follow-up regions: the remaining MENA national systems; West, East, Central and Southern Africa; South, East and Southeast Asia; Latin America and the Caribbean; national European agencies beyond EEA; Canada and Mexico; Australia, New Zealand and Pacific island administrations.
+Priority follow-up regions: the remaining MENA national systems; West, East, Central and Southern Africa; South, East and Southeast Asia; Latin America; national European agencies beyond EEA; Canada and Mexico; Australia, New Zealand and Pacific island administrations.
 
 ### 8.2 Yemen national environmental authority leads (2026-12-13)
 
@@ -136,16 +136,15 @@ This document is a candidate inventory only. SRC-C016–SRC-C019 have not been e
 SPREP, SPC and the Pacific Islands Forum have different mandates and membership boundaries. Their regional coverage must not be treated as complete national coverage. No feed endpoint, parser, access permission or source activation is established by these entries.
 
 
-## 11. Central American and Caribbean environment discovery cross-check (2026-12-13)
+## 11. Central American environment discovery cross-check (2026-12-13)
 
 | ID | Institution / official source surface | Coverage and relevance | Initial disposition |
 |---|---|---|---|
-| SRC-C026 | UNEP Latin America and the Caribbean environment ministries directory: https://www.unep.org/en/where-we-work/latin-america-and-caribbean/our-work-latin-america-and-caribbean/ministries | Regional directory of national environment-ministry contacts and institutional names, including Central American and Caribbean states. | Discovery cross-check only; the page may contain historical office-holder/contact data. Resolve each current national ministry's official domain before relying on it. Not a collection endpoint. |
 | SRC-C027 | Costa Rica Ministry of Environment and Energy (MINAE): https://www.minae.go.cr/ | National environment and energy ministry. | Official national discovery lead; verify current sub-agency responsibilities, publication channels, terms and supported access method. |
 | SRC-C028 | Guatemala Ministry of Environment and Natural Resources (MARN): https://www.marn.gob.gt/ | National environment and natural resources authority. | Official national discovery lead; verify current pages, environmental agency roles and any exact RSS/Atom endpoints. |
 | SRC-C029 | Panama Ministry of Environment: https://www.miambiente.gob.pa/ | National environment authority and policy publication surface. | Official national discovery lead; verify current notices, datasets, access terms and exact supported endpoints. |
 
-This is an initial environment-authority cross-check only. It does not complete national meteorological, water, biodiversity, protected-area, climate-office, local-language or event coverage in these countries; regional directories must not be mistaken for current national authority evidence.
+This is an initial Central American environment-authority cross-check only. It does not complete national meteorological, water, biodiversity, protected-area, climate-office, local-language or event coverage in these countries.
 
 
 ## 12. Belize, El Salvador, Honduras and Nicaragua environmental authority tranche (2026-12-13)
