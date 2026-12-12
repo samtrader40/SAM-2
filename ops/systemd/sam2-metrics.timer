@@ -1,0 +1,12 @@
+[Unit]
+Description=Hourly SAM-2 local Prometheus metrics refresh
+
+[Timer]
+OnCalendar=hourly
+Persistent=true
+RandomizedDelaySec=5m
+AccuracySec=1m
+Unit=sam2-metrics.service
+
+[Install]
+WantedBy=timers.target

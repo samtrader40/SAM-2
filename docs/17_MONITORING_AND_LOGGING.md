@@ -56,3 +56,8 @@ The versioned rule pack `ops/prometheus/sam2-alerts.yml` covers health degradati
 ## Atomic textfile collector output
 
 The optional `sam2-metrics-file --output <path>` command atomically replaces a local Prometheus textfile for a host-managed Node Exporter textfile collector. It uses mode `0640`, rejects symlink/non-regular destinations, fsyncs before and after rename, and preserves the previous complete file if writing fails. It does not create the output directory or enable a schedule. The operator must provision directory permissions and configure the collector separately. See [Atomic Prometheus Textfile Output](50_ATOMIC_PROMETHEUS_TEXTFILE_OUTPUT.md).
+
+
+## Optional systemd metrics scheduling
+
+The repository includes an optional hardened oneshot service and hourly timer for `sam2-metrics-file` under `ops/systemd/`. They are not installed, enabled, or started by CI. The template assumes operator-provisioned `sam2` and `node-exporter` identities, a protected runtime environment file, a read-only backup directory, and one explicit writable textfile collector directory. Review the paths and permissions before enabling. See [Optional systemd Metrics Scheduling](51_OPTIONAL_SYSTEMD_METRICS_SCHEDULING.md).
