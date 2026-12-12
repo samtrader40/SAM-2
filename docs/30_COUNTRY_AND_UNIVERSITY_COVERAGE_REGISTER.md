@@ -269,3 +269,13 @@ The European and Latin American entries are initial national leads, not exhausti
 | Bangladesh | https://most.gov.bd/ ; https://ims.ictd.gov.bd/ | Science ministry R&D grants/NST fellowships and ICT Division research fellowships; ICT Division portal states citizen eligibility. |
 | Nepal | https://nhrc.gov.np/notice-call-for-health-research-grants-2026/ | Health research council grants including postgraduate and PhD grants; discipline-specific. |
 | India | https://www.pib.gov.in/PressReleasePage.aspx?PRID=2291153&lang=1&reg=1 | Government-confirmed ANRF research programmes; individual scheme and Indian host/institution eligibility must be verified. |
+
+
+### 8.7 Yemen and Bahrain education authority verification (2026-12-13)
+
+| Country | Official source | Role and coverage boundary |
+|---|---|---|
+| Yemen | Ministry of Higher Education announcements: https://www.moheye.net/ministry-ads/ ; scholarship portal: https://scholarship.moheye.net | Ministry-led scholarship announcements, application/results and nomination discovery. UNESCO's higher-education profile identifies the ministry as responsible for overseas scholarship administration and recognition; exact cycle eligibility must be taken from the call. |
+| Bahrain | Ministry of Education scholarship information: https://www.bahrain.bh/ ; online scholarship service: https://scholarship.moe.gov.bh | National scholarship information and service, principally for Bahraini students. Not a general foreign-student scholarship portal. |
+
+These entries close the earlier discovery gap for national scholarship channels, not the research-funding or full university/environment coverage gaps.
