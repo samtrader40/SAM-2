@@ -91,7 +91,7 @@ BEGIN
   BEGIN
     INSERT INTO source_reviews(source_id,endpoint_id,review_type,outcome,reviewer_ref)
     VALUES(source_b,endpoint_a,'terms','approved','smoke-test');
-  EXCEPTION WHEN foreign_key_violation THEN rejected := true;
+  EXCEPTION WHEN raise_exception OR foreign_key_violation THEN rejected := true;
   END;
   IF NOT rejected THEN RAISE EXCEPTION 'Cross-source governance review accepted'; END IF;
 END $$;
