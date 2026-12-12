@@ -110,6 +110,7 @@ class BackupVerificationTests(unittest.TestCase):
             dump_command = captured["commands"][1]
             self.assertNotIn("secret", " ".join(dump_command))
             self.assertNotIn("PGPASSWORD", captured["env"])
+            self.assertNotIn("SAM_BACKUP_DATABASE_URL", captured["env"])
             self.assertTrue(archive.with_name(archive.name + ".json").exists())
 
 
