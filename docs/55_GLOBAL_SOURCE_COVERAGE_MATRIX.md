@@ -121,26 +121,7 @@ At minimum classify scholarships, admissions, fellowships, research positions, r
 
 For each source preserve original title, institution and language; separate translation; local date/time zone and normalized UTC timestamp; issuer, host, funder, organizer and application portal as separate roles; original call document and URL; publication/update/checked timestamps; country, nationality, institution, career-stage and discipline restrictions; provenance and duplicate relationships.
 
-## 7. Global gap register and next coverage pass
-
-This matrix is not complete country coverage. The next research cycle must systematically map every sovereign state and relevant territory:
-
-1. Complete MENA authorities, university directories and environment systems, including Yemen, Iraq, Palestine, Libya, Qatar, Bahrain, Syria, Sudan, Mauritania, Somalia, Comoros and Djibouti.
-2. Enumerate each SGCI national science-granting council and map its own official call portal; expand to North and Central Africa.
-3. Complete South/East/Southeast Asia, including China, Korea, Bangladesh, Nepal, Sri Lanka, Central Asia and smaller Southeast Asian systems.
-4. Map national research councils and university/recognition systems across Europe beyond Germany/France/UK.
-5. Map Latin America, Central America and Caribbean national research councils, state/provincial agencies and environmental authorities.
-6. Map Canada/Mexico and US domain-specific federal agency sources.
-7. Map Pacific island states and territories separately from Australia/New Zealand.
-8. For each country, add university-level sources from the competent regulator's institution list; no arbitrary shortlist substitutes for a regulator-derived inventory.
-
-Every follow-up must record last-checked date, official evidence, unresolved authority/endpoint/access questions and source-family state. Do not mark a region complete while any required dimension is unassessed.
-
-## 8. Non-activation and acceptance boundary
-
-This matrix does not create source or endpoint records, initiate HTTP requests from the collector, authorize scraping or approve collection. No source may be added to PostgreSQL until authority, exact endpoint, access method, terms, robots/access policy, privacy, copyright, retention, rate limit, owner, reviewer, parser compatibility and source-specific tests are recorded and approved. The collector remains fixture-only; no live collection, Telegram publishing or external alert delivery is authorized by this document.
- 
-## 4.1 Additional country-level research and scholarship coverage (2026-12-13)
+## 7.1 Additional country-level research and scholarship coverage (2026-12-13)
 
 | Region | Country | Official starting point | Authority role and remaining validation |
 |---|---|---|---|
@@ -169,3 +150,24 @@ This matrix does not create source or endpoint records, initiate HTTP requests f
 **Education evidence note:** Qatar's Ministry of Education describes a government scholarship platform containing current-year guidelines, approved universities, majors and internal/external scholarship rules. It must be treated as a Qatar government scholarship channel; eligibility for non-Qatari applicants must be checked in the current call.
 
 These entries are candidate/discovery leads only. They have not been registered, endpoint-tested by SAM-2, governance-approved or enabled.
+
+
+## 7. Global gap register and next coverage pass
+
+This matrix is not complete country coverage. The next research cycle must systematically map every sovereign state and relevant territory:
+
+1. Complete MENA authorities, university directories and environment systems, including Yemen, Iraq, Palestine, Libya, Qatar, Bahrain, Syria, Sudan, Mauritania, Somalia, Comoros and Djibouti.
+2. Enumerate each SGCI national science-granting council and map its own official call portal; expand to North and Central Africa.
+3. Complete South/East/Southeast Asia, including China, Korea, Bangladesh, Nepal, Sri Lanka, Central Asia and smaller Southeast Asian systems.
+4. Map national research councils and university/recognition systems across Europe beyond Germany/France/UK.
+5. Map Latin America, Central America and Caribbean national research councils, state/provincial agencies and environmental authorities.
+6. Map Canada/Mexico and US domain-specific federal agency sources.
+7. Map Pacific island states and territories separately from Australia/New Zealand.
+8. For each country, add university-level sources from the competent regulator's institution list; no arbitrary shortlist substitutes for a regulator-derived inventory.
+
+Every follow-up must record last-checked date, official evidence, unresolved authority/endpoint/access questions and source-family state. Do not mark a region complete while any required dimension is unassessed.
+
+## 8. Non-activation and acceptance boundary
+
+This matrix does not create source or endpoint records, initiate HTTP requests from the collector, authorize scraping or approve collection. No source may be added to PostgreSQL until authority, exact endpoint, access method, terms, robots/access policy, privacy, copyright, retention, rate limit, owner, reviewer, parser compatibility and source-specific tests are recorded and approved. The collector remains fixture-only; no live collection, Telegram publishing or external alert delivery is authorized by this document.
+ 
