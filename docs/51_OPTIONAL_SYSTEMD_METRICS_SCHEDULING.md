@@ -15,7 +15,7 @@ The template assumes the operator provisions:
 
 - A `sam2` service account and the `sam2` supplementary group.
 - A `node-exporter` group shared with the local Node Exporter process.
-- `/etc/sam2/runtime.env` readable by the service account, containing `SAM_DATABASE_URL` and any backup/health overrides.
+- `/etc/sam2/metrics.env` readable by the service account, containing `SAM_METRICS_DATABASE_URL` for a login in `sam2_metrics` and any backup/health overrides. Do not put the application `SAM_DATABASE_URL` in this file.
 - The application virtual environment at `/opt/sam2/venv` and release working directory `/opt/sam2/current`.
 - The backup directory at `/var/lib/sam2/backups` or an adjusted `ReadOnlyPaths` matching `SAM_BACKUP_DIR`.
 - The textfile collector directory `/var/lib/node_exporter/textfile_collector`.
@@ -26,7 +26,7 @@ Example directory provisioning (adapt ownership and paths to the host):
 sudo install -d -o sam2 -g node-exporter -m 2770 /var/lib/node_exporter/textfile_collector
 ~~~
 
-The service runs as `sam2:node-exporter` with supplementary group `sam2`, writes the metrics file with mode `0640`, and limits writable filesystem access to the textfile collector directory. The Node Exporter process must be able to read that file through the `node-exporter` group.
+The service runs as `sam2:node-exporter` with supplementary group `sam2`, connects with the read-only `sam2_metrics` database identity, writes the metrics file with mode `0640`, and limits writable filesystem access to the textfile collector directory. The Node Exporter process must be able to read that file through the `node-exporter` group.
 
 ## Security controls
 
