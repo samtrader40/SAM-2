@@ -4,6 +4,7 @@ import signal
 import time
 from .config import Settings
 from .database import enqueue_due, process_retries, recover_expired_leases
+from .opportunity_processor import process_batch as process_opportunity_intake
 
 log = logging.getLogger("sam_runtime.scheduler")
 
@@ -26,6 +27,13 @@ class Scheduler:
         )
         log.info("scheduler cycle: recovered=%d retried=%d enqueued=%d",
                  recovered, retried, enqueued)
+        # Candidate intake is an independent downstream stage: failures here
+        # must never change the source-collection scheduler outcome.
+        try:
+            intake = process_opportunity_intake(self.settings.database_url, batch_size=25)
+            log.info("opportunity intake cycle: %s", intake)
+        except Exception:
+            log.exception("opportunity intake cycle failed; collection scheduling remains healthy")
         return enqueued
 
     def run_forever(self) -> None:
