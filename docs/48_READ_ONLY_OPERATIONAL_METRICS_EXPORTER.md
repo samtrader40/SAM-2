@@ -8,7 +8,7 @@ The command does not start an HTTP server, open a network port, mutate alert sta
 
 ## Usage
 
-After installing the runtime and configuring the same health environment used by `sam2-healthcheck`:
+After installing the runtime and configuring a dedicated metrics login that is a member of `sam2_metrics`:
 
 ~~~bash
 sam2-metrics > /var/lib/node_exporter/textfile_collector/sam2.prom
@@ -18,7 +18,7 @@ Use an atomic file replacement in the host's collector job if the file is consum
 
 Environment settings are shared with the healthcheck:
 
-- `SAM_DATABASE_URL`
+- `SAM_METRICS_DATABASE_URL` (required; read-only metrics login)
 - `SAM_BACKUP_DIR`
 - `SAM_HEALTH_MAX_QUEUE_AGE_SECONDS`
 - `SAM_HEALTH_FAILURE_THRESHOLD`
@@ -27,7 +27,7 @@ Environment settings are shared with the healthcheck:
 - `SAM_HEALTH_MIN_BACKUP_FREE_PERCENT`
 - `SAM_HEALTH_MIN_BACKUP_FREE_INODES_PERCENT`
 
-The exporter queries PostgreSQL metrics and inspects the local backup directory. It does not call `sync_operational_alerts`; only the healthcheck CLI persists alert lifecycle state.
+The exporter connects only through `SAM_METRICS_DATABASE_URL`, which must use the `sam2_metrics` role. That identity can read only the three approved operational health views; it cannot read application base tables or mutate alert state. The exporter also inspects the local backup directory using the service account's filesystem read access. It does not call `sync_operational_alerts`; only the healthcheck CLI persists alert lifecycle state.
 
 ## Exported metric families
 
