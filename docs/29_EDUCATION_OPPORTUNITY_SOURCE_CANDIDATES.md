@@ -228,12 +228,6 @@ A source may serve more than one role, but the role is assigned per fact. For ex
 4. Create source adapters only for supported and permitted formats; RSS/Atom is not a universal website crawler.
 5. Test parsing, lifecycle changes, provenance retention, and deduplication with fixtures before any live collection.
 6. Keep all candidates unregistered and disabled until source governance and controlled onboarding are approved.
-
-
-## 13. Next inventory work
-
-The next research pass must expand this initial tranche by region and country, then by individual universities and providers. It must add official scholarship portals, university admission/scholarship pages, government funding agencies, research institutes, conference organizers, publishers, and competition organizers. Candidate discovery platforms should be assessed separately from primary sources.
-
-Every new source must be recorded with its canonical URL, source role, geography, languages, covered opportunity families, evidence date, access method, and verification/activation state. None of the candidates in this document are registered, tested, approved, or enabled solely by being listed here.
+7. Record every new source with its canonical URL, source role, geography, languages, covered opportunity families, evidence date, access method, and verification/activation state. No candidate is registered, tested, approved, or enabled solely by being listed here.
 
 **GitHub target:** `samtrader40/SAM-2`, branch `main`.
