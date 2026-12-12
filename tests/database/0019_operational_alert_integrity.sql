@@ -1,4 +1,4 @@
--- SAM-2 database smoke test 0011: durable operational alert lifecycle
+-- SAM-2 database smoke test 0019: durable operational alert lifecycle
 BEGIN;
 
 DO $$
