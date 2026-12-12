@@ -23,5 +23,5 @@ Evidence rows and assessment snapshots are append-only. Official-primary authori
 ## API
 sam_runtime.opportunity_evidence.assess_opportunity_evidence accepts already captured evidence mappings and returns per-field statuses (verified, unknown, review_required, conflicted, stale) and an overall status. It performs no network or database access. Authority must be supplied explicitly by a trusted review workflow.
 
-## Acceptance boundary
+Each persisted assessment is linked to a human-review task in the same transaction. The queue is implemented in [Opportunity Human Review Workflow](37_OPPORTUNITY_HUMAN_REVIEW_WORKFLOW.md); automated status remains distinct from reviewer decision status.\n\n## Acceptance boundary
 Fixture-only. No live source retrieval, source activation, scheduled production enrichment, Telegram, public delivery, or human verification is enabled. CI must pass on Python 3.11/3.12 and PostgreSQL 16 before acceptance.
