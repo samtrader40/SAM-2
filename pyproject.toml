@@ -7,7 +7,7 @@ name = "sam2-runtime"
 version = "0.1.0"
 description = "PostgreSQL-backed scheduler and worker control plane for SAM-2"
 requires-python = ">=3.11"
-dependencies = ["psycopg[binary]>=3.2,<4"]
+dependencies = ["psycopg[binary]>=3.2,<4", "defusedxml>=0.7.1,<1"]
 
 [project.scripts]
 sam2-scheduler = "sam_runtime.scheduler:main"
