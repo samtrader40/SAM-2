@@ -11,7 +11,8 @@ from uuid import uuid4
 import psycopg
 
 from sam_runtime.database import sync_operational_alert_state
-from sam_runtime.health import build_operational_alerts, collect_health
+from sam_runtime.health import (build_operational_alerts, collect_health,
+                                collect_metrics_health_from_environment)
 from sam_runtime.metrics import render_prometheus
 
 
@@ -31,6 +32,7 @@ class OperationalReadinessIntegrationTests(unittest.TestCase):
         )
         rendered = json.dumps(snapshot, ensure_ascii=False)
         self.assertNotIn(self.dsn, rendered)
+        self.assertNotIn(self.metrics_dsn, rendered)
         self.assertNotIn("endpoint_url", rendered)
         self.assertNotIn("password", rendered)
 
@@ -198,7 +200,8 @@ class OperationalReadinessIntegrationTests(unittest.TestCase):
             self.assertEqual(cur.fetchone()[0], 2)
 
     def test_prometheus_exporter_uses_real_health_snapshot_without_private_data(self):
-        snapshot = collect_health(self.metrics_dsn)
+        with patch.dict(os.environ, {"SAM_METRICS_DATABASE_URL": self.metrics_dsn}, clear=False):
+            snapshot = collect_metrics_health_from_environment()
         rendered = render_prometheus(snapshot)
         self.assertIn("sam2_health_healthy", rendered)
         self.assertIn("sam2_collection_queued_runs", rendered)
