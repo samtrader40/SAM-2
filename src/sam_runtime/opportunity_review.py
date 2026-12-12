@@ -28,7 +28,7 @@ def _uuid(value: str, label: str) -> UUID:
 
 
 def claim_next_opportunity_review_task(
-    database_url: str, *, reviewer_ref: str, lease_seconds: int = 900
+    database_url: str, *, reviewer_ref: str, lease_seconds: int = 900, task_id: str | None = None
 ) -> dict[str, Any] | None:
     """Atomically claim one pending/expired opportunity task using SKIP LOCKED."""
     reviewer = reviewer_ref.strip() if isinstance(reviewer_ref, str) else ""
@@ -37,9 +37,12 @@ def claim_next_opportunity_review_task(
     if not 30 <= lease_seconds <= 7200:
         raise OpportunityReviewError("Review lease must be between 30 and 7200 seconds")
 
+    task_uuid = _uuid(task_id, "Task ID") if task_id is not None else None
+    task_filter = "AND id=%s" if task_uuid is not None else ""
+    params = (reviewer, lease_seconds, task_uuid) if task_uuid is not None else (reviewer, lease_seconds)
     with connection(database_url) as conn, conn.cursor() as cur:
         cur.execute(
-            """WITH candidate AS (
+            f"""WITH candidate AS (
                  SELECT id FROM review_tasks
                   WHERE task_type='opportunity_verification'
                     AND assessment_id IS NOT NULL
@@ -47,6 +50,7 @@ def claim_next_opportunity_review_task(
                       status='pending'
                       OR (status='in_progress' AND claim_expires_at <= clock_timestamp())
                     )
+                    {task_filter}
                   ORDER BY CASE priority
                     WHEN 'critical' THEN 0 WHEN 'high' THEN 1
                     WHEN 'normal' THEN 2 ELSE 3 END, created_at, id
@@ -59,7 +63,7 @@ def claim_next_opportunity_review_task(
                  FROM candidate c
                 WHERE t.id=c.id
                RETURNING t.id,t.item_id,t.assessment_id,t.reason,t.priority,t.claim_expires_at""",
-            (reviewer, lease_seconds),
+            params,
         )
         task = cur.fetchone()
         if task is None:
