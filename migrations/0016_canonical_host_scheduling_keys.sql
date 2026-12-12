@@ -30,7 +30,7 @@ BEGIN
   END IF;
 
   SELECT EXISTS (
-    SELECT 1 FROM regexp_split_to_table(v_host, '\.') AS label
+    SELECT 1 FROM regexp_split_to_table(v_host, '\.') AS parts(label)
     WHERE length(label) > 63
   ) INTO v_invalid;
   IF v_invalid THEN
