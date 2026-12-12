@@ -132,5 +132,37 @@ class OpportunityIntakeIntegrationTests(unittest.TestCase):
         self.assertEqual(result["reason"], "invalid_candidate_payload")
 
 
+    def test_multiple_candidates_from_one_feed_observation_are_persisted_separately(self):
+        first = self._valid_candidate()
+        first["canonical_url"] = "https://issuer.example/scholarship-2027"
+        second = self._valid_candidate()
+        second["title"] = "International Molecular Biology Fellowship 2027"
+        second["subtype"] = "fellowship"
+        second["canonical_url"] = "https://issuer.example/fellowship-2027"
+        observation_id = self._observation({
+            "entries": [],
+            "opportunity_candidates": [first, second],
+            "opportunity_candidate_count": 2,
+        })
+        result = process_opportunity_observation(self.dsn, observation_id)
+        self.assertEqual(result["status"], "processed_candidates")
+        self.assertEqual(result["candidate_count"], 2)
+        self.assertEqual(
+            [item["status"] for item in result["results"]],
+            ["persisted_for_review", "persisted_for_review"],
+        )
+        self.assertNotEqual(
+            result["results"][0]["persistence"]["item_id"],
+            result["results"][1]["persistence"]["item_id"],
+        )
+        with psycopg.connect(self.dsn) as conn, conn.cursor() as cur:
+            cur.execute(
+                """SELECT count(DISTINCT item_id) FROM item_observations
+                   WHERE observation_id=%s""",
+                (observation_id,),
+            )
+            self.assertEqual(cur.fetchone()[0], 2)
+
+
 if __name__ == "__main__":
     unittest.main()
