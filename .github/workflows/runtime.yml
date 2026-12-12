@@ -7,6 +7,7 @@ on:
       - "tests/unit/**"
       - "tests/integration/**"
       - "pyproject.toml"
+      - "ops/systemd/**"
       - ".github/workflows/runtime.yml"
   pull_request:
     paths:
@@ -35,3 +36,5 @@ jobs:
         run: python -m compileall -q src/sam_runtime tests/unit tests/integration
       - name: Run unit tests
         run: python -m unittest discover -s tests/unit -v
+      - name: Validate service template syntax and exposure guards
+        run: python -m unittest tests.unit.test_systemd_units -v
