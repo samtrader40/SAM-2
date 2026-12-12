@@ -34,7 +34,8 @@ Move the fixture-validated collector toward a controlled staging and production 
 
 ### 3.3 Source onboarding
 
-1. Build an evidence-backed candidate inventory of official/primary sources across the approved global and MENA scope.
+1. Initial research baseline is documented in [Official Source Candidate Inventory](27_OFFICIAL_SOURCE_CANDIDATE_INVENTORY.md). It identifies official/primary global and MENA candidates, distinguishes feed-ready candidates from HTML discovery pages, and records unresolved endpoint/terms checks. None are registered or enabled.
+2. Refine and verify the candidate inventory across the approved global and MENA scope.
 2. For each candidate, document owner, domain, terms, robots policy, privacy, copyright, access method, endpoint format, expected cadence, and rate limits.
 3. Keep candidate records proposed/testing and disabled by default.
 4. Run endpoint tests against the exact current configuration revision.
