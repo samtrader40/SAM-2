@@ -22,7 +22,10 @@ class Worker:
         self.settings = settings
         self.stopping = False
         # Explicit allowlist. No dynamic imports or adapter selection from source data.
-        self.adapters = {\n            "rss-v1": lambda payload: parse_feed(payload, expected_format="rss"),\n            "atom-v1": lambda payload: parse_feed(payload, expected_format="atom"),\n        }
+        self.adapters = {
+            "rss-v1": lambda payload: parse_feed(payload, expected_format="rss"),
+            "atom-v1": lambda payload: parse_feed(payload, expected_format="atom"),
+        }
 
     def stop(self, *_args):
         self.stopping = True
