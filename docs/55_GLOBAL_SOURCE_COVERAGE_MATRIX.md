@@ -121,7 +121,7 @@ At minimum classify scholarships, admissions, fellowships, research positions, r
 
 For each source preserve original title, institution and language; separate translation; local date/time zone and normalized UTC timestamp; issuer, host, funder, organizer and application portal as separate roles; original call document and URL; publication/update/checked timestamps; country, nationality, institution, career-stage and discipline restrictions; provenance and duplicate relationships.
 
-## 7.1 Additional country-level research and scholarship coverage (2026-12-13)
+## 6.1 Additional country-level research and scholarship coverage (2026-12-13)
 
 | Region | Country | Official starting point | Authority role and remaining validation |
 |---|---|---|---|
