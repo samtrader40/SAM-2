@@ -48,10 +48,10 @@ The entries below are official starting points or clearly labelled discovery lea
 | Region | Country / group | Verified starting points | Coverage interpretation and remaining work |
 |---|---|---|---|
 | MENA | Yemen | Ministry of Higher Education announcements: https://www.moheye.net/ministry-ads/ | Education discovery lead only. Verify current ministry domain/mandate, scholarship nomination channels, national research funding owner, universities, environment agencies and local-language pages. |
-| MENA | Iraq | Ministry of Higher Education and Scientific Research: https://mohesr.gov.iq/en | National education/research policy lead. Central research grant issuer and current call endpoints remain unresolved; map university research offices and environment authorities. |
+| MENA | Iraq | Ministry of Higher Education and Scientific Research: https://mohesr.gov.iq/en; Iraqi Research Management System: https://rms.mohesr.gov.iq/ | Official national research discovery/management portal includes research profiles and funding/proposal workspace. Current open calls and external eligibility remain unverified. |
 | MENA | Palestine | Higher Council for Innovation and Excellence: https://hcie.ps/ | Innovation/research-capacity lead. Separate innovation support from general research grants; map education ministry, universities, research centres and environment authorities. |
-| MENA | Libya | Libyan Authority for Scientific Research (candidate) | Discovery lead only; canonical domain, legal mandate, active calls, universities and environmental authorities require verification. |
-| MENA | Qatar | QRDI Council: https://qrdi.org.qa/Strategic-Focus | RDI policy/funding ecosystem lead; strategy page is not a current call endpoint. Verify individual programmes, education portals and environment institutions. |
+| MENA | Libya | National Authority for Science and Technology: https://www.nast.ly/ | Site advertises research grants but its own 2026 notices say establishing law awaits final parliamentary approval. Pending institutional/legal status; do not classify as established grant authority yet. |
+| MENA | Qatar | QRDI Council: https://qrdi.org.qa/en-US/Scientific-Research; Government Scholarship Platform: https://scholarship.edu.gov.qa | QRDI identifies national research funding and scheme families; the Ministry scholarship platform publishes current-year rules. Verify each programme's call, host and nationality eligibility. |
 | MENA | Bahrain | Country-specific ministry, scholarship, research and environment authority discovery pending | Unresolved, not absent. Do not infer that no national funder or source exists. |
 | MENA | Algeria | DGRSDT: https://www.dgrsdt.dz/en/about_dgrsdt | Research-system authority lead; university and environment source families remain to be mapped. |
 | MENA | Egypt | STDF: https://stdf.eg/ | Research funding lead; add education, university, environment and local-language call sources. |
@@ -135,13 +135,13 @@ For each source preserve original title, institution and language; separate tran
 | Africa | Mozambique | SGCI council directory: https://sgciafrica.org/science-granting-councils/ | Fundo Nacional de Investigação listed as research funding lead; verify current national domain and calls. |
 | Africa | Namibia | NCRST: https://ncrst.na/ | National research/science/technology coordination and promotion authority. |
 | Africa | Nigeria | TETFund: https://tetfund.gov.ng/ | Public tertiary institution intervention fund; do not classify institutional grants as individual scholarships. |
-| Africa | Rwanda | NCST: https://ncst.gov.rw/ | National science, technology and innovation coordination body; verify actual grant issuer. |
+| Africa | Rwanda | SGCI council directory: https://sgciafrica.org/science-granting-councils/ | National Council for Science and Technology listed as research-system lead; direct canonical council portal and specific funding authority remain to be validated. |
 | Africa | Senegal | SGCI council directory: https://sgciafrica.org/science-granting-councils/ | MESRI policy/research coordination lead; identify current separate grant issuer. |
 | Africa | Sierra Leone | MTHE: https://mthe.gov.sl/ | Tertiary/higher-education ministry; verify research-funding programmes separately. |
 | Africa | Tanzania | COSTECH: https://www.costech.or.tz/ | National science and technology coordination and research development body. |
 | Africa | Uganda | UNCST: https://www.uncst.go.ug/ | National science/research coordination body; distinguish regulation from funding. |
-| Africa | Zambia | NSTC: https://www.nstc.org.zm/ | National science and technology council; verify whether current schemes are direct grants or programme coordination. |
-| Africa | Zimbabwe | RCZ: https://www.rcz.ac.zw/ | National research promotion and coordination body; verify current funding calls. |
+| Africa | Zambia | NSTC: https://nstc.org.zm/ | National science and technology council; SGCI profile confirms it manages competitive research calls in national priority areas. Verify each current call's eligibility and endpoint. |
+| Africa | Zimbabwe | RCZ: https://www.rcz.ac.zw/ | National research promotion/coordination body; SGCI profile identifies it as a conduit for financial/infrastructural support and manager of research calls. Verify the current call documents and eligibility. |
 | South Asia | Sri Lanka | National Research Council: https://www.nrc.gov.lk/index.php/investigator-driven-research-grants/ | Official investigator-driven research grants for researchers at Sri Lankan public R&D organisations; not an individual international scholarship. |
 | Southeast Asia | Thailand | NRCT funding: https://en.nrct.go.th/hilghlight/detail/488 | National research and innovation funding programmes; submission through NRIIS and scheme-specific eligibility. |
 
