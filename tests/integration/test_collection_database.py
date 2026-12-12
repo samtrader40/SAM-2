@@ -6,7 +6,7 @@ from uuid import uuid4
 import psycopg
 
 from sam_runtime.database import (
-    claim_one, finish_run, get_endpoint_validators, persist_observation,
+    RunNotEligible, claim_one, finish_run, get_endpoint_validators, persist_observation,
     save_endpoint_validators,
 )
 
@@ -88,7 +88,19 @@ class CollectionDatabaseIntegrationTests(unittest.TestCase):
         self.assertIsNotNone(first)
         self.assertTrue(first[1])
         self.assertEqual(second, (first[0], False))
+        with self.assertRaises(RunNotEligible):
+            persist_observation(
+                dsn, source_id=source_id, run_id=run_id, worker_id="not-the-owner",
+                endpoint_id=endpoint_id, config_revision=revision,
+                observed_url="https://example.org/feed", http_status=200,
+                content_type="application/rss+xml", fingerprint=("b" * 64),
+                parser_version="rss-atom-v1", payload=payload,
+            )
 
+        self.assertFalse(save_endpoint_validators(
+            dsn, endpoint_id, revision, run_id, "not-the-owner", '"wrong-etag"', None
+        ))
+        self.assertEqual(get_endpoint_validators(dsn, endpoint_id, revision), (None, None))
         self.assertTrue(save_endpoint_validators(dsn, endpoint_id, revision, run_id, worker_id, '"ci-etag"', None))
         self.assertEqual(get_endpoint_validators(dsn, endpoint_id, revision), ('"ci-etag"', None))
         self.assertTrue(finish_run(dsn, run_id, worker_id, "succeeded", discovered=1, captured=1))
