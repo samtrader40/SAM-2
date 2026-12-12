@@ -33,6 +33,14 @@
 16. Telegram: publish approved reports, support configured commands, prevent duplicate delivery, and log status.
 17. Archive/API: authorized search, filtering, item detail, source evidence, and report history.
 18. Audit/monitoring: record runs, changes, review decisions, errors, and delivery attempts.
+19. Global opportunity discovery: support continuous discovery across all countries, universities, government bodies, funders, research institutions, event organizers, publishers, and other eligible providers without default geographic or provider exclusions.
+20. Primary-source verification: do not deliver an opportunity as verified until its issuing/organizing provider, current cycle, eligibility, funding/costs, dates/status, and official application or registration route have been checked against authoritative evidence.
+21. Opportunity coverage: include funded and unfunded, free and paid, open and officially announced upcoming opportunities; display fees and applicant-borne costs clearly and retain unknown values as unknown.
+22. Opportunity lifecycle: keep discovered, verification, upcoming/open/closing/closed/withdrawn/on-hold, review, and delivery states distinct.
+23. Opportunity deduplication: maintain one canonical record per opportunity per cycle, attach multiple discovery/source observations, suppress duplicate new-item deliveries, and issue a single update for material changes.
+24. Global source expansion: allow the source registry to grow continuously while preserving source-specific governance and endpoint activation gates.
+
+Global opportunity requirements are specified in [28_EDUCATION_AND_OPPORTUNITIES_INTELLIGENCE.md](28_EDUCATION_AND_OPPORTUNITIES_INTELLIGENCE.md). The document is the domain-specific reference for the six opportunity families, official-source verification, cost disclosure, lifecycle, and cycle-aware deduplication.
 
 ## Classification requirements
 - Item type, opportunity subtype, topic domain, subtopic, assessment dimensions, and operational statuses must be represented as distinct concepts.
