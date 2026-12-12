@@ -100,6 +100,26 @@ SELECT * FROM source_endpoint_scheduling_eligibility
 ORDER BY priority DESC, next_due_at;
 ~~~
 
+Collection health by endpoint:
+
+~~~sql
+SELECT * FROM source_collection_health
+ORDER BY failures_24h DESC, last_success_at NULLS FIRST;
+~~~
+
+Failure classes in the last 24 hours:
+
+~~~sql
+SELECT * FROM source_collection_failure_metrics
+ORDER BY failures_24h DESC;
+~~~
+
+Queue and lease summary:
+
+~~~sql
+SELECT * FROM source_collection_queue_metrics;
+~~~
+
 Retry and run-state detail:
 
 ~~~sql
