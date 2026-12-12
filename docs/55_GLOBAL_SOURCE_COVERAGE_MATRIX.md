@@ -356,3 +356,15 @@ Every follow-up must record last-checked date, official evidence, unresolved aut
 | Zambia | NSTC STI Youth Fund: https://www.nstc.org.zm/index.php/science-technology-and-innovation-youth-fund-stiyf-page-layout-content/ | Youth-focused research, product development and innovation programme. | Zambian youth aged 18–35 with a valid national registration card; annual calls, no currently open deadline verified. |
 
 **Coverage effect:** direct national evidence now strengthens six previously identified country leads. It does not establish that any programme is open to foreign individual applicants, nor that every country's university, research, environment and scholarship source families are complete.
+
+## 6.12 African research and innovation fund direct verification (2026-12-13)
+
+| Country | National authority / official source | Research and funding role | Current status / eligibility boundary |
+|---|---|---|---|
+| Angola | FUNDECIT: https://www.fundecit.ao/submissao_projectos.aspx?id=13&menu=Submit_Project | Public scientific and technological development foundation with 2026 research-project, publication and conference-support notices. | Research project calls require eligible Angolan institutional leadership; confirm deadlines in each edital guide. |
+| Botswana | Botswana Innovation Fund: https://bif.co.bw/ | Public innovation grant facility for Botswana-domiciled private-sector companies, supporting TRL 4–8 product development and commercialisation. | No open call; not a general national research fund or individual scholarship. |
+| Mozambique | FNI: https://fni.gov.mz/ ; official calls: https://eventos.fni.gov.mz/ | National research fund for scientific research, innovation, technology transfer and thesis-related support. | 2026 innovation calls have closed; institutional and country-based eligibility applies. |
+| Namibia | NCRST: https://www.ncrst.na/ ; grants: https://gms.ncrst.na/ | Statutory national research fund and grants management authority. | Zero active grants shown at verification; annual calls depend on available funding. |
+| Rwanda | NCST / NRIF: https://www.ncst.gov.rw/ ; RIGMS: https://rigms.ncst.gov.rw/ | National competitive research and innovation fund across priority science domains. | 2026 calls reviewed in this pass closed in October and December; eligible Rwanda-based institutions lead proposals. |
+
+**Coverage effect:** five additional direct national authority/fund checks have been completed, including one separate private-sector innovation fund. The broader Africa and global country map remains incomplete.
