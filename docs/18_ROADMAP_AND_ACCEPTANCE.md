@@ -72,3 +72,7 @@ Maintain decisions for scope changes, source exceptions, paid dependencies, publ
 
 ## Initial non-goals
 No broad scraping before source governance; no fully autonomous publication of ambiguous/high-impact claims; no paid dependency without approval; no microservices or advanced infrastructure without measured need; no mixing with unrelated projects or datasets.
+
+## Scheduler and run-manager delivery status
+
+The source lifecycle control plane and database-backed scheduler/run manager are implemented through migrations 0010–0013. The first Python runtime package provides scheduler and worker entry points, bounded configuration, lease recovery, retry processing, due-run enqueueing, and fail-closed worker dispatch. PostgreSQL smoke tests and Python 3.11/3.12 unit CI are required acceptance evidence. Live HTTP collection remains blocked until SSRF/redirect-safe transport, adapter/parser registry, lease heartbeat, and observation persistence are separately implemented and tested.
