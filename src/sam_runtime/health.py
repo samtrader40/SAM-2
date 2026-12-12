@@ -1,0 +1,95 @@
+"""Read-only operational health snapshot for external monitors."""
+from datetime import datetime, timezone
+import json
+import os
+import sys
+
+from .database import connection
+
+
+def collect_health(database_url: str, *, max_queue_age_seconds: int = 600,
+                   failure_threshold: int = 3) -> dict:
+    if max_queue_age_seconds < 1 or failure_threshold < 1:
+        raise ValueError("health thresholds must be positive")
+    with connection(database_url) as conn, conn.cursor() as cur:
+        cur.execute(
+            """SELECT queued_runs,
+                      EXTRACT(EPOCH FROM oldest_queued_age)::double precision,
+                      running_runs, expired_leases, failures_24h
+               FROM source_collection_queue_metrics"""
+        )
+        queue_row = cur.fetchone()
+        if queue_row is None:
+            raise RuntimeError("queue metrics view returned no row")
+        queue = {
+            "queued_runs": int(queue_row[0]),
+            "oldest_queued_age_seconds": float(queue_row[1] or 0),
+            "running_runs": int(queue_row[2]),
+            "expired_leases": int(queue_row[3]),
+            "failures_24h": int(queue_row[4]),
+        }
+
+        cur.execute(
+            """SELECT COUNT(*) FROM source_collection_health
+               WHERE enabled=true AND lifecycle_state='active'
+                 AND consecutive_failures >= %s""",
+            (failure_threshold,),
+        )
+        degraded_endpoints = int(cur.fetchone()[0])
+
+        cur.execute(
+            """SELECT failure_class, failures_24h
+               FROM source_collection_failure_metrics
+               ORDER BY failures_24h DESC, failure_class"""
+        )
+        failures = [
+            {"failure_class": row[0], "failures_24h": int(row[1])}
+            for row in cur.fetchall()
+        ]
+
+    security_failures = sum(
+        item["failures_24h"] for item in failures
+        if item["failure_class"] in {"unsafe_url", "tls_validation", "unsafe_redirect"}
+    )
+    reasons = []
+    if queue["expired_leases"] > 0:
+        reasons.append("expired_leases")
+    if queue["oldest_queued_age_seconds"] > max_queue_age_seconds:
+        reasons.append("queue_age")
+    if degraded_endpoints > 0:
+        reasons.append("repeated_endpoint_failures")
+    if security_failures > 0:
+        reasons.append("collection_security_failures")
+
+    return {
+        "generated_at": datetime.now(timezone.utc).isoformat(),
+        "status": "degraded" if reasons else "ok",
+        "degradation_reasons": reasons,
+        "queue": queue,
+        "degraded_active_endpoints": degraded_endpoints,
+        "security_failures_24h": security_failures,
+        "failure_classes_24h": failures,
+    }
+
+
+def main() -> None:
+    database_url = os.environ.get("SAM_DATABASE_URL", "").strip()
+    if not database_url:
+        print(json.dumps({"status": "unavailable", "error": "SAM_DATABASE_URL_missing"}))
+        raise SystemExit(2)
+    try:
+        max_age = int(os.getenv("SAM_HEALTH_MAX_QUEUE_AGE_SECONDS", "600"))
+        failure_threshold = int(os.getenv("SAM_HEALTH_FAILURE_THRESHOLD", "3"))
+        payload = collect_health(
+            database_url, max_queue_age_seconds=max_age,
+            failure_threshold=failure_threshold,
+        )
+    except Exception:
+        print(json.dumps({"status": "unavailable", "error": "health_query_failed"}))
+        raise SystemExit(2)
+    print(json.dumps(payload, ensure_ascii=False, separators=(",", ":")))
+    raise SystemExit(1 if payload["status"] == "degraded" else 0)
+
+
+if __name__ == "__main__":
+    main()
