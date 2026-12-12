@@ -38,3 +38,7 @@ Source and endpoint lifecycles are independent: proposed, testing, active, degra
 
 ## Restrictions
 Respect terms, robots directives, API policies, rate limits, copyright, and privacy rules. Use bounded retries and host-wide rate limits. Keep credentials outside the database and logs; store references to secrets only. Aggregators must not replace available primary sources.
+
+
+## Lifecycle operations
+Follow [SOURCE_LIFECYCLE_AND_COLLECTION_OPERATIONS.md](21_SOURCE_LIFECYCLE_AND_COLLECTION_OPERATIONS.md) for the allowed state-transition matrix, endpoint-specific governance overrides, representative test requirements, emergency stop, and audit requirements. A timestamp alone is not proof of a successful endpoint test.
