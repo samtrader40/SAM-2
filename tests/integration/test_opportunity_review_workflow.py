@@ -228,7 +228,7 @@ class OpportunityHumanReviewIntegrationTests(unittest.TestCase):
                      review_task_id,assessment_id,reviewer_ref,claim_token,decision,rationale
                    ) VALUES (%s,%s,'reviewer:field-scope',%s,'defer','Field-scope guard test')
                    RETURNING id""",
-                (claimed["task_id"], claimed["assessment_id"]),
+                (claimed["task_id"], claimed["assessment_id"], claimed["claim_token"]),
             )
             decision_id = cur.fetchone()[0]
             cur.execute(
