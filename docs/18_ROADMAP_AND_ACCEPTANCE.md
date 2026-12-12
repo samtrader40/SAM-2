@@ -97,3 +97,8 @@ Scoring/evaluation/reporting/archive integration and end-user Telegram/dashboard
 ## Global source coverage and Staging readiness continuation
 
 The current Operational Readiness & Controlled Source Onboarding workstream continues after the Stage 52 read-only metrics preflight. Documents [54](54_SCIENTIFIC_RESEARCH_AND_TECHNOLOGY_SOURCE_CANDIDATES.md), [55](55_GLOBAL_SOURCE_COVERAGE_MATRIX.md) and [56](56_STAGING_OPERATIONS_PACK.md) expand the research-source inventory, consolidate country/source-family gaps, and specify the Staging operations and evidence requirements. These are documentation and discovery deliverables only. Country coverage remains non-exhaustive; sources are not registered or enabled; Staging is not verified until an operator executes the host-side runbook and supplies deployment evidence.
+
+
+### European and Pacific source-coverage continuation (2026-12-13)
+
+The discovery inventories now include a first European national research-funder cross-check and Pacific regional education, research and environment discovery sources (documents 27, 29, 30, 54 and 55). These additions are documentation-only and do not close the country-by-country university, environment, scholarship, event or local-language coverage requirement. The Operational Readiness & Controlled Source Onboarding workstream remains in progress; the Staging execution gate remains closed pending completion and acceptance of source mapping and its governance evidence.
