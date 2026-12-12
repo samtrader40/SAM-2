@@ -108,8 +108,8 @@ def resolve_session(database_url: str, token: str) -> dict[str, str] | None:
             """SELECT u.id,u.username,u.display_name,u.role
                  FROM reviewer_sessions s JOIN reviewer_users u ON u.id=s.user_id
                 WHERE s.token_hash=%s AND s.revoked_at IS NULL
-                  AND s.expires_at>now() AND s.last_seen_at>now()-interval '30 minutes'
-                  AND u.enabled=true""", (_token_hash(token),))
+                  AND s.expires_at>now() AND s.last_seen_at>now()-(%s * interval '1 minute')
+                  AND u.enabled=true""", (_token_hash(token), SESSION_IDLE_MINUTES))
         row = cur.fetchone()
         if row is None:
             return None
