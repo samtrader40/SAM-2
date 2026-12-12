@@ -168,3 +168,8 @@ Before production use, validate PostgreSQL major version, extension availability
 - Endpoint configuration must not contain credentials or secret values.
 - Endpoint URL/redirect/network safety is enforced in the application/network layer, not by trusting a database URL string alone.
 - Per-endpoint limits are bounded by host-wide limits enforced by the scheduler.
+
+
+## 12. Source lifecycle and collection operations extension
+
+The next database slice is specified in [docs/21_SOURCE_LIFECYCLE_AND_COLLECTION_OPERATIONS.md](21_SOURCE_LIFECYCLE_AND_COLLECTION_OPERATIONS.md). It adds scoped governance, immutable endpoint test history tied to config revisions, explicit scheduling metadata, run idempotency and worker leases, lifecycle transition guards, and an eligibility view. This database slice does not implement a scheduler process or perform network retrieval.
