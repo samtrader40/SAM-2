@@ -156,3 +156,63 @@ This tranche adds national scholarship and research-funding authorities that can
 ### 10.2 Evidence caution
 
 The DOST Philippines scholarship landing page is an established programme index but carries an old publication date; its programme list is useful for source discovery, not proof that a specific call remains active. CHED's SIKAP programme is a useful example of why applicant-type restrictions must be explicit: the official application guidance describes institutional nomination and eligibility tied to Filipino higher-education personnel. Ghana's official opportunities page may show notices whose deadlines have already passed; retain lifecycle state and last-checked date rather than treating the page as a live call. NRF's funding page separates student and researcher calls, but each call's eligibility and host requirements remain controlling.
+
+
+## 8. Cross-domain country mapping — additional verified anchors
+
+This register remains a living coverage control, not a complete list of every institution. The rows below add national research and environmental discovery anchors that complement the education leads in section 3. The authority role is deliberately explicit: a national ministry, funding council, research office, innovation body and university are not interchangeable.
+
+| Region | Country | Official national / regional lead | Coverage dimension and limitation | Current map state |
+|---|---|---|---|---|
+| MENA | Yemen | Ministry of Higher Education and Scientific Research: https://www.moheye.net/ministry-ads/ | Education announcements and scholarship discovery; current national research-funding authority/call platform remains unverified. | Identified; research-funder gap open |
+| MENA | Iraq | Ministry of Higher Education and Scientific Research: https://mohesr.gov.iq/en | National higher-education and research-policy lead; a central grant-call endpoint was not verified. | Identified; research-funder gap open |
+| MENA | Palestine | Higher Council for Innovation and Excellence: https://hcie.ps/ | Innovation/research-capacity lead; do not infer a general national research-grant scheme from innovation support alone. | Identified; issuer/programme scope requires verification |
+| MENA | Libya | Libyan Authority for Scientific Research (candidate authority) | Current official domain, mandate, active calls and machine-access surface require verification before a canonical URL is recorded. | Discovery lead only |
+| MENA | Qatar | Qatar Research, Development and Innovation Council: https://qrdi.org.qa/Strategic-Focus | National RDI strategy and funding-governance lead; strategic focus page is not itself a current call endpoint. | Authority role identified; call endpoints open |
+| MENA | Bahrain | National education, research and environment authorities | National research-funding owner and current official call surface not established in this pass. | Unresolved; do not infer absence |
+| MENA | Algeria | DGRSDT: https://www.dgrsdt.dz/en/about_dgrsdt | National scientific research and technological-development policy/funding lead. | Identified; call/endpoints need individual verification |
+| MENA | Egypt | STDF: https://stdf.eg/ | Research and technology funding authority and programme notices. | Identified; scheme-specific access review open |
+| MENA | Jordan | HCST: https://hcst.gov.jo/en/node/196 | R&D proposal calls/evaluation and project support. | Identified; endpoint review open |
+| MENA | Lebanon | CNRS-L: https://cnrs.edu.lb/calls/research-programs-calls/ | Research-programme and grant calls for eligible institutions. | Identified; cycle/eligibility checks required |
+| MENA | Morocco | CNRST: https://www.cnrst.ma/fr/21-appels-a-projets-en-cours | National research calls and research-institution support. | Identified; endpoint review open |
+| MENA | Tunisia | ANPR: https://www.anpr.tn/ | Research-promotion and project-support services; distinguish programme manager from call issuer. | Identified; programme ownership checks open |
+| MENA | Kuwait | KFAS: https://www.kfas.org.kw/research/grants | Research grant families and researcher support. | Identified; scheme eligibility/cycle checks required |
+| MENA | Oman | MoHERI Block Funding Programme: https://mohcsr.gov.om/moheri/bfp/ | Research and graduate-research funding categories. | Identified; current cycle/access checks required |
+| MENA | Saudi Arabia | RDIA: https://rdia.gov.sa/en/ | National RDI authority and funding programmes. | Identified; call-specific conditions required |
+| MENA | UAE | UAE Researcher Platform: https://u.ae/en/about-the-uae/science-and-technology/scientific-research/researcher-platform | Government discovery/signposting for national research funding and researcher programmes. | Identified; trace each scheme to its issuer |
+| Africa | Ghana | Ghana National Research Fund: https://www.gnrf.gov.gh/ | National research and innovation grant calls; verify foreign participation and national-benefit conditions per call. | Official funder identified; source access/terms review open |
+| Africa | South Africa | National Research Foundation: https://www.nrf.ac.za/funding/ | National research and postgraduate funding programmes. | Official funder identified; source access/terms review open |
+| Africa | Kenya | National Commission for Science, Technology and Innovation: https://www.nacosti.go.ke/ | Science/technology regulation and research-system discovery; do not assume it is the sole national grant issuer. | Candidate authority; programme ownership review open |
+| Africa | Nigeria | Federal Ministry of Innovation, Science and Technology: https://fmst.gov.ng/ | National STI policy and research-system lead; map agency and university grant issuers separately. | Candidate authority; call portal review open |
+| Africa | SGCI participating countries | Science Granting Councils Initiative: https://sgci.africa/ | Regional directory/network of national science-granting councils; country participation and call eligibility vary by programme. | Regional discovery index; each national council must be mapped separately |
+| South Asia | India | Department of Science and Technology: https://www.dst.gov.in/offerings/call-for-proposals | National research calls and programmes; not all national science funding is administered by DST. | Official call surface identified |
+| South Asia | Pakistan | Higher Education Commission R&D: https://www.hec.gov.pk/english/services/RnD/Pages/Research-Grants.aspx | Competitive research, innovation, mobility and institutional grants. | Official programme catalogue identified |
+| East Asia | Japan | JSPS KAKENHI / programmes: https://www.jsps.go.jp/english/e-programs/ | National research grants, fellowships and international collaboration programmes. | Official programme catalogue identified |
+| Latin America | Brazil | CNPq calls: https://www.gov.br/pt-br/servicos/inscrever-acompanhar-e-consultar-resultados-de-propostas-em-chamadas-publicas-no-cnpq | National public research calls; complement with CAPES and state-level FAP agencies. | Official national service identified; state coverage open |
+| Europe | Germany | DFG: https://www.dfg.de/en/research-funding/funding-opportunities/programmes | National research grants and institutional programmes; eligibility often tied to German research institutions. | Official programme catalogue identified |
+| Europe | France | ANR: https://anr.fr/fr/appels/ | National research calls and international partnership programmes. | Official call catalogue identified |
+| North America | United States | NSF Funding: https://www.nsf.gov/funding | National science funding calls and award discovery. | Official funding portal identified |
+| North America | Canada | CIHR: https://cihr-irsc.gc.ca/e/51605.html | Health research funding previews and calls; other disciplines require other councils. | Official health-funder surface identified |
+| Oceania | Australia | Australian Research Council: https://www.arc.gov.au/funding-research/applying-grant | National competitive research funding; applications are routed through eligible organisations. | Official funding guidance identified |
+| Oceania | New Zealand | Royal Society Te Apārangi: https://www.royalsociety.org.nz/what-we-do/funds-and-opportunities/ | National research and fellowship funding discovery; scheme-specific eligibility applies. | Candidate official funding directory; exact programme checks open |
+
+### 8.1 Cross-domain country status semantics
+
+- **Identified:** an official institution or discovery lead has been located.
+- **Authority-verified:** its mandate for the specific record family has been checked against its own official material.
+- **Endpoint/access-tested:** the exact URL/protocol has passed SAM-2's endpoint, TLS/DNS/IP, content-type, size, parser, cadence and failure tests for the current configuration revision.
+- **Governance-approved:** source owner, terms, robots/access policy, privacy, copyright, retention, rate limits, reviewer and approval evidence are recorded.
+- **Enabled:** an explicit controlled lifecycle transition has been approved and executed in the intended environment.
+
+No country in this section is declared fully covered. For every country, university recognition, university admissions, graduate-school funding, faculty/lab recruitment, national research calls, environment authorities, official events and local-language sources remain independent coverage dimensions. A missing agency URL is an unresolved research task, not evidence that the country has no relevant institution.
+
+### 8.2 Country groups still requiring systematic mapping
+
+- **MENA:** Bahrain, Syria, Sudan, Mauritania, Somalia, Comoros, Djibouti and country-level university/research-centre coverage across the region.
+- **Africa:** all SGCI countries beyond the currently verified Ghana/South Africa examples, plus North/Central/West/East African systems and national environmental regulators, universities and research institutes.
+- **Asia:** Bangladesh, Nepal, Sri Lanka, China, Republic of Korea, Taiwan, Indonesia, Malaysia, Thailand, Vietnam, Philippines, Mongolia, Central Asia and national scholarship/university directories.
+- **Europe:** national research councils, education ministries, recognition registers and university-level calls for countries beyond Germany and France; national agencies remain distinct from EU-wide programmes.
+- **Americas:** Argentina, Chile, Colombia, Mexico, Peru, Caribbean states and state/provincial funding systems; complement Brazil with CAPES and state FAPs.
+- **Oceania/Pacific:** Australia and New Zealand university/funder mapping plus Pacific island country/territory education, environment and research authorities.
+
+This expansion is a structured discovery baseline. It does not claim exhaustive country coverage, exact endpoint verification, or permission to collect.
