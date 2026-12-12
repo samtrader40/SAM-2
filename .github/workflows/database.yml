@@ -36,6 +36,9 @@ jobs:
           --health-retries 10
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
       - name: Apply migrations
         env:
           PGPASSWORD: sam_test_password
@@ -44,6 +47,8 @@ jobs:
             echo "Applying $migration"
             psql -v ON_ERROR_STOP=1 -h localhost -U sam -d sam_test -f "$migration"
           done
+      - name: Install runtime
+        run: python -m pip install -e .
       - name: Run database smoke tests
         env:
           PGPASSWORD: sam_test_password
@@ -51,4 +56,8 @@ jobs:
           for test_file in tests/database/*.sql; do
             echo "Running $test_file"
             psql -v ON_ERROR_STOP=1 -h localhost -U sam -d sam_test -f "$test_file"
+      - name: Run collection database integration
+        env:
+          SAM_DATABASE_URL: postgresql://sam:sam_test_password@localhost:5432/sam_test
+        run: python -m unittest discover -s tests/integration -v
           done
