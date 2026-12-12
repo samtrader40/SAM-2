@@ -10,7 +10,7 @@ import unittest
 from unittest.mock import patch
 
 from sam_runtime.backup import (
-    _connection_parts, _pg_environment, _pgpass_escape,
+    _connection_parts, _pg_environment, _pgpass_escape, _run,
     create_backup, prune_backups, verify_backup,
 )
 
@@ -40,6 +40,19 @@ class BackupConnectionTests(unittest.TestCase):
             self.assertEqual(parts["username"], "backup_user")
         finally:
             temp.cleanup()
+
+    def test_postgres_utility_child_environment_drops_secret_urls(self):
+        with patch.dict(os.environ, {
+            "SAM_BACKUP_DATABASE_URL": "postgresql://user:secret@host/db",
+            "SAM_DATABASE_URL": "postgresql://user:secret@host/db",
+            "PGPASSWORD": "secret",
+        }), patch("sam_runtime.backup.subprocess.run") as run:
+            run.return_value = subprocess.CompletedProcess(["pg_restore"], 0, "ok", "")
+            _run(["pg_restore", "--version"])
+        child_env = run.call_args.kwargs["env"]
+        self.assertNotIn("SAM_BACKUP_DATABASE_URL", child_env)
+        self.assertNotIn("SAM_DATABASE_URL", child_env)
+        self.assertNotIn("PGPASSWORD", child_env)
 
     def test_non_postgres_url_is_rejected(self):
         with self.assertRaises(ValueError):
@@ -81,16 +94,6 @@ class BackupVerificationTests(unittest.TestCase):
     def test_create_backup_uses_pgpass_and_never_exposes_password_in_pg_dump_args(self):
         with tempfile.TemporaryDirectory() as directory:
             captured = {}
-            def fake_run(command, *, env=None):
-                captured.setdefault("commands", []).append(command)
-                captured["env"] = env
-                if command[0] == "pg_dump":
-                    output = Path(command[command.index("--file") + 1])
-                    output.write_bytes(b"synthetic-dump")
-                    return subprocess.CompletedProcess(command, 0, "", "")
-                if command[0] == "pg_dump" and command[1] == "--version":
-                    return subprocess.CompletedProcess(command, 0, "pg_dump (PostgreSQL) 16.0", "")
-                return subprocess.CompletedProcess(command, 0, "pg_dump (PostgreSQL) 16.0", "")
             # Version is queried first; the second invocation writes the archive.
             def run(command, *, env=None):
                 captured.setdefault("commands", []).append(command)
