@@ -132,3 +132,27 @@ Continue in parallel workstreams, without treating this order as an exclusion:
 - Oceania: national research councils, university graduate schools, regional mobility and Pacific scholarship programmes.
 
 Progress must be reported as mapped/verified/access-tested/approved/enabled counts by country and source family. Do not report a single raw source count as proof of completeness.
+
+
+## 10. Second country-level tranche — additional official sources
+
+This tranche adds national scholarship and research-funding authorities that can expose local calls and institution-specific opportunities. They are country-level discovery/administration leads; they do not establish that every programme is open to international applicants.
+
+| Country | Official source / portal | Source role and important limitation |
+|---|---|---|
+| Philippines | [Department of Science and Technology — Science & Technology Scholarships](https://dost.gov.ph/products-and-services/s-t-scholarships) | National science scholarship and research-support gateway. It links to DOST-SEI graduate scholarship processing and specialist councils including NRCP, PCHRD, PCAARRD and PCIEERD. Many awards are designed for Filipino citizens or local institutions; verify each programme's nationality, service and host-institution conditions. |
+| Philippines | [CHED — Financial Assistance and Grants](https://legacy.ched.gov.ph/stufaps/) | Commission on Higher Education listing of student financial assistance, research grants, faculty development and foreign scholarship/training notices. Several schemes are domestic or institution-targeted; the page is a discovery index, not a blanket international scholarship route. |
+| Philippines | [CHED — Foreign Scholarship and Training Program](https://ched.e.gov.ph/foreign-scholarship-training-program) | National channel for foreign donor-country degree and short-term training offers. The stated target beneficiaries include officials/employees of government agencies, private sector and accredited NGOs; do not classify as generally open to all students. |
+| Ghana | [Ghana Scholarships Authority — Official Opportunities](https://scholarships.gov.gh/opportunities) | Official government notices and application updates for local and foreign scholarship pathways. Foreign-award notices are generally administered for Ghanaian applicants; confirm nationality and current call status in each notice. |
+| Ghana | [Ghana Scholarships Authority — Programmes](https://scholarships.gov.gh/programmes) | Describes national merit, foreign study and district scholarship routes. Primarily a national support channel for Ghanaians, not a foreign-student funding portal. |
+| South Africa | [National Research Foundation — Funding](https://www.nrf.ac.za/funding/) | National research funding gateway with calls for researchers and students, including postgraduate support. Many instruments require South African citizenship/permanent residence, a South African host institution, or an eligible principal investigator; eligibility is call-specific. |
+
+### 10.1 Country-specific next steps
+
+- Philippines: map CHED's official list of recognised higher education institutions and programme-level recognition; identify DOST-SEI, NRCP, PCHRD, PCAARRD and PCIEERD call pages separately; then inspect graduate school and laboratory opportunities at each recognised university. Treat regional CHED scholarship platforms as region-specific, not national coverage.
+- Ghana: map the national tertiary regulator's recognised institution register, Ghana Tertiary Education Commission, public research institutes, university graduate schools and research offices. Separate government scholarship opportunities for Ghanaian citizens from international awards hosted by Ghanaian universities.
+- South Africa: map the Department of Higher Education and Training register, Council on Higher Education accreditation information, NRF funding instruments, university postgraduate funding pages, research chairs, institutes and faculty/laboratory vacancies. Check citizenship/permanent-residency restrictions for each NRF instrument.
+
+### 10.2 Evidence caution
+
+The DOST Philippines scholarship landing page is an established programme index but carries an old publication date; its programme list is useful for source discovery, not proof that a specific call remains active. CHED's SIKAP programme is a useful example of why applicant-type restrictions must be explicit: the official application guidance describes institutional nomination and eligibility tied to Filipino higher-education personnel. Ghana's official opportunities page may show notices whose deadlines have already passed; retain lifecycle state and last-checked date rather than treating the page as a live call. NRF's funding page separates student and researcher calls, but each call's eligibility and host requirements remain controlling.
