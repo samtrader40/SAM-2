@@ -1,12 +1,12 @@
 # SAM — Project Vision and Scope
 
-**Status:** Approved scope baseline | **Project:** Sustainability & Environmental Intelligence
+**Status:** Approved scope baseline | **Project:** Personal Intelligence System
 
 ## Vision
-SAM is an independent environmental and sustainability intelligence system that discovers, verifies, organizes, analyzes, and communicates useful opportunities and developments from traceable sources. Its primary output is an Arabic intelligence brief through Telegram, supported by a searchable archive and a future dashboard.
+SAM is a personal intelligence system that discovers, verifies, organizes, analyzes, and communicates useful information from traceable sources across three primary domains: Climate & Environment; Education & Opportunities; and Scientific Research & Technology. Its planned primary output is an Arabic-first intelligence brief through Telegram, supported by a searchable archive and a future dashboard.
 
 ## Objectives
-- Discover grants, scholarships, fellowships, research calls, conferences, events, publications, initiatives, policies, and material environmental developments.
+- Discover global scholarships, fellowships, research positions, training, conferences, events, competitions, awards, funding calls, research, publications, initiatives, policies, and material climate/environmental/scientific developments.
 - Prefer original and authoritative sources; preserve URLs, publication dates, retrieval times, and evidence.
 - Validate and normalize records; consolidate duplicates without losing corroborating sources.
 - Produce concise Arabic summaries while retaining original titles and names.
@@ -14,7 +14,13 @@ SAM is an independent environmental and sustainability intelligence system that 
 - Deliver reliable reports and maintain an auditable archive.
 
 ## Domain coverage
-SAM-2 uses the controlled topic taxonomy defined in [TAXONOMY_AND_CLASSIFICATION.md](TAXONOMY_AND_CLASSIFICATION.md). Its initial primary domains cover climate; mitigation; adaptation; sustainability; biodiversity; ecosystems; conservation; pollution; waste; environmental health; One Health; environmental microbiology; water; energy; food systems; governance; education and capacity building; and environmental science and innovation. Marine and coastal environment, agriculture and land systems, and environmental biotechnology are represented through governed subtopics under relevant parent domains rather than as additional primary domains. Academic and professional opportunities, conferences, publications, and other record types are classified separately as item types, not topic domains.
+SAM-2 has three primary intelligence domains:
+
+1. **Climate & Environment:** climate, mitigation, adaptation, sustainability, biodiversity, ecosystems, conservation, pollution, waste, environmental health, One Health, environmental microbiology, water, energy, food systems, governance, and environmental science and innovation.
+2. **Education & Opportunities:** global scholarships, academic and research opportunities, training, conferences, events, innovation challenges, competitions, awards, research funding, and publication calls. The detailed requirements are in [28_EDUCATION_AND_OPPORTUNITIES_INTELLIGENCE.md](28_EDUCATION_AND_OPPORTUNITIES_INTELLIGENCE.md).
+3. **Scientific Research & Technology:** research, publications, preprints, scientific repositories, and developments across scientific and technology disciplines, with topic classification governed by the controlled taxonomy.
+
+Marine and coastal environment, agriculture and land systems, and environmental biotechnology remain represented through governed subtopics under relevant parent domains rather than as additional primary domains. Record types and opportunity subtypes remain separate from topic domains.
 
 ## Approved geography and language
 - **Geography:** Global coverage, with priority attention to the Middle East and North Africa (MENA). MENA priority does not exclude other regions.
