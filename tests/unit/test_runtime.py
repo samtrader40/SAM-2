@@ -86,7 +86,7 @@ class WorkerTests(unittest.TestCase):
         "effective_config": {
             "adapter_key": "rss-v1", "parser_key": "rss", "endpoint_url": "https://example.org/feed",
             "config_revision": 1, "max_response_bytes": 4096,
-            "timeout_seconds": 10, "parser_version": "rss-atom-v1"
+            "timeout_seconds": 300, "parser_version": "rss-atom-v1"
         }
     })
     def test_registered_feed_adapter_persists_one_immutable_observation(
@@ -101,6 +101,7 @@ class WorkerTests(unittest.TestCase):
         worker = Worker(settings())
         self.assertTrue(worker.run_once())
         persist.assert_called_once()
+        self.assertEqual(fetch.call_args.kwargs["timeout_seconds"], 110)
         self.assertEqual(persist.call_args.kwargs["source_id"], "source-1")
         self.assertEqual(persist.call_args.kwargs["worker_id"], settings().worker_id)
         self.assertEqual(persist.call_args.kwargs["payload"]["entry_count"], 1)
