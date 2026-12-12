@@ -316,3 +316,13 @@ The country map remains incomplete for Bolivia, Chile, Costa Rica, Cuba, El Salv
 | SRT-ASIA-006 | India | Anusandhan National Research Foundation (ANRF) — Government of India confirmation: https://www.pib.gov.in/PressReleasePage.aspx?PRID=2291153&lang=1&reg=1 ; funding opportunities directory: https://www.indiascienceandtechnology.gov.in/funding-opportunities-individual | Government source confirms ANRF establishment under DST and lists multiple research funding programmes including early-career, advanced, postdoctoral and translational research schemes. | Official government confirmation and discovery catalogue. Map individual ANRF scheme pages and current application portals; many awards require Indian host institutions or defined eligibility. |
 
 These sources extend research-funding coverage but do not replace national university, scholarship, environment, research-institute and local-language mapping. A programme for citizens or researchers hosted in the country must not be treated as an international scholarship merely because it is visible on an official portal.
+
+
+### 14.1 Yemen and Bahrain research-system status (2026-12-13)
+
+| Country | Authority evidence | Current disposition |
+|---|---|---|
+| Yemen | UNESCO's 2025 higher-education country profile identifies the Ministry of Higher Education and Scientific Research as responsible for supervising higher education and scientific research, including management of students sent abroad and recognition of foreign institutions: https://www.unesco.org/sites/default/files/medias/fichiers/2025/09/HED-country-profile-yemen.pdf | Ministry authority is established for sector supervision and scholarship administration. A current national competitive research-grant portal or machine-readable grant-call endpoint has not been verified in this pass. Map university research offices and ministry announcements; do not infer there are no grants. |
+| Bahrain | University of Bahrain Research Funding Projects: https://www.uob.edu.bh/research/research-funding-projects/ | University-level internal research funding and application mechanism identified. This is not evidence of a national competitive research fund. A national research-funder/agency endpoint remains unresolved. |
+
+Bahrain's research-funding gap is therefore narrowed to an institutional university-level lead, not closed at national level. Yemen's higher-education ministry authority is recorded separately from the unresolved national research-funding portal.
