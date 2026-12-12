@@ -12,6 +12,7 @@ DECLARE
   claim_b uuid;
   evidence_b uuid;
   verification_a uuid;
+  verification_b uuid;
   candidate_id uuid;
   decision_id uuid;
   analysis_a uuid;
@@ -51,6 +52,9 @@ BEGIN
   INSERT INTO claim_verifications(claim_id,verification_status,method,rationale,verifier_type)
   VALUES(claim_a,'human_verified','human_review','Verified claim A','user')
   RETURNING id INTO verification_a;
+  INSERT INTO claim_verifications(claim_id,verification_status,method,rationale,verifier_type)
+  VALUES(claim_b,'human_verified','human_review','Verified claim B','user')
+  RETURNING id INTO verification_b;
 
   rejected := false;
   BEGIN
@@ -64,7 +68,7 @@ BEGIN
   BEGIN
     INSERT INTO claim_verifications(claim_id,verification_status,method,rationale,verifier_type,supersedes_verification_id)
     VALUES(claim_a,'human_verified','human_review','Invalid cross-claim supersession','user',
-      (SELECT id FROM claim_verifications WHERE claim_id=claim_b LIMIT 1));
+      verification_b);
   EXCEPTION WHEN raise_exception THEN rejected := true;
   END;
   IF NOT rejected THEN RAISE EXCEPTION 'Cross-claim verification supersession was accepted'; END IF;
