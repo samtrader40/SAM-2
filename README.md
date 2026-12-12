@@ -99,7 +99,8 @@ The specifications and implementation records are maintained in the docs directo
 | 41 | [Security Event Monitoring and Incident Response](docs/41_SECURITY_EVENT_MONITORING_AND_INCIDENT_RESPONSE.md) |
 | 42 | [Operational Alert Integrity and Recovery](docs/42_OPERATIONAL_ALERT_INTEGRITY_AND_RECOVERY.md) |
 | 43 | [Database Role Separation and Runtime Permissions](docs/43_DATABASE_ROLE_SEPARATION_AND_RUNTIME_PERMISSIONS.md) |
-| 44 | [Process Lifecycle and Graceful Shutdown](docs/44_PROCESS_LIFECYCLE_AND_GRACEFUL_SHUTDOWN.md) |\n| 45 | [Backup Operations and Recovery Evidence](docs/45_BACKUP_OPERATIONS_AND_RECOVERY_EVIDENCE.md) |
+| 44 | [Process Lifecycle and Graceful Shutdown](docs/44_PROCESS_LIFECYCLE_AND_GRACEFUL_SHUTDOWN.md) |
+| 45 | [Backup Operations and Recovery Evidence](docs/45_BACKUP_OPERATIONS_AND_RECOVERY_EVIDENCE.md) |
 
 ## Project status
 
