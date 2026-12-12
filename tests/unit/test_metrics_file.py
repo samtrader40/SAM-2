@@ -74,7 +74,7 @@ class AtomicMetricsFileTests(unittest.TestCase):
 
     def test_cli_missing_output_path_fails_without_writing(self):
         stderr = io.StringIO()
-        with patch.dict("os.environ", {"SAM_DATABASE_URL": "postgresql://synthetic",
+        with patch.dict("os.environ", {"SAM_METRICS_DATABASE_URL": "postgresql://synthetic",
                                       "SAM_METRICS_OUTPUT_FILE": ""}, clear=False), \
              patch.object(sys, "argv", ["sam2-metrics-file"]), redirect_stderr(stderr):
             with self.assertRaises(SystemExit) as raised:
