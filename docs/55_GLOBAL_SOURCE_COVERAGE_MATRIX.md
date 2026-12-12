@@ -171,3 +171,23 @@ Every follow-up must record last-checked date, official evidence, unresolved aut
 
 This matrix does not create source or endpoint records, initiate HTTP requests from the collector, authorize scraping or approve collection. No source may be added to PostgreSQL until authority, exact endpoint, access method, terms, robots/access policy, privacy, copyright, retention, rate limit, owner, reviewer, parser compatibility and source-specific tests are recorded and approved. The collector remains fixture-only; no live collection, Telegram publishing or external alert delivery is authorized by this document.
  
+
+## 6.2 Latin America and Europe national research agency tranche (2026-12-13)
+
+| Region | Country | Official starting point | Authority role and remaining validation |
+|---|---|---|---|
+| Latin America | Argentina | https://www.argentina.gob.ar/ciencia | Government science/technology authority and programme discovery; identify the issuer for each grant and map CONICET separately. |
+| Latin America | Brazil | https://www.gov.br/cnpq/pt-br ; https://confap.org.br/ | CNPq national scholarships/grants/calls; CONFAP is a federation of state research-support foundations, so map each state FAP separately. |
+| Latin America | Colombia | https://minciencias.gov.co/ | National Ministry of Science, Technology and Innovation; validate programme/call and eligibility. |
+| Latin America | Dominican Republic | https://mescyt.gob.do/ | Higher education, science and technology ministry; map scholarship and research programme families separately. |
+| Latin America | Ecuador | https://www.educacionsuperior.gob.ec/ | SENESCYT national higher-education/science authority; validate current scholarship/research calls. |
+| Latin America | Panama | https://www.senacyt.gob.pa/ | SENACYT national science and technology authority; separate research, scholarship and innovation calls. |
+| Latin America | Peru | https://www.gob.pe/concytec | CONCYTEC national science/technology council; trace current calls to programme issuer. |
+| Latin America | Uruguay | https://anii.org.uy/ | ANII national research and innovation agency; verify each call's applicant and host rules. |
+| Europe | Poland | https://www.gov.pl/web/ncbr | NCBR national R&D funding agency; verify scheme eligibility. |
+| Europe | Portugal | https://www.fct.pt/ | FCT national science funding agency; verify current call requirements. |
+| Europe | Romania | https://uefiscdi.gov.ro/ | UEFISCDI national higher-education/research funding agency; verify programme pages and access. |
+| Europe | Spain | https://www.aei.gob.es/ ; https://www.fecyt.es/ | AEI national research funding agency; FECYT is a supporting science-system foundation, not interchangeable with the grant issuer. |
+| Europe | Türkiye | https://tubitak.gov.tr/tr | TÜBİTAK national research council; preserve Turkish originals and validate scheme-specific English access. |
+
+The EU-CELAC funding-agency directory and DFG international partner overview are discovery cross-checks only. National official portals remain primary for mandates and calls. This tranche does not complete Latin America/Caribbean or Europe country coverage.
