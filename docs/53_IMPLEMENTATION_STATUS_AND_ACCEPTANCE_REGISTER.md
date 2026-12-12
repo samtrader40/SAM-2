@@ -213,3 +213,15 @@ Update this register with each material phase change. Record commit SHA, exact w
 - **Rwanda:** NCST manages the NRIF. The Transition-to-Scale EOI closed 7 December 2026 and the climate-resilience call closed 7 October 2026; eligible Rwanda-based institutions lead proposals.
 - **Validation boundary:** documentation and official-source verification only. No SAM-2 endpoint test, source registration, PostgreSQL insertion, collection approval, live collection, CI/runtime test, Staging deployment, Telegram publication or external alert delivery occurred.
 - **Acceptance decision:** accept this increment as a completed direct-source verification tranche after static link and identifier checks. The African/global coverage workstreams remain in progress; Operational Readiness remains unaccepted and the Staging gate remains closed.
+
+## 17. Controlled continuation — African research-policy and opportunity-discovery verification (2026-12-13)
+
+- **Existing records upgraded:** docs/54 updates SRT-AFR-005 (Ethiopia), 011 (Senegal), 012 (Sierra Leone) and 016 (Zimbabwe) with direct national publisher evidence and role boundaries.
+- **New records:** SRT-AFR-018 adds Senegal's ANRSA applied-research valorisation agency and opportunity platform; SRT-AFR-019 records Togo's research-policy ministry and the status of its proposed funding mechanism.
+- **Ethiopia:** HETRIIL, hosted by the Ministry of Education, lists 41 research calls from universities, industry and partners. Some entries contain incomplete titles or stale dates; every opportunity must be traced to its original issuer. HETRIIL is not treated as a national grant funder.
+- **Senegal:** MESRI's DFRSDT coordinates competitive calls for ministry research funds and links to FIRST. ANRSA supports research valorisation and discovery; its opportunity platform includes third-party awards. The 2026 SGCI call closed 25 September; ForSciences 2026 is an exhibition call, not a research grant.
+- **Sierra Leone:** MTHE confirms NSTIC coordinated five ACT-supported research/innovation projects. This proves external grant mobilization, not a standalone national government grant fund.
+- **Togo:** the national research/innovation fund is still under development; no operational competitive grant portal was verified.
+- **Zimbabwe:** RCZ maintains an opportunity catalogue, grants portal and foreign-researcher registration. Foreign researchers need prior local institutional affiliation and permits; no current open national research grant was confirmed.
+- **Validation boundary:** official-source discovery and documentation only. No source endpoint was tested by SAM-2, no PostgreSQL source was inserted, no automated collection or external publication was enabled, and no CI/runtime or Staging test is claimed.
+- **Acceptance decision:** accept this increment as a completed source-role verification tranche after static link and identifier checks. Africa/global coverage remains in progress; Operational Readiness remains unaccepted and the Staging gate remains closed.
