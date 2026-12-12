@@ -318,5 +318,32 @@ class TransportTests(unittest.TestCase):
                 fetch_bounded("https://example.org/feed", max_bytes=1024, timeout_seconds=5, resolver=lambda *a, **k: dns_answer("93.184.216.34"))
         self.assertEqual(raised.exception.failure_class, "response_too_large")
 
+    def test_retry_after_parser_supports_seconds_dates_and_caps(self):
+        from datetime import datetime, timezone
+        from sam_runtime.transport import parse_retry_after
+        now = datetime(2026, 12, 12, 9, 0, 0, tzinfo=timezone.utc)
+        self.assertEqual(parse_retry_after("120", now=now), 120)
+        self.assertEqual(parse_retry_after("99999", now=now), 3600)
+        self.assertEqual(parse_retry_after("Sat, 12 Dec 2026 09:02:00 GMT", now=now), 120)
+        self.assertIsNone(parse_retry_after("not-a-date", now=now))
+
+    def test_http_429_preserves_bounded_retry_after(self):
+        from sam_runtime.transport import fetch_bounded
+        response = self._response(429, {"Retry-After": "90"})
+        class Connection:
+            def __init__(self, *args):
+                pass
+            def request(self, *args, **kwargs):
+                pass
+            def getresponse(self):
+                return response
+            def close(self):
+                pass
+        with patch("sam_runtime.transport._PinnedHTTPS", side_effect=Connection):
+            with self.assertRaises(FetchError) as raised:
+                fetch_bounded("https://example.org/feed", max_bytes=1024, timeout_seconds=5, resolver=lambda *a, **k: dns_answer("93.184.216.34"))
+        self.assertEqual(raised.exception.failure_class, "rate_limited")
+        self.assertEqual(raised.exception.retry_after_seconds, 90)
+
 if __name__ == "__main__":
     unittest.main()
