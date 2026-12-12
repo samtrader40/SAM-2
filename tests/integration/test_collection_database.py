@@ -195,6 +195,7 @@ class CollectionDatabaseIntegrationTests(unittest.TestCase):
         from unittest.mock import patch
         from sam_runtime.config import Settings
         from sam_runtime.worker import Worker
+        from sam_runtime.health import collect_health
 
         dsn = os.environ["SAM_DATABASE_URL"]
         suffix = uuid4().hex
@@ -256,6 +257,8 @@ class CollectionDatabaseIntegrationTests(unittest.TestCase):
         with local_https_feed(body) as fixture_server:
             self.assertTrue(worker.run_once())
             self.assertEqual(fixture_server.request_count, 1)
+        health = collect_health(dsn)
+        self.assertEqual(health["status"], "ok")
         with psycopg.connect(dsn) as conn, conn.cursor() as cur:
             cur.execute(
                 "SELECT status,discovered_count,captured_count FROM source_runs WHERE id=%s",
