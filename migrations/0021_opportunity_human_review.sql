@@ -3,7 +3,8 @@ BEGIN;
 
 ALTER TABLE review_tasks
   ADD COLUMN assessment_id uuid REFERENCES opportunity_verification_assessments(id) ON DELETE RESTRICT,
-  ADD COLUMN claim_expires_at timestamptz,\n  ADD COLUMN claim_token uuid;
+  ADD COLUMN claim_expires_at timestamptz,
+  ADD COLUMN claim_token uuid;
 ALTER TABLE review_tasks
   ADD CONSTRAINT review_task_assessment_type_check
   CHECK (assessment_id IS NULL OR task_type='opportunity_verification');
@@ -16,8 +17,8 @@ ALTER TABLE review_tasks
   CHECK (
     task_type<>'opportunity_verification'
     OR (
-      (status='in_progress' AND assignee_ref IS NOT NULL AND claim_expires_at IS NOT NULL)
-      OR (status<>'in_progress' AND claim_expires_at IS NULL)
+      (status='in_progress' AND assignee_ref IS NOT NULL AND claim_expires_at IS NOT NULL AND claim_token IS NOT NULL)
+      OR (status<>'in_progress' AND claim_expires_at IS NULL AND claim_token IS NULL)
     )
   );
 CREATE UNIQUE INDEX review_tasks_assessment_unique_idx
@@ -31,6 +32,7 @@ CREATE TABLE opportunity_review_decisions (
   review_task_id uuid NOT NULL REFERENCES review_tasks(id) ON DELETE RESTRICT,
   assessment_id uuid NOT NULL REFERENCES opportunity_verification_assessments(id) ON DELETE RESTRICT,
   reviewer_ref text NOT NULL CHECK (length(trim(reviewer_ref))>0),
+  claim_token uuid NOT NULL,
   decision text NOT NULL CHECK (decision IN ('approve_verified','reject','return_for_changes','defer')),
   rationale text NOT NULL CHECK (length(trim(rationale))>0),
   supersedes_decision_id uuid REFERENCES opportunity_review_decisions(id) ON DELETE RESTRICT,
@@ -64,10 +66,11 @@ DECLARE
   prior_id uuid;
   task_status text;
   assigned_reviewer text;
-  claim_expiry timestamptz;\n  task_claim_token uuid;
+  claim_expiry timestamptz;
+  task_claim_token uuid;
 BEGIN
-  SELECT item_id,assessment_id,status,assignee_ref,claim_expires_at
-    INTO task_item,task_assessment,task_status,assigned_reviewer,claim_expiry
+  SELECT item_id,assessment_id,status,assignee_ref,claim_expires_at,claim_token
+    INTO task_item,task_assessment,task_status,assigned_reviewer,claim_expiry,task_claim_token
     FROM review_tasks WHERE id=NEW.review_task_id FOR UPDATE;
   SELECT item_id,overall_status INTO assessment_item,assessment_status
     FROM opportunity_verification_assessments WHERE id=NEW.assessment_id;
@@ -77,7 +80,8 @@ BEGIN
     RAISE EXCEPTION 'Review decision task, item, and assessment must match';
   END IF;
   IF task_status<>'in_progress' OR assigned_reviewer IS DISTINCT FROM NEW.reviewer_ref
-     OR claim_expiry IS NULL OR claim_expiry<=clock_timestamp()\n     OR task_claim_token IS DISTINCT FROM NEW.claim_token THEN
+     OR claim_expiry IS NULL OR claim_expiry<=clock_timestamp()
+     OR task_claim_token IS DISTINCT FROM NEW.claim_token THEN
     RAISE EXCEPTION 'Decision requires the active, unexpired claim held by this reviewer';
   END IF;
 
