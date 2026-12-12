@@ -59,11 +59,15 @@ def authenticate(database_url: str, *, username: str, password: str, client_ip: 
         # Bound retention and rate-limit both the account key and the observed peer IP.
         cur.execute("DELETE FROM reviewer_login_attempts WHERE attempted_at < now()-interval '30 days'")
         cur.execute(
-            """SELECT count(*) FROM reviewer_login_attempts
-                WHERE attempted_at > now()-interval '15 minutes' AND succeeded=false
-                  AND (username_key=%s OR (%s::inet IS NOT NULL AND client_ip=%s::inet))""",
-            (normalized, normalized_ip, normalized_ip))
-        if cur.fetchone()[0] >= 5:
+            """SELECT
+                 count(*) FILTER (WHERE username_key=%s) AS account_failures,
+                 count(*) FILTER (WHERE %s::inet IS NOT NULL AND client_ip=%s::inet) AS peer_failures
+               FROM reviewer_login_attempts
+              WHERE attempted_at > now()-interval '15 minutes' AND succeeded=false
+                AND (username_key=%s OR (%s::inet IS NOT NULL AND client_ip=%s::inet))""",
+            (normalized, normalized_ip, normalized_ip, normalized, normalized_ip, normalized_ip))
+        account_failures, peer_failures = cur.fetchone()
+        if account_failures >= 5 or peer_failures >= 30:
             raise AuthenticationError("Invalid username or password")
         cur.execute(
             """SELECT id,username,display_name,password_salt,password_hash,
