@@ -119,6 +119,11 @@ def inspect_backup(archive: Path) -> dict:
     created_at = datetime.fromisoformat(created_value)
     if created_at.tzinfo is None:
         raise ValueError("Backup manifest timestamp must include a timezone")
+    filename_created_at = datetime.strptime(
+        archive.stem, "sam2-%Y%m%dT%H%M%S%fZ"
+    ).replace(tzinfo=timezone.utc)
+    if abs((created_at.astimezone(timezone.utc) - filename_created_at).total_seconds()) > 300:
+        raise ValueError("Backup manifest timestamp does not match archive identity")
     return {
         "file": archive.name,
         "created_at": created_at.astimezone(timezone.utc),
