@@ -21,14 +21,29 @@ class SettingsTests(unittest.TestCase):
             Settings(database_url="postgresql://localhost/sam", scheduler_batch_size=501)
         with self.assertRaises(ValueError):
             Settings(database_url="postgresql://localhost/sam", worker_lease_seconds=5)
+        with self.assertRaises(ValueError):
+            Settings(database_url="postgresql://localhost/sam", worker_max_fetch_seconds=301)
 
     def test_accepts_defaults(self):
         cfg = settings()
         self.assertEqual(cfg.scheduler_batch_size, 50)
         self.assertEqual(cfg.worker_lease_seconds, 120)
+        self.assertEqual(cfg.worker_max_fetch_seconds, 30)
 
 
 class SchedulerTests(unittest.TestCase):
+    def test_scheduler_exits_without_starting_another_cycle_after_stop(self):
+        scheduler = Scheduler(settings())
+        scheduler.shutdown.install_signal_handlers = lambda: None
+        calls = []
+        def one_cycle():
+            calls.append("cycle")
+            scheduler.stop()
+            return 0
+        scheduler.run_once = one_cycle
+        scheduler.run_forever()
+        self.assertEqual(calls, ["cycle"])
+
     @patch("sam_runtime.scheduler.enqueue_due", return_value=3)
     @patch("sam_runtime.scheduler.process_retries", return_value=2)
     @patch("sam_runtime.scheduler.recover_expired_leases", return_value=1)
@@ -61,6 +76,41 @@ class WorkerTests(unittest.TestCase):
         args = finish.call_args.args
         self.assertEqual(args[3], "failed")
         self.assertEqual(args[4], "unsupported_adapter")
+
+    def test_worker_loop_exits_after_shutdown_without_second_claim(self):
+        worker = Worker(settings())
+        worker.shutdown.install_signal_handlers = lambda: None
+        calls = []
+        def one_cycle():
+            calls.append("cycle")
+            worker.stop()
+            return False
+        worker.run_once = one_cycle
+        worker.run_forever()
+        self.assertEqual(calls, ["cycle"])
+
+    @patch("sam_runtime.worker.claim_one")
+    def test_shutdown_before_claim_does_not_take_new_work(self, claim):
+        worker = Worker(settings())
+        worker.stop()
+        self.assertFalse(worker.run_once())
+        claim.assert_not_called()
+
+    @patch("sam_runtime.worker.finish_run", return_value=True)
+    @patch("sam_runtime.worker.cancellation_requested", return_value=False)
+    @patch("sam_runtime.worker.claim_one", return_value={
+        "id": "run-shutdown-after-claim", "effective_config": {"adapter_key": "rss-v1"}
+    })
+    def test_shutdown_observed_after_claim_marks_attempt_retryable(self, claim, cancelled, finish):
+        worker = Worker(settings())
+        def claim_then_stop(*args, **kwargs):
+            worker.stop()
+            return claim.return_value
+        claim.side_effect = claim_then_stop
+        self.assertTrue(worker.run_once())
+        self.assertEqual(finish.call_args.args[3], "failed")
+        self.assertEqual(finish.call_args.args[4], "transient_network")
+        self.assertIn("shutdown", finish.call_args.args[5].lower())
 
     @patch("sam_runtime.worker.finish_run", return_value=True)
     @patch("sam_runtime.worker.cancellation_requested", return_value=True)
@@ -101,7 +151,8 @@ class WorkerTests(unittest.TestCase):
         worker = Worker(settings())
         self.assertTrue(worker.run_once())
         persist.assert_called_once()
-        self.assertEqual(fetch.call_args.kwargs["timeout_seconds"], 110)
+        self.assertEqual(fetch.call_args.kwargs["timeout_seconds"], 30)
+        self.assertIs(fetch.call_args.kwargs["cancel_event"], worker.shutdown.event)
         self.assertEqual(persist.call_args.kwargs["source_id"], "source-1")
         self.assertEqual(persist.call_args.kwargs["worker_id"], settings().worker_id)
         self.assertEqual(persist.call_args.kwargs["payload"]["entry_count"], 1)

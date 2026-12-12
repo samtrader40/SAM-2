@@ -39,3 +39,8 @@ Do not launch until monitoring, backups, access controls, secrets, recovery, sou
 ## Scheduler runtime operations
 
 Install the package with `pip install -e .`, configure `SAM_DATABASE_URL` and the optional `SAM_SCHEDULER_*` / `SAM_WORKER_*` environment variables, then run `sam2-scheduler` and `sam2-worker` as separate supervised processes. The scheduler creates and maintains database runs. The worker now supports only the explicitly allowlisted rss-v1 and atom-v1 adapters through the pinned-address HTTPS transport, hardened XML parser, and lease/governance-guarded observation persistence. It refuses unsupported adapters and unsafe destinations. The runtime is CI-tested with a local HTTPS fixture and PostgreSQL integration, but no production endpoint is enabled by default. Follow [Collection Operations Runbook](25_COLLECTION_OPERATIONS_RUNBOOK.md); do not activate a real source until source-specific governance, monitoring, backups, and operational ownership are approved.
+
+
+## Process lifecycle and service supervision
+
+The scheduler and worker handle SIGTERM/SIGINT cooperatively and stop accepting new work. Worker retrieval is bounded by endpoint timeout, lease budget, and `SAM_WORKER_MAX_FETCH_SECONDS` (default 30 seconds). Reviewed systemd templates provide restart policy, process identity, filesystem/kernel restrictions, and CPU/memory/task limits: see [Process Lifecycle and Graceful Shutdown](44_PROCESS_LIFECYCLE_AND_GRACEFUL_SHUTDOWN.md). These are templates only; no host deployment has been performed. The reviewer API template binds to loopback and does not configure public TLS termination.

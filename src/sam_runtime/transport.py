@@ -8,6 +8,7 @@ import ipaddress
 import socket
 import ssl
 import time
+from threading import Event
 from urllib.parse import urljoin, urlsplit
 
 from .security import UnsafeDestination, resolve_public_target
@@ -78,7 +79,7 @@ class _PinnedHTTPS(_PinnedHTTP):
 def fetch_bounded(url: str, *, max_bytes: int, timeout_seconds: int,
                   max_redirects: int = 3, etag: str | None = None,
                   last_modified: str | None = None, allow_http: bool = False,
-                  resolver=None) -> FetchResult:
+                  resolver=None, cancel_event: Event | None = None) -> FetchResult:
     if not 1024 <= max_bytes <= 104857600:
         raise ValueError("max_bytes must be between 1 KiB and 100 MiB")
     if not 1 <= timeout_seconds <= 300 or not 0 <= max_redirects <= 5:
@@ -93,6 +94,8 @@ def fetch_bounded(url: str, *, max_bytes: int, timeout_seconds: int,
         headers["If-Modified-Since"] = last_modified[:256]
 
     for hop in range(max_redirects + 1):
+        if cancel_event is not None and cancel_event.is_set():
+            raise FetchError("transient_network", "Worker shutdown interrupted source retrieval")
         target = resolve_public_target(current, **({"allow_http": allow_http} if resolver is None else {"allow_http": allow_http, "resolver": resolver}))
         remaining = timeout_seconds - (time.monotonic() - started)
         if remaining <= 0:
@@ -102,6 +105,8 @@ def fetch_bounded(url: str, *, max_bytes: int, timeout_seconds: int,
         response = None
         last_error = None
         for address in target.addresses:
+            if cancel_event is not None and cancel_event.is_set():
+                raise FetchError("transient_network", "Worker shutdown interrupted source retrieval")
             try:
                 conn = connection_type(target.host, target.port, address, min(remaining, 15))
                 conn.request("GET", target.path_and_query, headers=headers)
@@ -129,6 +134,8 @@ def fetch_bounded(url: str, *, max_bytes: int, timeout_seconds: int,
                 raise last_error
             raise FetchError("transient_network", "Connection to source failed") from last_error
         try:
+            if cancel_event is not None and cancel_event.is_set():
+                raise FetchError("transient_network", "Worker shutdown interrupted source retrieval")
             response_headers = {k.lower(): v for k, v in response.getheaders()}
             if response.status in {301, 302, 303, 307, 308}:
                 location = response_headers.get("location")
@@ -174,6 +181,8 @@ def fetch_bounded(url: str, *, max_bytes: int, timeout_seconds: int,
                 raise FetchError("unsupported_content_type", "Response is not an XML feed")
             body = bytearray()
             while True:
+                if cancel_event is not None and cancel_event.is_set():
+                    raise FetchError("transient_network", "Worker shutdown interrupted source retrieval")
                 if time.monotonic() - started > timeout_seconds:
                     raise FetchError("timeout", "Overall request deadline exceeded")
                 sock = getattr(conn, "sock", None)

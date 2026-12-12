@@ -59,3 +59,7 @@ Move the fixture-validated collector toward a controlled staging and production 
 - Source inventory and governance evidence are reviewed; each staging endpoint passes the current endpoint test and lifecycle gates.
 - A staging pilot completes without unsafe URL, TLS, redirect, parser, lease, or idempotency regressions.
 - Production sources remain disabled until explicit source-by-source approval.
+
+### Process lifecycle baseline (Stage 44)
+
+Cooperative shutdown and bounded fetch deadlines are implemented and covered by Python CI. Hardened systemd templates define process identities, restart policy, resource limits, and filesystem/kernel restrictions. They have not been installed on a staging host; operator-led in-flight SIGTERM/restart rehearsal and host capacity measurements remain outstanding. See [Process Lifecycle and Graceful Shutdown](44_PROCESS_LIFECYCLE_AND_GRACEFUL_SHUTDOWN.md).
