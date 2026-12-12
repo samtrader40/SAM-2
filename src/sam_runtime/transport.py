@@ -143,8 +143,9 @@ def fetch_bounded(url: str, *, max_bytes: int, timeout_seconds: int,
             while True:
                 if time.monotonic() - started > timeout_seconds:
                     raise FetchError("timeout", "Overall request deadline exceeded")
-                if conn.sock is not None:
-                    conn.sock.settimeout(max(0.1, timeout_seconds - (time.monotonic() - started)))
+                sock = getattr(conn, "sock", None)
+                if sock is not None:
+                    sock.settimeout(max(0.1, timeout_seconds - (time.monotonic() - started)))
                 chunk = response.read(min(65536, max_bytes + 1 - len(body)))
                 if not chunk:
                     break
