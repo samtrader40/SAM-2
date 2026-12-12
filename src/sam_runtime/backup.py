@@ -113,7 +113,10 @@ def inspect_backup(archive: Path) -> dict:
     actual_digest = _digest(archive)
     if manifest.get("size_bytes") != actual_size or manifest.get("sha256") != actual_digest:
         raise ValueError("Backup checksum or size does not match manifest")
-    created_at = datetime.fromisoformat(manifest["created_at"])
+    created_value = manifest.get("created_at")
+    if not isinstance(created_value, str):
+        raise ValueError("Backup manifest timestamp is missing")
+    created_at = datetime.fromisoformat(created_value)
     if created_at.tzinfo is None:
         raise ValueError("Backup manifest timestamp must include a timezone")
     return {
