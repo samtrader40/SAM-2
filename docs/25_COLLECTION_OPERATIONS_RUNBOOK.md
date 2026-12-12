@@ -17,7 +17,7 @@ No production endpoint is enabled by the implementation baseline. Treat all onbo
 ## 2. Prerequisites
 
 - PostgreSQL 16 or a validated compatible major version, with migrations applied.
-- Separate migration and runtime database roles; the runtime role must not own schema objects. The runtime role also needs narrowly scoped execute/insert/update rights for operational alert synchronization.
+- Separate migration and runtime database roles. Apply schema changes through `sam2_migration`; run scheduler, worker, healthcheck, and application services through a dedicated LOGIN member of `sam2_runtime`. The runtime role must not own schema objects, have database/schema CREATE, or be a superuser. See [Database Role Separation and Runtime Permission Verification](43_DATABASE_ROLE_SEPARATION_AND_RUNTIME_PERMISSIONS.md).
 - SAM_DATABASE_URL supplied through secret storage, never committed to source control.
 - Supervised scheduler and worker processes with stable worker IDs.
 - Backup and restore procedure verified before production source onboarding.

@@ -27,7 +27,7 @@ Move the fixture-validated collector toward a controlled staging and production 
 
 ### 3.2 Deployment readiness
 
-1. Separate migration and runtime database roles.
+1. Implemented for a fresh isolated database and CI: separate `sam2_migration` and `sam2_runtime` NOLOGIN roles, migrations applied under `SET ROLE sam2_migration`, and integration tests executed through a non-superuser runtime login. Production credentials and existing-database ownership transfer remain deployment-specific.
 2. Configure process supervision, restart policy, resource limits, stable worker IDs, and graceful shutdown.
 3. Verify PostgreSQL backup, restore, retention, and recovery objectives. CI performs a custom-format `pg_dump`/`pg_restore` roundtrip and compares core collection-table row counts; this is a regression check, not a substitute for deployment backup retention or a production restore drill.
 4. Run the complete migration, unit, SQL smoke, and local HTTPS worker integration suites before each release.
