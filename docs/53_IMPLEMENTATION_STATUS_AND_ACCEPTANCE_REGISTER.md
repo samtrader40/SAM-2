@@ -2,7 +2,7 @@
 
 **Register version:** 1.0  
 **Baseline branch:** main  
-**Baseline commit reviewed:** bf572bd140aefdd600b164c61c00a67364aa51a9  
+**Baseline commit reviewed:** 14827c280e3419bbc2db978a62f38a044a2a52a7  
 **Status:** Living governance record.
 
 ## 1. Status vocabulary
@@ -91,3 +91,12 @@ Update this register with each material phase change. Record commit SHA, exact w
 - **Limit:** this is CI verification of the timestamp correction only. It does not establish a staging restore drill, production backup deployment, encrypted/off-host storage, approved retention, or RPO/RTO. Existing PostgreSQL 16 backup/restore CI evidence remains a separate CI result and is not promoted to staging or production acceptance.
 
 - **Scientific Research & Technology inventory:** initial candidate tranche added in `docs/54_SCIENTIFIC_RESEARCH_AND_TECHNOLOGY_SOURCE_CANDIDATES.md` (commit `dd3d9d14bcb18c4adc10f59b092f68f045c28c7a`). This closes the missing-inventory documentation gap only; country coverage, source governance, exact endpoint tests, adapter support, and activation remain outstanding.
+
+
+## 9. Backup and recovery CI evidence review
+
+- **Stage 45 isolated restore rehearsal:** PostgreSQL workflow run `48992324205` completed successfully. The job passed role preparation, migrations, SQL smoke tests, integration tests, PostgreSQL 16 client wrapper preparation, backup creation and verification using the dedicated read-only backup identity, and restore into the separate `sam_restore` database with core-table row-count comparison.
+- **Stage 46 backup freshness:** PostgreSQL workflow run `48993664781` completed successfully, including the same backup/restore path and the database integration suite for freshness and integrity alert behavior.
+- **Stage 47 storage capacity:** PostgreSQL workflow run `48994459050` completed successfully, including the backup/restore path and database integration for storage-capacity alert persistence and recovery.
+- **Current interpretation:** these are PostgreSQL 16 CI rehearsals against disposable synthetic test data. They verify archive creation, archive readability, isolated restore execution, and the configured core-table row-count checks. They do not prove byte-for-byte or row-by-row equivalence of every table, staging-host restore performance, off-host recovery, production encryption, approved retention, or measured RPO/RTO.
+- **Branch hygiene:** the three historical backup branches remain diverged from `main`; their changes are not to be merged wholesale. Relevant backup, freshness, and storage-capacity functionality is already present on `main`, and the recovery workflow content is already present there. Any remaining branch-only change requires file-level review before selective adoption.
