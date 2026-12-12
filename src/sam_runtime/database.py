@@ -69,3 +69,54 @@ def finish_run(database_url: str, run_id: str, worker_id: str, outcome: str,
         (run_id, worker_id, outcome, failure_class, discovered, captured, failed,
          safe_error, json.dumps(checkpoint or {})),
     ))
+
+def get_endpoint_validators(database_url: str, endpoint_id: str, config_revision: int) -> tuple[str | None, str | None]:
+    with connection(database_url) as conn, conn.cursor() as cur:
+        cur.execute(
+            "SELECT etag, last_modified FROM source_endpoints WHERE id=%s AND config_revision=%s",
+            (endpoint_id, config_revision),
+        )
+        row = cur.fetchone()
+        if row is None:
+            raise RuntimeError("Endpoint configuration revision is no longer current")
+        return row[0], row[1]
+
+
+def save_endpoint_validators(database_url: str, endpoint_id: str, config_revision: int,
+                             etag: str | None, last_modified: str | None) -> bool:
+    with connection(database_url) as conn, conn.cursor() as cur:
+        cur.execute(
+            """UPDATE source_endpoints SET etag=%s, last_modified=%s, updated_at=now()
+               WHERE id=%s AND config_revision=%s AND lifecycle_state='active'
+                 AND enabled=true AND operational_hold=false""",
+            (etag[:1024] if etag else None, last_modified[:256] if last_modified else None,
+             endpoint_id, config_revision),
+        )
+        return cur.rowcount == 1
+
+
+def persist_observation(database_url: str, *, source_id: str, run_id: str,
+                        observed_url: str, http_status: int, content_type: str | None,
+                        fingerprint: str, parser_version: str, payload: dict) -> str | None:
+    import json
+    with connection(database_url) as conn, conn.cursor() as cur:
+        cur.execute(
+            """INSERT INTO source_observations(
+                   source_id, source_run_id, observed_url, canonical_url, retrieved_at,
+                   http_status, content_type, content_fingerprint, parser_version,
+                   extracted_payload, processing_status
+               ) VALUES (%s,%s,%s,%s,now(),%s,%s,%s,%s,%s::jsonb,'captured')
+               ON CONFLICT (source_id, content_fingerprint) DO NOTHING
+               RETURNING id""",
+            (source_id, run_id, observed_url, observed_url, http_status, content_type,
+             fingerprint, parser_version, json.dumps(payload, ensure_ascii=False)),
+        )
+        row = cur.fetchone()
+        if row:
+            return str(row[0])
+        cur.execute(
+            "SELECT id FROM source_observations WHERE source_id=%s AND content_fingerprint=%s",
+            (source_id, fingerprint),
+        )
+        existing = cur.fetchone()
+        return str(existing[0]) if existing else None
