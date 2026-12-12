@@ -33,3 +33,7 @@ Each stage accepts versioned input and returns structured output, status, warnin
 
 ## Deployment
 Initial topology may be one application worker, scheduler, PostgreSQL, and Telegram integration. Separate development, test, and production configuration. Record significant architecture decisions with context, options, and consequences. Do not add queues, vector databases, browser automation, cloud services, or paid AI APIs without demonstrated need.
+
+
+## Source lifecycle and run-manager contract
+The operational control-plane contract is defined in [SOURCE_LIFECYCLE_AND_COLLECTION_OPERATIONS.md](21_SOURCE_LIFECYCLE_AND_COLLECTION_OPERATIONS.md). The scheduler claims due endpoints through PostgreSQL transactions, workers execute bounded runs outside long-lived transactions, and all eligibility is rechecked before network access. This remains a modular-monolith design; no queue or microservice is required for the first implementation.
