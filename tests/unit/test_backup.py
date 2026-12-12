@@ -71,6 +71,7 @@ class BackupVerificationTests(unittest.TestCase):
             archive.write_bytes(payload)
             manifest = {
                 "format": "postgresql-custom",
+                "created_at": datetime(2026, 12, 12, 15, 30, tzinfo=timezone.utc).isoformat(),
                 "file": archive.name,
                 "sha256": hashlib.sha256(payload).hexdigest(),
                 "size_bytes": len(payload),
