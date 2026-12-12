@@ -37,7 +37,7 @@ Send stored ETag and Last-Modified values as conditional request headers. A 304 
 
 - Unsafe URL, non-public DNS answer, redirect violation, unsupported content type, malformed/unsafe XML, and unsupported adapter are terminal and must not be retried automatically.
 - Timeouts and transient connection failures may use the existing bounded retry orchestration.
-- HTTP 429/503 handling must honor a bounded Retry-After value in a later hardening slice; until then the worker must fail safely rather than retry immediately.
+- HTTP 429 and 503 responses parse Retry-After as delta seconds or an HTTP date, cap the hint at one hour, persist only the validated integer in the run checkpoint, and apply it as a lower bound to exponential retry backoff. Missing or invalid hints fall back to the existing backoff.
 - Response-size violations and parser-contract failures are terminal.
 - Logs include run ID, endpoint ID, adapter key, failure class, and fixed safe message only. Never include query strings, credentials, response bodies, or raw transport exceptions.
 
@@ -48,15 +48,14 @@ Implemented in SAM-2:
 - HTTPS TLS verification with original-host SNI, manual redirect revalidation, downgrade refusal, cross-host conditional-header isolation, proxy-independent direct transport, bounded reads/timeouts, and compressed-body rejection.
 - Strict RSS/Atom adapter and parser allowlists, hardened XML parsing, document-format checks, feed size/node/entry bounds, and non-fetching treatment of discovered links.
 - Lease- and governance-guarded idempotent observation persistence and conditional validator writes.
-- PostgreSQL integration coverage for correct ownership, duplicate suppression, current endpoint revision, and non-owner rejection.
+- PostgreSQL integration coverage for correct ownership, duplicate suppression, current endpoint revision, non-owner rejection, and a fixture-transport worker run.
 
 Verified CI:
 - Python runtime tests on Python 3.11 and 3.12.
 - PostgreSQL 16 migrations, all SQL smoke tests, and the Python collection database integration test.
 
 Still outstanding before this phase can be accepted:
-- A full local-fixture HTTP-to-worker-to-PostgreSQL integration test that exercises the real pinned transport without external network access.
-- Bounded Retry-After handling for 429/503 and corresponding retry-policy tests.
+- A local socket-level HTTP fixture test that exercises the real pinned transport and worker without external network access.
 - Operational metrics, alerting, and collection runbooks.
 - Source-by-source governance and endpoint test approval before any live source is enabled.
 
