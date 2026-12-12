@@ -4,7 +4,7 @@ import unittest
 from unittest.mock import patch
 
 from sam_runtime.security import UnsafeDestination, resolve_public_target
-from sam_runtime.adapters.rss import FeedParseError, parse_feed
+from sam_runtime.adapters.rss import FeedParseError, parse_feed\nfrom sam_runtime.transport import FetchError, _PinnedHTTP
 
 
 def dns_answer(ip):
@@ -35,9 +35,46 @@ class URLPolicyTests(unittest.TestCase):
         for url in ("https://localhost/", "https://x.local/", "https://example.org/\n"):
             with self.subTest(url=url), self.assertRaises(UnsafeDestination):
                 resolve_public_target(url, resolver=lambda *a, **k: dns_answer("93.184.216.34"))
+\n
+    def test_validates_all_ipv6_dns_answers(self):
+        def answers(*args, **kwargs):
+            return [(socket.AF_INET6, socket.SOCK_STREAM, 6, "", ("2606:4700:4700::1111", 443, 0, 0))]
+        target = resolve_public_target("https://example.org", resolver=answers)
+        self.assertEqual(target.addresses, ("2606:4700:4700::1111",))
 
+    def test_dns_failure_fails_closed(self):
+        def broken(*args, **kwargs):
+            raise socket.gaierror("private resolver detail")
+        with self.assertRaises(UnsafeDestination):
+            resolve_public_target("https://example.org", resolver=broken)
 
-class FeedParserTests(unittest.TestCase):
+    @patch("sam_runtime.transport.socket.create_connection")
+    def test_transport_connects_to_pinned_ip_not_hostname(self, create_connection):
+        class Peer:
+            def getpeername(self):
+                return ("93.184.216.34", 443)
+            def close(self):
+                pass
+        create_connection.return_value = Peer()
+        conn = _PinnedHTTP("example.org", 443, "93.184.216.34", 5)
+        conn.connect()
+        create_connection.assert_called_once()
+        self.assertEqual(create_connection.call_args.args[0], ("93.184.216.34", 443))
+        conn.close()
+
+    @patch("sam_runtime.transport.socket.create_connection")
+    def test_transport_rejects_peer_address_mismatch(self, create_connection):
+        class Peer:
+            def getpeername(self):
+                return ("127.0.0.1", 443)
+            def close(self):
+                pass
+        create_connection.return_value = Peer()
+        conn = _PinnedHTTP("example.org", 443, "93.184.216.34", 5)
+        with self.assertRaises(FetchError):
+            conn.connect()
+
+\nclass FeedParserTests(unittest.TestCase):
     def test_parses_rss_and_atom(self):
         rss = b'<rss><channel><item><title>Grant</title><link>https://example.org/g</link><pubDate>2026-01-01</pubDate><description>Open call</description><guid>g1</guid></item></channel></rss>'
         atom = b'<feed xmlns="http://www.w3.org/2005/Atom"><entry><title>Paper</title><link href="https://example.org/p"/><published>2026-02-01</published><id>p1</id></entry></feed>'
