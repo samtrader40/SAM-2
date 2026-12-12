@@ -81,3 +81,11 @@ The latest reviewed commit is Stage 52, bf572bd140aefdd600b164c61c00a67364aa51a9
 ## 7. Change control
 
 Update this register with each material phase change. Record commit SHA, exact workflow/run evidence, test scope, limitations, operator identity/approval where relevant, and remaining blockers. Never convert a fixture/CI result into a deployment claim.
+
+
+## 8. Latest controlled verification
+
+- **Backup timestamp identity correction:** `src/sam_runtime/backup.py` now captures one UTC creation timestamp before `pg_dump` and uses it for both the archive filename and manifest. This prevents a long-running dump from producing a valid archive that fails the five-minute manifest/filename identity check.
+- **Regression coverage:** `tests/unit/test_backup.py` simulates a ten-minute elapsed interval and verifies that the manifest remains bound to the archive's start timestamp.
+- **Evidence:** commit `2b9fce3ab51644182ed4919e6daaf1bd4cf44f26`; Runtime tests run `49038346966` completed successfully on Python 3.11 and 3.12, including unit tests, compile checks, service-template checks, and Prometheus rule syntax validation.
+- **Limit:** this is CI verification of the timestamp correction only. It does not establish a staging restore drill, production backup deployment, encrypted/off-host storage, approved retention, or RPO/RTO. Existing PostgreSQL 16 backup/restore CI evidence remains a separate CI result and is not promoted to staging or production acceptance.
