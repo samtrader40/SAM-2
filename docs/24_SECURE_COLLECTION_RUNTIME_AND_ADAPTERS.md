@@ -6,7 +6,7 @@
 
 ## 1. Safety invariants
 
-1. Collection accepts only explicitly registered adapter keys and parser versions. No dynamic imports, downloaded code, browser execution, or arbitrary URL discovery.
+1. Collection accepts only the registered adapter keys rss-v1 and atom-v1 with parser version rss-atom-v1 and matching RSS/Atom document roots. No dynamic imports, downloaded code, browser execution, or arbitrary URL discovery.
 2. A configured endpoint URL is untrusted input. HTTPS is required by default; only ports 443 (HTTPS) and, when explicitly enabled by policy, 80 (HTTP) are permitted. URL credentials, fragments, IP literals, localhost names, and control characters are rejected.
 3. Resolve every hostname immediately before each request and redirect. Validate all A/AAAA answers; reject the destination if any answer is non-global, reserved, loopback, private, link-local, multicast, or otherwise non-public.
 4. The transport connects to one of the validated numeric addresses directly, preserves the original hostname for Host and TLS SNI/certificate verification, and verifies the connected peer address. It must not resolve the hostname again or inherit ambient HTTP proxy settings.
