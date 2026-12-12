@@ -1,7 +1,7 @@
 # PostgreSQL Physical Schema Design
 
 **Document ID:** DATA-001  
-**Status:** Initial implementation baseline  
+**Status:** Initial implementation baseline; CI validation in progress for the latest migration set  
 **Version:** 0.1  
 **Database:** PostgreSQL  
 **Scope:** Core ingestion, canonical records, taxonomy, review, and audit foundation
@@ -10,14 +10,7 @@
 
 This document converts the logical model in `docs/08_DATA_MODEL.md` into a physical relational design. It is the source for the first database migration and its integration tests.
 
-The first implementation slice deliberately covers the reliable data foundation:
-1. Registered sources and collection runs.
-2. Immutable source observations.
-3. Canonical items and observation-to-item evidence links.
-4. Versioned controlled taxonomy and item assignments.
-5. Human review tasks and append-oriented audit events.
-
-Facts/claims, duplicate-decision workflow, AI analysis, reports, Telegram delivery, and dashboard-specific tables follow in later migrations after the core identity and provenance model is tested. This is sequencing, not removal from project scope.
+The implemented database slice covers registered sources and collection runs, source observations, canonical items and evidence links, versioned taxonomy, human review and audit events, typed facts and claim verification, duplicate candidates and human-authorized merge history, analysis runs, and four independent assessment dimensions. Reports, Telegram delivery, and dashboard-specific tables remain later implementation slices.
 
 ## 2. Design decisions
 
@@ -130,6 +123,7 @@ The repository currently contains these ordered migrations:
 - `0004_taxonomy_parent_integrity.sql`: enforces same-version parent references and valid parent node types.
 - `0005_facts_and_verification.sql`: typed item facts, fact evidence, claims, claim evidence, and append-only claim verification history.
 - `0006_deduplication_workflow.sql`: duplicate candidates, decisions, and human-authorized merge history.
+- `0007_analysis_and_assessments.sql`: analysis runs, evidence links, and separate relevance, source-confidence, importance, and urgency assessments.
 
 The CI workflow applies every migration in lexical order and executes every SQL smoke-test file in `tests/database/`. Production migration history is forward-only: once released, a migration is not edited; corrections are added as new migrations.
 
@@ -137,7 +131,7 @@ The CI workflow applies every migration in lexical order and executes every SQL 
 
 The GitHub Actions workflow `.github/workflows/database.yml` starts PostgreSQL 16, applies all migrations with `ON_ERROR_STOP`, and runs all database smoke tests. A passing run is required to claim the database foundation is validated.
 
-The test suites cover core source/item/taxonomy integrity, fact and claim evidence/verification, and duplicate review/merge authorization.
+The test suites cover core source/item/taxonomy integrity, fact and claim evidence/verification, duplicate review/merge authorization, and the four separate assessment dimensions. Latest CI status must be checked against the current main-branch commit.
 
 ## 10. Acceptance tests for the first migration
 
