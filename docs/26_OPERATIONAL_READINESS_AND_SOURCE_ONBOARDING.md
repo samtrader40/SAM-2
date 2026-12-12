@@ -34,9 +34,9 @@ Move the fixture-validated collector toward a controlled staging and production 
 
 ### 3.3 Source onboarding
 
-1. Initial research baseline is documented in [Official Source Candidate Inventory](27_OFFICIAL_SOURCE_CANDIDATE_INVENTORY.md). It identifies official/primary global and MENA candidates, distinguishes feed-ready candidates from HTML discovery pages, and records unresolved endpoint/terms checks. None are registered or enabled.
-2. Refine and verify the candidate inventory across the approved global and MENA scope.
-3. For each candidate, document owner, domain, terms, robots policy, privacy, copyright, access method, endpoint format, expected cadence, and rate limits.
+1. The initial [Environmental Source Candidate Inventory](27_OFFICIAL_SOURCE_CANDIDATE_INVENTORY.md) covers environmental candidates only; it is not the complete SAM-2 source universe. The global Education & Opportunities discovery and verification policy is defined in [28_EDUCATION_AND_OPPORTUNITIES_INTELLIGENCE.md](28_EDUCATION_AND_OPPORTUNITIES_INTELLIGENCE.md). Scientific research sources require their own domain inventory. None of these planning documents registers or enables a source.
+2. Build and review separate candidate inventories for all three domains. Opportunity discovery must cover all countries and provider types without default exclusions, and must trace discovered listings to the original issuer/organizer before delivery.
+3. For each candidate, document owner, domain, authority role, terms, robots policy, privacy, copyright, access method, endpoint format, expected cadence, and rate limits. Discovery-only sources must never replace an available primary source for consequential opportunity facts.
 4. Keep candidate records proposed/testing and disabled by default.
 5. Run endpoint tests against the exact current configuration revision.
 6. Require current governance approval and an accountable reviewer before activation.
