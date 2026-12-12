@@ -27,6 +27,12 @@ class ReviewerAPITests(unittest.TestCase):
         self.assertIn(b"Field evidence",payload)
         self.assertIn("Content-Security-Policy",response["headers"])
 
+    def test_security_console_does_not_embed_untrusted_subjects_in_inline_handlers(self):
+        response,payload=self.request("/")
+        self.assertEqual(response["status"],"200 OK")
+        self.assertIn(b'data-subject=',payload)
+        self.assertNotIn(b'onclick="openIncident(',payload)
+
     def test_reader_cannot_access_administration_api(self):
         with patch("sam_runtime.reviewer_api.resolve_session", return_value={
             "id":"00000000-0000-0000-0000-000000000001",
