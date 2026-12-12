@@ -327,6 +327,19 @@ class TransportTests(unittest.TestCase):
         self.assertEqual(parse_retry_after("Sat, 12 Dec 2026 09:02:00 GMT", now=now), 120)
         self.assertIsNone(parse_retry_after("not-a-date", now=now))
 
+    def test_shutdown_event_aborts_before_dns_or_network_access(self):
+        from threading import Event
+        from sam_runtime.transport import fetch_bounded
+        stopped = Event()
+        stopped.set()
+        with patch("sam_runtime.transport.resolve_public_target") as resolve:
+            with self.assertRaises(FetchError) as raised:
+                fetch_bounded("https://example.org/feed", max_bytes=1024,
+                              timeout_seconds=5, cancel_event=stopped)
+        self.assertEqual(raised.exception.failure_class, "transient_network")
+        self.assertIn("shutdown", raised.exception.safe_message.lower())
+        resolve.assert_not_called()
+
     def test_http_429_preserves_bounded_retry_after(self):
         from sam_runtime.transport import fetch_bounded
         response = self._response(429, {"Retry-After": "90"})
