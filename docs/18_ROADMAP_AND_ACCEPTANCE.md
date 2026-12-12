@@ -112,3 +112,8 @@ Documents 27, 29, 30, 54 and 55 now record initial official research, scholarshi
 ### Belize, El Salvador, Honduras and Nicaragua source-coverage continuation (2026-12-13)
 
 The source inventories now contain official environmental, education/scholarship and research-system discovery leads for Belize, El Salvador, Honduras and Nicaragua (documents 27, 29, 30, 54 and 55). The four-country discovery-presence gap is closed, but this is not full national coverage: Nicaragua's current national competitive research-funder successor remains unverified; Belize has no verified national competitive research council in this pass; Honduras funding evidence is institution-restricted to UNAH; and El Salvador's 2026 complementary scholarship is restricted to Salvadoran residents and closed. University regulator-derived lists, institution-by-institution graduate/research channels, environmental sub-agencies, events, local-language and exact endpoint/governance checks remain outstanding. These are discovery-only documentation updates; no source registry, live collection, Staging, Telegram or production activation is authorized by this tranche. Operational Readiness remains in progress and the Staging execution gate remains closed.
+
+
+### Geographic scope control (2026-12-13)
+
+The active country-discovery scope is narrowed to the retained mainland coverage and the previously approved global workstreams. Exclude island-state/territory country candidates and region-specific programmes outside that scope from future inventories, matrices, roadmaps and source onboarding. Belize remains part of Central America. This scope control does not authorize source registration, live collection or Staging; the existing acceptance gates remain unchanged.
