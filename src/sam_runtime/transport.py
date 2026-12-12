@@ -84,6 +84,10 @@ def fetch_bounded(url: str, *, max_bytes: int, timeout_seconds: int,
                 conn.request("GET", target.path_and_query, headers=headers)
                 response = conn.getresponse()
                 break
+            except (socket.timeout, TimeoutError) as exc:
+                if conn:
+                    conn.close()
+                raise FetchError("timeout", "Source connection timed out") from exc
             except ssl.SSLError as exc:
                 if conn:
                     conn.close()
@@ -139,6 +143,8 @@ def fetch_bounded(url: str, *, max_bytes: int, timeout_seconds: int,
             while True:
                 if time.monotonic() - started > timeout_seconds:
                     raise FetchError("timeout", "Overall request deadline exceeded")
+                if conn.sock is not None:
+                    conn.sock.settimeout(max(0.1, timeout_seconds - (time.monotonic() - started)))
                 chunk = response.read(min(65536, max_bytes + 1 - len(body)))
                 if not chunk:
                     break
