@@ -100,6 +100,31 @@ class ReviewerSecurityIntegrationTests(unittest.TestCase):
                     (created["id"],),
                 )
 
+    def test_administrator_session_revocation_records_the_actor_not_the_target(self):
+        actor, _ = self.admin()
+        with psycopg.connect(self.dsn) as conn, conn.cursor() as cur:
+            cur.execute(
+                """INSERT INTO reviewer_users(username,display_name,password_salt,password_hash,
+                           password_iterations,role)
+                   VALUES (%s,'Synthetic Session Target',%s,%s,310000,'reader') RETURNING id""",
+                (f"security.target.{uuid4().hex}", b"0123456789abcdef", b"x" * 32),
+            )
+            target = str(cur.fetchone()[0])
+            token_hash = hashlib.sha256(uuid4().hex.encode()).digest()
+            cur.execute(
+                """INSERT INTO reviewer_sessions(user_id,token_hash,expires_at)
+                   VALUES (%s,%s,now()+interval '1 hour') RETURNING id""",
+                (target, token_hash),
+            )
+            session_id = str(cur.fetchone()[0])
+            cur.execute("SELECT set_config('sam.reviewer_actor_id',%s,true)", (actor,))
+            cur.execute("SELECT set_config('sam.reviewer_action_reason','Synthetic admin revoke',true)")
+            cur.execute("UPDATE reviewer_sessions SET revoked_at=now() WHERE id=%s", (session_id,))
+        event = next(e for e in list_security_events(self.dsn, limit=100)
+                     if e["session_id"] == session_id and e["event_type"] == "session.revoked")
+        self.assertEqual(event["actor_id"], actor)
+        self.assertEqual(event["severity"], "high")
+
     def test_account_and_session_lifecycle_are_security_events(self):
         actor, username = self.admin()
         token_hash = hashlib.sha256(uuid4().hex.encode()).digest()
