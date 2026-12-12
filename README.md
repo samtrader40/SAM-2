@@ -107,7 +107,8 @@ The specifications and implementation records are maintained in the docs directo
 | 49 | [Prometheus Alert Rules and Operational Contract](docs/49_PROMETHEUS_ALERT_RULES_AND_OPERATIONAL_CONTRACT.md) |
 | 50 | [Atomic Prometheus Textfile Output](docs/50_ATOMIC_PROMETHEUS_TEXTFILE_OUTPUT.md) |
 | 51 | [Optional systemd Metrics Scheduling](docs/51_OPTIONAL_SYSTEMD_METRICS_SCHEDULING.md) |
-| 52 | [Read-only Metrics Database Identity](docs/52_METRICS_READONLY_DATABASE_IDENTITY.md) |
+| 52 | [Read-only Metrics Deployment Preflight](docs/52_READ_ONLY_METRICS_DEPLOYMENT_PREFLIGHT.md) |
+| 53 | [Read-only Metrics Database Identity](docs/53_METRICS_READONLY_DATABASE_IDENTITY.md) |
 
 ## Project status
 
