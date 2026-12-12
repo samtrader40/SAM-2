@@ -77,9 +77,9 @@ The specifications are maintained in the docs directory:
 
 ## Project status
 
-**Current stage:** Requirements and architecture documentation.
+**Current stage:** PostgreSQL data foundation and automated migration testing.
 
-No production data pipeline, AI processing service, Telegram bot, dashboard, or scheduled deployment is claimed to be implemented. Implementation begins only after the relevant specifications and acceptance criteria are reviewed and approved.
+The repository now includes a physical PostgreSQL schema, ordered migrations for core records, taxonomy, facts and verification, and duplicate-review workflow, plus database smoke tests and GitHub Actions automation. This does not yet constitute a running application, production database, collection pipeline, AI service, Telegram bot, or dashboard. The latest CI result must pass before the database layer is considered validated.
 
 ## Project independence
 
