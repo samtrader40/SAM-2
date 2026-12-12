@@ -121,3 +121,7 @@ The active country-discovery scope is narrowed to the retained mainland coverage
 ### African national research-funder verification continuation (2026-12-13)
 
 The source inventory and country register now carry direct national publisher evidence for Burkina Faso (FOSER), Côte d’Ivoire (FONSTI), Malawi (NCST), Tanzania (COSTECH), Uganda (UNCST) and Zambia (NSTC). Current-call closures and applicant/institution restrictions are explicit. These are research-funding discovery candidates, not general international scholarships. University-level, environmental, education and local-language source families remain to be mapped; no source registration or live collection is authorized. Operational Readiness remains in progress and the Staging gate remains closed.
+
+### African national fund and innovation-source verification continuation (2026-12-13)
+
+The source inventory and country register now include direct publisher evidence for Angola (FUNDECIT), Mozambique (FNI), Namibia (NCRST), Rwanda (NCST/NRIF) and Botswana (Botswana Innovation Fund). Current-call closures, institutional restrictions and the distinction between research funding and private-sector commercialisation funding are explicit. National university and environmental source families remain incomplete; no source registration or live collection is authorized. Operational Readiness remains in progress and the Staging gate remains closed.
