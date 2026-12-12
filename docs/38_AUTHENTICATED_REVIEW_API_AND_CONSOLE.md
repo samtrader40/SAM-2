@@ -35,8 +35,8 @@ The root page provides sign-in, queue refresh, task claiming, field-by-field evi
 1. Apply migration 0022 using the migration role.
 2. Set `SAM_DATABASE_URL`.
 3. Set `SAM_REVIEW_ADMIN_USERNAME`, `SAM_REVIEW_ADMIN_DISPLAY_NAME`, and a strong `SAM_REVIEW_ADMIN_PASSWORD`; run `sam2-review-bootstrap` once, then unset the password environment variable.
-4. Run `sam2-review-api`. By default it listens on `127.0.0.1:8080`.
-5. For remote access, terminate TLS at a trusted reverse proxy, restrict network access, and explicitly acknowledge the proxy with `SAM_REVIEW_ALLOW_INSECURE_BIND=1`. Do not expose the built-in WSGI server directly to the internet.
+4. For local development, run `sam2-review-api-dev`; it listens on `127.0.0.1:8080` only.
+5. For a private production-like environment, run `sam2-review-api` (Gunicorn) behind a TLS-terminating reverse proxy. Set `SAM_REVIEW_TRUSTED_PROXY_IPS` to exact proxy IP addresses, `SAM_REVIEW_ALLOWED_HOSTS` to accepted hostnames, and `SAM_REVIEW_ALLOW_INSECURE_BIND=1` before using a non-loopback bind. Do not expose the Gunicorn listener directly to the internet.
 
 ## Verification
 
