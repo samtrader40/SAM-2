@@ -124,3 +124,52 @@ No country is excluded because it is absent from this first tranche. Record mapp
 This document is complete as an initial candidate tranche only. It does not establish exhaustive global coverage, exact endpoint verification for every candidate, terms/licence approval, adapter implementation, live connectivity tests, staging acceptance, or source activation. All candidates remain outside the active source registry until the mandatory onboarding evidence is complete.
 
 **Next research step:** expand the MENA and country-level research-agency map, verify the QRDI primary call pages and official arXiv API/feed documentation, then select a small RSS/API pilot only after adapter and governance readiness are separately approved.
+
+
+## 10. MENA national research-system expansion — verified institutional leads
+
+This tranche adds institution-level discovery candidates based on official institutional pages reviewed on 2026-12-13. It is not a country-complete map, does not imply that a current call is open, and does not authorize registration or collection. Where an institution coordinates research policy or project administration rather than publishing a machine-readable call feed, retain it as an official HTML/manual-discovery candidate.
+
+| Candidate ID | Country / coverage | Official institution / candidate | Evidence of role | Candidate surface | Current operational status |
+|---|---|---|---|---|---|
+| SRT-MENA-001 | Algeria | Directorate-General for Scientific Research and Technological Development (DGRSDT) | Official mandate covers national research policy implementation, university research, technological development, research evaluation, cooperation, infrastructure and research-programme financing. | https://www.dgrsdt.dz/en/about_dgrsdt | Official HTML/manual discovery; no feed/API verified |
+| SRT-MENA-002 | Egypt | Science, Technology & Innovation Funding Authority / Science & Technology Development Fund (STDF) | Official grant documents describe its mandate to fund scientific research and technological development and provide programme-specific eligibility and funding rules. | https://stdf.eg/ | Official grant/call pages; endpoint and terms review required |
+| SRT-MENA-003 | Jordan | Higher Council for Science and Technology (HCST) | Official department page states that it calls and evaluates R&D proposals and provides financial support to research and development projects. | https://hcst.gov.jo/en/node/196 | Official HTML/manual discovery; no feed/API verified |
+| SRT-MENA-004 | Lebanon | National Council for Scientific Research – Lebanon (CNRS-L) | Official programme page describes annual research-grant calls for Lebanese universities and research centres; separate official pages list research programmes and doctoral grants. | https://cnrs.edu.lb/calls/research-programs-calls/ | Official HTML/manual discovery; call status must be checked per programme |
+| SRT-MENA-005 | Morocco | National Centre for Scientific and Technical Research (CNRST) | Official calls page publishes project calls and eligibility/administrative requirements for Moroccan research institutions. | https://www.cnrst.ma/fr/21-appels-a-projets-en-cours | Official HTML/manual discovery; no feed/API verified |
+| SRT-MENA-006 | Tunisia | National Agency for the Promotion of Scientific Research (ANPR) | Official agency page describes international project financial management, researcher support, project development and innovation-capacity services. | https://www.anpr.tn/ | Official HTML/manual discovery; distinguish agency services from issuer-owned calls |
+| SRT-MENA-007 | Kuwait | Kuwait Foundation for the Advancement of Sciences (KFAS) | Official grants page lists fundamental/applied research, infrastructure, young-researcher and policy-research grant families. | https://www.kfas.org.kw/research/grants | Official HTML/manual discovery; eligibility and active cycles vary by programme |
+| SRT-MENA-008 | Oman | Ministry of Higher Education, Research and Innovation — Block Funding Programme | Official programme page describes research, graduate-research and undergraduate-research grant categories and an RIMS submission route. | https://mohcsr.gov.om/moheri/bfp/ | Official programme page; confirm current application state and RIMS terms |
+| SRT-MENA-009 | Saudi Arabia | Research, Development and Innovation Authority (RDIA) | Official national portal identifies RDIA as the national RDI authority; official guidebook describes basic-science, applied-research/technology and laboratory-rebuilding grant initiatives. | https://rdia.gov.sa/en/ | Official HTML/manual discovery; call-specific eligibility and cycle required |
+| SRT-MENA-010 | United Arab Emirates | UAE Researcher Platform / Sandooq Al Watan | UAE government portal describes the platform as a national research-funding and researcher-support platform with fellowship, SWARD and grant programmes. | https://u.ae/en/about-the-uae/science-and-technology/scientific-research/researcher-platform | Official HTML/manual discovery; programme eligibility is scheme-specific |
+| SRT-MENA-011 | Regional MENA | TWAS Grants for Transformative and Collaborative Research — MENA eligibility | Official TWAS page lists the programme's eligible MENA countries, including Algeria, Egypt, Iraq, Jordan, Lebanon, Libya, Morocco, Palestine, Syria, Tunisia and Yemen. This is a regional programme lead, not a national agency. | https://twas.org/subset/gtcr-mena | Official programme page; verify each call cycle and applicant conditions |
+
+### 10.1 Coverage gaps retained explicitly
+
+The following country systems remain unresolved in this research pass and must not be marked as having no research funder merely because a verified source was not found here:
+
+- **Yemen:** the Ministry of Higher Education and Scientific Research and university research offices remain discovery leads; a current, authoritative national research-grant call platform and machine-readable endpoint were not verified in this pass.
+- **Iraq:** ministry and university scientific-affairs pages are discovery leads; a central national funding programme with a current official call endpoint remains to be verified.
+- **Palestine:** the Higher Council for Innovation and Excellence and the Ministry's research-science channels are institutional discovery leads; do not treat innovation-support material as proof of a general national research-grant programme.
+- **Libya:** the Libyan Authority for Scientific Research is a candidate institution; its current official calls, authority scope, and accessible endpoint require verification.
+- **Qatar:** QRDI Council and its programme families are important candidate leads; capture and verify the current official programme/call URLs and access terms in a separate pass before adding an endpoint.
+- **Bahrain:** national research-funding authority status remains unresolved; do not infer absence of a funder from this inventory.
+- **Syria, Sudan, Mauritania, Somalia, Comoros and other MENA/African systems:** country-level research-council and university coverage remains incomplete.
+
+### 10.2 Research references and evidence limits
+
+- DGRSDT official mandate: https://www.dgrsdt.dz/en/about_dgrsdt
+- STDF official grant documentation: https://stdf.eg/web/download/349637
+- HCST official project-management remit: https://hcst.gov.jo/en/node/196
+- CNRS-L official research-programme calls: https://cnrs.edu.lb/calls/research-programs-calls/
+- CNRST official calls: https://www.cnrst.ma/fr/21-appels-a-projets-en-cours
+- ANPR official agency portal: https://www.anpr.tn/
+- KFAS official grant programmes: https://www.kfas.org.kw/research/grants
+- Oman official Block Funding Programme: https://mohcsr.gov.om/moheri/bfp/
+- Saudi RDIA official portal: https://rdia.gov.sa/en/
+- UAE government Researcher Platform page: https://u.ae/en/about-the-uae/science-and-technology/scientific-research/researcher-platform
+- TWAS GTCR-MENA eligibility page: https://twas.org/subset/gtcr-mena
+- Arab Council for Scientific Research (regional institutional directory; discovery context only): https://web2.fasrc.org/membership/
+- DFG country/region partner overview (cross-check context, not a national-source authority): https://www.dfg.de/en/research-funding/funding-opportunities/countries-regions
+
+This tranche improves the MENA institutional map but does not close the global or MENA coverage gap. Exact endpoints, legal/access terms, supported adapters, source-specific tests, accountable owners and approvals remain mandatory before source registration or activation.
