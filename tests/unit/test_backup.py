@@ -54,6 +54,10 @@ class BackupConnectionTests(unittest.TestCase):
         self.assertNotIn("SAM_DATABASE_URL", child_env)
         self.assertNotIn("PGPASSWORD", child_env)
 
+    def test_control_characters_in_credentials_are_rejected(self):
+        with self.assertRaisesRegex(ValueError, "control characters"):
+            _connection_parts("postgresql://user:secret%0Ainjected@localhost:5432/sam2")
+
     def test_non_postgres_url_is_rejected(self):
         with self.assertRaises(ValueError):
             _connection_parts("sqlite:///sam2.db")
