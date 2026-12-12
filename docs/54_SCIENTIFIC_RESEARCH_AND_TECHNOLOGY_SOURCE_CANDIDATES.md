@@ -277,3 +277,30 @@ The SGCI directory is the starting point for the 20-country set. Further direct 
 ### 12.1 MENA coverage status
 
 Qatar now has separate government scholarship (document 29) and national RDI/research-funding leads. Iraq has a national research discovery/management portal but the presence of a funding menu is not evidence of an open call. Libya has a science/technology authority website whose own notices describe its establishing law as pending; this is explicitly not treated as a fully established authority. Bahrain and Yemen remain unresolved for a verified national research-grant portal; this means not yet verified, not absent. Palestine's innovation council remains distinct from a general research-grant authority.
+
+
+## 13. Latin America and Europe — official national research agency leads (2026-12-13)
+
+| ID | Country | Official institution / portal | Role and evidence | Access / disposition |
+|---|---|---|---|---|
+| SRT-LAC-001 | Argentina | National science and technology authority: https://www.argentina.gob.ar/ciencia | Official national government science and technology policy/coordination portal with calls, federal science programmes and institutional ecosystem links. | Authority discovery lead; identify the current call issuer and separate CONICET funding/programmes before endpoint approval. |
+| SRT-LAC-002 | Brazil | CNPq: https://www.gov.br/cnpq/pt-br | National Council for Scientific and Technological Development; official portal lists scholarships, grants, open calls, calls under evaluation and results. | Official national portal; current calls and individual/institutional eligibility must be checked per scheme. |
+| SRT-LAC-003 | Brazil | CONFAP: https://confap.org.br/ | National forum of state research-support foundations. | Federation/coordination layer; map each state FAP separately and avoid treating CONFAP as a single grant issuer. |
+| SRT-LAC-004 | Colombia | Minciencias: https://minciencias.gov.co/ | National Ministry of Science, Technology and Innovation; official government science and innovation programmes/calls. | Primary national authority; verify current call pages, eligibility and application system per programme. |
+| SRT-LAC-005 | Dominican Republic | MESCyT: https://mescyt.gob.do/ | Ministry of Higher Education, Science and Technology; national higher-education and science policy/programme authority. | Verify specific scholarship and research programme issuers and current call conditions. |
+| SRT-LAC-006 | Ecuador | SENESCYT: https://www.educacionsuperior.gob.ec/ | Secretariat for Higher Education, Science, Technology and Innovation; national higher-education/science authority. | Official government portal identified; verify current programmes and call-specific application route. |
+| SRT-LAC-007 | Panama | SENACYT: https://www.senacyt.gob.pa/ | National Secretariat for Science, Technology and Innovation; national science/technology programmes and calls. | Official national portal; distinguish scholarship, research and innovation call families. |
+| SRT-LAC-008 | Peru | CONCYTEC: https://www.gob.pe/concytec | National Council for Science, Technology and Technological Innovation. | Official government authority page; verify current funding programme and application portal links. |
+| SRT-LAC-009 | Uruguay | ANII: https://anii.org.uy/ | National Agency for Research and Innovation; official funding and innovation programmes. | Official agency portal; verify each current call, target applicant and host restrictions. |
+| SRT-EUR-001 | Poland | National Centre for Research and Development (NCBR): https://www.gov.pl/web/ncbr | Government research and development funding agency. | Official government portal; verify each programme's applicant, consortium and institution eligibility. |
+| SRT-EUR-002 | Portugal | Foundation for Science and Technology (FCT): https://www.fct.pt/ | National public funding agency for science and technology. | Official agency portal; verify current calls and exact programme eligibility. |
+| SRT-EUR-003 | Romania | UEFISCDI: https://uefiscdi.gov.ro/ | Executive agency for higher education, research, development and innovation funding. | Official agency domain identified through EU-CELAC funding-agency directory; verify current programme pages and calls. |
+| SRT-EUR-004 | Spain | State Research Agency (AEI): https://www.aei.gob.es/ | National state research funding agency. | Official agency portal; verify calls, host/institution requirements and deadlines. |
+| SRT-EUR-005 | Spain | FECYT: https://www.fecyt.es/ | National foundation supporting science, innovation, science communication and research-system services. | Supporting science-system/discovery source; do not classify every FECYT programme as a competitive research grant. |
+| SRT-EUR-006 | Türkiye | TÜBİTAK: https://tubitak.gov.tr/tr | National scientific and technological research council; research support, scholarships and international cooperation programmes. | Official council portal; preserve Turkish originals and validate English call availability and eligibility per programme. |
+
+### 13.1 Regional cross-check and authority limits
+
+The EU-CELAC funding-agency directory is used as a secondary discovery cross-check for Latin American and European agency names; the linked national agency/government sites above are the preferred primary portals. DFG's country/region partner overview independently identifies national research cooperation partners in Latin America, including CONICET (Argentina), CNPq/CAPES (Brazil), partner institutions in Colombia, CONARE (Costa Rica), SENESCYT (Ecuador) and SECIHTI/UNAM (Mexico). These partnership records establish research-system relationships, not an open call or blanket eligibility for foreign applicants.
+
+The country map remains incomplete for Bolivia, Chile, Costa Rica, Cuba, El Salvador, Guatemala, Mexico's current restructured science authority, Paraguay, Venezuela, Central America and Caribbean states; and for European countries not listed above. Do not infer absence from this tranche.
