@@ -44,11 +44,12 @@ Send stored ETag and Last-Modified values as conditional request headers. A 304 
 ## 6. Current implementation status
 
 Implemented in SAM-2:
-- DNS A/AAAA validation, explicit rejection of private/reserved/special-purpose and mapped/transition addresses, numeric-IP pinning, and connected-peer verification.
+- DNS A/AAAA validation, explicit rejection of private/reserved/special-purpose and mapped/transition addresses, numeric-IP pinning, connected-peer verification, and canonical host-wide scheduling keys.
 - HTTPS TLS verification with original-host SNI, manual redirect revalidation, downgrade refusal, cross-host conditional-header isolation, proxy-independent direct transport, bounded reads/timeouts, and compressed-body rejection.
 - Strict RSS/Atom adapter and parser allowlists, hardened XML parsing, document-format checks, feed size/node/entry bounds, and non-fetching treatment of discovered links.
 - Lease- and governance-guarded idempotent observation persistence and conditional validator writes.
-- PostgreSQL integration coverage for correct ownership, duplicate suppression, current endpoint revision, non-owner rejection, and a fixture-transport worker run.
+- PostgreSQL integration coverage for correct ownership, duplicate suppression, current endpoint revision, non-owner rejection, and a local HTTPS fixture-transport worker run.
+- PostgreSQL health, failure-class, and queue/lease metric views with SQL smoke coverage.
 
 Verified CI:
 - Python runtime tests on Python 3.11 and 3.12.
