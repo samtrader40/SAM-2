@@ -14,9 +14,11 @@ Use stable identifiers, foreign-key integrity, explicit lifecycle states, claim-
 One source can produce many observations. One canonical item can be supported by many observations from one or more sources. An observation may initially be unlinked, then associated with a canonical item after validation and matching.
 
 ## Core PostgreSQL entities
-1. sources: source identity, canonical domain, class, authority tier, access method, terms/robots review, language, topics, geography, status, review dates.
-2. source_runs: run ID, source FK, start/end, status, counts, errors, adapter/parser version, checkpoint.
-3. source_observations: observation ID, source/run FKs, observed URL, canonical URL, retrieved timestamp, source publication/update date text, permitted evidence payload/reference, extracted payload, fingerprint, parser version.
+1. sources: publisher/source identity, canonical domain, class, authority tier, languages, geography, discovery topic hints, owner, lifecycle, and review scheduling metadata.
+2. source_endpoints: independently managed feed/API/dataset/page endpoints with URL, type, access method, adapter/parser identifiers, lifecycle, cadence, limits, conditional-fetch metadata, checkpoint, and non-secret adapter options.
+3. source_reviews: append-only governance evidence for terms, robots, privacy, copyright, and access-policy reviews, including outcome, reviewer, timestamp, evidence reference, and notes.
+4. source_runs: run ID, source and optional endpoint FKs, start/end, status, counts, errors, effective adapter/parser/config version, and checkpoint.
+5. source_observations: observation ID, source/run FKs, observed URL, canonical URL, retrieved timestamp, source publication/update date text, permitted evidence payload/reference, extracted payload, fingerprint, parser version.
 4. items: canonical ID, item type, original title/language, normalized title, Arabic title/summary, publisher/entity references, lifecycle state, first/last seen, created/updated timestamps.
 5. item_observations: many-to-many association between items and observations, with evidence role, linked-at timestamp, and decision reference.
 6. item_facts: typed facts for deadline, eligibility, funding, location, event dates, and organizer; store original and normalized values, evidence references, and fact status.
@@ -56,4 +58,4 @@ Use primary/foreign keys, unique constraints for stable external identifiers whe
 ## Schema evolution and retention
 Manage schema changes through reviewed, versioned migrations. Avoid destructive migrations without backup, compatibility plan, and rollback strategy. Define retention separately for raw captures, observations, canonical items, reports, delivery metadata, and audit records. Minimize personal data and restrict reviewer-only fields.
 
-The physical implementation baseline is specified in [docs/19_POSTGRESQL_SCHEMA_DESIGN.md](19_POSTGRESQL_SCHEMA_DESIGN.md). Migrations currently implement the core source/item/taxonomy foundation, typed facts and claim verification, duplicate review/merge history, and independent analysis assessment dimensions. Additional entities in this logical model remain planned until their migrations and tests are committed.
+The source registry architecture is specified in [docs/20_SOURCE_REGISTRY_ARCHITECTURE.md](20_SOURCE_REGISTRY_ARCHITECTURE.md). The physical implementation baseline is specified in [docs/19_POSTGRESQL_SCHEMA_DESIGN.md](19_POSTGRESQL_SCHEMA_DESIGN.md). Migrations currently implement the core source/item/taxonomy foundation, typed facts and claim verification, duplicate review/merge history, and independent analysis assessment dimensions. Additional entities in this logical model remain planned until their migrations and tests are committed.
