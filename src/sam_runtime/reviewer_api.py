@@ -100,6 +100,37 @@ class ReviewAPI:
                     offset = int(query.get("offset", ["0"])[0])
                     return self._json(start_response, "200 OK",
                         {"events": list_admin_events(self.database_url, limit=limit, offset=offset)})
+                if method == "GET" and path == "/api/admin/security/events":
+                    query = parse_qs(environ.get("QUERY_STRING", ""))
+                    limit = int(query.get("limit", ["50"])[0])
+                    offset = int(query.get("offset", ["0"])[0])
+                    return self._json(start_response, "200 OK",
+                        {"events": list_security_events(self.database_url, limit=limit, offset=offset)})
+                if method == "GET" and path == "/api/admin/security/alerts":
+                    return self._json(start_response, "200 OK",
+                        {"alerts": list_security_alerts(self.database_url)})
+                if method == "GET" and path == "/api/admin/security/incidents":
+                    query = parse_qs(environ.get("QUERY_STRING", ""))
+                    limit = int(query.get("limit", ["50"])[0])
+                    offset = int(query.get("offset", ["0"])[0])
+                    return self._json(start_response, "200 OK",
+                        {"incidents": list_incidents(self.database_url, limit=limit, offset=offset)})
+                if method == "POST" and path == "/api/admin/security/incidents":
+                    incident = create_incident(
+                        self.database_url, actor_id=user["id"],
+                        category=body.get("category", ""), subject=body.get("subject", ""),
+                        reason=body.get("reason", ""),
+                    )
+                    return self._json(start_response, "201 Created", {"incident": incident})
+                if len(admin_parts) == 5 and admin_parts[:4] == ["api","admin","security","incidents"] and method == "PATCH":
+                    incident = update_incident(
+                        self.database_url, actor_id=user["id"], incident_id=admin_parts[4],
+                        status=body.get("status", ""), reason=body.get("reason", ""),
+                    )
+                    return self._json(start_response, "200 OK", {"incident": incident})
+                if len(admin_parts) == 6 and admin_parts[:4] == ["api","admin","security","incidents"] and admin_parts[5] == "history" and method == "GET":
+                    return self._json(start_response, "200 OK",
+                        {"history": incident_history(self.database_url, admin_parts[4])})
                 return self._json(start_response, "404 Not Found", {"error":"Not found"})
             if method == "GET" and path == "/api/reviews":
                 if user["role"] not in {"admin","reviewer","reader"}:
