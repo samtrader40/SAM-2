@@ -7,16 +7,16 @@ ALTER TABLE review_tasks
 ALTER TABLE review_tasks
   ADD CONSTRAINT review_task_assessment_type_check
   CHECK (assessment_id IS NULL OR task_type='opportunity_verification');
+-- Legacy in-progress opportunity tasks had no lease contract; release them to the queue.
+UPDATE review_tasks
+   SET status='pending', assignee_ref=NULL, claim_expires_at=NULL, updated_at=now()
+ WHERE task_type='opportunity_verification' AND status='in_progress';
 ALTER TABLE review_tasks
   ADD CONSTRAINT review_task_claim_state_check
   CHECK (
     (status='in_progress' AND assignee_ref IS NOT NULL AND claim_expires_at IS NOT NULL)
     OR (status<>'in_progress' AND claim_expires_at IS NULL)
   );
-UPDATE review_tasks
-   SET claim_expires_at=now()
- WHERE task_type='opportunity_verification' AND status='in_progress'
-   AND claim_expires_at IS NULL;
 CREATE UNIQUE INDEX review_tasks_assessment_unique_idx
   ON review_tasks(assessment_id) WHERE assessment_id IS NOT NULL;
 CREATE INDEX review_tasks_opportunity_ready_idx
