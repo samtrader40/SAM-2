@@ -210,7 +210,7 @@ No country in this section is declared fully covered. For every country, univers
 - **Africa:** all SGCI countries beyond the currently verified Ghana/South Africa examples, plus North/Central/West/East African systems and national environmental regulators, universities and research institutes.
 - **Asia:** Bangladesh, Nepal, Sri Lanka, China, Republic of Korea, Taiwan, Indonesia, Malaysia, Thailand, Vietnam, Philippines, Mongolia, Central Asia and national scholarship/university directories.
 - **Europe:** national research councils, education ministries, recognition registers and university-level calls for countries beyond Germany and France; national agencies remain distinct from EU-wide programmes.
-- **Americas:** Argentina, Chile, Colombia, Mexico, Peru,  and state/provincial funding systems; complement Brazil with CAPES and state FAPs.
+- **Americas:** Argentina, Chile, Colombia, Mexico, Peru and state/provincial funding systems; complement Brazil with CAPES and state FAPs.
 - **Oceania/Pacific:** Australia and New Zealand university/funder mapping plus Pacific island country/territory education, environment and research authorities.
 
 This expansion is a structured discovery baseline. It does not claim exhaustive country coverage, exact endpoint verification, or permission to collect.
@@ -374,3 +374,15 @@ The four countries now have named primary authority leads across education/oppor
 | Zambia | NSTC: https://www.nstc.org.zm/ ; STI Youth Fund: https://www.nstc.org.zm/index.php/science-technology-and-innovation-youth-fund-stiyf-page-layout-content/ | National council and youth-focused research/innovation fund supporting R&D, prototype development and commercialization. | STIYF is limited to Zambian youth aged 18–35 with a valid national registration card; calls are described as annual. No currently open deadline was verified. |
 
 The six national sources now have direct publisher records rather than SGCI-directory-only references. This improves authority mapping but does not complete university-by-university coverage, environmental authority mapping, or the full national grant programme inventory.
+
+### 8.14 African national research and innovation fund verification (2026-12-13)
+
+| Country | Official authority / current source | Verified mandate and coverage | Current call / eligibility boundary |
+|---|---|---|---|
+| Angola | FUNDECIT research projects: https://www.fundecit.ao/submissao_projectos.aspx?id=13&menu=Submit_Project | Public scientific and technological development foundation created in 2021; publishes national research-project and scientific dissemination funding notices. | 2026 research calls include Type 1 and Type 2 projects; applicant and institutional requirements apply. Conference-support form for Edital 5/2026 is available, but verify its official guide deadline before marking open. |
+| Botswana | Botswana Innovation Fund: https://bif.co.bw/ ; guidelines: https://bif.co.bw/funding-guidelines/ | Public-funded innovation facility for private-sector product/process development, prototype validation and pre-commercialisation. | Only Botswana-domiciled private-sector companies; IP must be held by a Botswana-registered company and tax clearance is required. The official guidelines state no open call at verification. Not a general research council or individual scholarship. |
+| Mozambique | Fundo Nacional de Investigação (FNI): https://fni.gov.mz/ ; calls: https://eventos.fni.gov.mz/ | National research fund supports research, innovation, technology transfer and thesis-related research funding. | 2026 innovation/technology-transfer calls closed 23 August and 30 October; SGCI multilateral call closed 25 September. Eligible institutional affiliation and Mozambique-based project leadership apply. |
+| Namibia | NCRST: https://www.ncrst.na/ ; calls: https://www.ncrst.na/calls/ ; grants: https://gms.ncrst.na/ | Statutory national research, science and technology fund administered under the 2004 Act; supports research and postgraduate research development. | Grants portal showed zero active calls. The 2027 Research Excellence Award nominations are a separate recognition call, not a research grant. Annual funding calls depend on available funds. |
+| Rwanda | NCST: https://www.ncst.gov.rw/ ; RIGMS: https://rigms.ncst.gov.rw/ | National Council for Science and Technology manages the National Research and Innovation Fund and competitive national research/innovation schemes. | The Transition-to-Scale EOI closed 7 December 2026; climate-resilience proposals closed 7 October 2026. Eligible Rwanda-based institutions lead applications. |
+
+These direct publisher records strengthen the existing Africa discovery map. They do not complete national university lists, environmental sub-agencies, education portals, or institution-level grant and scholarship coverage.
