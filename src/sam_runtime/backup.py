@@ -51,6 +51,8 @@ def _pg_environment(database_url: str):
     os.chmod(passfile, 0o600)
     env = os.environ.copy()
     env.pop("PGPASSWORD", None)
+    env.pop("SAM_BACKUP_DATABASE_URL", None)
+    env.pop("SAM_DATABASE_URL", None)
     env["PGPASSFILE"] = str(passfile)
     if parts["sslmode"]:
         env["PGSSLMODE"] = parts["sslmode"]
