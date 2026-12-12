@@ -64,3 +64,17 @@ jobs:
           SAM_DATABASE_URL: postgresql://sam:sam_test_password@localhost:5432/sam_test
         run: |
           python -m unittest discover -s tests/integration -v
+      - name: Verify PostgreSQL backup and restore
+        env:
+          PGPASSWORD: sam_test_password
+        run: |
+          set -euo pipefail
+          createdb -h localhost -U sam sam_restore
+          pg_dump --format=custom --no-owner --no-acl -h localhost -U sam -d sam_test -f "$RUNNER_TEMP/sam2-ci-backup.dump"
+          pg_restore --exit-on-error --no-owner --no-acl -h localhost -U sam -d sam_restore "$RUNNER_TEMP/sam2-ci-backup.dump"
+          for table in sources source_endpoints source_runs source_observations; do
+            original=$(psql -v ON_ERROR_STOP=1 -h localhost -U sam -d sam_test -tA -c "SELECT count(*) FROM public.$table")
+            restored=$(psql -v ON_ERROR_STOP=1 -h localhost -U sam -d sam_restore -tA -c "SELECT count(*) FROM public.$table")
+            test "$original" = "$restored"
+          done
+          psql -v ON_ERROR_STOP=1 -h localhost -U sam -d sam_restore -c "SELECT to_regclass('public.source_collection_health'), to_regclass('public.source_collection_failure_metrics'), to_regclass('public.source_collection_queue_metrics')" | grep -q source_collection_queue_metrics
