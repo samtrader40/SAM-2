@@ -65,8 +65,11 @@ def _pg_environment(database_url: str):
 
 
 def _run(command: list[str], *, env=None) -> subprocess.CompletedProcess:
+    child_env = dict(os.environ if env is None else env)
+    for secret_key in ("PGPASSWORD", "SAM_BACKUP_DATABASE_URL", "SAM_DATABASE_URL"):
+        child_env.pop(secret_key, None)
     try:
-        return subprocess.run(command, check=True, capture_output=True, text=True, env=env)
+        return subprocess.run(command, check=True, capture_output=True, text=True, env=child_env)
     except FileNotFoundError as exc:
         raise RuntimeError(f"Required PostgreSQL utility is unavailable: {Path(command[0]).name}") from exc
     except subprocess.CalledProcessError as exc:
@@ -94,7 +97,11 @@ def verify_backup(archive: Path) -> dict:
     manifest_path = archive.with_name(archive.name + _MANIFEST_SUFFIX)
     if manifest_path.is_symlink() or not manifest_path.is_file():
         raise ValueError("Backup manifest is missing")
+    if manifest_path.stat().st_size > 65536:
+        raise ValueError("Backup manifest exceeds the allowed size")
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    if not isinstance(manifest, dict):
+        raise ValueError("Backup manifest must be a JSON object")
     if manifest.get("format") != "postgresql-custom" or manifest.get("file") != archive.name:
         raise ValueError("Backup manifest format or archive name is invalid")
     actual_size = archive.stat().st_size
@@ -114,8 +121,10 @@ def verify_backup(archive: Path) -> dict:
 
 def create_backup(output_dir: Path, database_url: str) -> Path:
     output_dir = output_dir.expanduser()
+    if output_dir.is_symlink():
+        raise ValueError("Backup directory must not be a symbolic link")
     output_dir.mkdir(mode=0o700, parents=True, exist_ok=True)
-    if output_dir.is_symlink() or not output_dir.is_dir():
+    if not output_dir.is_dir():
         raise ValueError("Backup directory must be a real directory")
     os.chmod(output_dir, 0o700)
     timestamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
