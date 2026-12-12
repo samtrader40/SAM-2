@@ -50,6 +50,45 @@ class DatabaseRoleSeparationTests(unittest.TestCase):
         })
 
 
+    def test_metrics_identity_can_read_only_approved_health_views(self):
+        dsn = os.environ["SAM_METRICS_DATABASE_URL"]
+        with psycopg.connect(dsn) as conn, conn.cursor() as cur:
+            cur.execute(
+                """SELECT current_user, r.rolsuper,
+                          has_database_privilege(current_user,current_database(),'CREATE'),
+                          has_schema_privilege(current_user,'public','USAGE'),
+                          has_schema_privilege(current_user,'public','CREATE'),
+                          has_table_privilege(current_user,'public.source_collection_health','SELECT'),
+                          has_table_privilege(current_user,'public.source_collection_failure_metrics','SELECT'),
+                          has_table_privilege(current_user,'public.source_collection_queue_metrics','SELECT'),
+                          has_table_privilege(current_user,'public.source_runs','SELECT'),
+                          has_table_privilege(current_user,'public.reviewer_users','SELECT'),
+                          has_table_privilege(current_user,'public.source_runs','INSERT'),
+                          pg_has_role(current_user,'sam2_runtime','MEMBER'),
+                          pg_has_role(current_user,'sam2_backup','MEMBER')
+                     FROM pg_roles r WHERE r.rolname=current_user"""
+            )
+            row = cur.fetchone()
+            cur.execute("SELECT COUNT(*) FROM source_collection_queue_metrics")
+            self.assertIsNotNone(cur.fetchone())
+        self.assertIsNotNone(row)
+        self.assertEqual(row[0], "sam2_metrics_ci")
+        self.assertFalse(row[1], "Metrics identity must not be a PostgreSQL superuser")
+        self.assertFalse(row[2], "Metrics identity must not create databases")
+        self.assertTrue(row[3], "Metrics identity requires public schema usage")
+        self.assertFalse(row[4], "Metrics identity must not create schema objects")
+        self.assertEqual(row[5:8], (True, True, True),
+                         "Metrics identity must read only the approved health views")
+        self.assertEqual(row[8:11], (False, False, False),
+                         "Metrics identity must not read base/source/reviewer tables or write data")
+        self.assertFalse(row[11], "Metrics identity must not inherit application runtime privileges")
+        self.assertFalse(row[12], "Metrics identity must not inherit backup privileges")
+        with psycopg.connect(dsn) as conn, conn.cursor() as cur:
+            cur.execute(
+                "SELECT rolcanlogin,rolsuper FROM pg_roles WHERE rolname='sam2_metrics'"
+            )
+            self.assertEqual(cur.fetchone(), (False, False))
+
     def test_backup_identity_is_read_only_and_not_a_schema_owner(self):
         dsn = os.environ["SAM_BACKUP_DATABASE_URL"]
         with psycopg.connect(dsn) as conn, conn.cursor() as cur:
