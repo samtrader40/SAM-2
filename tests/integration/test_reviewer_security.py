@@ -141,6 +141,26 @@ class ReviewerSecurityIntegrationTests(unittest.TestCase):
         self.assertEqual(types, {"session.created", "session.revoked"})
         self.assertTrue(any(e["event_type"] == "account.created" and e["username"] == username
                             for e in events))
+        with psycopg.connect(self.dsn) as conn, conn.cursor() as cur:
+            target_username = f"security.changed.{uuid4().hex}"
+            cur.execute(
+                """INSERT INTO reviewer_users(username,display_name,password_salt,password_hash,
+                           password_iterations,role)
+                   VALUES (%s,'Synthetic Role Target',%s,%s,310000,'reader') RETURNING id""",
+                (target_username, b"0123456789abcdef", b"x" * 32),
+            )
+            target_id = str(cur.fetchone()[0])
+            cur.execute("SELECT set_config('sam.reviewer_actor_id',%s,true)", (actor,))
+            cur.execute("UPDATE reviewer_users SET role='reviewer' WHERE id=%s", (target_id,))
+        alerts = list_security_alerts(self.dsn)
+        privilege_alert = next(a for a in alerts
+                               if a["category"] == "privilege_change" and a["subject"] == target_username)
+        self.assertEqual(privilege_alert["count"], 1)
+        incident = create_incident(
+            self.dsn, actor_id=actor, category="privilege_change", subject=target_username,
+            reason="Review synthetic reviewer privilege modification",
+        )
+        self.assertEqual(incident["status"], "open")
 
 
 if __name__ == "__main__":
