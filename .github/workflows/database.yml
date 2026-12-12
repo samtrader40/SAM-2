@@ -52,6 +52,8 @@ jobs:
           psql -v ON_ERROR_STOP=1 -h localhost -U sam -d sam_test -c "GRANT sam2_runtime TO sam2_runtime_ci"
           psql -v ON_ERROR_STOP=1 -h localhost -U sam -d sam_test -c "CREATE ROLE sam2_backup_ci LOGIN PASSWORD 'sam2-ci-backup-only'"
           psql -v ON_ERROR_STOP=1 -h localhost -U sam -d sam_test -c "GRANT sam2_backup TO sam2_backup_ci"
+          psql -v ON_ERROR_STOP=1 -h localhost -U sam -d sam_test -c "CREATE ROLE sam2_metrics_ci LOGIN PASSWORD 'sam2-ci-metrics-only'"
+          psql -v ON_ERROR_STOP=1 -h localhost -U sam -d sam_test -c "GRANT sam2_metrics TO sam2_metrics_ci"
       - name: Apply migrations as migration role
         env:
           PGPASSWORD: sam_test_password
@@ -74,6 +76,7 @@ jobs:
         env:
           SAM_DATABASE_URL: postgresql://sam2_runtime_ci:sam2-ci-runtime-only@localhost:5432/sam_test
           SAM_BACKUP_DATABASE_URL: postgresql://sam2_backup_ci:sam2-ci-backup-only@localhost:5432/sam_test
+          SAM_METRICS_DATABASE_URL: postgresql://sam2_metrics_ci:sam2-ci-metrics-only@localhost:5432/sam_test
         run: |
           python -m unittest discover -s tests/integration -v
       - name: Prepare PostgreSQL 16 client wrappers
