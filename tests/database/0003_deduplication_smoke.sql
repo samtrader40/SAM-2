@@ -5,7 +5,7 @@ DECLARE
   item_a uuid;
   item_b uuid;
   candidate_id uuid;
-  decision_id uuid;
+  v_decision_id uuid;
   rejected boolean := false;
 BEGIN
   INSERT INTO items(public_id,original_title,normalized_title)
@@ -31,14 +31,14 @@ BEGIN
   UPDATE duplicate_candidates SET status='confirmed_duplicate',reviewed_at=now() WHERE id=candidate_id;
   INSERT INTO duplicate_decisions(candidate_id,decision,decision_reason,decision_origin,actor_ref)
   VALUES(candidate_id,'confirm_duplicate','Both records refer to the same source announcement.','human','smoke-reviewer')
-  RETURNING id INTO decision_id;
+  RETURNING id INTO v_decision_id;
 
   INSERT INTO item_merge_history(duplicate_candidate_id,source_item_id,target_item_id,decision_id,merge_reason,merged_by)
-  VALUES(candidate_id,item_a,item_b,decision_id,'Human-confirmed duplicate in smoke test','smoke-reviewer');
+  VALUES(candidate_id,item_a,item_b,v_decision_id,'Human-confirmed duplicate in smoke test','smoke-reviewer');
 
   rejected := false;
   BEGIN
-    UPDATE item_merge_history SET merge_reason='tampered' WHERE decision_id=decision_id;
+    UPDATE item_merge_history SET merge_reason='tampered' WHERE item_merge_history.decision_id=v_decision_id;
   EXCEPTION WHEN raise_exception THEN rejected := true;
   END;
   IF NOT rejected THEN RAISE EXCEPTION 'Merge history mutation was not rejected'; END IF;
