@@ -207,7 +207,7 @@ No country in this section is declared fully covered. For every country, univers
 ### 8.2 Country groups still requiring systematic mapping
 
 - **MENA:** Bahrain, Syria, Sudan, Mauritania, Somalia, Comoros, Djibouti and country-level university/research-centre coverage across the region.
-- **Africa:** all SGCI countries beyond the currently verified Ghana/South Africa examples, plus North/Central/West/East African systems and national environmental regulators, universities and research institutes.
+- **Africa:** direct national research-source checks now cover Angola, Botswana, Burkina Faso, Côte d’Ivoire, Ghana, Malawi, Mozambique, Namibia, Nigeria, Rwanda, South Africa, Tanzania, Uganda and Zambia. Further verification remains for Ethiopia, Senegal, Sierra Leone, Togo and Zimbabwe, alongside non-SGCI countries, university registers, environmental regulators and research institutes.
 - **Asia:** Bangladesh, Nepal, Sri Lanka, China, Republic of Korea, Taiwan, Indonesia, Malaysia, Thailand, Vietnam, Philippines, Mongolia, Central Asia and national scholarship/university directories.
 - **Europe:** national research councils, education ministries, recognition registers and university-level calls for countries beyond Germany and France; national agencies remain distinct from EU-wide programmes.
 - **Americas:** Argentina, Chile, Colombia, Mexico, Peru and state/provincial funding systems; complement Brazil with CAPES and state FAPs.
