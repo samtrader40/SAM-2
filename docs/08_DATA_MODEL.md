@@ -59,3 +59,7 @@ Use primary/foreign keys, unique constraints for stable external identifiers whe
 Manage schema changes through reviewed, versioned migrations. Avoid destructive migrations without backup, compatibility plan, and rollback strategy. Define retention separately for raw captures, observations, canonical items, reports, delivery metadata, and audit records. Minimize personal data and restrict reviewer-only fields.
 
 The source registry architecture is specified in [docs/20_SOURCE_REGISTRY_ARCHITECTURE.md](20_SOURCE_REGISTRY_ARCHITECTURE.md). The physical implementation baseline is specified in [docs/19_POSTGRESQL_SCHEMA_DESIGN.md](19_POSTGRESQL_SCHEMA_DESIGN.md). Migrations currently implement the core source/item/taxonomy foundation, typed facts and claim verification, duplicate review/merge history, and independent analysis assessment dimensions. Additional entities in this logical model remain planned until their migrations and tests are committed.
+
+
+## Source lifecycle and execution state
+The source-management control plane includes endpoint-scoped governance reviews, immutable representative endpoint tests tied to a configuration revision, endpoint due-time scheduling metadata, and source-run idempotency/worker leases. The lifecycle and collection operations contract is defined in [docs/21_SOURCE_LIFECYCLE_AND_COLLECTION_OPERATIONS.md](21_SOURCE_LIFECYCLE_AND_COLLECTION_OPERATIONS.md).
