@@ -5,7 +5,7 @@ import ipaddress
 import socket
 import ssl
 import time
-from urllib.parse import urljoin
+from urllib.parse import urljoin, urlsplit
 
 from .security import UnsafeDestination, resolve_public_target
 
@@ -84,7 +84,15 @@ def fetch_bounded(url: str, *, max_bytes: int, timeout_seconds: int,
                 conn.request("GET", target.path_and_query, headers=headers)
                 response = conn.getresponse()
                 break
-            except (OSError, http.client.HTTPException, ssl.SSLError, FetchError) as exc:
+            except ssl.SSLError as exc:
+                if conn:
+                    conn.close()
+                raise FetchError("tls_validation", "TLS certificate or handshake validation failed") from exc
+            except FetchError:
+                if conn:
+                    conn.close()
+                raise
+            except (OSError, http.client.HTTPException) as exc:
                 last_error = exc
                 if conn:
                     conn.close()
@@ -104,6 +112,10 @@ def fetch_bounded(url: str, *, max_bytes: int, timeout_seconds: int,
                 next_url = urljoin(current, location)
                 if current.lower().startswith("https://") and not next_url.lower().startswith("https://"):
                     raise FetchError("unsafe_redirect", "HTTPS downgrade redirect refused")
+                next_host = urlsplit(next_url).hostname
+                if next_host and next_host.lower().rstrip(".") != target.host:
+                    headers.pop("If-None-Match", None)
+                    headers.pop("If-Modified-Since", None)
                 current = next_url
                 continue
             if response.status == 304:
