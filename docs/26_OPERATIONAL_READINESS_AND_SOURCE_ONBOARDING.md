@@ -28,7 +28,7 @@ Move the fixture-validated collector toward a controlled staging and production 
 
 1. Separate migration and runtime database roles.
 2. Configure process supervision, restart policy, resource limits, stable worker IDs, and graceful shutdown.
-3. Verify PostgreSQL backup, restore, retention, and recovery objectives.
+3. Verify PostgreSQL backup, restore, retention, and recovery objectives. CI performs a custom-format `pg_dump`/`pg_restore` roundtrip and compares core collection-table row counts; this is a regression check, not a substitute for deployment backup retention or a production restore drill.
 4. Run the complete migration, unit, SQL smoke, and local HTTPS worker integration suites before each release.
 
 ### 3.3 Source onboarding
