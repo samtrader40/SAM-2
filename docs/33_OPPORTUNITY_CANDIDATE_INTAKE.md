@@ -18,7 +18,7 @@
 
 ## Integration boundary
 
-The current RSS/Atom worker captures entries as immutable observations. It does not yet infer opportunity candidates from arbitrary text and does not call this intake automatically. A future reviewed parser/adapter may emit the explicit `opportunity_candidate` contract; this intake then handles it safely. The function is available for fixture and controlled orchestration tests only.
+The RSS/Atom worker now emits a bounded `opportunity_candidates` array using the conservative title-rule extractor documented in [Opportunity Feed Extraction](34_OPPORTUNITY_FEED_EXTRACTION.md). The intake accepts that array, as well as the earlier singular `opportunity_candidate` contract for compatibility. It remains a separately invoked processing stage; the worker does not yet invoke intake automatically. Source evidence remains discovery-only.
 
 ## Tests
 
