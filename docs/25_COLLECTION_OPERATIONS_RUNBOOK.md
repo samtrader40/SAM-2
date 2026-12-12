@@ -37,7 +37,7 @@ sam2-worker
 sam2-healthcheck
 ~~~
 
-Required setting: SAM_DATABASE_URL. Optional settings include SAM_SCHEDULER_POLL_SECONDS, SAM_SCHEDULER_BATCH_SIZE, SAM_SCHEDULER_JITTER_SECONDS, SAM_WORKER_POLL_SECONDS, SAM_WORKER_LEASE_SECONDS, and SAM_WORKER_ID. The worker caps a single fetch timeout below its lease duration because the current worker does not hold a background heartbeat thread during a blocking request.
+Required setting: SAM_DATABASE_URL. Optional settings include SAM_SCHEDULER_POLL_SECONDS, SAM_SCHEDULER_BATCH_SIZE, SAM_SCHEDULER_JITTER_SECONDS, SAM_WORKER_POLL_SECONDS, SAM_WORKER_LEASE_SECONDS, and SAM_WORKER_ID. The worker caps a single fetch timeout below its lease duration and the configured `SAM_WORKER_MAX_FETCH_SECONDS` (default 30 seconds); shutdown interrupts idle waits and prevents new claims, while an interrupted in-flight attempt is recorded as retryable.
 
 ## 3. Source onboarding
 
@@ -159,3 +159,7 @@ Inspect active alert state with `SELECT alert_key,severity,status,first_seen_at,
 ## 8. Release and recovery
 
 Apply forward-only migrations after backup and CI validation. Do not edit released migration files. Confirm Python 3.11/3.12 runtime tests, PostgreSQL 16 migrations, SQL smoke tests, and collection integration tests. Keep production endpoints disabled until source-specific access approval, operational ownership, monitoring, and restore readiness are confirmed.
+
+## 9. Process stop and restart
+
+Send SIGTERM through the service manager; do not use SIGKILL for routine maintenance. The scheduler completes its current database cycle and stops before another cycle. The worker stops claiming new work; if retrieval is interrupted, it records a retryable transient failure so the normal retry manager can create a new attempt. A committed observation is finalized before exit. Confirm the service exits within its configured TimeoutStopSec, then inspect active/expired leases and retry history before restart. The systemd templates and timeout relationship are documented in [Process Lifecycle and Graceful Shutdown](44_PROCESS_LIFECYCLE_AND_GRACEFUL_SHUTDOWN.md). No template is installed or started by CI.
