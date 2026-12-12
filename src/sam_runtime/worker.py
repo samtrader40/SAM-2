@@ -79,7 +79,8 @@ class Worker:
             result = fetch_bounded(
                 endpoint_url,
                 max_bytes=int(config.get("max_response_bytes", 5 * 1024 * 1024)),
-                timeout_seconds=min(int(config.get("timeout_seconds", 30)),\n                                    self.settings.worker_lease_seconds - 10),
+                timeout_seconds=min(int(config.get("timeout_seconds", 30)),
+                                    self.settings.worker_lease_seconds - 10),
                 etag=etag,
                 last_modified=last_modified,
             )
