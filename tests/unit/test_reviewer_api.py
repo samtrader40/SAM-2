@@ -1,5 +1,6 @@
 import io
 import unittest
+from unittest.mock import patch
 from sam_runtime.reviewer_api import ReviewAPI
 
 class ReviewerAPITests(unittest.TestCase):
@@ -25,6 +26,15 @@ class ReviewerAPITests(unittest.TestCase):
         self.assertIn(b"SAM-2 Reviewer Console",payload)
         self.assertIn(b"Field evidence",payload)
         self.assertIn("Content-Security-Policy",response["headers"])
+
+    def test_reader_cannot_access_administration_api(self):
+        with patch("sam_runtime.reviewer_api.resolve_session", return_value={
+            "id":"00000000-0000-0000-0000-000000000001",
+            "username":"read.only","display_name":"Read Only","role":"reader"
+        }):
+            response,payload=self.request("/api/admin/users",headers={"HTTP_AUTHORIZATION":"Bearer synthetic-valid-token"})
+        self.assertEqual(response["status"],"403 Forbidden")
+        self.assertIn(b"This action requires reviewer permissions",payload)
 
     def test_login_route_rejects_bad_credentials_without_leaking_details(self):
         response,payload=self.request("/api/login","POST",body=b'{"username":"","password":""}')
