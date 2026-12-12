@@ -1,6 +1,6 @@
 # Opportunity Intelligence Engine — Implementation Baseline
 
-**Status:** Implemented as a deterministic, source-agnostic processing component; pending GitHub Actions verification.
+**Status:** Implemented as a deterministic, source-agnostic processing component; verified by GitHub Actions on Python 3.11 and 3.12.
 **Scope:** Normalization, data-quality validation, funding transparency, evidence gating, lifecycle correction, canonical identity, duplicate grouping, and material-change detection.
 **Safety boundary:** No network fetching, source activation, database writes, AI-generated verification, Telegram publishing, or live collection.
 
