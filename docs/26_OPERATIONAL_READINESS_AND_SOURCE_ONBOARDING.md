@@ -83,3 +83,30 @@ The healthcheck now reads filesystem free bytes, free percentage, and available 
 ### Read-only metrics export (Stage 48)
 
 The `sam2-metrics` CLI exports fixed operational gauges in Prometheus text format to stdout. It does not open a network port, mutate alert state, or send notifications. A host operator must separately approve and configure a local collector, file destination, permissions, scrape cadence, and alert routing. See [Read-only Operational Metrics Exporter](48_READ_ONLY_OPERATIONAL_METRICS_EXPORTER.md).
+
+
+### Read-only Prometheus alert rules (Stage 49)
+
+A version-controlled Prometheus rule group covers operational health, collection queue/lease failures, security failures, backup integrity/freshness, and backup storage capacity. CI validates rule syntax and metric references. The rules are not installed or loaded into a live Prometheus deployment; no Alertmanager receiver, external notification, or escalation route is configured. Operators must approve thresholds, scrape configuration, ownership, routing, and staging firing/resolution tests. See [Prometheus Alert Rules and Operational Contract](49_PROMETHEUS_ALERT_RULES_AND_OPERATIONAL_CONTRACT.md).
+
+### Atomic metrics textfile output (Stage 50)
+
+The sam2-metrics-file command writes a bounded, fixed metrics snapshot using a same-directory temporary file, fsync, symlink/target checks, and atomic replacement. CI tests replacement and failure behavior. The command does not create directories, set group ownership, install Node Exporter, or schedule itself. Host permissions and collector integration remain operator tasks. See [Atomic Prometheus Textfile Output](50_ATOMIC_PROMETHEUS_TEXTFILE_OUTPUT.md).
+
+### Optional metrics systemd scheduling (Stage 51)
+
+Hardened oneshot service and hourly timer templates are present and syntax/security-contract tested in CI. They are not installed, enabled, or started by CI. Host identities, environment file, directories, permissions, Node Exporter integration, cadence, and manual write/read test must be verified before an operator chooses to enable the timer. See [Optional systemd Metrics Scheduling](51_OPTIONAL_SYSTEMD_METRICS_SCHEDULING.md).
+
+### Read-only metrics deployment preflight (Stage 52)
+
+sam2-preflight-metrics checks fixed host-readiness conditions, including service identities, protected environment file, directories, writer executable, installed unit syntax, and read-only PostgreSQL connectivity. It is advisory and read-only: it does not install, enable, start, or modify units or files. CI uses synthetic identities and temporary directories; it does not run against a production host. A passing result is not authorization to enable the timer. See [Read-only Metrics Deployment Preflight](52_READ_ONLY_METRICS_DEPLOYMENT_PREFLIGHT.md).
+
+## 5. Current acceptance boundary
+
+- **Implemented / CI-tested:** repository components and automated checks explicitly described above and in the implementation register.
+- **Fixture-only accepted:** secure collection and opportunity intake integration against local/synthetic fixtures.
+- **Not staging-verified:** no operator-led host installation, service restart rehearsal, live monitoring integration, or staging source pilot is evidenced here.
+- **Not production-approved or active:** production source collection, external alert delivery, Telegram publishing, and dashboard deployment.
+- **Still incomplete:** scientific research/technology source inventory; end-to-end scoring/evaluation/reporting/archive integration; production backup and recovery arrangements.
+
+The canonical status matrix, release gates, and next controlled sequence are in [Implementation Status and Acceptance Register](53_IMPLEMENTATION_STATUS_AND_ACCEPTANCE_REGISTER.md). Do not promote any capability to a later status without its own evidence.
