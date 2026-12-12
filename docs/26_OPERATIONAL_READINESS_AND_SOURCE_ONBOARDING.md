@@ -78,3 +78,8 @@ The read-only health command now checks the latest managed backup for presence, 
 ### Backup storage capacity guardrails (Stage 47)
 
 The healthcheck now reads filesystem free bytes, free percentage, and available inode percentage for the backup directory. Low capacity is warning-level; an unavailable filesystem check or invalid directory is critical. The check does not delete files, prune backups, or alter retention. Thresholds remain defaults pending owner approval. See [Backup Storage Capacity Monitoring and Retention Guardrails](47_BACKUP_STORAGE_CAPACITY_MONITORING_AND_RETENTION_GUARDRAILS.md).
+
+
+### Read-only metrics export (Stage 48)
+
+The `sam2-metrics` CLI exports fixed operational gauges in Prometheus text format to stdout. It does not open a network port, mutate alert state, or send notifications. A host operator must separately approve and configure a local collector, file destination, permissions, scrape cadence, and alert routing. See [Read-only Operational Metrics Exporter](48_READ_ONLY_OPERATIONAL_METRICS_EXPORTER.md).
