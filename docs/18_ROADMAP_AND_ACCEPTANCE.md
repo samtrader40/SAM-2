@@ -88,7 +88,12 @@ The numbered documents through Stage 52 describe a mixture of specifications, im
 
 At the reviewed baseline, the source lifecycle/scheduler, fixture-only secure collection, opportunity intake and persistence, field-scoped official evidence, human review and reviewer access controls, security/operational alert records, database role separation, backup utilities, and read-only metrics tooling are implemented in the repository. CI has validated relevant Python 3.11/3.12 and PostgreSQL 16 paths, including an isolated backup/restore roundtrip. These results do not establish a staging or production deployment.
 
-Operational Readiness remains in progress. Host installation, operator-led process restart rehearsal, production backup encryption/off-host replication/retention/RPO/RTO, staging restore drill, approved external alert routing, and a low-risk staging source pilot remain outstanding. The scientific research and technology source inventory is incomplete. No production source or live collection is enabled.
+Operational Readiness remains in progress. Host installation, operator-led process restart rehearsal, production backup encryption/off-host replication/retention/RPO/RTO, staging restore drill, approved external alert routing, and a low-risk staging source pilot remain outstanding. The three source-domain inventories and global coverage matrix have been expanded, but country-by-country university, environment, scholarship, research, events and local-language coverage remains non-exhaustive; exact endpoint and governance verification is outstanding. No production source or live collection is enabled.
 
 Scoring/evaluation/reporting/archive integration and end-user Telegram/dashboard delivery are not accepted as complete. Telegram and downstream publication remain disabled pending their own implementation, testing, operational ownership, and release approval.
 
+
+
+## Global source coverage and Staging readiness continuation
+
+The current Operational Readiness & Controlled Source Onboarding workstream continues after the Stage 52 read-only metrics preflight. Documents [54](54_SCIENTIFIC_RESEARCH_AND_TECHNOLOGY_SOURCE_CANDIDATES.md), [55](55_GLOBAL_SOURCE_COVERAGE_MATRIX.md) and [56](56_STAGING_OPERATIONS_PACK.md) expand the research-source inventory, consolidate country/source-family gaps, and specify the Staging operations and evidence requirements. These are documentation and discovery deliverables only. Country coverage remains non-exhaustive; sources are not registered or enabled; Staging is not verified until an operator executes the host-side runbook and supplies deployment evidence.
