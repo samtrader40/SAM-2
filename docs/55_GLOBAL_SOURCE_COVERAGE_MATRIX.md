@@ -152,26 +152,6 @@ For each source preserve original title, institution and language; separate tran
 These entries are candidate/discovery leads only. They have not been registered, endpoint-tested by SAM-2, governance-approved or enabled.
 
 
-## 7. Global gap register and next coverage pass
-
-This matrix is not complete country coverage. The next research cycle must systematically map every sovereign state and relevant territory:
-
-1. Complete MENA authorities, university directories and environment systems, including Yemen, Iraq, Palestine, Libya, Qatar, Bahrain, Syria, Sudan, Mauritania, Somalia, Comoros and Djibouti.
-2. Enumerate each SGCI national science-granting council and map its own official call portal; expand to North and Central Africa.
-3. Complete South/East/Southeast Asia, including China, Korea, Bangladesh, Nepal, Sri Lanka, Central Asia and smaller Southeast Asian systems.
-4. Map national research councils and university/recognition systems across Europe beyond Germany/France/UK.
-5. Map Latin America, Central America and Caribbean national research councils, state/provincial agencies and environmental authorities.
-6. Map Canada/Mexico and US domain-specific federal agency sources.
-7. Map Pacific island states and territories separately from Australia/New Zealand.
-8. For each country, add university-level sources from the competent regulator's institution list; no arbitrary shortlist substitutes for a regulator-derived inventory.
-
-Every follow-up must record last-checked date, official evidence, unresolved authority/endpoint/access questions and source-family state. Do not mark a region complete while any required dimension is unassessed.
-
-## 8. Non-activation and acceptance boundary
-
-This matrix does not create source or endpoint records, initiate HTTP requests from the collector, authorize scraping or approve collection. No source may be added to PostgreSQL until authority, exact endpoint, access method, terms, robots/access policy, privacy, copyright, retention, rate limit, owner, reviewer, parser compatibility and source-specific tests are recorded and approved. The collector remains fixture-only; no live collection, Telegram publishing or external alert delivery is authorized by this document.
- 
-
 ## 6.2 Latin America and Europe national research agency tranche (2026-12-13)
 
 | Region | Country | Official starting point | Authority role and remaining validation |
@@ -191,3 +171,24 @@ This matrix does not create source or endpoint records, initiate HTTP requests f
 | Europe | Türkiye | https://tubitak.gov.tr/tr | TÜBİTAK national research council; preserve Turkish originals and validate scheme-specific English access. |
 
 The EU-CELAC funding-agency directory and DFG international partner overview are discovery cross-checks only. National official portals remain primary for mandates and calls. This tranche does not complete Latin America/Caribbean or Europe country coverage.
+
+
+## 7. Global gap register and next coverage pass
+
+This matrix is not complete country coverage. The next research cycle must systematically map every sovereign state and relevant territory:
+
+1. Complete MENA authorities, university directories and environment systems, including Yemen, Iraq, Palestine, Libya, Qatar, Bahrain, Syria, Sudan, Mauritania, Somalia, Comoros and Djibouti.
+2. Enumerate each SGCI national science-granting council and map its own official call portal; expand to North and Central Africa.
+3. Complete South/East/Southeast Asia, including China, Korea, Bangladesh, Nepal, Sri Lanka, Central Asia and smaller Southeast Asian systems.
+4. Map national research councils and university/recognition systems across Europe beyond Germany/France/UK.
+5. Map Latin America, Central America and Caribbean national research councils, state/provincial agencies and environmental authorities.
+6. Map Canada/Mexico and US domain-specific federal agency sources.
+7. Map Pacific island states and territories separately from Australia/New Zealand.
+8. For each country, add university-level sources from the competent regulator's institution list; no arbitrary shortlist substitutes for a regulator-derived inventory.
+
+Every follow-up must record last-checked date, official evidence, unresolved authority/endpoint/access questions and source-family state. Do not mark a region complete while any required dimension is unassessed.
+
+## 8. Non-activation and acceptance boundary
+
+This matrix does not create source or endpoint records, initiate HTTP requests from the collector, authorize scraping or approve collection. No source may be added to PostgreSQL until authority, exact endpoint, access method, terms, robots/access policy, privacy, copyright, retention, rate limit, owner, reviewer, parser compatibility and source-specific tests are recorded and approved. The collector remains fixture-only; no live collection, Telegram publishing or external alert delivery is authorized by this document.
+ 
