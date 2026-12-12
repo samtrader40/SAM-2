@@ -97,7 +97,8 @@ The specifications and implementation records are maintained in the docs directo
 | 39 | [Reviewer Administration and Access Governance](docs/39_REVIEWER_ADMINISTRATION_AND_ACCESS_GOVERNANCE.md) |
 | 40 | [Reviewer API Production Hardening](docs/40_REVIEWER_API_PRODUCTION_HARDENING.md) |
 | 41 | [Security Event Monitoring and Incident Response](docs/41_SECURITY_EVENT_MONITORING_AND_INCIDENT_RESPONSE.md) |
-| 42 | [Operational Alert Integrity and Recovery](docs/42_OPERATIONAL_ALERT_INTEGRITY_AND_RECOVERY.md) |\n| 43 | [Database Role Separation and Runtime Permissions](docs/43_DATABASE_ROLE_SEPARATION_AND_RUNTIME_PERMISSIONS.md) |
+| 42 | [Operational Alert Integrity and Recovery](docs/42_OPERATIONAL_ALERT_INTEGRITY_AND_RECOVERY.md) |
+| 43 | [Database Role Separation and Runtime Permissions](docs/43_DATABASE_ROLE_SEPARATION_AND_RUNTIME_PERMISSIONS.md) |
 
 ## Project status
 
