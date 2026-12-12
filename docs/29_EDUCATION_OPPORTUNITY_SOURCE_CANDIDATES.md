@@ -231,3 +231,31 @@ A source may serve more than one role, but the role is assigned per fact. For ex
 7. Record every new source with its canonical URL, source role, geography, languages, covered opportunity families, evidence date, access method, and verification/activation state. No candidate is registered, tested, approved, or enabled solely by being listed here.
 
 **GitHub target:** `samtrader40/SAM-2`, branch `main`.
+
+
+## 14. Country-by-country governance and expansion controls
+
+The country and university control register is now maintained in [30_COUNTRY_AND_UNIVERSITY_COVERAGE_REGISTER.md](30_COUNTRY_AND_UNIVERSITY_COVERAGE_REGISTER.md), with a cross-domain global matrix in [55_GLOBAL_SOURCE_COVERAGE_MATRIX.md](55_GLOBAL_SOURCE_COVERAGE_MATRIX.md). This inventory remains the source-family catalogue; it must not become a duplicate list of every national university.
+
+For every country, the minimum education/opportunity source families remain independently tracked: (a) higher-education ministry and national scholarship board, (b) foreign-affairs/embassy nomination channels, (c) official recognition/accreditation register, (d) university directory, (e) university international and graduate admissions, (f) faculty/department/lab and research-centre vacancies, (g) research funding and mobility schemes, and (h) official events, innovation and competition channels.
+
+### 14.1 Additional country discovery anchors
+
+| Country / region | Official discovery anchor | Authority role and limitation |
+|---|---|---|
+| South Africa | National Research Foundation (NRF): https://www.nrf.ac.za/funding/ | Primary national research/postgraduate funding authority for its own schemes; applicant nationality, host institution and programme restrictions vary. |
+| India | Department of Science and Technology — Calls for Proposals: https://www.dst.gov.in/offerings/call-for-proposals | Primary for DST calls; not a complete catalogue of all Indian scholarship or university opportunities. |
+| Pakistan | Higher Education Commission — Research & Development: https://www.hec.gov.pk/english/services/RnD/Pages/Research-Grants.aspx | Primary for HEC research grants and support schemes; many programmes are institution/PI-based and not individual international scholarships. |
+| Japan | Japan Society for the Promotion of Science — Programs: https://www.jsps.go.jp/english/e-programs/ | Primary for JSPS fellowships and research programmes; eligibility and host/sponsor requirements are scheme-specific. |
+| Ghana | Ghana National Research Fund: https://www.gnrf.gov.gh/ | National research-funding source; calls define eligible Ghanaian institutions, foreign participation and research-benefit conditions. |
+| Brazil | CNPq public-call service: https://www.gov.br/pt-br/servicos/inscrever-acompanhar-e-consultar-resultados-de-propostas-em-chamadas-publicas-no-cnpq | Primary national research-call portal; many calls require a Brazilian institutional/PI connection. |
+| United States | NSF Funding: https://www.nsf.gov/funding | Primary for NSF programmes, awards and fellowships; most grants are institution/PI-restricted and should not be presented as individual international scholarships. |
+| Canada | CIHR Upcoming Funding Opportunities: https://cihr-irsc.gc.ca/e/51605.html | Primary health-research funding preview; full opportunity and institutional eligibility must be checked on ResearchNet/call documents. |
+| Germany | DFG Funding Programmes: https://www.dfg.de/en/research-funding/funding-opportunities/programmes | Primary research funding catalogue; many programmes require work at eligible German research institutions and specific academic status. |
+| France | ANR Calls for Projects: https://anr.fr/fr/appels/ | Primary national research-call source; consortium, host and national eligibility conditions vary by call. |
+
+These anchors improve discovery but do not imply that every listed programme is open, fully funded, available to foreign nationals, or suitable for a particular degree level. The issuer's current call document remains controlling.
+
+### 14.2 Coverage and status rules
+
+Use the shared states **identified → authority-verified → endpoint/access-tested → governance-approved → enabled**. Do not collapse them into a single "verified" flag. A country is not complete because a scholarship aggregator, a research council, or one university is listed. Preserve original-language notices, local deadlines/time zones, nomination dependencies, application-system ownership and the exact issuer/host/funder relationship.
