@@ -301,3 +301,15 @@ These are national scholarship discovery channels, not evidence of a currently o
 | Namibia | Namibia Students Financial Assistance Fund (NSFAF): https://www.nsfaf.na/ | Official student financial assistance fund providing loans, grants and scholarships for Namibian students pursuing tertiary study locally and abroad; verify citizenship, programme and funding model. |
 
 These portals are national scholarship discovery sources, not globally open awards. The official current notice is controlling. In particular, preserve Nigeria's BEA discontinuation status to avoid publishing obsolete calls.
+
+
+## 8. Pacific regional postgraduate scholarship discovery tranche (2026-12-13)
+
+| Candidate | Official source | Opportunity scope and eligibility boundary |
+|---|---|---|
+| University of the South Pacific (USP) postgraduate scholarships | https://www.usp.ac.fj/research/pg-affairs/post-graduate-scholarships/ | Regional postgraduate Masters/PhD scholarship discovery. Each award has its own citizenship, academic, host-unit and deadline conditions. |
+| USP Pacific Scholarship for Excellence in Research & Innovation (PSERI) 2027 | https://www.usp.ac.fj/research/pg-affairs/post-graduate-scholarships/pacific-scholarship-for-excellence-in-research-innovation-pseri/ | Official call for Masters/PhD by research at USP, with themes including climate resilience, oceans, health, wellbeing and sustainability. The published 2027 call specifies a closing date of 5 January 2027; applicants must verify degree/GPA, unit enrolment, research topic and citizenship requirements directly from the notice. |
+| USP PEUMP II 2027 scholarship | https://www.usp.ac.fj/institute-of-marine-resources/pacific-european-union-marine-partnership-peump-ii-scholarship/ | Masters/PhD opportunity in fisheries, blue economy, oceans, ecosystems and climate for citizens of the 15 named PEUMP Pacific Island countries; not open globally. |
+| Australia Awards Pacific Scholarships | https://www.dfat.gov.au/people-to-people/australia-awards/australia-awards-pacific-scholarships-aaps | Australian Government scholarships for specified Pacific developing countries and selected Pacific tertiary institutions. Participating-country and study-location restrictions apply and must be checked in the current programme notice. |
+
+These are regional opportunity sources, not a substitute for national scholarship portals. Do not infer that Pacific regional scholarships are open to applicants outside the expressly listed eligible countries.
