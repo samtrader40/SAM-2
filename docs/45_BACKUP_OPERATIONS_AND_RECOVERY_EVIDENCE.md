@@ -39,7 +39,7 @@ The command:
 2. Uses a short-lived, mode-0600 PostgreSQL password file. The database URL and password are removed from the child process environment; the password is not placed in command arguments.
 3. Writes the dump to a temporary file in the destination directory, applies mode 0600, and atomically renames the completed archive.
 4. Writes a JSON manifest containing UTC creation time, database name, archive filename, byte size, pg_dump version, and SHA-256 digest. It contains no host, username, or password.
-5. Verifies archive filename, manifest format, byte size, SHA-256 digest, and `pg_restore --list` readability.
+5. Verifies archive filename, manifest format, timezone-aware creation timestamp against the timestamp embedded in the archive filename, byte size, SHA-256 digest, and `pg_restore --list` readability. The manifest creation time is captured when the backup starts and remains bound to the archive identity even when `pg_dump` runs for an extended period.
 6. If `--prune` is supplied, removes only complete SAM-2 archive/manifest pairs that are older than the retention window and outside the newest retained count. Orphaned or temporary files are not deleted automatically.
 
 Verify an existing archive without a database connection:
