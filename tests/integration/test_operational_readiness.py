@@ -11,7 +11,8 @@ from uuid import uuid4
 import psycopg
 
 from sam_runtime.database import sync_operational_alert_state
-from sam_runtime.health import build_operational_alerts, collect_health\nfrom sam_runtime.metrics import render_prometheus
+from sam_runtime.health import build_operational_alerts, collect_health
+from sam_runtime.metrics import render_prometheus
 
 
 class OperationalReadinessIntegrationTests(unittest.TestCase):
