@@ -10,6 +10,10 @@ from sam_runtime.opportunity_review import (
     claim_next_opportunity_review_task, record_opportunity_review_decision,
 )
 from sam_runtime.reviewer_auth import AuthenticationError, authenticate, resolve_session, revoke_session
+from sam_runtime.reviewer_admin import (
+    ReviewerAdminError, create_reviewer, update_reviewer,
+    revoke_reviewer_sessions, list_reviewers, list_admin_events,
+)
 
 _MAX_BODY = 256 * 1024
 _CONSOLE = """<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SAM-2 Reviewer Console</title>
@@ -53,6 +57,41 @@ class ReviewAPI:
                 return self._json(start_response, "200 OK", {"revoked":True})
             if method == "GET" and path == "/api/me":
                 return self._json(start_response, "200 OK", {"user":user})
+            if path.startswith("/api/admin/"):
+                self._require_role(user, {"admin"})
+                admin_parts = path.strip("/").split("/")
+                if method == "GET" and path == "/api/admin/users":
+                    return self._json(start_response, "200 OK",
+                        {"users": list_reviewers(self.database_url)})
+                if method == "POST" and path == "/api/admin/users":
+                    account = create_reviewer(
+                        self.database_url, actor_id=user["id"],
+                        username=body.get("username",""),
+                        display_name=body.get("display_name",""),
+                        password=body.get("password",""),
+                        role=body.get("role","reader"),
+                        reason=body.get("reason",""),
+                    )
+                    return self._json(start_response, "201 Created", {"user":account})
+                if len(admin_parts) == 4 and admin_parts[:3] == ["api","admin","users"] and method == "PATCH":
+                    account = update_reviewer(
+                        self.database_url, actor_id=user["id"], target_id=admin_parts[3],
+                        display_name=body.get("display_name"),
+                        role=body.get("role"), enabled=body.get("enabled"),
+                        password=body.get("password"), reason=body.get("reason",""),
+                    )
+                    return self._json(start_response, "200 OK", {"user":account})
+                if len(admin_parts) == 5 and admin_parts[:3] == ["api","admin","users"] and admin_parts[4] == "revoke-sessions" and method == "POST":
+                    count = revoke_reviewer_sessions(
+                        self.database_url, actor_id=user["id"], target_id=admin_parts[3],
+                        reason=body.get("reason",""),
+                    )
+                    return self._json(start_response, "200 OK", {"revoked_sessions":count})
+                if method == "GET" and path == "/api/admin/audit":
+                    limit = int(environ.get("QUERY_STRING","limit=50").split("limit=")[-1].split("&")[0])
+                    return self._json(start_response, "200 OK",
+                        {"events": list_admin_events(self.database_url, limit=limit)})
+                return self._json(start_response, "404 Not Found", {"error":"Not found"})
             if method == "GET" and path == "/api/reviews":
                 if user["role"] not in {"admin","reviewer","reader"}:
                     return self._json(start_response, "403 Forbidden", {"error":"Insufficient permission"})
