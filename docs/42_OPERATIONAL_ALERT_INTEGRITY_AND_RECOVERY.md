@@ -6,13 +6,13 @@ Stage 42 hardens the existing destination-neutral operational alert state and ve
 
 ## Database integrity controls
 
-Migration `0026_operational_alert_integrity.sql`, extended by `0027_backup_health_alerts.sql`:
+Migration `0026_operational_alert_integrity.sql`, extended by `0027_backup_health_alerts.sql` and `0028_backup_storage_capacity_alerts.sql`:
 
 - Makes `operational_alert_events` append-only; UPDATE and DELETE are rejected by database triggers.
 - Prevents deletion or identity-key changes to `operational_alerts`.
 - Requires operational alert state updates to occur through `sync_operational_alerts`, not ad hoc application SQL.
 - Restricts alert input objects to `key`, `severity`, and `payload`.
-- Restricts payload fields to fixed health state and non-negative counters: `status`, `expired_leases`, `oldest_queued_age_seconds`, `degraded_active_endpoints`, and `security_failures_24h`, `backup_age_seconds`, `backup_missing`, and `backup_integrity_failures`.
+- Restricts payload fields to fixed health state and non-negative counters: `status`, `expired_leases`, `oldest_queued_age_seconds`, `degraded_active_endpoints`, and `security_failures_24h`, `backup_age_seconds`, `backup_missing`, and `backup_integrity_failures`, `backup_storage_free_bytes`, `backup_storage_free_percent`, and optional `backup_storage_free_inodes_percent`.
 - Rejects arbitrary payload keys, including URLs, credentials, raw errors, or external response data.
 
 The synchronization function uses a transaction-local context marker for its own state updates. Current alert rows remain mutable only through that synchronization lifecycle; event history remains immutable.

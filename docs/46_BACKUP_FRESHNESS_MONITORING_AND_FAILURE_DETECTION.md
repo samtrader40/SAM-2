@@ -65,3 +65,8 @@ PostgreSQL 16 smoke and integration tests verify the new allowlisted counters, r
 - Complete a staging restore drill with measured recovery evidence.
 
 No live source collection, external alert delivery, or Telegram publishing is enabled.
+
+
+## Follow-on capacity guardrails (Stage 47)
+
+The next stage adds read-only filesystem free-space and inode monitoring around the backup directory. It does not change backup creation, pruning, or retention behavior. See [Backup Storage Capacity Monitoring and Retention Guardrails](47_BACKUP_STORAGE_CAPACITY_MONITORING_AND_RETENTION_GUARDRAILS.md).

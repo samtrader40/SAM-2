@@ -7,11 +7,13 @@ from pathlib import Path
 import subprocess
 import tempfile
 import unittest
+from types import SimpleNamespace
 from unittest.mock import patch
 
 from sam_runtime.backup import (
     _connection_parts, _pg_environment, _pgpass_escape, _run,
-    create_backup, inspect_latest_backup, prune_backups, verify_backup,
+    create_backup, inspect_backup_storage, inspect_latest_backup,
+    prune_backups, verify_backup,
 )
 
 
@@ -84,6 +86,44 @@ class BackupVerificationTests(unittest.TestCase):
             self.assertEqual(result["size_bytes"], len(payload))
             self.assertEqual(result["restore_entries"], 1)
             self.assertEqual(run.call_args.args[0][0], "pg_restore")
+
+    def test_backup_storage_reports_low_disk_and_inode_capacity(self):
+        with tempfile.TemporaryDirectory() as directory, \
+             patch("sam_runtime.backup.os.statvfs", return_value=SimpleNamespace(
+                 f_frsize=4096, f_bsize=4096, f_blocks=1000, f_bavail=50,
+                 f_files=1000, f_favail=20,
+             )):
+            result = inspect_backup_storage(
+                Path(directory), min_free_bytes=300000,
+                min_free_percent=10, min_free_inodes_percent=5,
+            )
+        self.assertEqual(result, {
+            "status": "low_space_and_inodes",
+            "free_bytes": 204800,
+            "free_percent": 5.0,
+            "free_inodes_percent": 2.0,
+        })
+
+    def test_backup_storage_reports_healthy_capacity(self):
+        with tempfile.TemporaryDirectory() as directory, \
+             patch("sam_runtime.backup.os.statvfs", return_value=SimpleNamespace(
+                 f_frsize=4096, f_bsize=4096, f_blocks=1000, f_bavail=500,
+                 f_files=1000, f_favail=200,
+             )):
+            result = inspect_backup_storage(Path(directory), min_free_bytes=1024 * 1024)
+        self.assertEqual(result["status"], "ok")
+        self.assertEqual(result["free_percent"], 50.0)
+        self.assertEqual(result["free_inodes_percent"], 20.0)
+
+    def test_backup_storage_handles_unavailable_and_missing_paths(self):
+        with tempfile.TemporaryDirectory() as directory, \
+             patch("sam_runtime.backup.os.statvfs", side_effect=OSError("private host detail")):
+            result = inspect_backup_storage(Path(directory))
+        self.assertEqual(result["status"], "unavailable")
+        self.assertNotIn("private host detail", json.dumps(result))
+        with tempfile.TemporaryDirectory() as directory:
+            missing = inspect_backup_storage(Path(directory) / "absent")
+        self.assertEqual(missing["status"], "missing")
 
     def test_latest_backup_health_reports_age_without_pg_restore(self):
         from datetime import datetime, timedelta, timezone

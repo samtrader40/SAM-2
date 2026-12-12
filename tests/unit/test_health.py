@@ -86,6 +86,60 @@ class HealthSnapshotTests(unittest.TestCase):
             self.assertIn(expected_reason, result["degradation_reasons"])
             self.assertEqual(result["status"], "degraded")
 
+    def test_backup_storage_pressure_creates_fixed_health_reasons(self):
+        scenarios = [
+            ({"status": "low_space", "free_bytes": 1024, "free_percent": 1.0,
+              "free_inodes_percent": 40.0}, "backup_storage_low_space"),
+            ({"status": "low_inodes", "free_bytes": 10**10, "free_percent": 40.0,
+              "free_inodes_percent": 1.0}, "backup_storage_low_inodes"),
+            ({"status": "unavailable", "free_bytes": 0, "free_percent": 0.0,
+              "free_inodes_percent": None}, "backup_storage_unavailable"),
+        ]
+        for storage, expected_reason in scenarios:
+            with self.subTest(status=storage["status"]), \
+                 patch("sam_runtime.health.connection",
+                       return_value=FakeConnection(FakeCursor((0, 0, 0, 0, 0), 0, []))), \
+                 patch("sam_runtime.health.inspect_latest_backup",
+                       return_value={"status": "ok", "age_seconds": 100, "size_bytes": 100}), \
+                 patch("sam_runtime.health.inspect_backup_storage", return_value=storage):
+                result = collect_health(
+                    "postgresql://test", backup_dir=Path("/synthetic/backups"),
+                    max_backup_age_seconds=129600,
+                )
+            self.assertEqual(result["backup_storage"], storage)
+            self.assertIn(expected_reason, result["degradation_reasons"])
+            self.assertEqual(result["status"], "degraded")
+
+    def test_storage_alert_payload_contains_only_capacity_counters(self):
+        alerts = build_operational_alerts({
+            "status": "degraded",
+            "degradation_reasons": ["backup_storage_low_space", "backup_storage_low_inodes"],
+            "queue": {},
+            "backup": {"status": "ok", "age_seconds": 120, "size_bytes": 100},
+            "backup_storage": {
+                "status": "low_space_and_inodes",
+                "free_bytes": 1024,
+                "free_percent": 1.5,
+                "free_inodes_percent": 2.5,
+            },
+        })
+        self.assertEqual(
+            [(item["key"], item["severity"]) for item in alerts],
+            [("backup_storage_low_inodes", "warning"),
+             ("backup_storage_low_space", "warning")],
+        )
+        for alert in alerts:
+            self.assertEqual(
+                set(alert["payload"]),
+                {"status", "expired_leases", "oldest_queued_age_seconds",
+                 "degraded_active_endpoints", "security_failures_24h",
+                 "backup_age_seconds", "backup_missing", "backup_integrity_failures",
+                 "backup_storage_free_bytes", "backup_storage_free_percent",
+                 "backup_storage_free_inodes_percent"},
+            )
+            self.assertNotIn("directory", alert["payload"])
+            self.assertNotIn("mount", alert["payload"])
+
     def test_fresh_backup_does_not_degrade_health(self):
         fresh = {"status": "ok", "age_seconds": 3600, "size_bytes": 4096}
         with patch("sam_runtime.health.connection",
@@ -147,6 +201,8 @@ class HealthSnapshotTests(unittest.TestCase):
             collect_health("postgresql://test", max_queue_age_seconds=0)
         with self.assertRaises(ValueError):
             collect_health("postgresql://test", failure_threshold=0)
+        with self.assertRaises(ValueError):
+            collect_health("postgresql://test", min_backup_free_percent=101)
 
 
 if __name__ == "__main__":
