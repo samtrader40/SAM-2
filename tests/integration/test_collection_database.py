@@ -89,7 +89,7 @@ class CollectionDatabaseIntegrationTests(unittest.TestCase):
         self.assertTrue(first[1])
         self.assertEqual(second, (first[0], False))
 
-        self.assertTrue(save_endpoint_validators(dsn, endpoint_id, revision, '"ci-etag"', None))
+        self.assertTrue(save_endpoint_validators(dsn, endpoint_id, revision, run_id, worker_id, '"ci-etag"', None))
         self.assertEqual(get_endpoint_validators(dsn, endpoint_id, revision), ('"ci-etag"', None))
         self.assertTrue(finish_run(dsn, run_id, worker_id, "succeeded", discovered=1, captured=1))
 
