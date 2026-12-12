@@ -88,12 +88,31 @@ def get_endpoint_validators(database_url: str, endpoint_id: str, config_revision
 
 
 def save_endpoint_validators(database_url: str, endpoint_id: str, config_revision: int,
+                             run_id: str, worker_id: str,
                              etag: str | None, last_modified: str | None) -> bool:
     with connection(database_url) as conn, conn.cursor() as cur:
         cur.execute(
-            """UPDATE source_endpoints SET etag=COALESCE(%s,etag), last_modified=COALESCE(%s,last_modified), updated_at=now()
-               WHERE id=%s AND config_revision=%s AND lifecycle_state='active'
-                 AND enabled=true AND operational_hold=false""",
+            """SELECT r.id FROM source_runs r
+               JOIN source_endpoints e ON e.id=r.endpoint_id AND e.source_id=r.source_id
+               JOIN sources s ON s.id=e.source_id
+               WHERE r.id=%s AND r.endpoint_id=%s AND r.status='running'
+                 AND r.lease_owner=%s AND r.lease_expires_at > clock_timestamp()
+                 AND r.cancel_requested_at IS NULL
+                 AND e.config_revision=%s AND e.lifecycle_state='active'
+                 AND e.enabled=true AND e.operational_hold=false
+                 AND s.status='active'
+                 AND endpoint_has_clear_governance(e.source_id,e.id)
+                 AND endpoint_has_successful_current_test(e.source_id,e.id,e.config_revision)
+               FOR UPDATE OF r,e,s""",
+            (run_id, endpoint_id, worker_id, config_revision),
+        )
+        if cur.fetchone() is None:
+            return False
+        cur.execute(
+            """UPDATE source_endpoints
+               SET etag=COALESCE(%s,etag), last_modified=COALESCE(%s,last_modified),
+                   updated_at=now()
+               WHERE id=%s AND config_revision=%s""",
             (etag[:1024] if etag else None, last_modified[:256] if last_modified else None,
              endpoint_id, config_revision),
         )
