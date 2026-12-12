@@ -58,3 +58,8 @@ Unit tests cover metric names, numeric formatting, fixed labels, missing/unavail
 This is a local stdout exporter, not an HTTP endpoint or a complete monitoring deployment. Before production use, the operator must approve the collector, file destination/permissions, scrape interval, retention, alert routing, and ownership. The exporter must run on a host that can access the intended backup directory; the healthcheck performs a SHA-256 scan of the latest archive and should not be scheduled at high frequency for large archives.
 
 No external notification delivery, live source collection, or Telegram publishing is enabled.
+
+
+## Alert rule pack (Stage 49)
+
+A separate version-controlled Prometheus rule group now references the metrics emitted by this CLI. The rules are checked by `promtool` in CI but are not deployed, and no Alertmanager or external receiver is configured. See [Prometheus Alert Rules and Operational Contract](49_PROMETHEUS_ALERT_RULES_AND_OPERATIONAL_CONTRACT.md).
