@@ -53,6 +53,15 @@ class OpportunityEvidencePersistenceTests(unittest.TestCase):
   assessment=assess_opportunity_evidence(rows,opportunity_cycle="2027",required_fields=["deadline"])
   with self.assertRaises(OpportunityEvidencePersistenceError):
    persist_opportunity_assessment(self.dsn,item_id=item,evidence=rows,assessment=assessment,rationale="Missing source locator.",authority_reviewer_ref="ci-reviewer",authority_review_note="Reviewed fixture.")
+ def test_database_rejects_unattested_official_primary_evidence(self):
+  item,obs=self.fixtures()
+  with psycopg.connect(self.dsn) as conn, conn.cursor() as cur:
+   with self.assertRaises(psycopg.errors.CheckViolation):
+    cur.execute("""INSERT INTO opportunity_evidence_records(
+      item_id,fact_key,observation_id,evidence_role,source_authority,claim_relation,
+      claim_value_json,opportunity_cycle,quoted_text,observed_at
+     ) VALUES (%s,'deadline',%s,'primary','official_primary','supports',
+      '"2027-06-30"'::jsonb,'2027','Deadline is 30 June 2027','2026-12-01T00:00:00Z')""",(item,obs))
  def test_immutable_evidence_rejects_mutation(self):
   item,obs=self.fixtures(); rows=self.evidence(obs)
   assessment=assess_opportunity_evidence(rows,opportunity_cycle="2027",required_fields=["deadline"])
