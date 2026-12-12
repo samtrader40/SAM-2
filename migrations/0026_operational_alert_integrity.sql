@@ -153,9 +153,10 @@ BEGIN
       VALUES(prior.id,prior.alert_key,'resolved',prior.severity,prior.payload);
   END LOOP;
 
+  PERFORM set_config('sam.operational_alert_sync','off',true);
   RETURN v_count;
 END;
-$$;
+$;
 
 COMMENT ON FUNCTION sync_operational_alerts(jsonb) IS
   'Synchronizes fixed, safe health counters only; rejects arbitrary fields and records durable lifecycle events.';
