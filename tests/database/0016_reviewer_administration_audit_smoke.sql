@@ -8,6 +8,17 @@ INSERT INTO reviewer_users(username,display_name,password_salt,password_hash,pas
 VALUES ('ci.reader.audit','CI Reader',decode('00112233445566778899aabbccddeeff','hex'),
         decode('ffeeddccbbaa99887766554433221100ffeeddccbbaa99887766554433221100','hex'),
         310000,'reader');
+DO $
+BEGIN
+  BEGIN
+    UPDATE reviewer_users SET role='reader' WHERE username='ci.admin.audit';
+    RAISE EXCEPTION 'Last enabled administrator was unexpectedly demoted';
+  EXCEPTION WHEN raise_exception THEN
+    IF SQLERRM='Last enabled administrator was unexpectedly demoted' THEN RAISE; END IF;
+    IF SQLERRM NOT LIKE '%last enabled administrator%' THEN RAISE; END IF;
+  END;
+END $;
+
 SELECT set_config('sam.reviewer_actor_id',
   (SELECT id::text FROM reviewer_users WHERE username='ci.admin.audit'), true);
 SELECT set_config('sam.reviewer_action_reason','Synthetic CI role update and session revoke',true);
