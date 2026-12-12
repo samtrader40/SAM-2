@@ -169,6 +169,14 @@ def collect_health_from_environment(database_url: str | None = None) -> dict:
     )
 
 
+def collect_metrics_health_from_environment() -> dict:
+    """Collect metrics with the dedicated read-only metrics database identity."""
+    database_url = os.environ.get("SAM_METRICS_DATABASE_URL", "").strip()
+    if not database_url:
+        raise ValueError("SAM_METRICS_DATABASE_URL is required")
+    return collect_health_from_environment(database_url)
+
+
 def main() -> None:
     database_url = os.environ.get("SAM_DATABASE_URL", "").strip()
     if not database_url:
