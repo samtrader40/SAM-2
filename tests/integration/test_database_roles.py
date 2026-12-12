@@ -40,13 +40,14 @@ class DatabaseRoleSeparationTests(unittest.TestCase):
             self.assertEqual(cur.fetchone()[0], "sam2_migration",
                              "Schema objects must be owned by the migration role")
             cur.execute(
-                "SELECT rolname,rolcanlogin,rolsuper FROM pg_roles WHERE rolname IN ('sam2_migration','sam2_runtime','sam2_backup')"
+                "SELECT rolname,rolcanlogin,rolsuper FROM pg_roles WHERE rolname IN ('sam2_migration','sam2_runtime','sam2_backup','sam2_metrics')"
             )
             roles = {name: (can_login, is_superuser) for name, can_login, is_superuser in cur.fetchall()}
         self.assertEqual(roles, {
             "sam2_migration": (False, False),
             "sam2_runtime": (False, False),
             "sam2_backup": (False, False),
+            "sam2_metrics": (False, False),
         })
 
 
