@@ -6,7 +6,7 @@ This layer attaches immutable evidence to individual opportunity facts and creat
 ## Architecture review
 The existing item_facts and fact_evidence model preserves fact history and source-observation provenance, but current opportunity intake associates each observation with every normalized fact. That is insufficient for strict field-level verification. Migration 0019 adds a dedicated field-scoped evidence ledger and immutable assessment snapshots while leaving intake unchanged.
 
-Authority is an explicit reviewed assertion: official_primary, supporting_only, discovery_only, or unknown. The system never infers authority from a URL, domain, organization name, or the presence of a primary label alone. A field is verified only when cycle-matched official-primary evidence explicitly supports that exact field and value.
+Authority is an explicit reviewed assertion: official_primary, supporting_only, discovery_only, or unknown. The system never infers authority from a URL, domain, organization name, or the presence of a primary label alone. An official-primary assertion stores reviewer identity, review time, rationale, observation timestamp, exact opportunity cycle, and a quote or locator. Migration 0020 enforces these fields at the database boundary. A field is verified only when cycle-matched official-primary evidence explicitly supports that exact field and value.
 
 ## Field-level rules
 - Required facts include issuer, host institution, cycle, nationality and degree eligibility, opening/deadline/timezone, application route, and all eight funding components.
@@ -18,7 +18,7 @@ Authority is an explicit reviewed assertion: official_primary, supporting_only, 
 - Overall verified requires every required field to be verified. This automated assessment is not human approval or publication authorization.
 
 ## Audit and idempotency
-Evidence rows and assessment snapshots are append-only. Reassessment creates a new snapshot linked through supersedes_assessment_id; historical evidence is never overwritten. Evidence insertion is idempotent for item, field, observation, and relation. Quotes and locators retain evidence context; source observations remain the captured source-of-record.
+Evidence rows and assessment snapshots are append-only. Official-primary authority cannot be persisted without reviewer-attributed attestation metadata; the persistence API rejects missing reviewer identity, rationale, quote/locator, timestamp, or cycle. Reassessment creates a new snapshot linked through supersedes_assessment_id; historical evidence is never overwritten. Evidence insertion is idempotent for item, field, observation, and relation. Quotes and locators retain evidence context; source observations remain the captured source-of-record.
 
 ## API
 sam_runtime.opportunity_evidence.assess_opportunity_evidence accepts already captured evidence mappings and returns per-field statuses (verified, unknown, review_required, conflicted, stale) and an overall status. It performs no network or database access. Authority must be supplied explicitly by a trusted review workflow.
