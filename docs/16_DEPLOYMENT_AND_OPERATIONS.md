@@ -16,7 +16,7 @@ Potential artifacts include project metadata and lockfile, Dockerfile, compose c
 Review changes → run tests/security checks → build artifact → apply backward-compatible migrations → deploy → health checks → monitor → document. Maintain rollback instructions and backup before risky migrations.
 
 ## Database migration and taxonomy changes
-Use reviewed, versioned PostgreSQL migrations. Taxonomy definitions and governance are authoritative in [TAXONOMY_AND_CLASSIFICATION.md](TAXONOMY_AND_CLASSIFICATION.md). Taxonomy updates must be treated as controlled data migrations when they affect persisted identifiers or relationships. Before applying a taxonomy migration:
+Use reviewed, versioned PostgreSQL migrations. Apply them through a dedicated migration identity that assumes `sam2_migration`; application services use the separate `sam2_runtime` role and must not own schema objects. The fresh-database bootstrap and CI permission verification are documented in [Database Role Separation and Runtime Permissions](43_DATABASE_ROLE_SEPARATION_AND_RUNTIME_PERMISSIONS.md). Do not apply that fresh-database bootstrap to an existing deployment without a reviewed ownership-transfer plan. Taxonomy definitions and governance are authoritative in [TAXONOMY_AND_CLASSIFICATION.md](TAXONOMY_AND_CLASSIFICATION.md). Taxonomy updates must be treated as controlled data migrations when they affect persisted identifiers or relationships. Before applying a taxonomy migration:
 - Identify current and historical assignments affected.
 - Define explicit replacement mappings for merges, splits, deprecations, or retirements.
 - Preserve historical taxonomy versions, assignment provenance, and audit history.
