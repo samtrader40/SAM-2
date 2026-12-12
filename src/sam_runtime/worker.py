@@ -7,7 +7,7 @@ from dataclasses import asdict
 
 from .config import Settings
 from .database import (
-    cancellation_requested, claim_one, finish_run, get_endpoint_validators,
+    RunNotEligible, cancellation_requested, claim_one, finish_run, get_endpoint_validators,
     persist_observation, renew_lease, save_endpoint_validators,
 )
 from .security import UnsafeDestination
@@ -122,14 +122,19 @@ class Worker:
             if stored is None:
                 raise RuntimeError("Observation persistence did not confirm a result")
             observation_id, inserted = stored
-            save_endpoint_validators(
+            if not save_endpoint_validators(
                 self.settings.database_url, str(endpoint_id), revision,
                 result.headers.get("etag"), result.headers.get("last-modified"),
-            )
+            ):
+                self._finish(run_id, "cancelled", "cancelled",
+                             "Endpoint configuration changed during collection")
+                return True
             finished = self._finish(run_id, "succeeded", discovered=len(entries),
                                      captured=1 if inserted else 0)
             log.info("run %s feed processed (entries=%d, observation_new=%s, finalized=%s)",
                      run_id, len(entries), inserted, finished)
+        except RunNotEligible:
+            self._finish(run_id, "cancelled", "cancelled", "Run lease or endpoint eligibility changed")
         except UnsafeDestination:
             self._finish(run_id, "failed", "unsafe_url", "Source URL failed network safety policy", failed=1)
         except FetchError as exc:
