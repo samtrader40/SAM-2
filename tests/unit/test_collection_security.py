@@ -92,5 +92,105 @@ class FeedParserTests(unittest.TestCase):
         self.assertEqual([x.title for x in parse_feed(feed, max_entries=1)], ["A"])
 
 
+
+class TransportTests(unittest.TestCase):
+    def _response(self, status, headers, body=b""):
+        class Response:
+            def __init__(self):
+                self.status = status
+                self._body = body
+            def getheaders(self):
+                return list(headers.items())
+            def read(self, amount=-1):
+                if not self._body:
+                    return b""
+                value = self._body[:amount] if amount >= 0 else self._body
+                self._body = self._body[len(value):]
+                return value
+        return Response()
+
+    def test_redirect_is_followed_only_after_resolving_new_host(self):
+        from sam_runtime.transport import fetch_bounded
+        responses = [
+            self._response(302, {"Location": "https://other.example/feed"}),
+            self._response(200, {"Content-Type": "application/rss+xml"}, b"<rss/>"),
+        ]
+        class Connection:
+            def __init__(self, host, port, address, timeout):
+                self.response = responses.pop(0)
+                self.request_headers = None
+            def request(self, method, path, headers):
+                self.request_headers = headers
+            def getresponse(self):
+                return self.response
+            def close(self):
+                pass
+        hosts = []
+        def resolver(host, port, **kwargs):
+            hosts.append(host)
+            return dns_answer("93.184.216.34")
+        with patch("sam_runtime.transport._PinnedHTTPS", side_effect=Connection):
+            result = fetch_bounded("https://example.org/feed", max_bytes=1024,
+                                  timeout_seconds=5, resolver=resolver)
+        self.assertEqual(result.status, 200)
+        self.assertEqual(hosts, ["example.org", "other.example"])
+
+    def test_https_downgrade_redirect_is_rejected(self):
+        from sam_runtime.transport import fetch_bounded
+        response = self._response(302, {"Location": "http://example.org/plain"})
+        class Connection:
+            def __init__(self, *args):
+                pass
+            def request(self, *args, **kwargs):
+                pass
+            def getresponse(self):
+                return response
+            def close(self):
+                pass
+        with patch("sam_runtime.transport._PinnedHTTPS", side_effect=Connection):
+            with self.assertRaises(FetchError) as raised:
+                fetch_bounded("https://example.org/feed", max_bytes=1024,
+                              timeout_seconds=5, resolver=lambda *a, **k: dns_answer("93.184.216.34"))
+        self.assertEqual(raised.exception.failure_class, "unsafe_redirect")
+
+    def test_declared_oversized_response_is_rejected_before_read(self):
+        from sam_runtime.transport import fetch_bounded
+        response = self._response(200, {"Content-Type": "application/rss+xml", "Content-Length": "2048"})
+        class Connection:
+            def __init__(self, *args):
+                pass
+            def request(self, *args, **kwargs):
+                pass
+            def getresponse(self):
+                return response
+            def close(self):
+                pass
+        with patch("sam_runtime.transport._PinnedHTTPS", side_effect=Connection):
+            with self.assertRaises(FetchError) as raised:
+                fetch_bounded("https://example.org/feed", max_bytes=1024,
+                              timeout_seconds=5, resolver=lambda *a, **k: dns_answer("93.184.216.34"))
+        self.assertEqual(raised.exception.failure_class, "response_too_large")
+
+    def test_conditional_headers_are_sent(self):
+        from sam_runtime.transport import fetch_bounded
+        response = self._response(200, {"Content-Type": "application/rss+xml"}, b"<rss/>")
+        captured = {}
+        class Connection:
+            def __init__(self, *args):
+                pass
+            def request(self, method, path, headers):
+                captured.update(headers)
+            def getresponse(self):
+                return response
+            def close(self):
+                pass
+        with patch("sam_runtime.transport._PinnedHTTPS", side_effect=Connection):
+            fetch_bounded("https://example.org/feed", max_bytes=1024, timeout_seconds=5,
+                          etag='"v2"', last_modified="Wed, 21 Oct 2015 07:28:00 GMT",
+                          resolver=lambda *a, **k: dns_answer("93.184.216.34"))
+        self.assertEqual(captured["If-None-Match"], '"v2"')
+        self.assertIn("If-Modified-Since", captured)
+
+
 if __name__ == "__main__":
     unittest.main()
