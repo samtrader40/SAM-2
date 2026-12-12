@@ -48,7 +48,7 @@ This verifies permission separation on a fresh CI database. It is not a producti
 
 - Production login roles and credentials must be provisioned outside source control.
 - Existing-database ownership transfer needs a separately reviewed plan.
-- Process supervision, restart policy, resource limits, stable worker IDs, and graceful shutdown still require a staging deployment design.
+- Process supervision, restart policy, resource limits, stable worker IDs, and cooperative graceful shutdown now have tested runtime support and reviewed systemd templates (Stage 44); host installation, capacity measurement, and an operator-led in-flight shutdown/restart rehearsal remain outstanding.
 - Backup retention, recovery objectives, and an operator-led restore drill remain outstanding.
 - External alert delivery and source-by-source governance approval remain outstanding.
 - All real source endpoints remain disabled; this stage does not authorize collection or publishing.
