@@ -254,7 +254,7 @@ def validate_opportunity(opportunity: Opportunity, *, today: date | None = None)
     if opportunity.subtype not in ALLOWED_SUBTYPES:
         issues.append(ValidationIssue("invalid_subtype", "subtype", "Subtype must match the approved opportunity taxonomy."))
     if not opportunity.issuer:
-        issues.append(ValidationIssue("missing_issuer", "issuer", "Issuing organization is required."))
+        issues.append(ValidationIssue("missing_issuer", "issuer", "Issuing organization is not yet identified; human verification is required.", "warning"))
     if not opportunity.evidence:
         issues.append(ValidationIssue("missing_evidence", "evidence", "At least one source evidence record is required."))
     if opportunity.deadline and opportunity.opening_date and opportunity.deadline < opportunity.opening_date:

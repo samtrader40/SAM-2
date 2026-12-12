@@ -13,6 +13,7 @@ from .database import (
 from .security import UnsafeDestination
 from .transport import FetchError, fetch_bounded
 from .adapters.rss import FeedParseError, parse_feed
+from .opportunity_extractor import extract_opportunity_candidates
 
 log = logging.getLogger("sam_runtime.worker")
 
@@ -114,8 +115,12 @@ class Worker:
 
             fingerprint = hashlib.sha256(result.body).hexdigest()
             parser_version = str(config.get("parser_version") or "rss-atom-v1")
-            payload = {"entries": [asdict(entry) for entry in entries],
-                       "entry_count": len(entries), "feed_url": result.url}
+            entry_payloads = [asdict(entry) for entry in entries]
+            opportunity_candidates = extract_opportunity_candidates(entry_payloads)
+            payload = {"entries": entry_payloads,
+                       "entry_count": len(entries), "feed_url": result.url,
+                       "opportunity_candidates": opportunity_candidates,
+                       "opportunity_candidate_count": len(opportunity_candidates)}
             stored = persist_observation(
                 self.settings.database_url, source_id=str(source_id), run_id=run_id,
                 worker_id=self.settings.worker_id, endpoint_id=str(endpoint_id),
