@@ -27,3 +27,14 @@ Treat webpage, PDF, feed, and metadata text as untrusted data. Ignore embedded i
 
 ## Failure handling
 Classify failures as transient, permanent, blocked, schema-changed, or content-empty. Quarantine repeated parser failures and alert operations monitoring.
+
+
+## Endpoint-driven collection
+
+Collection is scheduled and rate-limited per source endpoint, not merely per publisher. The scheduler selects only enabled endpoints whose source and endpoint lifecycle states permit collection and whose applicable governance gates have passed. Source-level defaults may be inherited, but effective limits and adapter/parser versions are recorded in each run.
+
+Each endpoint is independently pausable and has its own cadence, adapter/parser selection, timeout, request rate, response-size limit, pagination limit, and checkpoint. Enforce an additional host-wide rate limit across all endpoints sharing a host. Respect Retry-After and use bounded backoff for transient failures only.
+
+A run must reference the source and endpoint it executes. An observation may reference that run only when its source matches the run's source. Endpoint configuration changes must not rewrite historical run context. Store a safe configuration/version snapshot with each run.
+
+Do not fetch arbitrary links extracted from untrusted content without URL and redirect validation. Reject loopback, private, link-local, metadata-service, and otherwise disallowed network destinations; revalidate redirects and DNS resolution. Never bypass authentication, paywalls, CAPTCHAs, access controls, or technical restrictions. Secrets remain outside registry rows, JSONB configuration, checkpoints, and logs.
