@@ -62,6 +62,17 @@ class ReviewerSecurityMiddlewareTests(unittest.TestCase):
         response, _ = self.request(headers={"wsgi.url_scheme": "http"})
         self.assertNotIn("Strict-Transport-Security", response["headers"])
 
+    def test_non_loopback_mode_requires_https(self):
+        captured = {}
+        def start(status, headers, exc_info=None):
+            captured["status"] = status
+        app = ReviewerSecurityMiddleware(lambda environ, start_response: [b"ok"], require_https=True)
+        environ = {"REQUEST_METHOD": "GET", "PATH_INFO": "/", "HTTP_HOST": "review.example.test",
+                   "wsgi.url_scheme": "http"}
+        with patch.dict("os.environ", {"SAM_REVIEW_ALLOWED_HOSTS": "review.example.test"}):
+            b"".join(app(environ, start))
+        self.assertEqual(captured["status"], "400 Bad Request")
+
 
 if __name__ == "__main__":
     unittest.main()
