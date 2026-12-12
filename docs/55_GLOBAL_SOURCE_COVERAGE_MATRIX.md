@@ -368,3 +368,15 @@ Every follow-up must record last-checked date, official evidence, unresolved aut
 | Rwanda | NCST / NRIF: https://www.ncst.gov.rw/ ; RIGMS: https://rigms.ncst.gov.rw/ | National competitive research and innovation fund across priority science domains. | 2026 calls reviewed in this pass closed in October and December; eligible Rwanda-based institutions lead proposals. |
 
 **Coverage effect:** five additional direct national authority/fund checks have been completed, including one separate private-sector innovation fund. The broader Africa and global country map remains incomplete.
+
+## 6.13 African research policy and opportunity-discovery coverage (2026-12-13)
+
+| Country | Official authority / source | Role | Status / eligibility interpretation |
+|---|---|---|---|
+| Ethiopia | HETRIIL, Ministry of Education: https://hetriil.moe.gov.et/hetriil/research-calls | Research-call aggregator for universities, industry and partners. | 41 records listed; incomplete/stale records require issuer-level verification. Not a national grant funder. |
+| Senegal | MESRI/DFRSDT: https://mesrisenegal.sn/page/la-direction-du-financement-de-la-recherche-scientifique-et-du-developpement-technologique ; ANRSA: https://anrsa.sn/ | National research-funding directorate, applied-research valorisation agency and opportunity discovery. | SGCI 2026 call closed 25 September; ANRSA's ForSciences exhibition call closes 16 December 2026 and is not a research grant. |
+| Sierra Leone | MTHE / NSTIC: https://www.mothe.gov.sl/2026/02/02/mthe-nstic-review-grant-funded-research-projects-as-studies-near-completion/ | National STI council and ministry; external grant mobilization and research coordination. | Five ACT-supported projects are documented; no standalone national grant fund or active national call is established by this evidence. |
+| Togo | Ministry of Higher Education and Research: https://edusup.gouv.tg/ | National research-policy lead. | National science and innovation fund is still under development; no operational competitive grant fund verified. |
+| Zimbabwe | RCZ: https://rcz.ac.zw/ ; opportunities: https://rcz.ac.zw/opportunities.php | Research council, grants portal and research-permit regulator. | No current open national grant was confirmed; foreign researcher registration and local affiliation requirements apply. |
+
+**Coverage effect:** policy, research-coordination and discovery systems have been directly checked in five additional country systems. These records do not imply a currently open grant or foreign-applicant eligibility.
