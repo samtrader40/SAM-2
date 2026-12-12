@@ -48,11 +48,12 @@ class WorkerTests(unittest.TestCase):
         finish.assert_not_called()
 
     @patch("sam_runtime.worker.finish_run", return_value=True)
+    @patch("sam_runtime.worker.renew_lease", return_value=True)
     @patch("sam_runtime.worker.cancellation_requested", return_value=False)
     @patch("sam_runtime.worker.claim_one", return_value={
-        "id": "run-1", "effective_config": {"adapter_key": "rss-v1"}
+        "id": "run-1", "effective_config": {"adapter_key": "unknown"}
     })
-    def test_unregistered_adapter_fails_closed(self, claim, cancelled, finish):
+    def test_unregistered_adapter_fails_closed(self, claim, cancelled, renew, finish):
         worker = Worker(settings())
         self.assertTrue(worker.run_once())
         finish.assert_called_once()
@@ -70,6 +71,38 @@ class WorkerTests(unittest.TestCase):
         self.assertTrue(worker.run_once())
         self.assertEqual(finish.call_args.args[3], "cancelled")
         self.assertEqual(finish.call_args.args[4], "cancelled")
+
+
+    @patch("sam_runtime.worker.finish_run", return_value=True)
+    @patch("sam_runtime.worker.persist_observation", return_value=("observation-1", True))
+    @patch("sam_runtime.worker.save_endpoint_validators", return_value=True)
+    @patch("sam_runtime.worker.fetch_bounded")
+    @patch("sam_runtime.worker.get_endpoint_validators", return_value=(None, None))
+    @patch("sam_runtime.worker.renew_lease", return_value=True)
+    @patch("sam_runtime.worker.cancellation_requested", return_value=False)
+    @patch("sam_runtime.worker.claim_one", return_value={
+        "id": "run-3", "source_id": "source-1", "endpoint_id": "endpoint-1",
+        "effective_config": {
+            "adapter_key": "rss-v1", "endpoint_url": "https://example.org/feed",
+            "config_revision": 1, "max_response_bytes": 4096,
+            "timeout_seconds": 10, "parser_version": "rss-v1"
+        }
+    })
+    def test_registered_feed_adapter_persists_one_immutable_observation(
+        self, claim, cancelled, renew, validators, fetch, save, persist, finish
+    ):
+        from sam_runtime.transport import FetchResult
+        fetch.return_value = FetchResult(
+            200, "https://example.org/feed",
+            {"content-type": "application/rss+xml", "etag": '"v1"'},
+            b'<rss><channel><item><title>Opportunity</title></item></channel></rss>',
+        )
+        worker = Worker(settings())
+        self.assertTrue(worker.run_once())
+        persist.assert_called_once()
+        self.assertEqual(persist.call_args.kwargs["source_id"], "source-1")
+        self.assertEqual(persist.call_args.kwargs["payload"]["entry_count"], 1)
+        self.assertEqual(finish.call_args.kwargs["outcome"] if finish.call_args.kwargs else finish.call_args.args[3], "succeeded")
 
 
 if __name__ == "__main__":
