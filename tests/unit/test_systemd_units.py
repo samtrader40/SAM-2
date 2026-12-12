@@ -67,6 +67,7 @@ class SystemdTemplateTests(unittest.TestCase):
         self.assertEqual(service["Group"], "node-exporter")
         self.assertIn("sam2", service["SupplementaryGroups"])
         self.assertIn("sam2-metrics-file", service["ExecStart"])
+        self.assertEqual(service["EnvironmentFile"], "/etc/sam2/metrics.env")
         self.assertIn(
             "SAM_METRICS_OUTPUT_FILE=/var/lib/node_exporter/textfile_collector/sam2.prom",
             service["Environment"],
