@@ -109,10 +109,6 @@ The source map now has initial national environmental leads for Brazil and South
 
 Priority follow-up regions: the remaining MENA national systems; West, East, Central and Southern Africa; South, East and Southeast Asia; Latin America and the Caribbean; national European agencies beyond EEA; Canada and Mexico; Australia, New Zealand and Pacific island administrations.
 
-## 9. Updated acceptance boundary
-
-This document is a candidate inventory only. SRC-C016–SRC-C019 have not been endpoint-tested, terms-reviewed, assigned accountable source owners, registered in PostgreSQL, approved, or enabled. EEA's RSS directory is evidence that feeds are advertised, not evidence that a specific feed has passed SAM-2's transport/parser/security tests. Brazil and South Africa entries are HTML discovery surfaces and are not eligible for the current RSS/Atom-only collector without a separately reviewed adapter.
-
 ### 8.2 Yemen national environmental authority leads (2026-12-13)
 
 | ID | Country | Official source | Authority role | Access / disposition |
@@ -121,3 +117,8 @@ This document is a candidate inventory only. SRC-C016–SRC-C019 have not been e
 | SRC-C021 | Yemen | Environment Protection Authority (EPA) and Climate Change Unit (CCU), identified in Yemen NDC 3.0: https://unfccc.int/sites/default/files/2026-11/Yemen%20NDC%203.0%202026.pdf | NDC identifies MWE, CCU and EPA as core national environmental/climate governance actors; EPA is the technical/operational arm and CCU the UNFCCC/Paris Agreement focal coordination hub. | Official UNFCCC-hosted national submission is authority evidence, not a collection endpoint. Find the current direct EPA/CCU official publication channels before onboarding. |
 
 These entries improve Yemen's authority map but do not establish a verified RSS/Atom feed or permission for collection. The MWE and EPA pages remain discovery-only until exact endpoint and access review.
+
+
+## 9. Updated acceptance boundary
+
+This document is a candidate inventory only. SRC-C016–SRC-C019 have not been endpoint-tested, terms-reviewed, assigned accountable source owners, registered in PostgreSQL, approved, or enabled. EEA's RSS directory is evidence that feeds are advertised, not evidence that a specific feed has passed SAM-2's transport/parser/security tests. Brazil and South Africa entries are HTML discovery surfaces and are not eligible for the current RSS/Atom-only collector without a separately reviewed adapter.
