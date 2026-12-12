@@ -3,7 +3,8 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from sam_runtime.health import build_operational_alerts, collect_health
+from sam_runtime.health import (build_operational_alerts, collect_health,
+                                collect_metrics_health_from_environment)
 
 
 class FakeCursor:
@@ -195,6 +196,14 @@ class HealthSnapshotTests(unittest.TestCase):
         self.assertEqual(build_operational_alerts({
             "status": "ok", "degradation_reasons": [], "queue": {}
         }), [])
+
+    def test_metrics_health_requires_dedicated_metrics_database_url(self):
+        with patch.dict("os.environ", {
+            "SAM_DATABASE_URL": "postgresql://runtime:write-capable@localhost/sam2",
+            "SAM_METRICS_DATABASE_URL": "",
+        }, clear=False):
+            with self.assertRaisesRegex(ValueError, "SAM_METRICS_DATABASE_URL"):
+                collect_metrics_health_from_environment()
 
     def test_invalid_thresholds_are_rejected(self):
         with self.assertRaises(ValueError):
