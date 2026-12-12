@@ -57,18 +57,18 @@ def claim_next_opportunity_review_task(
                   FOR UPDATE SKIP LOCKED LIMIT 1
                )
                UPDATE review_tasks t
-                  SET status='in_progress', assignee_ref=%s,
+                  SET status='in_progress', assignee_ref=%s, claim_token=gen_random_uuid(),
                       claim_expires_at=clock_timestamp() + make_interval(secs => %s),
                       updated_at=now()
                  FROM candidate c
                 WHERE t.id=c.id
-               RETURNING t.id,t.item_id,t.assessment_id,t.reason,t.priority,t.claim_expires_at""",
+               RETURNING t.id,t.item_id,t.assessment_id,t.reason,t.priority,t.claim_expires_at,t.claim_token""",
             params,
         )
         task = cur.fetchone()
         if task is None:
             return None
-        task_id, item_id, assessment_id, reason, priority, expires = task
+        task_id, item_id, assessment_id, reason, priority, expires, claim_token = task
         cur.execute(
             """SELECT i.public_id,i.original_title,a.opportunity_cycle,
                       a.overall_status,a.field_results_json,a.assessed_at
@@ -94,6 +94,7 @@ def claim_next_opportunity_review_task(
         )
         return {
             "task_id": str(task_id),
+            "claim_token": str(claim_token),
             "item_id": str(item_id),
             "assessment_id": str(assessment_id),
             "public_id": item[0],
@@ -114,6 +115,7 @@ def record_opportunity_review_decision(
     *,
     task_id: str,
     reviewer_ref: str,
+    claim_token: str | None = None,
     decision: str,
     rationale: str,
     field_decisions: Sequence[Mapping[str, Any]] = (),
@@ -123,6 +125,9 @@ def record_opportunity_review_decision(
     reviewer = reviewer_ref.strip() if isinstance(reviewer_ref, str) else ""
     if not reviewer:
         raise OpportunityReviewError("Reviewer identity is required")
+    claim_uuid = _uuid(claim_token, "Claim token") if claim_token is not None else None
+    if claim_uuid is None:
+        raise OpportunityReviewError("A current claim token is required")
     if decision not in _DECISIONS:
         raise OpportunityReviewError("Unsupported review decision")
     if not isinstance(rationale, str) or not rationale.strip():
@@ -161,7 +166,7 @@ def record_opportunity_review_decision(
 
     with connection(database_url) as conn, conn.cursor() as cur:
         cur.execute(
-            """SELECT item_id,assessment_id,status,assignee_ref,claim_expires_at
+            """SELECT item_id,assessment_id,status,assignee_ref,claim_expires_at,claim_token
                  FROM review_tasks WHERE id=%s AND task_type='opportunity_verification'
                  FOR UPDATE""",
             (task_uuid,),
@@ -169,8 +174,8 @@ def record_opportunity_review_decision(
         task = cur.fetchone()
         if task is None:
             raise OpportunityReviewError("Opportunity review task does not exist")
-        item_id, assessment_id, status, assignee, expires = task
-        if status != "in_progress" or assignee != reviewer:
+        item_id, assessment_id, status, assignee, expires, current_claim_token = task
+        if status != "in_progress" or assignee != reviewer or current_claim_token != claim_uuid:
             raise OpportunityReviewError("Reviewer does not own the active task claim")
         cur.execute("SELECT clock_timestamp()")
         now = cur.fetchone()[0]
@@ -225,9 +230,9 @@ def record_opportunity_review_decision(
         previous = cur.fetchone()
         cur.execute(
             """INSERT INTO opportunity_review_decisions(
-                 review_task_id,assessment_id,reviewer_ref,decision,rationale,supersedes_decision_id
-               ) VALUES (%s,%s,%s,%s,%s,%s) RETURNING id,decided_at""",
-            (task_uuid, assessment_id, reviewer, decision, rationale.strip(),
+                 review_task_id,assessment_id,reviewer_ref,claim_token,decision,rationale,supersedes_decision_id
+               ) VALUES (%s,%s,%s,%s,%s,%s,%s) RETURNING id,decided_at""",
+            (task_uuid, assessment_id, reviewer, claim_uuid, decision, rationale.strip(),
              previous[0] if previous else None),
         )
         decision_id, decided_at = cur.fetchone()
@@ -257,7 +262,7 @@ def record_opportunity_review_decision(
         cur.execute(
             """UPDATE review_tasks
                   SET status=%s,decision=%s,reviewer_notes=%s,completed_at=now(),
-                      assignee_ref=NULL,claim_expires_at=NULL,updated_at=now()
+                      assignee_ref=NULL,claim_expires_at=NULL,claim_token=NULL,updated_at=now()
                 WHERE id=%s""",
             (new_status, decision, rationale.strip(), task_uuid),
         )
@@ -307,7 +312,7 @@ def reopen_opportunity_review_task(
         cur.execute(
             """UPDATE review_tasks
                   SET status='pending',decision=NULL,reviewer_notes=NULL,completed_at=NULL,
-                      assignee_ref=NULL,claim_expires_at=NULL,updated_at=now()
+                      assignee_ref=NULL,claim_expires_at=NULL,claim_token=NULL,updated_at=now()
                 WHERE id=%s""",
             (task_uuid,),
         )
