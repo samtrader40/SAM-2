@@ -79,3 +79,6 @@ Do not copy production credentials into the repository, CI, or example files.
 - Approved source-by-source governance and operational ownership.
 
 No live source collection, external alert delivery, or Telegram publishing is enabled by this stage.
+
+
+Stage 45 adds a separately supervised one-shot backup service and daily timer template. The backup job uses a read-only database identity and stores a verified archive plus SHA-256 manifest; it is not installed or enabled automatically. See [Backup Operations and Recovery Evidence](45_BACKUP_OPERATIONS_AND_RECOVERY_EVIDENCE.md).
