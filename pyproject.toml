@@ -7,14 +7,15 @@ name = "sam2-runtime"
 version = "0.1.0"
 description = "PostgreSQL-backed scheduler and worker control plane for SAM-2"
 requires-python = ">=3.11"
-dependencies = ["psycopg[binary]>=3.2,<4", "defusedxml>=0.7.1,<1"]
+dependencies = ["psycopg[binary]>=3.2,<4", "defusedxml>=0.7.1,<1", "gunicorn>=23,<24"]
 
 [project.scripts]
 sam2-scheduler = "sam_runtime.scheduler:main"
 sam2-worker = "sam_runtime.worker:main"
 sam2-healthcheck = "sam_runtime.health:main"
 sam2-opportunity-intake = "sam_runtime.opportunity_processor:main"
-sam2-review-api = "sam_runtime.reviewer_api:main"
+sam2-review-api = "sam_runtime.reviewer_server:main"
+sam2-review-api-dev = "sam_runtime.reviewer_api:dev_main"
 sam2-review-bootstrap = "sam_runtime.reviewer_bootstrap:main"
 
 [tool.setuptools.packages.find]
