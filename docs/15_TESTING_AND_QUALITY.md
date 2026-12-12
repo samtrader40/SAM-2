@@ -39,3 +39,17 @@ Automated tests, lint/type checks, migration checks, dependency/security scan, s
 
 ## Environments
 Separate development, test, and production credentials/data. Telegram tests use a private test bot/chat, never a public audience.
+
+## Source registry acceptance invariants
+
+- A source may own multiple endpoints; endpoint keys are unique within a source, not globally.
+- Multiple source identities may share a canonical host.
+- Endpoint pause/retirement does not pause unrelated endpoints belonging to the same source.
+- An endpoint cannot be activated without required governance approvals and a representative test.
+- Restricted/rejected governance reviews block activation; unknown/missing reviews are not approvals.
+- A run's endpoint must belong to the run's source; an observation's source must match the run source.
+- Credentials never appear in source, endpoint, review, checkpoint, or safe error fields.
+- Scheduler eligibility requires active source, active enabled endpoint, and cleared governance gates.
+- Endpoint-specific limits and host-wide limits are both enforced by collection services.
+- Unsafe URLs, redirects, private/loopback/link-local/metadata destinations, and DNS rebinding attempts are rejected by URL/network validation.
+- Historical governance reviews, runs, and observations remain available after pause or retirement.
