@@ -44,4 +44,7 @@ jobs:
         env:
           PGPASSWORD: sam_test_password
         run: |
-          psql -v ON_ERROR_STOP=1 -h localhost -U sam -d sam_test -f tests/database/0001_core_foundation_smoke.sql
+          for test_file in tests/database/*.sql; do
+            echo "Running $test_file"
+            psql -v ON_ERROR_STOP=1 -h localhost -U sam -d sam_test -f "$test_file"
+          done
