@@ -1,7 +1,9 @@
 # Source Registry and Governance
 
+This document defines the operating policy for the source registry. The normalized data model and implementation decisions are specified in [SOURCE_REGISTRY_ARCHITECTURE.md](20_SOURCE_REGISTRY_ARCHITECTURE.md).
+
 ## Purpose
-The registry is the authoritative inventory of sources SAM is permitted and configured to monitor. A source is not trusted merely because it is popular or frequently cited.
+The registry is the authoritative inventory of publishers and monitored origins SAM is permitted and configured to monitor. A source is not trusted merely because it is popular or frequently cited. Source authority, technical reliability, endpoint health, and claim verification are separate concepts.
 
 ## Source classes
 Official intergovernmental and government institutions; universities, research centers, journals, and scientific repositories; foundations and scholarship providers; conference organizers; recognized environmental NGOs and professional associations; reputable specialist media used primarily for discovery and corroboration.
@@ -11,19 +13,28 @@ Official intergovernmental and government institutions; universities, research c
 - Tier B — Recognized institutional source: credible institution reporting or interpreting primary evidence.
 - Tier C — Discovery source: aggregator, newsletter, community page, or media item that may lead to primary evidence.
 
-Tier is a starting point, not a guarantee. Prefer Tier A for final facts.
+Tier is an editorial authority classification, not an uptime or accuracy score. Prefer Tier A for final facts. Tier C sources do not replace available primary evidence.
 
-## Required fields
-Source ID, name, canonical domain, source class, authority tier, language, discovery topics, geography, access method, feed/API/page entry point, terms/robots review, rate limit, enabled status, last reviewed date, owner, and operational notes.
+## Identity and endpoint separation
+A source represents the publisher/institution/origin. One source may have multiple independently managed endpoints: API routes, RSS/Atom feeds, datasets, sitemaps, or permitted pages. Endpoint cadence, adapter, parser, limits, and operational state are independent.
+
+## Required source metadata
+Stable source key, name, canonical domain, source class, authority tier, languages, geography, discovery topic hints, owner, lifecycle, and review schedule.
+
+## Required endpoint metadata
+Stable endpoint key, endpoint type, absolute URL, access method, adapter/parser identifiers, independent lifecycle and enabled flag, polling interval, priority, timeout, rate/size/pagination limits, and adapter-specific non-secret options.
+
+## Governance evidence
+Record separate dated reviews for terms, robots, privacy, copyright, and access policy as applicable. Each review includes outcome, reviewer/actor, evidence reference, notes, and next-review date where appropriate. Missing or unknown evidence is not approval. Restricted or rejected outcomes block activation.
+
+## Activation gates
+A source can be activated only when an accountable owner, at least one tested endpoint, permitted access method, applicable policy reviews, safe operational limits, and a supported adapter/parser are recorded. Do not bypass authentication, paywalls, CAPTCHAs, access controls, or technical restrictions. Validate redirects and network destinations to prevent SSRF and unsafe internal-network access.
 
 ## Source topic metadata
 Topics recorded against a source are discovery and monitoring hints only. They are not record-level taxonomy assignments and must not be copied automatically to every item collected from that source. Canonical item types, opportunity subtypes, topic domains, and subtopics are assigned to each record under the controlled, versioned framework in [TAXONOMY_AND_CLASSIFICATION.md](TAXONOMY_AND_CLASSIFICATION.md).
 
-## Onboarding
-Identify source and owner; confirm relevance and stable attribution; review access rules, terms, robots directives, privacy and copyright; choose official feed/API or low-impact retrieval; define frequency, limits, extraction expectations, and failure handling; test representative pages; record limitations; approve and enable.
-
 ## Lifecycle and quality
-States: proposed, testing, active, degraded, paused, retired. Reassess reliability, accessibility, relevance, and changed terms periodically. Track freshness, completeness, historical accuracy, correction behavior, and links to primary evidence.
+Source and endpoint lifecycles are independent: proposed, testing, active, degraded, paused, retired. Pausing an endpoint must not disable unrelated endpoints. Retiring a source or endpoint prevents new scheduled collection but preserves historical runs, observations, and governance evidence. Reassess reliability, accessibility, relevance, and changed terms periodically.
 
 ## Restrictions
-Do not bypass authentication, paywalls, CAPTCHAs, access controls, or technical restrictions. Avoid unnecessary personal data. Respect rate limits. Aggregators must not replace available primary sources.
+Respect terms, robots directives, API policies, rate limits, copyright, and privacy rules. Use bounded retries and host-wide rate limits. Keep credentials outside the database and logs; store references to secrets only. Aggregators must not replace available primary sources.
