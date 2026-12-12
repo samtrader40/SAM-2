@@ -38,3 +38,7 @@ Each endpoint is independently pausable and has its own cadence, adapter/parser 
 A run must reference the source and endpoint it executes. An observation may reference that run only when its source matches the run's source. Endpoint configuration changes must not rewrite historical run context. Store a safe configuration/version snapshot with each run.
 
 Do not fetch arbitrary links extracted from untrusted content without URL and redirect validation. Reject loopback, private, link-local, metadata-service, and otherwise disallowed network destinations; revalidate redirects and DNS resolution. Never bypass authentication, paywalls, CAPTCHAs, access controls, or technical restrictions. Secrets remain outside registry rows, JSONB configuration, checkpoints, and logs.
+
+
+## Scheduling and execution contract
+The scheduler/run-manager contract is specified in [SOURCE_LIFECYCLE_AND_COLLECTION_OPERATIONS.md](21_SOURCE_LIFECYCLE_AND_COLLECTION_OPERATIONS.md). It defines eligibility, due-time scheduling, host-wide budgets, idempotent run creation, worker leases, bounded retries, failure classes, and crash recovery. This is a design contract only; no live scheduler or network adapter is implemented by this document update.
