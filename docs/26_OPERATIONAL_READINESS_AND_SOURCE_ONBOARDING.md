@@ -68,3 +68,8 @@ Cooperative shutdown and bounded fetch deadlines are implemented and covered by 
 ### Backup operations baseline (Stage 45)
 
 A dedicated read-only backup role, verified custom-format logical backup CLI, SHA-256 manifests, bounded retention, and daily systemd timer template are implemented. CI now creates backups with the backup role and restores them into an isolated database. Production storage encryption, off-host replication, approved retention, RPO/RTO, and a staging restore drill remain outstanding. See [Backup Operations and Recovery Evidence](45_BACKUP_OPERATIONS_AND_RECOVERY_EVIDENCE.md).
+
+
+### Backup freshness monitoring (Stage 46)
+
+The read-only health command now checks the latest managed backup for presence, age, manifest validity, size, and SHA-256 integrity. Missing and integrity failures create critical internal operational alerts; stale backups create warnings. A healthy snapshot resolves the active alert. This is database-persisted alert state only: no external notification delivery, backup creation, restore, or source activation is performed. See [Backup Freshness Monitoring and Failure Detection](46_BACKUP_FRESHNESS_MONITORING_AND_FAILURE_DETECTION.md).

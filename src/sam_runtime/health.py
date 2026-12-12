@@ -2,14 +2,16 @@
 from datetime import datetime, timezone
 import json
 import os
-import sys
+from pathlib import Path
 
+from .backup import inspect_latest_backup
 from .database import connection, sync_operational_alert_state
 
 
 def collect_health(database_url: str, *, max_queue_age_seconds: int = 600,
-                   failure_threshold: int = 3) -> dict:
-    if max_queue_age_seconds < 1 or failure_threshold < 1:
+                   failure_threshold: int = 3, backup_dir: Path | None = None,
+                   max_backup_age_seconds: int = 129600) -> dict:
+    if max_queue_age_seconds < 1 or failure_threshold < 1 or max_backup_age_seconds < 1:
         raise ValueError("health thresholds must be positive")
     with connection(database_url) as conn, conn.cursor() as cur:
         cur.execute(
@@ -51,6 +53,8 @@ def collect_health(database_url: str, *, max_queue_age_seconds: int = 600,
         item["failures_24h"] for item in failures
         if item["failure_class"] in {"unsafe_url", "unsafe_destination", "tls_validation", "unsafe_redirect"}
     )
+    backup = (inspect_latest_backup(Path(backup_dir)) if backup_dir is not None
+              else {"status": "not_configured", "age_seconds": 0, "size_bytes": 0})
     reasons = []
     if queue["expired_leases"] > 0:
         reasons.append("expired_leases")
@@ -60,6 +64,12 @@ def collect_health(database_url: str, *, max_queue_age_seconds: int = 600,
         reasons.append("repeated_endpoint_failures")
     if security_failures > 0:
         reasons.append("collection_security_failures")
+    if backup["status"] == "missing":
+        reasons.append("backup_missing")
+    elif backup["status"] == "invalid":
+        reasons.append("backup_integrity_failure")
+    elif backup["status"] == "ok" and backup["age_seconds"] > max_backup_age_seconds:
+        reasons.append("backup_stale")
 
     return {
         "generated_at": datetime.now(timezone.utc).isoformat(),
@@ -69,6 +79,7 @@ def collect_health(database_url: str, *, max_queue_age_seconds: int = 600,
         "degraded_active_endpoints": degraded_endpoints,
         "security_failures_24h": security_failures,
         "failure_classes_24h": failures,
+        "backup": backup,
     }
 
 
@@ -79,14 +90,21 @@ def build_operational_alerts(snapshot: dict) -> list[dict]:
         "queue_age": "warning",
         "repeated_endpoint_failures": "warning",
         "collection_security_failures": "critical",
+        "backup_missing": "critical",
+        "backup_stale": "warning",
+        "backup_integrity_failure": "critical",
     }
     queue = snapshot.get("queue", {})
+    backup = snapshot.get("backup", {})
     payload = {
         "status": snapshot.get("status"),
         "expired_leases": int(queue.get("expired_leases", 0)),
         "oldest_queued_age_seconds": int(queue.get("oldest_queued_age_seconds", 0)),
         "degraded_active_endpoints": int(snapshot.get("degraded_active_endpoints", 0)),
         "security_failures_24h": int(snapshot.get("security_failures_24h", 0)),
+        "backup_age_seconds": int(backup.get("age_seconds", 0)),
+        "backup_missing": int(backup.get("status") == "missing"),
+        "backup_integrity_failures": int(backup.get("status") == "invalid"),
     }
     return [
         {"key": reason, "severity": severity_by_reason[reason], "payload": payload}
@@ -103,9 +121,12 @@ def main() -> None:
     try:
         max_age = int(os.getenv("SAM_HEALTH_MAX_QUEUE_AGE_SECONDS", "600"))
         failure_threshold = int(os.getenv("SAM_HEALTH_FAILURE_THRESHOLD", "3"))
+        backup_max_age = int(os.getenv("SAM_HEALTH_MAX_BACKUP_AGE_SECONDS", "129600"))
+        backup_dir = Path(os.getenv("SAM_BACKUP_DIR", "/var/lib/sam2/backups"))
         payload = collect_health(
             database_url, max_queue_age_seconds=max_age,
-            failure_threshold=failure_threshold,
+            failure_threshold=failure_threshold, backup_dir=backup_dir,
+            max_backup_age_seconds=backup_max_age,
         )
         sync_operational_alert_state(database_url, build_operational_alerts(payload))
     except Exception:

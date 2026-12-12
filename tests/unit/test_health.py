@@ -1,5 +1,6 @@
 """Health snapshot evaluation tests; all database access is injected."""
 import unittest
+from pathlib import Path
 from unittest.mock import patch
 
 from sam_runtime.health import build_operational_alerts, collect_health
@@ -66,6 +67,37 @@ class HealthSnapshotTests(unittest.TestCase):
         )
         self.assertEqual(result["security_failures_24h"], 2)
 
+    def test_backup_monitoring_flags_missing_stale_and_invalid_archives(self):
+        scenarios = [
+            ({"status": "missing", "age_seconds": 0, "size_bytes": 0}, "backup_missing"),
+            ({"status": "ok", "age_seconds": 200000, "size_bytes": 100}, "backup_stale"),
+            ({"status": "invalid", "age_seconds": 0, "size_bytes": 0}, "backup_integrity_failure"),
+        ]
+        for backup, expected_reason in scenarios:
+            with self.subTest(status=backup["status"]), \
+                 patch("sam_runtime.health.connection",
+                       return_value=FakeConnection(FakeCursor((0, 0, 0, 0, 0), 0, []))), \
+                 patch("sam_runtime.health.inspect_latest_backup", return_value=backup):
+                result = collect_health(
+                    "postgresql://test", backup_dir=Path("/synthetic/backups"),
+                    max_backup_age_seconds=129600,
+                )
+            self.assertEqual(result["backup"], backup)
+            self.assertIn(expected_reason, result["degradation_reasons"])
+            self.assertEqual(result["status"], "degraded")
+
+    def test_fresh_backup_does_not_degrade_health(self):
+        fresh = {"status": "ok", "age_seconds": 3600, "size_bytes": 4096}
+        with patch("sam_runtime.health.connection",
+                   return_value=FakeConnection(FakeCursor((0, 0, 0, 0, 0), 0, []))), \
+             patch("sam_runtime.health.inspect_latest_backup", return_value=fresh):
+            result = collect_health(
+                "postgresql://test", backup_dir=Path("/synthetic/backups"),
+                max_backup_age_seconds=129600,
+            )
+        self.assertEqual(result["status"], "ok")
+        self.assertEqual(result["degradation_reasons"], [])
+
     def test_operational_alerts_use_fixed_keys_and_safe_counts(self):
         alerts = build_operational_alerts({
             "status": "degraded",
@@ -82,6 +114,28 @@ class HealthSnapshotTests(unittest.TestCase):
         )
         self.assertEqual(alerts[0]["payload"]["security_failures_24h"], 3)
         self.assertNotIn("url", alerts[0]["payload"])
+
+    def test_backup_alerts_have_fixed_severity_and_counter_only_payload(self):
+        snapshot = {
+            "status": "degraded",
+            "degradation_reasons": ["backup_missing", "backup_integrity_failure"],
+            "queue": {},
+            "backup": {"status": "invalid", "age_seconds": 0, "size_bytes": 0},
+        }
+        alerts = build_operational_alerts(snapshot)
+        self.assertEqual(
+            [(item["key"], item["severity"]) for item in alerts],
+            [("backup_integrity_failure", "critical"), ("backup_missing", "critical")],
+        )
+        for alert in alerts:
+            self.assertEqual(
+                set(alert["payload"]),
+                {"status", "expired_leases", "oldest_queued_age_seconds",
+                 "degraded_active_endpoints", "security_failures_24h",
+                 "backup_age_seconds", "backup_missing", "backup_integrity_failures"},
+            )
+            self.assertNotIn("path", alert["payload"])
+            self.assertNotIn("filename", alert["payload"])
 
     def test_healthy_snapshot_resolves_all_alerts(self):
         self.assertEqual(build_operational_alerts({
