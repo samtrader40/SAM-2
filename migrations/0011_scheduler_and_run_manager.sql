@@ -357,7 +357,7 @@ BEGIN
   END IF;
 
   UPDATE source_runs
-  SET status=p_outcome,failure_class=p_failure_class,
+  SET status=p_outcome,finished_at=clock_timestamp(),failure_class=p_failure_class,
       discovered_count=p_discovered,captured_count=p_captured,failed_count=p_failed,
       safe_error_summary=p_safe_error,checkpoint=p_checkpoint
   WHERE id=p_run_id AND status='running' AND lease_owner=p_worker_id
