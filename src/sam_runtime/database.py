@@ -96,10 +96,30 @@ def save_endpoint_validators(database_url: str, endpoint_id: str, config_revisio
 
 
 def persist_observation(database_url: str, *, source_id: str, run_id: str,
+                        worker_id: str, endpoint_id: str, config_revision: int,
                         observed_url: str, http_status: int, content_type: str | None,
                         fingerprint: str, parser_version: str, payload: dict) -> tuple[str, bool] | None:
+    """Persist only while this worker still owns a valid, currently eligible run."""
     import json
     with connection(database_url) as conn, conn.cursor() as cur:
+        cur.execute(
+            """SELECT r.id FROM source_runs r
+               JOIN source_endpoints e ON e.id=r.endpoint_id AND e.source_id=r.source_id
+               JOIN sources s ON s.id=e.source_id
+               WHERE r.id=%s AND r.source_id=%s AND r.endpoint_id=%s
+                 AND r.status='running' AND r.lease_owner=%s
+                 AND r.lease_expires_at > clock_timestamp()
+                 AND r.cancel_requested_at IS NULL
+                 AND e.config_revision=%s AND e.lifecycle_state='active'
+                 AND e.enabled=true AND e.operational_hold=false
+                 AND s.status='active'
+                 AND endpoint_has_clear_governance(e.source_id,e.id)
+                 AND endpoint_has_successful_current_test(e.source_id,e.id,e.config_revision)
+               FOR SHARE OF r,e,s""",
+            (run_id, source_id, endpoint_id, worker_id, config_revision),
+        )
+        if cur.fetchone() is None:
+            raise RuntimeError("Run lease or endpoint eligibility changed before persistence")
         cur.execute(
             """INSERT INTO source_observations(
                    source_id, source_run_id, observed_url, canonical_url, retrieved_at,
@@ -113,7 +133,7 @@ def persist_observation(database_url: str, *, source_id: str, run_id: str,
         )
         row = cur.fetchone()
         if row:
-            return str(row[0])
+            return str(row[0]), True
         cur.execute(
             "SELECT id FROM source_observations WHERE source_id=%s AND content_fingerprint=%s",
             (source_id, fingerprint),
