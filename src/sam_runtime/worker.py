@@ -56,7 +56,9 @@ class Worker:
         revision = config.get("config_revision")
         endpoint_id = run.get("endpoint_id")
         source_id = run.get("source_id")
-        parser_key = config.get("parser_key")\n        parser_version = config.get("parser_version") or "rss-atom-v1"\n        expected_parser = {"rss-v1": "rss", "atom-v1": "atom"}.get(adapter_key)\n        if (parser is None or not endpoint_url or not endpoint_id or not source_id\n                or not isinstance(revision, int) or parser_key != expected_parser\n                or parser_version != "rss-atom-v1"):
+        parser_key = config.get("parser_key")
+        parser_version = config.get("parser_version") or "rss-atom-v1"
+        expected_parser = {"rss-v1": "rss", "atom-v1": "atom"}.get(adapter_key)\n        if (parser is None or not endpoint_url or not endpoint_id or not source_id\n                or not isinstance(revision, int) or parser_key != expected_parser\n                or parser_version != "rss-atom-v1"):
             self._finish(run_id, "failed", "unsupported_adapter",
                          "Endpoint configuration or approved adapter is unavailable", failed=1)
             return True
@@ -106,13 +108,18 @@ class Worker:
                        "entry_count": len(entries), "feed_url": result.url}
             stored = persist_observation(
                 self.settings.database_url, source_id=str(source_id), run_id=run_id,
-                observed_url=result.url, http_status=result.status,
+                worker_id=self.settings.worker_id, endpoint_id=str(endpoint_id),
+                config_revision=revision, observed_url=result.url, http_status=result.status,
                 content_type=result.headers.get("content-type"), fingerprint=fingerprint,
                 parser_version=parser_version, payload=payload,
             )
             if stored is None:
                 raise RuntimeError("Observation persistence did not confirm a result")
             observation_id, inserted = stored
+            save_endpoint_validators(
+                self.settings.database_url, str(endpoint_id), revision,
+                result.headers.get("etag"), result.headers.get("last-modified"),
+            )
             finished = self._finish(run_id, "succeeded", discovered=len(entries),
                                      captured=1 if inserted else 0)
             log.info("run %s feed processed (entries=%d, observation_new=%s, finalized=%s)",
