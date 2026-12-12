@@ -2,7 +2,7 @@
 
 ## Scope
 
-Stage 43 separates schema migration authority from application runtime access. Stage 52 adds a third least-privilege identity for metrics collection. The bootstrap establishes NOLOGIN group roles and CI verifies each login against its intended permission boundary.
+Stage 43 separates schema migration authority from application runtime access. Stage 53 adds a third least-privilege identity for metrics collection. The bootstrap establishes NOLOGIN group roles and CI verifies each login against its intended permission boundary.
 
 This stage does not create production passwords, provision a public database, deploy processes, activate source endpoints, or enable Telegram.
 
