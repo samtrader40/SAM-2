@@ -75,7 +75,7 @@ class URLPolicyTests(unittest.TestCase):
         with self.assertRaises(FetchError):
             conn.connect()
 
-\nclass FeedParserTests(unittest.TestCase):
+class FeedParserTests(unittest.TestCase):
     def test_parses_rss_and_atom(self):
         rss = b'<rss><channel><item><title>Grant</title><link>https://example.org/g</link><pubDate>2026-01-01</pubDate><description>Open call</description><guid>g1</guid></item></channel></rss>'
         atom = b'<feed xmlns="http://www.w3.org/2005/Atom"><entry><title>Paper</title><link href="https://example.org/p"/><published>2026-02-01</published><id>p1</id></entry></feed>'
