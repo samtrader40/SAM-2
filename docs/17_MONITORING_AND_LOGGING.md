@@ -51,3 +51,8 @@ The `sam2-metrics` one-shot CLI exports a fixed, bounded-cardinality set of heal
 ## Prometheus alert rules
 
 The versioned rule pack `ops/prometheus/sam2-alerts.yml` covers health degradation, collection backlog/leases, security-classified failures, backup freshness/integrity, and backup storage pressure. It is validated in CI with Prometheus `promtool`, but is not loaded into a live Prometheus server. Alertmanager, receivers, escalation, and notification delivery are separate operator-approved deployment tasks. See [Prometheus Alert Rules and Operational Contract](49_PROMETHEUS_ALERT_RULES_AND_OPERATIONAL_CONTRACT.md).
+
+
+## Atomic textfile collector output
+
+The optional `sam2-metrics-file --output <path>` command atomically replaces a local Prometheus textfile for a host-managed Node Exporter textfile collector. It uses mode `0640`, rejects symlink/non-regular destinations, fsyncs before and after rename, and preserves the previous complete file if writing fails. It does not create the output directory or enable a schedule. The operator must provision directory permissions and configure the collector separately. See [Atomic Prometheus Textfile Output](50_ATOMIC_PROMETHEUS_TEXTFILE_OUTPUT.md).
