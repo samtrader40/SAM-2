@@ -8,7 +8,6 @@ import json
 import os
 from pathlib import Path
 import re
-import shlex
 import subprocess
 import tempfile
 from urllib.parse import parse_qs, unquote, urlsplit
@@ -83,15 +82,18 @@ def _digest(path: Path) -> str:
 
 
 def verify_backup(archive: Path) -> dict:
-    archive = archive.expanduser().resolve(strict=True)
-    if not _BACKUP_NAME.fullmatch(archive.name) or archive.is_symlink() or not archive.is_file():
+    archive = archive.expanduser()
+    if archive.is_symlink():
+        raise ValueError("Backup path must not be a symbolic link")
+    archive = archive.resolve(strict=True)
+    if not _BACKUP_NAME.fullmatch(archive.name) or not archive.is_file():
         raise ValueError("Backup path is not a SAM-2 managed archive")
     manifest_path = archive.with_name(archive.name + _MANIFEST_SUFFIX)
     if manifest_path.is_symlink() or not manifest_path.is_file():
         raise ValueError("Backup manifest is missing")
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-    if manifest.get("file") != archive.name:
-        raise ValueError("Backup manifest does not match archive name")
+    if manifest.get("format") != "postgresql-custom" or manifest.get("file") != archive.name:
+        raise ValueError("Backup manifest format or archive name is invalid")
     actual_size = archive.stat().st_size
     actual_digest = _digest(archive)
     if manifest.get("size_bytes") != actual_size or manifest.get("sha256") != actual_digest:
@@ -165,8 +167,11 @@ def create_backup(output_dir: Path, database_url: str) -> Path:
 def prune_backups(output_dir: Path, *, retention_days: int, retention_count: int) -> int:
     if retention_days < 1 or retention_count < 1:
         raise ValueError("Backup retention days and count must be positive")
-    output_dir = output_dir.expanduser().resolve(strict=True)
-    if output_dir.is_symlink() or not output_dir.is_dir():
+    output_dir = output_dir.expanduser()
+    if output_dir.is_symlink():
+        raise ValueError("Backup directory must not be a symbolic link")
+    output_dir = output_dir.resolve(strict=True)
+    if not output_dir.is_dir():
         raise ValueError("Backup directory must be a real directory")
     complete = []
     for archive in output_dir.glob("sam2-*.dump"):
