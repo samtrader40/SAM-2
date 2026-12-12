@@ -94,7 +94,8 @@ The specifications and implementation records are maintained in the docs directo
 | 36 | [Official Opportunity Evidence](docs/36_OFFICIAL_OPPORTUNITY_EVIDENCE.md) |
 | 37 | [Opportunity Human Review Workflow](docs/37_OPPORTUNITY_HUMAN_REVIEW_WORKFLOW.md) |
 | 38 | [Authenticated Review API and Console](docs/38_AUTHENTICATED_REVIEW_API_AND_CONSOLE.md) |
-| 39 | [Reviewer Administration and Access Governance](docs/39_REVIEWER_ADMINISTRATION_AND_ACCESS_GOVERNANCE.md) |\n| 40 | [Reviewer API Production Hardening](docs/40_REVIEWER_API_PRODUCTION_HARDENING.md) |
+| 39 | [Reviewer Administration and Access Governance](docs/39_REVIEWER_ADMINISTRATION_AND_ACCESS_GOVERNANCE.md) |
+| 40 | [Reviewer API Production Hardening](docs/40_REVIEWER_API_PRODUCTION_HARDENING.md) |
 
 ## Project status
 
