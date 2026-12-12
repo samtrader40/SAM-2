@@ -212,3 +212,71 @@ Known repository capabilities include separate database migration/runtime roles,
 Outstanding evidence includes a real staging host, operator-led installation, secret provisioning, service lifecycle rehearsal, encrypted off-host backup, staging restore drill, measured recovery objectives, monitoring deployment/alert ownership, security review and any separately approved source pilot.
 
 Production source activation, real collection, external alert delivery and Telegram publishing remain disabled.
+
+## 15. Repository-aligned staging unit inventory and safe rehearsal
+
+The following unit templates currently exist under `ops/systemd/`:
+
+| Unit | Function | Staging posture before source approval |
+|---|---|---|
+| `sam2-scheduler.service` | Database-backed scheduler | May be installed for an isolated idle/fixture rehearsal; keep stopped until database and network isolation are confirmed. |
+| `sam2-worker.service` | Governed collection worker | Keep stopped for the no-source baseline. If a fixture-only staging test later requires it, use an isolated fixture endpoint and deny general egress. |
+| `sam2-review-api.service` | Reviewer API | Loopback bind only (`127.0.0.1:8080)); do not expose directly to the internet. |
+| `sam2-backup.service` / `.timer` | Logical backup | Install only after backup identity, local directory, protected credentials and off-host target are provisioned. Keep timer disabled until a manual backup/restore rehearsal succeeds. |
+| `sam2-metrics.service` / `.timer` | Read-only metrics textfile writer | Optional. Install and validate for preflight; keep timer disabled until owner, cadence, textfile directory and Node Exporter boundary are approved. |
+
+The preflight in Stage 52 checks only the optional metrics service/timer and its related host prerequisites. It does not validate that scheduler, worker, reviewer API, or backup units are installed, enabled, or healthy. A passing preflight therefore cannot be used as a general SAM-2 staging deployment health certificate.
+
+### 15.1 Safe host-side validation commands
+
+Run these only on the isolated staging host after the release has been installed and paths/identities have been reviewed. They are examples for operator execution, not commands executed by this documentation change.
+
+Validate the repository templates before installation:
+
+~~~bash
+systemd-analyze verify \
+  ops/systemd/sam2-scheduler.service \
+  ops/systemd/sam2-worker.service \
+  ops/systemd/sam2-review-api.service \
+  ops/systemd/sam2-backup.service \
+  ops/systemd/sam2-backup.timer \
+  ops/systemd/sam2-metrics.service \
+  ops/systemd/sam2-metrics.timer
+~~~
+
+After copying only the approved units into the host's systemd unit directory and reloading systemd, inspect effective configuration without starting units:
+
+~~~bash
+sudo systemctl daemon-reload
+systemctl cat sam2-scheduler.service
+systemctl cat sam2-worker.service
+systemctl cat sam2-review-api.service
+systemctl cat sam2-backup.service
+systemctl cat sam2-metrics.service
+systemctl cat sam2-metrics.timer
+systemctl is-enabled sam2-scheduler.service sam2-worker.service sam2-review-api.service sam2-backup.timer sam2-metrics.timer
+~~~
+
+The expected pre-source-onboarding posture is that collection-capable worker and scheduler services are not enabled for unattended operation; backup and metrics timers are disabled until their separate operator gates pass. A unit being installed or syntax-valid does not mean it should be started.
+
+Run the Stage 52 preflight only after its exact environment and host prerequisites are securely provisioned. Supply `SAM_DATABASE_URL` to the preflight process through the host's secret mechanism; do not put it in shell arguments or command history:
+
+~~~bash
+sam2-preflight-metrics
+~~~
+
+Capture only the fixed check identifiers and pass/fail states. Do not attach environment-file contents, database URLs, command traces containing secrets, or raw service logs to the evidence record.
+
+### 15.2 Staging database rehearsal boundary
+
+- Start with a fresh isolated database and run `ops/database_roles.sql` as the DBA before creating separately managed migration/runtime/backup LOGIN identities.
+- Use the migration login only for migrations after `SET ROLE sam2_migration`; use the restricted runtime login for application services and the backup login for logical backup.
+- Do not transfer ownership of an existing database by applying the fresh-database bootstrap script without a separately reviewed ownership plan.
+- Confirm runtime has no superuser, database CREATE, schema CREATE, migration membership or object ownership.
+- Keep the source registry empty for the baseline host rehearsal. A zero-source scheduler/worker test must not create synthetic external URLs or trigger network requests.
+- Use separate disposable fixture databases/endpoints for parser and worker integration tests. The live staging database remains isolated from public source URLs until a source-specific pilot is approved.
+- Rehearse backup and restore into a separate disposable database. Record row counts and content digests for the core tables covered by the CI workflow, and explicitly list any tables not covered.
+
+### 15.3 Evidence gap identified by repository review
+
+Repository inspection confirms the Stage 52 preflight's fixed check set and the presence of seven systemd templates (scheduler, worker, reviewer API, backup service/timer, metrics service/timer). The preflight is intentionally narrower than the complete unit inventory. The staging operator must therefore maintain a separate per-unit installation, enablement, start/stop, restart and log-review record. No host evidence has been supplied by this repository review.
