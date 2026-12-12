@@ -44,6 +44,20 @@ class SystemdTemplateTests(unittest.TestCase):
         self.assertIn("SAM_WORKER_MAX_FETCH_SECONDS=30", env)
         self.assertGreaterEqual(int(service["TimeoutStopSec"]), 30 + 30)
 
+    def test_backup_service_and_timer_are_hardened_and_daily(self):
+        service = read_unit("sam2-backup.service")["Service"]
+        self.assertEqual(service["Type"], "oneshot")
+        self.assertEqual(service["User"], "sam2")
+        self.assertIn("sam2-backup --prune", service["ExecStart"])
+        self.assertEqual(service["NoNewPrivileges"], "true")
+        self.assertEqual(service["ProtectSystem"], "strict")
+        self.assertIn("MemoryMax", service)
+        self.assertIn("CPUQuota", service)
+        timer = read_unit("sam2-backup.timer")["Timer"]
+        self.assertEqual(timer["OnCalendar"], "*-*-* 02:30:00")
+        self.assertEqual(timer["Persistent"], "true")
+        self.assertEqual(timer["Unit"], "sam2-backup.service")
+
     def test_reviewer_api_is_loopback_only_and_not_publicly_exposed(self):
         service = read_unit("sam2-review-api.service")["Service"]
         raw = (UNIT_DIR / "sam2-review-api.service").read_text(encoding="utf-8")

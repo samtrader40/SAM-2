@@ -44,3 +44,8 @@ Install the package with `pip install -e .`, configure `SAM_DATABASE_URL` and th
 ## Process lifecycle and service supervision
 
 The scheduler and worker handle SIGTERM/SIGINT cooperatively and stop accepting new work. Worker retrieval is bounded by endpoint timeout, lease budget, and `SAM_WORKER_MAX_FETCH_SECONDS` (default 30 seconds). Reviewed systemd templates provide restart policy, process identity, filesystem/kernel restrictions, and CPU/memory/task limits: see [Process Lifecycle and Graceful Shutdown](44_PROCESS_LIFECYCLE_AND_GRACEFUL_SHUTDOWN.md). These are templates only; no host deployment has been performed. The reviewer API template binds to loopback and does not configure public TLS termination.
+
+
+## Logical backups
+
+Use the dedicated read-only `sam2_backup` identity and `sam2-backup` CLI to create a custom-format PostgreSQL dump, SHA-256 manifest, and archive verification. The optional daily systemd timer is a template only. See [Backup Operations and Recovery Evidence](45_BACKUP_OPERATIONS_AND_RECOVERY_EVIDENCE.md) for the credential boundary, retention behavior, restore rehearsal, and outstanding encryption/RPO/RTO decisions. Do not store production backups unencrypted on the database host or treat a checksum/listing check as a restore drill.

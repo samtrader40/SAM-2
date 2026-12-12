@@ -63,3 +63,8 @@ Move the fixture-validated collector toward a controlled staging and production 
 ### Process lifecycle baseline (Stage 44)
 
 Cooperative shutdown and bounded fetch deadlines are implemented and covered by Python CI. Hardened systemd templates define process identities, restart policy, resource limits, and filesystem/kernel restrictions. They have not been installed on a staging host; operator-led in-flight SIGTERM/restart rehearsal and host capacity measurements remain outstanding. See [Process Lifecycle and Graceful Shutdown](44_PROCESS_LIFECYCLE_AND_GRACEFUL_SHUTDOWN.md).
+
+
+### Backup operations baseline (Stage 45)
+
+A dedicated read-only backup role, verified custom-format logical backup CLI, SHA-256 manifests, bounded retention, and daily systemd timer template are implemented. CI now creates backups with the backup role and restores them into an isolated database. Production storage encryption, off-host replication, approved retention, RPO/RTO, and a staging restore drill remain outstanding. See [Backup Operations and Recovery Evidence](45_BACKUP_OPERATIONS_AND_RECOVERY_EVIDENCE.md).

@@ -15,6 +15,7 @@ on:
       - "tests/unit/**"
       - "tests/integration/**"
       - "pyproject.toml"
+      - "ops/systemd/**"
       - ".github/workflows/runtime.yml"
   workflow_dispatch:
 

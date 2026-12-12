@@ -1,0 +1,242 @@
+"""Safe PostgreSQL logical backup, manifest verification, and bounded retention."""
+from __future__ import annotations
+
+import argparse
+from datetime import datetime, timedelta, timezone
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import subprocess
+import tempfile
+from urllib.parse import parse_qs, unquote, urlsplit
+
+
+_BACKUP_NAME = re.compile(r"^sam2-[0-9]{8}T[0-9]{12}Z\.dump$")
+_MANIFEST_SUFFIX = ".json"
+
+
+def _pgpass_escape(value: str) -> str:
+    return value.replace("\\", "\\\\").replace(":", "\\:")
+
+
+def _connection_parts(database_url: str) -> dict[str, str]:
+    parsed = urlsplit(database_url)
+    if parsed.scheme not in {"postgresql", "postgres"}:
+        raise ValueError("Backup connection must use PostgreSQL")
+    if not parsed.hostname or not parsed.username or not parsed.path.strip("/"):
+        raise ValueError("Backup connection must include host, username, and database")
+    query = parse_qs(parsed.query)
+    parts = {
+        "host": parsed.hostname,
+        "port": str(parsed.port or 5432),
+        "database": unquote(parsed.path.lstrip("/")),
+        "username": unquote(parsed.username),
+        "password": unquote(parsed.password or ""),
+        "sslmode": query.get("sslmode", [""])[0],
+        "sslrootcert": query.get("sslrootcert", [""])[0],
+        "sslcert": query.get("sslcert", [""])[0],
+        "sslkey": query.get("sslkey", [""])[0],
+    }
+    if any(any(ord(char) < 32 or ord(char) == 127 for char in value)
+           for value in parts.values()):
+        raise ValueError("Backup connection fields cannot contain control characters")
+    return parts
+
+
+def _pg_environment(database_url: str):
+    parts = _connection_parts(database_url)
+    temp = tempfile.TemporaryDirectory(prefix="sam2-pgpass-")
+    passfile = Path(temp.name) / "pgpass"
+    entry = ":".join(_pgpass_escape(parts[key]) for key in
+                     ("host", "port", "database", "username", "password"))
+    passfile.write_text(entry + "\n", encoding="utf-8")
+    os.chmod(passfile, 0o600)
+    env = os.environ.copy()
+    env.pop("PGPASSWORD", None)
+    env.pop("SAM_BACKUP_DATABASE_URL", None)
+    env.pop("SAM_DATABASE_URL", None)
+    env["PGCONNECT_TIMEOUT"] = "10"
+    env["PGPASSFILE"] = str(passfile)
+    if parts["sslmode"]:
+        env["PGSSLMODE"] = parts["sslmode"]
+    for key, env_key in (("sslrootcert", "PGSSLROOTCERT"),
+                         ("sslcert", "PGSSLCERT"), ("sslkey", "PGSSLKEY")):
+        if parts[key]:
+            env[env_key] = parts[key]
+    return parts, env, temp
+
+
+def _run(command: list[str], *, env=None) -> subprocess.CompletedProcess:
+    child_env = dict(os.environ if env is None else env)
+    for secret_key in ("PGPASSWORD", "SAM_BACKUP_DATABASE_URL", "SAM_DATABASE_URL"):
+        child_env.pop(secret_key, None)
+    try:
+        return subprocess.run(command, check=True, capture_output=True, text=True, env=child_env)
+    except FileNotFoundError as exc:
+        raise RuntimeError(f"Required PostgreSQL utility is unavailable: {Path(command[0]).name}") from exc
+    except subprocess.CalledProcessError as exc:
+        # Never echo command arguments or database connection details.
+        detail = (exc.stderr or "").strip().splitlines()
+        safe_detail = detail[-1][:240] if detail else "PostgreSQL utility failed"
+        raise RuntimeError(f"{Path(command[0]).name} failed: {safe_detail}") from None
+
+
+def _digest(path: Path) -> str:
+    hasher = hashlib.sha256()
+    with path.open("rb") as stream:
+        for chunk in iter(lambda: stream.read(1024 * 1024), b""):
+            hasher.update(chunk)
+    return hasher.hexdigest()
+
+
+def verify_backup(archive: Path) -> dict:
+    archive = archive.expanduser()
+    if archive.is_symlink():
+        raise ValueError("Backup path must not be a symbolic link")
+    archive = archive.resolve(strict=True)
+    if not _BACKUP_NAME.fullmatch(archive.name) or not archive.is_file():
+        raise ValueError("Backup path is not a SAM-2 managed archive")
+    manifest_path = archive.with_name(archive.name + _MANIFEST_SUFFIX)
+    if manifest_path.is_symlink() or not manifest_path.is_file():
+        raise ValueError("Backup manifest is missing")
+    if manifest_path.stat().st_size > 65536:
+        raise ValueError("Backup manifest exceeds the allowed size")
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    if not isinstance(manifest, dict):
+        raise ValueError("Backup manifest must be a JSON object")
+    if manifest.get("format") != "postgresql-custom" or manifest.get("file") != archive.name:
+        raise ValueError("Backup manifest format or archive name is invalid")
+    actual_size = archive.stat().st_size
+    actual_digest = _digest(archive)
+    if manifest.get("size_bytes") != actual_size or manifest.get("sha256") != actual_digest:
+        raise ValueError("Backup checksum or size does not match manifest")
+    listing = _run(["pg_restore", "--list", str(archive)])
+    if not listing.stdout.strip():
+        raise ValueError("Backup archive contains no restore entries")
+    return {
+        "file": archive.name,
+        "sha256": actual_digest,
+        "size_bytes": actual_size,
+        "restore_entries": sum(1 for line in listing.stdout.splitlines() if line.strip() and not line.lstrip().startswith(";")),
+    }
+
+
+def create_backup(output_dir: Path, database_url: str) -> Path:
+    output_dir = output_dir.expanduser()
+    if output_dir.is_symlink():
+        raise ValueError("Backup directory must not be a symbolic link")
+    output_dir.mkdir(mode=0o700, parents=True, exist_ok=True)
+    if not output_dir.is_dir():
+        raise ValueError("Backup directory must be a real directory")
+    os.chmod(output_dir, 0o700)
+    timestamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
+    archive = output_dir / f"sam2-{timestamp}.dump"
+    with tempfile.NamedTemporaryFile(prefix=".sam2-backup-", suffix=".tmp",
+                                     dir=output_dir, delete=False) as temporary:
+        temp_archive = Path(temporary.name)
+    parts, env, temp_credentials = _pg_environment(database_url)
+    try:
+        version = _run(["pg_dump", "--version"]).stdout.strip()
+        command = [
+            "pg_dump", "--no-password", "--format=custom", "--no-owner", "--no-acl",
+            "--host", parts["host"], "--port", parts["port"],
+            "--username", parts["username"], "--dbname", parts["database"],
+            "--file", str(temp_archive),
+        ]
+        _run(command, env=env)
+        if not temp_archive.is_file() or temp_archive.stat().st_size == 0:
+            raise RuntimeError("pg_dump did not create a non-empty archive")
+        os.chmod(temp_archive, 0o600)
+        with temp_archive.open("rb") as stream:
+            os.fsync(stream.fileno())
+        digest = _digest(temp_archive)
+        size = temp_archive.stat().st_size
+        os.replace(temp_archive, archive)
+        manifest = {
+            "format": "postgresql-custom",
+            "created_at": datetime.now(timezone.utc).isoformat(),
+            "database": parts["database"],
+            "file": archive.name,
+            "sha256": digest,
+            "size_bytes": size,
+            "pg_dump_version": version,
+        }
+        manifest_path = archive.with_name(archive.name + _MANIFEST_SUFFIX)
+        with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", prefix=".sam2-manifest-",
+                                         suffix=".tmp", dir=output_dir, delete=False) as stream:
+            json.dump(manifest, stream, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+            stream.write("\n")
+            stream.flush()
+            os.fsync(stream.fileno())
+            temp_manifest = Path(stream.name)
+        os.chmod(temp_manifest, 0o600)
+        os.replace(temp_manifest, manifest_path)
+        return archive
+    finally:
+        temp_credentials.cleanup()
+        if temp_archive.exists():
+            temp_archive.unlink()
+
+
+def prune_backups(output_dir: Path, *, retention_days: int, retention_count: int) -> int:
+    if retention_days < 1 or retention_count < 1:
+        raise ValueError("Backup retention days and count must be positive")
+    output_dir = output_dir.expanduser()
+    if output_dir.is_symlink():
+        raise ValueError("Backup directory must not be a symbolic link")
+    output_dir = output_dir.resolve(strict=True)
+    if not output_dir.is_dir():
+        raise ValueError("Backup directory must be a real directory")
+    complete = []
+    for archive in output_dir.glob("sam2-*.dump"):
+        if archive.is_symlink() or not archive.is_file():
+            continue
+        manifest = archive.with_name(archive.name + _MANIFEST_SUFFIX)
+        if manifest.is_symlink() or not manifest.is_file():
+            continue
+        complete.append(archive)
+    complete.sort(key=lambda item: item.stat().st_mtime, reverse=True)
+    cutoff = datetime.now(timezone.utc) - timedelta(days=retention_days)
+    removed = 0
+    for index, archive in enumerate(complete):
+        recent = datetime.fromtimestamp(archive.stat().st_mtime, timezone.utc) >= cutoff
+        if index < retention_count or recent:
+            continue
+        archive.unlink()
+        archive.with_name(archive.name + _MANIFEST_SUFFIX).unlink()
+        removed += 1
+    return removed
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="Create and verify a SAM-2 PostgreSQL logical backup")
+    parser.add_argument("--output-dir", default=os.getenv("SAM_BACKUP_DIR", "/var/lib/sam2/backups"))
+    parser.add_argument("--verify-only", metavar="ARCHIVE")
+    parser.add_argument("--prune", action="store_true")
+    args = parser.parse_args()
+    try:
+        if args.verify_only:
+            result = verify_backup(Path(args.verify_only))
+        else:
+            database_url = os.getenv("SAM_BACKUP_DATABASE_URL", "").strip()
+            if not database_url:
+                raise ValueError("SAM_BACKUP_DATABASE_URL is required")
+            output_dir = Path(args.output_dir)
+            archive = create_backup(output_dir, database_url)
+            result = verify_backup(archive)
+            if args.prune:
+                days = int(os.getenv("SAM_BACKUP_RETENTION_DAYS", "30"))
+                count = int(os.getenv("SAM_BACKUP_RETENTION_COUNT", "14"))
+                result["pruned_backups"] = prune_backups(
+                    output_dir, retention_days=days, retention_count=count
+                )
+        print(json.dumps({"status": "ok", **result}, ensure_ascii=False, separators=(",", ":")))
+    except (OSError, ValueError, RuntimeError, json.JSONDecodeError) as exc:
+        print(json.dumps({"status": "error", "error": str(exc)[:240]}, ensure_ascii=False))
+        raise SystemExit(2)
+
+
+if __name__ == "__main__":
+    main()

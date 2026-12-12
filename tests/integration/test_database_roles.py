@@ -40,13 +40,44 @@ class DatabaseRoleSeparationTests(unittest.TestCase):
             self.assertEqual(cur.fetchone()[0], "sam2_migration",
                              "Schema objects must be owned by the migration role")
             cur.execute(
-                "SELECT rolname,rolcanlogin,rolsuper FROM pg_roles WHERE rolname IN ('sam2_migration','sam2_runtime')"
+                "SELECT rolname,rolcanlogin,rolsuper FROM pg_roles WHERE rolname IN ('sam2_migration','sam2_runtime','sam2_backup')"
             )
             roles = {name: (can_login, is_superuser) for name, can_login, is_superuser in cur.fetchall()}
         self.assertEqual(roles, {
             "sam2_migration": (False, False),
             "sam2_runtime": (False, False),
+            "sam2_backup": (False, False),
         })
+
+
+    def test_backup_identity_is_read_only_and_not_a_schema_owner(self):
+        dsn = os.environ["SAM_BACKUP_DATABASE_URL"]
+        with psycopg.connect(dsn) as conn, conn.cursor() as cur:
+            cur.execute(
+                """SELECT current_user, r.rolsuper,
+                          has_database_privilege(current_user,current_database(),'CREATE'),
+                          has_schema_privilege(current_user,'public','USAGE'),
+                          has_schema_privilege(current_user,'public','CREATE'),
+                          has_table_privilege(current_user,'public.reviewer_users','SELECT'),
+                          has_table_privilege(current_user,'public.reviewer_users','INSERT'),
+                          has_table_privilege(current_user,'public.reviewer_users','UPDATE'),
+                          has_table_privilege(current_user,'public.reviewer_users','DELETE'),
+                          has_sequence_privilege(current_user,'public.reviewer_login_attempts_id_seq','SELECT'),
+                          has_sequence_privilege(current_user,'public.reviewer_login_attempts_id_seq','UPDATE')
+                     FROM pg_roles r WHERE r.rolname=current_user"""
+            )
+            row = cur.fetchone()
+        self.assertIsNotNone(row)
+        self.assertEqual(row[0], "sam2_backup_ci")
+        self.assertFalse(row[1], "Backup identity must not be a PostgreSQL superuser")
+        self.assertFalse(row[2], "Backup identity must not create database objects")
+        self.assertTrue(row[3], "Backup identity requires schema usage")
+        self.assertFalse(row[4], "Backup identity must not create schema objects")
+        self.assertTrue(row[5], "Backup identity requires table reads")
+        self.assertEqual(row[6:9], (False, False, False),
+                         "Backup identity must not have application DML rights")
+        self.assertTrue(row[9], "Backup identity requires sequence reads for pg_dump")
+        self.assertFalse(row[10], "Backup identity must not modify sequence values")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,36 @@
+[Unit]
+Description=SAM-2 verified PostgreSQL logical backup
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=sam2
+Group=sam2
+WorkingDirectory=/opt/sam2/current
+EnvironmentFile=/etc/sam2/runtime.env
+Environment=SAM_BACKUP_DIR=/var/lib/sam2/backups
+Environment=SAM_BACKUP_RETENTION_DAYS=30
+Environment=SAM_BACKUP_RETENTION_COUNT=14
+ExecStart=/opt/sam2/venv/bin/sam2-backup --prune
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectSystem=strict
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+LockPersonality=true
+RestrictSUIDSGID=true
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+MemoryMax=512M
+CPUQuota=100%
+TasksMax=32
+LimitNOFILE=2048
+StateDirectory=sam2
+ReadWritePaths=/var/lib/sam2
+
+[Install]
+WantedBy=multi-user.target

@@ -163,3 +163,8 @@ Apply forward-only migrations after backup and CI validation. Do not edit releas
 ## 9. Process stop and restart
 
 Send SIGTERM through the service manager; do not use SIGKILL for routine maintenance. The scheduler completes its current database cycle and stops before another cycle. The worker stops claiming new work; if retrieval is interrupted, it records a retryable transient failure so the normal retry manager can create a new attempt. A committed observation is finalized before exit. Confirm the service exits within its configured TimeoutStopSec, then inspect active/expired leases and retry history before restart. The systemd templates and timeout relationship are documented in [Process Lifecycle and Graceful Shutdown](44_PROCESS_LIFECYCLE_AND_GRACEFUL_SHUTDOWN.md). No template is installed or started by CI.
+
+
+## 10. Backup and recovery
+
+Use `sam2-backup --prune` with `SAM_BACKUP_DATABASE_URL` set to a dedicated member of `sam2_backup`. Verify existing archives with `sam2-backup --verify-only <archive>`. The command writes a custom-format dump and SHA-256 manifest, verifies the archive, and prunes only complete archive/manifest pairs outside the configured age and newest-count retention. The daily systemd service/timer is not enabled automatically. Restore with `pg_restore` into a separate isolated database and compare core records; never test restore against the source database. Follow [Backup Operations and Recovery Evidence](45_BACKUP_OPERATIONS_AND_RECOVERY_EVIDENCE.md). Production encryption, off-host storage, approved retention, RPO/RTO, and operator-led restore drill remain mandatory before production source activation.
