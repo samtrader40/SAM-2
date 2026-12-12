@@ -20,8 +20,9 @@ BEGIN
   INSERT INTO sources(source_key,name,canonical_domain,source_class,authority_tier,access_method,terms_review_status,status)
   VALUES
    ('integrity-source-a','Integrity Source A','a.integrity.invalid','test','A','manual','approved','testing'),
-   ('integrity-source-b','Integrity Source B','b.integrity.invalid','test','A','manual','approved','testing')
-  RETURNING id INTO src_a;
+   ('integrity-source-b','Integrity Source B','b.integrity.invalid','test','A','manual','approved','testing');
+
+  SELECT id INTO src_a FROM sources WHERE source_key='integrity-source-a';
   SELECT id INTO src_b FROM sources WHERE source_key='integrity-source-b';
 
   INSERT INTO source_runs(source_id,status) VALUES(src_a,'running') RETURNING id INTO run_a;
