@@ -11,7 +11,7 @@ Move the fixture-validated collector toward a controlled staging and production 
 
 - Secure RSS/Atom collection runtime is accepted for fixture-only operation.
 - PostgreSQL exposes endpoint health, failure-class, and queue/lease metric views.
-- The read-only sam2-healthcheck command emits a JSON health snapshot and a process exit code for external monitors.
+- sam2-healthcheck emits a safe JSON health snapshot, synchronizes durable operational alert state, records lifecycle transitions, and returns a process exit code. External notification delivery remains unconfigured.
 - Collection Operations Runbook documents source onboarding, pause/incident response, SQL checks, and release controls.
 - No production source endpoint is enabled.
 
