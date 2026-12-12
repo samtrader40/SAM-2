@@ -276,3 +276,13 @@ This is an official national discovery lead, not a promise that the current prog
 | Bangladesh | ICT Division Research, Fellowship and Special Grants: https://ims.ictd.gov.bd/ | Official government portal lists Master's, MPhil, doctoral and postdoctoral ICT research fellowships/scholarships, alongside innovation and special grants. The portal states eligibility is for Bangladeshi citizens and eligible local institutions/organisations; do not classify these as open international awards. |
 
 Retain the original Bangla policy/call text and use the English portal as a discovery aid. The current official notice and scheme policy control the application dates and conditions.
+
+
+### 14.5 Yemen and Bahrain national scholarship channels (2026-12-13)
+
+| Country | Official source | Opportunity type and eligibility boundary |
+|---|---|---|
+| Yemen | Ministry of Higher Education and Scientific Research announcements: https://www.moheye.net/ministry-ads/ ; scholarship results/application portal: https://scholarship.moheye.net | Official ministry announcements and scholarship portal for government-managed scholarship nominations/results. Capture each announcement's degree level, nationality, nomination route, deadline and approved fields; do not assume every cycle is open. |
+| Bahrain | Bahrain Ministry of Education scholarship information: https://www.bahrain.bh/wps/portal/en/BNP/HomeNationalPortal/ContentDetailsPage/%21ut/p/z0/dY9NT8JAEIb_ynrYo9mhaIGjSEI1QVAThb2Qbbu0A-1s2U6J_fe2xgQi8TiT9-N5lVZrpcmcMDOMjkzR3RsdbgdP9xCNHwFWs7sAXj8mb-F0MYDFfKjeLalnpS9F0ctqBuEyGo-C0XS4nAR9Cu6PR_2gdOKI7RerdUzV1pIEE7uGBedWHJCy1JUSYpN7gyRSzJBNITJ3sp5KSyz2rvFkWwneFoZtKthVmNQS-gCknfPlD7owlAp7YTQN584jt6Jm3zmz9i_29bb_sI2X0HYgosBd3yp-gSXYtEnO_dw_u1HXtGddneSuML7OsapVdZh_3urNzTdWxF5a/ ; application service: https://scholarship.moe.gov.bh | Ministry-funded scholarships for Bahraini school graduates, including study abroad and local study. The official service is citizen-focused; do not classify as an international scholarship for non-Bahrainis. |
+
+These are national scholarship discovery channels, not evidence of a currently open call for foreign applicants. The current ministry announcement and official portal terms control.
