@@ -67,7 +67,8 @@ class DatabaseRoleSeparationTests(unittest.TestCase):
                           has_table_privilege(current_user,'public.reviewer_users','SELECT'),
                           has_table_privilege(current_user,'public.source_runs','INSERT'),
                           pg_has_role(current_user,'sam2_runtime','MEMBER'),
-                          pg_has_role(current_user,'sam2_backup','MEMBER')
+                          pg_has_role(current_user,'sam2_backup','MEMBER'),
+                          has_function_privilege(current_user,'public.sync_operational_alerts(jsonb)','EXECUTE')
                      FROM pg_roles r WHERE r.rolname=current_user"""
             )
             row = cur.fetchone()
@@ -87,6 +88,7 @@ class DatabaseRoleSeparationTests(unittest.TestCase):
                          "Metrics identity must not read source/reviewer tables or write data")
         self.assertFalse(row[12], "Metrics identity must not inherit application runtime privileges")
         self.assertFalse(row[13], "Metrics identity must not inherit backup privileges")
+        self.assertFalse(row[14], "Metrics identity must not execute application/alert functions")
         with psycopg.connect(dsn) as conn, conn.cursor() as cur:
             cur.execute(
                 "SELECT rolcanlogin,rolsuper FROM pg_roles WHERE rolname='sam2_metrics'"
