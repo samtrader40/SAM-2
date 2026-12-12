@@ -37,9 +37,9 @@ def collect_health(database_url: str, *, max_queue_age_seconds: int = 600,
         }
 
         cur.execute(
-            """SELECT COUNT(*) FROM source_collection_health
-               WHERE enabled=true AND lifecycle_state='active'
-                 AND consecutive_failures >= %s""",
+            """SELECT COALESCE(SUM(active_endpoint_count),0)
+               FROM source_collection_active_endpoint_failure_counts
+               WHERE consecutive_failures >= %s""",
             (failure_threshold,),
         )
         degraded_endpoints = int(cur.fetchone()[0])
