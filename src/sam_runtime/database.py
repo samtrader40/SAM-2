@@ -75,6 +75,16 @@ def finish_run(database_url: str, run_id: str, worker_id: str, outcome: str,
          safe_error, json.dumps(checkpoint or {})),
     ))
 
+
+def sync_operational_alert_state(database_url: str, alerts: list[dict]) -> int:
+    """Persist safe alert lifecycle state; external notification delivery is separate."""
+    import json
+    return int(_scalar(
+        database_url,
+        "SELECT sync_operational_alerts(%s::jsonb)",
+        (json.dumps(alerts, ensure_ascii=False),),
+    ))
+
 def get_endpoint_validators(database_url: str, endpoint_id: str, config_revision: int) -> tuple[str | None, str | None]:
     with connection(database_url) as conn, conn.cursor() as cur:
         cur.execute(
