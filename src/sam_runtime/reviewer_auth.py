@@ -99,5 +99,12 @@ def revoke_session(database_url: str, token: str) -> None:
     if not isinstance(token, str) or not token:
         return
     with connection(database_url) as conn, conn.cursor() as cur:
+        cur.execute("SELECT user_id FROM reviewer_sessions WHERE token_hash=%s AND revoked_at IS NULL",
+                    (_token_hash(token),))
+        row = cur.fetchone()
+        if row is None:
+            return
+        cur.execute("SELECT set_config('sam.reviewer_actor_id', %s, true)", (str(row[0]),))
+        cur.execute("SELECT set_config('sam.reviewer_action_reason', 'User logout', true)")
         cur.execute("UPDATE reviewer_sessions SET revoked_at=now() WHERE token_hash=%s AND revoked_at IS NULL",
                     (_token_hash(token),))
