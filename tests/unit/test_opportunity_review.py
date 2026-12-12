@@ -25,7 +25,7 @@ class OpportunityReviewInputTests(unittest.TestCase):
             )
         with self.assertRaises(OpportunityReviewError):
             record_opportunity_review_decision(
-                "unused", task_id=task_id, reviewer_ref="reviewer",
+                "unused", task_id=task_id, reviewer_ref="reviewer", claim_token=str(uuid4()),
                 decision="defer", rationale=" ",
             )
 
