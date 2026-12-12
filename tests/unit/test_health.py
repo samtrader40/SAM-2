@@ -197,6 +197,19 @@ class HealthSnapshotTests(unittest.TestCase):
             "status": "ok", "degradation_reasons": [], "queue": {}
         }), [])
 
+    def test_metrics_health_uses_only_the_dedicated_database_url(self):
+        with patch.dict("os.environ", {
+            "SAM_DATABASE_URL": "postgresql://runtime:write-capable@localhost/sam2",
+            "SAM_METRICS_DATABASE_URL": "postgresql://metrics:read-only@localhost/sam2",
+        }, clear=False), patch(
+            "sam_runtime.health.collect_health_from_environment",
+            return_value={"status": "ok"},
+        ) as collect:
+            self.assertEqual(collect_metrics_health_from_environment(), {"status": "ok"})
+        collect.assert_called_once_with(
+            "postgresql://metrics:read-only@localhost/sam2"
+        )
+
     def test_metrics_health_requires_dedicated_metrics_database_url(self):
         with patch.dict("os.environ", {
             "SAM_DATABASE_URL": "postgresql://runtime:write-capable@localhost/sam2",
