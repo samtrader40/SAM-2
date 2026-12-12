@@ -202,3 +202,14 @@ Update this register with each material phase change. Record commit SHA, exact w
 - **Zambia:** NSTC's STI Youth Fund supports youth research and innovation but is restricted to Zambian youth aged 18–35 with a valid national registration card; no open deadline was verified.
 - **Validation boundary:** this is official-source discovery and documentation only. No endpoint was tested by SAM-2; no source was registered in PostgreSQL or approved/enabled; no live collection, CI/runtime test, Staging deployment, Telegram publishing or external alert delivery occurred.
 - **Acceptance decision:** accept this increment as a completed national-source verification tranche after static link and identifier checks. The Africa and global coverage workstreams remain in progress; Operational Readiness remains unaccepted and the Staging gate remains closed.
+
+## 16. Controlled continuation — African national fund and innovation-source verification (2026-12-13)
+
+- **Existing source records upgraded:** docs/54 updates SRT-AFR-001 (FUNDECIT), SRT-AFR-007 (FNI), SRT-AFR-008 (NCRST) and SRT-AFR-010 (Rwanda NCST/NRIF) with direct official portals, call status and applicant constraints.
+- **New distinct source:** SRT-AFR-017 records Botswana Innovation Fund separately from the SGCI-listed ministry lead. It funds Botswana-domiciled private companies at TRL 4–8, not individual students or general investigator-led research.
+- **Angola:** FUNDECIT's official portal publishes research-project, publication and conference-support notices. Institutional and applicant-role conditions apply; deadline status must be read from each edital guide.
+- **Mozambique:** FNI's official pages document research, innovation, technology-transfer and thesis-related funding. The 2026 calls reviewed in this pass have closed; eligible institutional affiliation and country-based leadership apply.
+- **Namibia:** NCRST's statutory research fund and grant portal are confirmed; the grant portal showed zero active calls. A 2027 excellence-award nomination notice is not treated as an open grant.
+- **Rwanda:** NCST manages the NRIF. The Transition-to-Scale EOI closed 7 December 2026 and the climate-resilience call closed 7 October 2026; eligible Rwanda-based institutions lead proposals.
+- **Validation boundary:** documentation and official-source verification only. No SAM-2 endpoint test, source registration, PostgreSQL insertion, collection approval, live collection, CI/runtime test, Staging deployment, Telegram publication or external alert delivery occurred.
+- **Acceptance decision:** accept this increment as a completed direct-source verification tranche after static link and identifier checks. The African/global coverage workstreams remain in progress; Operational Readiness remains unaccepted and the Staging gate remains closed.
