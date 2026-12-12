@@ -1,0 +1,40 @@
+[Unit]
+Description=SAM-2 governed collection worker
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=sam2
+Group=sam2
+WorkingDirectory=/opt/sam2/current
+EnvironmentFile=/etc/sam2/runtime.env
+Environment=SAM_WORKER_ID=%H-worker-01
+Environment=SAM_WORKER_MAX_FETCH_SECONDS=30
+ExecStart=/opt/sam2/venv/bin/sam2-worker
+Restart=on-failure
+RestartSec=5
+KillSignal=SIGTERM
+TimeoutStopSec=60
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectSystem=strict
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+LockPersonality=true
+RestrictSUIDSGID=true
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+MemoryMax=512M
+CPUQuota=100%
+TasksMax=64
+LimitNOFILE=2048
+StateDirectory=sam2
+RuntimeDirectory=sam2
+ReadWritePaths=/var/lib/sam2 /run/sam2
+
+[Install]
+WantedBy=multi-user.target
