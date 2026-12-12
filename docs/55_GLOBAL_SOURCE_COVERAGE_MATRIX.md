@@ -185,6 +185,16 @@ The EU-CELAC funding-agency directory and DFG international partner overview are
 This tranche is a discovery baseline. It does not complete the remaining South Asian or Southeast Asian national systems, nor university-level coverage.
 
 
+## 6.4 Yemen and Bahrain country coverage refinement (2026-12-13)
+
+| Region | Country | Official starting point | Authority role and remaining validation |
+|---|---|---|---|
+| MENA | Yemen | https://www.moheye.net/ministry-ads/ ; https://scholarship.moheye.net ; https://www.mwe.gov.ye/Default_E.aspx | Ministry scholarship announcements/portal and Ministry of Water and Environment official portal now identified. NDC 3.0 identifies EPA and CCU roles. A national competitive research-grant portal remains unverified; no inference of absence. |
+| MENA | Bahrain | https://www.bahrain.bh/ ; https://scholarship.moe.gov.bh ; University of Bahrain research funding: https://www.uob.edu.bh/research/research-funding-projects/ | National scholarship service is primarily for Bahraini students; university internal research funding is institutional, not a national research fund. National research funding authority remains unresolved. |
+
+The Yemen NDC is official national-submission evidence hosted by UNFCCC, not an EPA feed. Bahrain's university research page does not close the national funder gap. Exact endpoints and governance remain untested.
+
+
 ## 7. Global gap register and next coverage pass
 
 This matrix is not complete country coverage. The next research cycle must systematically map every sovereign state and relevant territory:
@@ -206,12 +216,3 @@ This matrix does not create source or endpoint records, initiate HTTP requests f
  
 
 
-
-## 6.4 Yemen and Bahrain country coverage refinement (2026-12-13)
-
-| Region | Country | Official starting point | Authority role and remaining validation |
-|---|---|---|---|
-| MENA | Yemen | https://www.moheye.net/ministry-ads/ ; https://scholarship.moheye.net ; https://www.mwe.gov.ye/Default_E.aspx | Ministry scholarship announcements/portal and Ministry of Water and Environment official portal now identified. NDC 3.0 identifies EPA and CCU roles. A national competitive research-grant portal remains unverified; no inference of absence. |
-| MENA | Bahrain | https://www.bahrain.bh/ ; https://scholarship.moe.gov.bh ; University of Bahrain research funding: https://www.uob.edu.bh/research/research-funding-projects/ | National scholarship service is primarily for Bahraini students; university internal research funding is institutional, not a national research fund. National research funding authority remains unresolved. |
-
-The Yemen NDC is official national-submission evidence hosted by UNFCCC, not an EPA feed. Bahrain's university research page does not close the national funder gap. Exact endpoints and governance remain untested.
