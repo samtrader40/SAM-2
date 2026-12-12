@@ -11,7 +11,7 @@ BEGIN
   v_count := sync_operational_alerts(
     jsonb_build_array(jsonb_build_object(
       'key',v_key,'severity','warning',
-      'payload',jsonb_build_object('fixture',true,'count',2)
+      'payload',jsonb_build_object('status','degraded','expired_leases',1,'oldest_queued_age_seconds',700,'degraded_active_endpoints',0,'security_failures_24h',0)
     ))
   );
   IF v_count <> 1 THEN RAISE EXCEPTION 'alert sync did not process one active alert'; END IF;
@@ -22,7 +22,7 @@ BEGIN
   PERFORM sync_operational_alerts(
     jsonb_build_array(jsonb_build_object(
       'key',v_key,'severity','critical',
-      'payload',jsonb_build_object('fixture',true,'count',3)
+      'payload',jsonb_build_object('status','degraded','expired_leases',1,'oldest_queued_age_seconds',700,'degraded_active_endpoints',1,'security_failures_24h',2)
     ))
   );
   SELECT count(*) INTO v_events FROM operational_alert_events
@@ -35,15 +35,13 @@ BEGIN
 
   PERFORM sync_operational_alerts(
     jsonb_build_array(jsonb_build_object(
-      'key',v_key,'severity','critical','payload',jsonb_build_object('fixture',true)
+      'key',v_key,'severity','critical','payload',jsonb_build_object('status','degraded','expired_leases',1)
     ))
   );
   SELECT count(*) INTO v_events FROM operational_alert_events
     WHERE alert_key=v_key AND event_type='reopened';
   IF v_events <> 1 THEN RAISE EXCEPTION 'alert reopening was not recorded'; END IF;
 
-  DELETE FROM operational_alert_events WHERE alert_key=v_key;
-  DELETE FROM operational_alerts WHERE alert_key=v_key;
 END;
 $$;
 
