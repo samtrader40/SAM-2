@@ -150,7 +150,7 @@ Until an alerting service and dashboard are deployed, run sam2-healthcheck from 
 - any expired worker lease;
 - oldest queued run exceeding twice its configured poll interval;
 - endpoint consecutive_failures >= 3;
-- any unsafe_url or tls_validation failure;
+- any unsafe_url, unsafe_destination, unsafe_redirect, or tls_validation failure;
 - governance review expired or endpoint operational_hold raised;
 - no successful run for an active endpoint across two expected polling intervals.
 
