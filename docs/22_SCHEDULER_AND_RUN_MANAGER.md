@@ -54,7 +54,7 @@ A worker must not fetch if its lease cannot be renewed, cancellation is requeste
 
 Terminal outcomes are succeeded, partial, failed, and cancelled. Completion is accepted only from the current lease owner while the lease remains valid.
 
-Retries create a new run row under the same logical job key with a monotonically increasing attempt number and a parent-run reference. Only transient_network, timeout, rate_limited, and worker_lease_expired are retryable. The default cap is five attempts; the default delay starts at 30 seconds and doubles to a one-hour ceiling. Forbidden, blocked, policy, unsafe URL, parser-contract, and permanent failures are not retried automatically.
+Retries create a new run row under the same logical job key with a monotonically increasing attempt number and a parent-run reference. Only transient_network, timeout, rate_limited, and worker_lease_expired are retryable. The default cap is five attempts; the default delay starts at 30 seconds and doubles to a one-hour ceiling. A validated Retry-After hint from HTTP 429/503 responses is stored in the failed run checkpoint and acts as a lower bound on the next delay, capped by the retry policy. Forbidden, blocked, policy, unsafe URL, parser-contract, and permanent failures are not retried automatically.
 
 Expired worker leases become failed attempts with failure_class=worker_lease_expired. Recovery never silently restarts an unknown in-flight request; an operator or retry policy creates a new auditable attempt. Idempotent observation fingerprints protect against duplicate capture if the remote server processed a request before worker failure.
 
