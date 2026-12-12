@@ -17,7 +17,7 @@ This stage does not create production passwords, provision a public database, de
 - The runtime role receives no database CREATE, schema CREATE, LOGIN, SUPERUSER, ownership, or migration authority.
 - CI creates temporary `sam2_runtime_ci`, `sam2_backup_ci`, and `sam2_metrics_ci` logins with synthetic passwords and grants them membership in their respective group roles. The metrics login is tested separately against the three approved health views. That credential exists only inside the ephemeral CI database and is not a deployment secret.
 
-Default privileges are configured for objects created by `sam2_migration`, so new migrations continue to grant the runtime role the required data-plane permissions.
+Default privileges are configured for objects created by `sam2_migration`, so new migrations continue to grant the runtime role the required data-plane permissions. Metrics-view access is intentionally explicit and must be granted only to the reviewed aggregate views in a migration; do not add broad default table SELECT privileges to `sam2_metrics`.
 
 ## Migration and runtime procedure
 
