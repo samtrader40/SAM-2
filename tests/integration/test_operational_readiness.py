@@ -25,7 +25,7 @@ class OperationalReadinessIntegrationTests(unittest.TestCase):
         self.assertEqual(
             set(snapshot),
             {"generated_at", "status", "degradation_reasons", "queue",
-             "degraded_active_endpoints", "security_failures_24h", "failure_classes_24h", "backup"},
+             "degraded_active_endpoints", "security_failures_24h", "failure_classes_24h", "backup", "backup_storage"},
         )
         rendered = json.dumps(snapshot, ensure_ascii=False)
         self.assertNotIn(self.dsn, rendered)
@@ -169,7 +169,8 @@ class OperationalReadinessIntegrationTests(unittest.TestCase):
                 set(alert["payload"]),
                 {"status", "expired_leases", "oldest_queued_age_seconds",
                  "degraded_active_endpoints", "security_failures_24h",
-                 "backup_age_seconds", "backup_missing", "backup_integrity_failures"},
+                 "backup_age_seconds", "backup_missing", "backup_integrity_failures",
+                 "backup_storage_free_bytes", "backup_storage_free_percent"},
             )
 
 
