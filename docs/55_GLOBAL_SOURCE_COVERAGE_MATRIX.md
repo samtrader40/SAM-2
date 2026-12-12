@@ -206,6 +206,19 @@ The Yemen NDC is official national-submission evidence hosted by UNFCCC, not an 
 The entries are programme discovery leads. Their endpoint, parser, terms, access and source-governance status remains untested.
 
 
+## 6.6 African scholarship and student-funding coverage tranche (2026-12-13)
+
+| Country | Official starting point | Authority role and remaining validation |
+|---|---|---|
+| Ghana | https://scholarships.gov.gh/opportunities ; https://getfund.gov.gh/ | Ghana Scholarships Authority publishes domestic/foreign notices for eligible Ghanaians; GETFund local scholarships include postgraduate study. |
+| Nigeria | https://education.gov.ng/federal-scholarships-board-fsb/ | Federal scholarship policy/implementation for Nigerian students. New BEA awards have been discontinued by official ministry decision; don't report as active. |
+| Rwanda | https://www.hec.gov.rw/updates/scholarships ; https://hecmis.hec.gov.rw/ | HEC scholarship notices and application management; check scheme-level nationality/degree requirements. |
+| Kenya | https://education.go.ke/scholarships/ ; https://www.universitiesfund.go.ke/ | Ministry bilateral scholarship noticeboard and domestic public-university student funding; distinct source types. |
+| Namibia | https://www.nsfaf.na/ | National student assistance fund for Namibian tertiary students locally and abroad; citizenship and scheme restrictions apply. |
+
+These are national scholarship channels for their own eligible populations. They do not imply eligibility for international applicants from other countries.
+
+
 ## 7. Global gap register and next coverage pass
 
 This matrix is not complete country coverage. The next research cycle must systematically map every sovereign state and relevant territory:
@@ -229,15 +242,3 @@ This matrix does not create source or endpoint records, initiate HTTP requests f
 
 
 
-
-## 6.6 African scholarship and student-funding coverage tranche (2026-12-13)
-
-| Country | Official starting point | Authority role and remaining validation |
-|---|---|---|
-| Ghana | https://scholarships.gov.gh/opportunities ; https://getfund.gov.gh/ | Ghana Scholarships Authority publishes domestic/foreign notices for eligible Ghanaians; GETFund local scholarships include postgraduate study. |
-| Nigeria | https://education.gov.ng/federal-scholarships-board-fsb/ | Federal scholarship policy/implementation for Nigerian students. New BEA awards have been discontinued by official ministry decision; don't report as active. |
-| Rwanda | https://www.hec.gov.rw/updates/scholarships ; https://hecmis.hec.gov.rw/ | HEC scholarship notices and application management; check scheme-level nationality/degree requirements. |
-| Kenya | https://education.go.ke/scholarships/ ; https://www.universitiesfund.go.ke/ | Ministry bilateral scholarship noticeboard and domestic public-university student funding; distinct source types. |
-| Namibia | https://www.nsfaf.na/ | National student assistance fund for Namibian tertiary students locally and abroad; citizenship and scheme restrictions apply. |
-
-These are national scholarship channels for their own eligible populations. They do not imply eligibility for international applicants from other countries.
