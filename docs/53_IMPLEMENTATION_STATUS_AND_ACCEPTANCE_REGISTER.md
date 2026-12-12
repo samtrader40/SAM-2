@@ -1,0 +1,83 @@
+# SAM-2 Implementation Status and Acceptance Register
+
+**Register version:** 1.0  
+**Baseline branch:** main  
+**Baseline commit reviewed:** bf572bd140aefdd600b164c61c00a67364aa51a9  
+**Status:** Living governance record.
+
+## 1. Status vocabulary
+
+| State | Meaning |
+|---|---|
+| Specified | Requirements or design are documented; implementation is not implied. |
+| Implemented | Code or operational artifacts exist in the repository. |
+| CI-verified | Relevant automated checks passed. This is not host deployment evidence. |
+| Fixture-only accepted | Tested against synthetic/local fixtures; no live external source is implied. |
+| Staging-verified | Installed and exercised in staging with recorded operator evidence. |
+| Production-approved | Explicit operational/governance approval exists for the exact deployment or source. |
+| Active | The capability is actually enabled in the target environment. |
+
+A passing CI run cannot establish Staging-verified, Production-approved, or Active.
+
+## 2. Repository baseline
+
+The repository contains numbered records through Stage 52 plus the taxonomy framework. The implementation baseline includes PostgreSQL migrations, source lifecycle and scheduler services, fixture-based secure collection, opportunity intake/evidence processing, human review and reviewer access controls, security/operational alert records, backup tooling, and read-only metrics artifacts.
+
+The latest reviewed commit is Stage 52, bf572bd140aefdd600b164c61c00a67364aa51a9. The latest recorded runtime CI passed on Python 3.11 and 3.12. Stage 51 PostgreSQL workflow passed migration, smoke/integration, backup, and isolated restore checks. These establish automated test evidence only, not staging or production deployment.
+
+## 3. Delivery register
+
+| Area / documents | Repository evidence | Current state | Remaining acceptance evidence |
+|---|---|---|---|
+| Scope, requirements, architecture, taxonomy (01–18 and taxonomy) | Approved project baseline and specifications | Specified / governed | Implement downstream capabilities; taxonomy coverage in code is not assumed. |
+| PostgreSQL schema and source control plane (19–23) | Migrations, source registry/lifecycle, scheduler and run manager | Implemented; CI-tested | Deployment-specific database ownership, credentials, migration rehearsal, operator evidence. |
+| Secure collection runtime (24–25) | Pinned-address HTTPS transport, constrained RSS/Atom parsing, safe persistence, runbook | Fixture-only accepted; CI-tested | Source governance, endpoint-specific test, staging pilot, explicit activation approval. |
+| Operational readiness and onboarding (26) | Health snapshot, durable internal alert lifecycle, procedures | In progress | Staging host rehearsal, external alert route approval/testing, accountable operator, restore drill, source governance. |
+| Candidate inventories and domain policies (27–30) | Environmental candidates; education/opportunity policy and candidate list; coverage register | Partially documented | Complete scientific research/technology inventory; review candidate compliance. Documentation does not activate a source. |
+| Opportunity processing and persistence (31–35) | Deterministic normalization, validation, PostgreSQL persistence, candidate intake, feed extraction/orchestration | Implemented; CI-tested on fixtures | Broader evidence-backed validation and controlled staging source pilot. No live source enabled. |
+| Official evidence and human review (36–40) | Field-level evidence, immutable assessments/decisions, reviewer leases, authenticated API/console, administration/hardening | Implemented; CI-tested | Operational deployment, security review, reviewer ownership and production access approval. |
+| Security events and operational alert lifecycle (41–42) | Append-only security/incident and alert transition records | Implemented; CI-tested | Staging validation and separately approved external delivery/incident escalation. |
+| Database roles and process lifecycle (43–44) | Migration/runtime role separation; cooperative shutdown and hardened systemd templates | Implemented; CI-tested | Host installation, least-privilege credentials, capacity measurement, operator-led SIGTERM/restart rehearsal. |
+| Backup and recovery (45–47) | Read-only backup role, verified archive/manifest, retention controls, freshness/integrity/capacity checks | Implemented; isolated CI restore-tested | Encrypted production storage, off-host replication, approved retention, RPO/RTO, staging restore drill. |
+| Metrics and alert rules (48–49) | Read-only exporter and versioned Prometheus alert rules | Implemented; CI-verified | Host collector, threshold review, Prometheus scrape, Alertmanager ownership and delivery test. |
+| Atomic metrics output and optional schedule (50–51) | Atomic local textfile writer and hardened optional systemd templates | Implemented; CI-verified | Host provisioning, permissions, manual write/read test, installation and operator-controlled timer activation. |
+| Metrics deployment preflight (52) | Read-only host readiness command | Implemented; CI-verified | Run against intended host; ready is advisory, not authorization to enable timer. |
+| Scoring, integrated intelligence, reporting and archive | Requirements and upstream evidence/intake components | Not accepted end-to-end | Complete evidence-grounded scoring/evaluation/reporting/archive with versioned rationale and human controls. |
+| Telegram and dashboard/API delivery | Specifications and selected reviewer API/console | Not accepted as end-user delivery; disabled | Publication policy enforcement, idempotency, access controls, archive integration, deployment tests, release approval. |
+
+## 4. Mandatory release gates
+
+1. **Scope and isolation:** changes belong to SAM-2 only; do not import unrelated project data, credentials, schemas, or workflows.
+2. **Evidence before status:** every status claim links to code/tests or an operator-approved deployment record.
+3. **Source governance:** no endpoint activation without source-specific authority, terms, privacy, copyright, robots/access, rate-limit, endpoint, and owner review.
+4. **Fail closed:** unknown, conflicting, unsafe, or unverified data remains pending/review-required; never fabricate facts or imply approval.
+5. **Human review:** material uncertainty, conflict, high impact, or policy flags require accountable human disposition.
+6. **Operational separation:** CI, fixture acceptance, staging verification, production approval, and active state are recorded separately.
+7. **Database and recovery:** migrations, role boundaries, backups, restore evidence, retention, and recovery objectives require target-environment review.
+8. **External integrations:** monitoring destinations, paid services, Telegram, and public dashboard exposure require explicit security, ownership, and release approval.
+9. **No side effects from preflight:** health checks, metrics exporters, preflight commands, and documentation remain read-only unless separately authorized.
+10. **Phase progression:** do not start a dependent release phase until current tests and acceptance evidence are reviewed and pass.
+
+## 5. Current blockers
+
+- No production source endpoint is enabled; live collection is not active.
+- No staging-host deployment or operator-led process restart rehearsal is evidenced by reviewed CI records.
+- No production encrypted/off-host backup arrangement, approved retention, RPO/RTO, or staging restore drill is evidenced.
+- External alert delivery, Alertmanager routing, and incident escalation are not configured or approved.
+- Scientific research and technology candidate-source inventory is incomplete.
+- End-to-end scoring/evaluation/reporting/archive delivery is not accepted.
+- Telegram publishing and end-user dashboard delivery remain disabled/not accepted.
+
+## 6. Next controlled sequence
+
+1. Complete the three-domain source candidate inventories, beginning with scientific research and technology.
+2. Prepare a staging operations pack: host assumptions, service identities, secret provisioning, process supervision, resource limits, backup target, metrics collector, and alert ownership.
+3. Execute operator-led staging rehearsals and record results; do not infer them from CI.
+4. Conduct a staging backup/restore drill and document recovery measurements and approved objectives.
+5. Approve and test one low-risk staging source only after its complete governance record is reviewed.
+6. Integrate scoring, evaluation, reporting, and archive as a separately tested phase.
+7. Revisit Telegram and dashboard only after preceding evidence and publication gates are accepted.
+
+## 7. Change control
+
+Update this register with each material phase change. Record commit SHA, exact workflow/run evidence, test scope, limitations, operator identity/approval where relevant, and remaining blockers. Never convert a fixture/CI result into a deployment claim.
