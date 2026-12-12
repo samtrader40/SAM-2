@@ -203,7 +203,7 @@ BEGIN
     RAISE EXCEPTION 'Returned review must identify a challenged or evidence-needed field';
   END IF;
   IF NEW.decision<>'approve_verified' THEN RETURN NULL; END IF;
-  SELECT jsonb_object_length(field_results_json->'fields')
+  SELECT (SELECT count(*) FROM jsonb_object_keys(field_results_json->'fields'))
     INTO expected_count
     FROM opportunity_verification_assessments WHERE id=NEW.assessment_id;
   SELECT count(*) FILTER (WHERE disposition='confirm'), count(*)
