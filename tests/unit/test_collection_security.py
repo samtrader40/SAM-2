@@ -4,7 +4,8 @@ import unittest
 from unittest.mock import patch
 
 from sam_runtime.security import UnsafeDestination, resolve_public_target
-from sam_runtime.adapters.rss import FeedParseError, parse_feed\nfrom sam_runtime.transport import FetchError, _PinnedHTTP
+from sam_runtime.adapters.rss import FeedParseError, parse_feed
+from sam_runtime.transport import FetchError, _PinnedHTTP
 
 
 def dns_answer(ip):
@@ -35,7 +36,7 @@ class URLPolicyTests(unittest.TestCase):
         for url in ("https://localhost/", "https://x.local/", "https://example.org/\n"):
             with self.subTest(url=url), self.assertRaises(UnsafeDestination):
                 resolve_public_target(url, resolver=lambda *a, **k: dns_answer("93.184.216.34"))
-\n
+
     def test_validates_all_ipv6_dns_answers(self):
         def answers(*args, **kwargs):
             return [(socket.AF_INET6, socket.SOCK_STREAM, 6, "", ("2606:4700:4700::1111", 443, 0, 0))]
