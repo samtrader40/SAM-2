@@ -15,17 +15,21 @@ from sam_runtime.reviewer_admin import (
     ReviewerAdminError, create_reviewer, update_reviewer,
     revoke_reviewer_sessions, list_reviewers, list_admin_events,
 )
+from sam_runtime.reviewer_security import (
+    list_security_events, list_security_alerts, list_incidents,
+    create_incident, update_incident, incident_history,
+)
 
 _MAX_BODY = 256 * 1024
 _CONSOLE = """<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SAM-2 Reviewer Console</title>
 <style>body{font:15px system-ui;max-width:1100px;margin:2rem auto;padding:0 1rem;color:#172b45}input,textarea,select,button{font:inherit;padding:.55rem;margin:.25rem}button{cursor:pointer}section{border:1px solid #ccd6e0;border-radius:10px;padding:1rem;margin:1rem 0}.muted{color:#536579}.field{border-top:1px solid #ddd;padding:.6rem 0}pre{white-space:pre-wrap;overflow-wrap:anywhere}</style>
 <h1>SAM-2 · Opportunity Review</h1><p class="muted">Authenticated review workspace. Decisions are auditable and do not publish content.</p>
 <section id="login"><h2>Sign in</h2><input id="username" autocomplete="username" placeholder="Username"><input id="password" type="password" autocomplete="current-password" placeholder="Password"><button onclick="login()">Sign in</button><p id="loginmsg"></p></section>
-<section id="workspace" hidden><p id="who"></p><button onclick="logout()">Sign out</button> <button onclick="loadQueue()">Refresh queue</button><div id="queue"></div><div id="detail"></div><section id="admin" hidden><h2>Reviewer administration</h2><h3>Create account</h3><input id="newusername" placeholder="Username"><input id="newdisplay" placeholder="Display name"><input id="newpassword" type="password" placeholder="Temporary password (12+ characters)"><select id="newrole"><option value="reader">Reader</option><option value="reviewer">Reviewer</option><option value="admin">Administrator</option></select><input id="newreason" placeholder="Reason (5–500 characters)"><button onclick="createUser()">Create account</button><p id="adminmsg"></p><h3>Accounts</h3><div id="users"></div><h3>Administrative audit</h3><button onclick="loadAudit()">Refresh audit</button><div id="audit"></div></section></section>
+<section id="workspace" hidden><p id="who"></p><button onclick="logout()">Sign out</button> <button onclick="loadQueue()">Refresh queue</button><div id="queue"></div><div id="detail"></div><section id="admin" hidden><h2>Reviewer administration</h2><h3>Create account</h3><input id="newusername" placeholder="Username"><input id="newdisplay" placeholder="Display name"><input id="newpassword" type="password" placeholder="Temporary password (12+ characters)"><select id="newrole"><option value="reader">Reader</option><option value="reviewer">Reviewer</option><option value="admin">Administrator</option></select><input id="newreason" placeholder="Reason (5–500 characters)"><button onclick="createUser()">Create account</button><p id="adminmsg"></p><h3>Accounts</h3><div id="users"></div><h3>Administrative audit</h3><button onclick="loadAudit()">Refresh audit</button><div id="audit"></div><h3>Security monitoring</h3><button onclick="loadSecurity()">Refresh security status</button><div id="securityalerts"></div><div id="securityincidents"></div><h3>Recent security events</h3><div id="securityevents"></div></section></section>
 <script>
 let token=null,active=null;
 async function api(path,method='GET',body){const r=await fetch('/api'+path,{method,headers:{'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{})},...(body?{body:JSON.stringify(body)}:{})});const d=await r.json();if(!r.ok)throw Error(d.error||'Request failed');return d}
-async function login(){try{const d=await api('/login','POST',{username:username.value,password:password.value});token=d.access_token;loginbox(false);who.textContent=d.user.display_name+' · '+d.user.role;document.getElementById('admin').hidden=d.user.role!=='admin';await loadQueue();if(d.user.role==='admin'){await loadAdminUsers();await loadAudit()}}catch(e){loginmsg.textContent=e.message}}
+async function login(){try{const d=await api('/login','POST',{username:username.value,password:password.value});token=d.access_token;loginbox(false);who.textContent=d.user.display_name+' · '+d.user.role;document.getElementById('admin').hidden=d.user.role!=='admin';await loadQueue();if(d.user.role==='admin'){await loadAdminUsers();await loadAudit();await loadSecurity()}}catch(e){loginmsg.textContent=e.message}}
 function loginbox(on){document.getElementById('login').hidden=!on;document.getElementById('workspace').hidden=on}
 async function logout(){try{await api('/logout','POST',{})}catch(e){}token=null;active=null;loginbox(true);queue.innerHTML='';detail.innerHTML=''}
 async function loadQueue(){try{const d=await api('/reviews');queue.innerHTML='<h2>Review queue</h2>'+d.tasks.map(t=>'<section><b>'+esc(t.title)+'</b><p>'+esc(t.public_id)+' · '+esc(t.status)+' · '+esc(t.priority)+'</p><button onclick="claim(\''+t.id+'\')">Claim and review</button> <button onclick="historyView(&quot;'+t.id+'&quot;)">Review history</button></section>').join('')||'<p>No pending reviews.</p>'}catch(e){queue.textContent=e.message}}
@@ -38,6 +42,9 @@ async function createUser(){try{await api('/admin/users','POST',{username:newuse
 async function saveUser(id){try{await api('/admin/users/'+id,'PATCH',{display_name:document.getElementById('name_'+id).value,role:document.getElementById('role_'+id).value,enabled:document.getElementById('enabled_'+id).checked,password:document.getElementById('password_'+id).value||null,reason:document.getElementById('reason_'+id).value});adminmsg.textContent='Account updated; existing sessions revoked where required';await loadAdminUsers();await loadAudit()}catch(e){adminmsg.textContent=e.message}}
 async function revokeUserSessions(id){try{const reason=prompt('Reason for revoking all sessions (minimum 5 characters):');if(!reason)return;const d=await api('/admin/users/'+id+'/revoke-sessions','POST',{reason});adminmsg.textContent='Revoked sessions: '+d.revoked_sessions;await loadAdminUsers();await loadAudit()}catch(e){adminmsg.textContent=e.message}}
 async function loadAudit(){try{const d=await api('/admin/audit');audit.innerHTML=d.events.map(e=>'<section><b>'+esc(e.event_type)+'</b><p>Actor: '+esc(e.actor_username||'bootstrap')+' · Target: '+esc(e.target_username||'unknown')+' · '+esc(e.occurred_at)+'</p><p>'+esc(e.reason)+'</p><pre>'+esc(JSON.stringify(e.details,null,2))+'</pre></section>').join('')||'<p>No audit events.</p>'}catch(e){audit.textContent=e.message}}
+async function loadSecurity(){try{const [a,i,e]=await Promise.all([api('/admin/security/alerts'),api('/admin/security/incidents'),api('/admin/security/events?limit=50')]);securityalerts.innerHTML='<h4>Active threshold alerts (15-minute window)</h4>'+a.alerts.map(x=>'<section><b>'+esc(x.title)+'</b><p>'+esc(x.subject)+' · '+x.count+' failed attempts · '+esc(x.severity)+'</p><button class="open-incident" data-category="'+esc(x.category)+'" data-subject="'+esc(x.subject)+'">Create incident</button></section>').join('')||'<p>No active threshold alerts.</p>';document.getElementById('securityalerts').querySelectorAll('.open-incident').forEach(button=>button.addEventListener('click',()=>openIncident(button.dataset.category,button.dataset.subject)));securityincidents.innerHTML='<h4>Incident register</h4>'+i.incidents.map(x=>'<section><b>'+esc(x.title)+'</b><p>'+esc(x.status)+' · '+esc(x.severity)+' · occurrences '+x.occurrence_count+'</p><p>Subject fingerprint: '+esc(x.subject_hash)+'</p><p>'+esc(x.resolution)+'</p>'+(x.status==='open'?'<button class="incident-ack" data-id="'+x.id+'">Acknowledge</button>':'')+(x.status!=='resolved'?'<button class="incident-resolve" data-id="'+x.id+'">Resolve</button>':'')+' <button class="incident-history" data-id="'+x.id+'">History</button></section>').join('')||'<p>No incidents recorded.</p>';document.getElementById('securityincidents').querySelectorAll('.incident-ack').forEach(button=>button.addEventListener('click',()=>incidentAction(button.dataset.id,'acknowledged')));document.getElementById('securityincidents').querySelectorAll('.incident-resolve').forEach(button=>button.addEventListener('click',()=>incidentAction(button.dataset.id,'resolved')));document.getElementById('securityincidents').querySelectorAll('.incident-history').forEach(button=>button.addEventListener('click',()=>incidentHistory(button.dataset.id)));securityevents.innerHTML=e.events.map(x=>'<section><b>'+esc(x.event_type)+'</b> · '+esc(x.severity)+'<p>'+esc(x.occurred_at)+' · '+esc(x.username||x.actor_username||'system')+' · '+esc(x.client_ip||'IP not recorded')+'</p></section>').join('')||'<p>No security events.</p>'}catch(e){securityevents.textContent=e.message}}\nasync function openIncident(category,subject){try{const reason=prompt('Reason for opening this incident (minimum 5 characters):');if(!reason)return;await api('/admin/security/incidents','POST',{category,subject,reason});await loadSecurity()}catch(e){alert(e.message)}}
+async function incidentAction(id,status){try{const reason=prompt('Reason for '+status+' this incident (minimum 5 characters):');if(!reason)return;await api('/admin/security/incidents/'+id,'PATCH',{status,reason});await loadSecurity()}catch(e){alert(e.message)}}
+async function incidentHistory(id){try{const d=await api('/admin/security/incidents/'+id+'/history');detail.innerHTML='<h2>Incident history</h2>'+d.history.map(x=>'<section><b>'+esc(x.event_type)+'</b><p>'+esc(x.actor_username||'system')+' · '+esc(x.occurred_at)+'</p><p>'+esc(x.reason)+'</p></section>').join('')||'<p>No incident events.</p>'}catch(e){detail.textContent=e.message}}
 async function historyView(id){try{const d=await api('/reviews/'+id+'/history');detail.innerHTML='<h2>Review history</h2>'+d.history.map(x=>'<section><b>'+esc(x.decision)+'</b><p>'+esc(x.reviewer_ref)+' · '+esc(x.decided_at)+'</p><p>'+esc(x.rationale)+'</p></section>').join('')||'<p>No decisions recorded.</p>'}catch(e){detail.textContent=e.message}}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 </script></html>"""
@@ -100,6 +107,37 @@ class ReviewAPI:
                     offset = int(query.get("offset", ["0"])[0])
                     return self._json(start_response, "200 OK",
                         {"events": list_admin_events(self.database_url, limit=limit, offset=offset)})
+                if method == "GET" and path == "/api/admin/security/events":
+                    query = parse_qs(environ.get("QUERY_STRING", ""))
+                    limit = int(query.get("limit", ["50"])[0])
+                    offset = int(query.get("offset", ["0"])[0])
+                    return self._json(start_response, "200 OK",
+                        {"events": list_security_events(self.database_url, limit=limit, offset=offset)})
+                if method == "GET" and path == "/api/admin/security/alerts":
+                    return self._json(start_response, "200 OK",
+                        {"alerts": list_security_alerts(self.database_url)})
+                if method == "GET" and path == "/api/admin/security/incidents":
+                    query = parse_qs(environ.get("QUERY_STRING", ""))
+                    limit = int(query.get("limit", ["50"])[0])
+                    offset = int(query.get("offset", ["0"])[0])
+                    return self._json(start_response, "200 OK",
+                        {"incidents": list_incidents(self.database_url, limit=limit, offset=offset)})
+                if method == "POST" and path == "/api/admin/security/incidents":
+                    incident = create_incident(
+                        self.database_url, actor_id=user["id"],
+                        category=body.get("category", ""), subject=body.get("subject", ""),
+                        reason=body.get("reason", ""),
+                    )
+                    return self._json(start_response, "201 Created", {"incident": incident})
+                if len(admin_parts) == 5 and admin_parts[:4] == ["api","admin","security","incidents"] and method == "PATCH":
+                    incident = update_incident(
+                        self.database_url, actor_id=user["id"], incident_id=admin_parts[4],
+                        status=body.get("status", ""), reason=body.get("reason", ""),
+                    )
+                    return self._json(start_response, "200 OK", {"incident": incident})
+                if len(admin_parts) == 6 and admin_parts[:4] == ["api","admin","security","incidents"] and admin_parts[5] == "history" and method == "GET":
+                    return self._json(start_response, "200 OK",
+                        {"history": incident_history(self.database_url, admin_parts[4])})
                 return self._json(start_response, "404 Not Found", {"error":"Not found"})
             if method == "GET" and path == "/api/reviews":
                 if user["role"] not in {"admin","reviewer","reader"}:
