@@ -35,19 +35,23 @@ One row per registered source identity. Store source class, authority tier, lang
 
 Important constraints: unique normalized source key/domain where appropriate; valid authority tier; reviewed access policy before activation.
 
-### 3.2 `source_runs`
+### 3.2 source_endpoints and source_reviews
+
+The normalized source-management extension is defined in [docs/20_SOURCE_REGISTRY_ARCHITECTURE.md](20_SOURCE_REGISTRY_ARCHITECTURE.md). source_endpoints stores one independently schedulable API/feed/dataset/page target per row, including endpoint type, URL, access method, adapter/parser identifiers, lifecycle, cadence, limits, conditional-fetch metadata, checkpoint, and bounded non-secret adapter options. source_reviews stores append-only governance evidence for terms, robots, privacy, copyright, and access-policy reviews. Neither table stores secret material. Source and endpoint lifecycle states are independent.
+
+### 3.3 source_runs
 One execution attempt against one source. Includes start/end, run status, adapter/parser versions, counts, safe error summary, and checkpoint. A failed run must not erase prior observations.
 
-### 3.3 `source_observations`
+### 3.4 source_observations
 Immutable evidence capture from a source at a point in time. Store observed URL, canonical URL, retrieved time, source date text, HTTP metadata, content fingerprint, parser version, extracted JSON, and permitted raw-content reference. Do not overwrite a prior observation when a page changes; create another observation.
 
-### 3.4 `items`
+### 3.5 items
 Canonical real-world record. Store stable public/internal identifier, item type, original title and language, normalized title, optional Arabic title/summary, lifecycle state, first/last seen, and timestamps. Keep material facts in a later normalized fact table rather than expanding this row indefinitely.
 
-### 3.5 `item_observations`
+### 3.6 item_observations
 Many-to-many link between canonical items and source observations. Store evidence role, link decision metadata, and linked timestamp. Enforce one association per item/observation pair. Merging items must move/link evidence transactionally and retain the merge audit event.
 
-### 3.6 Taxonomy tables
+### 3.7 Taxonomy tables
 - `taxonomy_versions`: immutable version identity, semantic version, status, effective date, and change note.
 - `taxonomy_nodes`: stable node key, node type, display label, definition, optional parent node, and lifecycle state within a taxonomy version.
 - `item_taxonomy_assignments`: item, taxonomy version, node, assignment role, origin, confidence, rationale, and assignment timestamp.
@@ -56,10 +60,10 @@ A taxonomy version is a complete snapshot. Stable `node_key` values map the same
 
 Assignment roles are constrained to `item_type`, `opportunity_subtype`, `topic_domain`, and `subtopic`. Unique partial indexes enforce one item type and at most one opportunity subtype per item per taxonomy version. Application validation plus database triggers enforce that subtype assignments belong only to opportunities and that a subtopic's parent domain is also assigned.
 
-### 3.7 `review_tasks`
+### 3.8 review_tasks
 A queue item for uncertainty, conflict, low confidence, high impact, or policy exceptions. Store task type, priority, status, assignee reference, reason, decision, and timestamps. Reviewer notes are access-controlled.
 
-### 3.8 `audit_events`
+### 3.9 audit_events
 Append-oriented record of consequential actions: source activation, manual corrections, review decisions, merges/splits, taxonomy changes, and publication actions. Store actor type/ID, action, object type/ID, timestamp, reason, correlation ID, and safe before/after JSON snapshots. Ordinary application roles must not update or delete audit rows.
 
 ## 4. Relationship overview
@@ -150,3 +154,17 @@ The test suites cover core source/item/taxonomy integrity, fact and claim eviden
 ## 11. Open implementation checks
 
 Before production use, validate PostgreSQL major version, extension availability, connection strategy, backup target, raw evidence storage policy, Arabic search extension/configuration, and expected data volume. These are deployment checks, not reasons to delay the initial local migration and automated tests.
+
+
+## 10. Source registry integrity requirements
+
+- An endpoint belongs to exactly one source; endpoint keys are unique within that source.
+- Source canonical domains are not globally unique because multiple publisher identities may share a host.
+- A source run's endpoint, when present, must belong to the same source referenced by that run.
+- An observation's source must match the run's source and, through the run, the endpoint's source.
+- Only endpoints with enabled=true, active endpoint state, an active source, and passed governance gates are eligible for scheduled collection.
+- Source and endpoint states are independent; pausing or retiring one endpoint does not implicitly pause other endpoints.
+- Governance review rows are append-only; corrections are new review events, not destructive edits.
+- Endpoint configuration must not contain credentials or secret values.
+- Endpoint URL/redirect/network safety is enforced in the application/network layer, not by trusting a database URL string alone.
+- Per-endpoint limits are bounded by host-wide limits enforced by the scheduler.
