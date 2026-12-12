@@ -87,7 +87,7 @@ def _check_database(database_url: str) -> bool:
     if not database_url:
         return False
     try:
-        with psycopg.connect(database_url, connect_timeout=5) as conn:
+        with psycopg.connect(database_url, connect_timeout=5, options="-c default_transaction_read_only=on") as conn:
             with conn.cursor() as cur:
                 cur.execute("SELECT 1")
                 return cur.fetchone() == (1,)
