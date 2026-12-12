@@ -1,6 +1,13 @@
 """PostgreSQL integration test for guarded, idempotent feed evidence capture."""
 import os
+import socket
+import ssl
+import subprocess
+import tempfile
+import threading
 import unittest
+from contextlib import contextmanager
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from uuid import uuid4
 
 import psycopg
@@ -9,6 +16,82 @@ from sam_runtime.database import (
     RunNotEligible, claim_one, finish_run, get_endpoint_validators, persist_observation,
     save_endpoint_validators,
 )
+
+
+
+@contextmanager
+def local_https_feed(body: bytes):
+    """Serve a trusted local HTTPS fixture while mapping the pinned test IP to loopback."""
+    import sam_runtime.transport as transport
+
+    with tempfile.TemporaryDirectory() as directory:
+        cert = os.path.join(directory, "fixture-cert.pem")
+        key = os.path.join(directory, "fixture-key.pem")
+        subprocess.run(
+            [
+                "openssl", "req", "-x509", "-newkey", "rsa:2048",
+                "-keyout", key, "-out", cert, "-days", "1", "-nodes",
+                "-subj", "/CN=example.org",
+                "-addext", "subjectAltName=DNS:example.org",
+            ],
+            check=True, capture_output=True, text=True,
+        )
+
+        class Handler(BaseHTTPRequestHandler):
+            def do_GET(self):
+                self.server.request_count += 1
+                self.send_response(200)
+                self.send_header("Content-Type", "application/rss+xml; charset=utf-8")
+                self.send_header("Content-Length", str(len(body)))
+                self.send_header("ETag", '"worker-fixture-v1"')
+                self.end_headers()
+                self.wfile.write(body)
+
+            def log_message(self, *_args):
+                pass
+
+        server = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
+        server.request_count = 0
+        server_context = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
+        server_context.load_cert_chain(certfile=cert, keyfile=key)
+        server.socket = server_context.wrap_socket(server.socket, server_side=True)
+        thread = threading.Thread(target=server.serve_forever, daemon=True)
+        thread.start()
+
+        original_create_connection = socket.create_connection
+        original_context_factory = ssl.create_default_context
+        client_context = original_context_factory(cafile=cert)
+        original_resolver = transport.resolve_public_target
+
+        class PinnedPeerSocket(socket.socket):
+            def __init__(self, connected):
+                super().__init__(fileno=connected.detach())
+
+            def getpeername(self):
+                return ("93.184.216.34", 443)
+
+        def local_connect(_address, timeout=None, source_address=None):
+            connected = original_create_connection(
+                ("127.0.0.1", server.server_port), timeout, source_address
+            )
+            return PinnedPeerSocket(connected)
+
+        def fixture_dns(url, **kwargs):
+            def resolver(_host, port, **_resolver_kwargs):
+                return [(socket.AF_INET, socket.SOCK_STREAM, 6, "", ("93.184.216.34", port))]
+            return original_resolver(url, resolver=resolver, **kwargs)
+
+        try:
+            with (
+                patch("sam_runtime.transport.socket.create_connection", side_effect=local_connect),
+                patch("sam_runtime.transport.ssl.create_default_context", return_value=client_context),
+                patch("sam_runtime.transport.resolve_public_target", side_effect=fixture_dns),
+            ):
+                yield server
+        finally:
+            server.shutdown()
+            server.server_close()
+            thread.join(timeout=5)
 
 
 class CollectionDatabaseIntegrationTests(unittest.TestCase):
@@ -110,7 +193,6 @@ class CollectionDatabaseIntegrationTests(unittest.TestCase):
     def test_worker_executes_approved_feed_with_fixture_transport(self):
         from unittest.mock import patch
         from sam_runtime.config import Settings
-        from sam_runtime.transport import FetchResult
         from sam_runtime.worker import Worker
 
         dsn = os.environ["SAM_DATABASE_URL"]
@@ -169,15 +251,10 @@ class CollectionDatabaseIntegrationTests(unittest.TestCase):
             )
             run_id = str(cur.fetchone()[0])
 
-        fixture = FetchResult(
-            200, "https://example.org/feed",
-            {"content-type": "application/rss+xml", "etag": '"worker-fixture-v1"'},
-            body,
-        )
         worker = Worker(Settings(database_url=dsn, worker_id=worker_id))
-        with patch("sam_runtime.worker.fetch_bounded", return_value=fixture) as fetch:
+        with local_https_feed(body) as fixture_server:
             self.assertTrue(worker.run_once())
-        fetch.assert_called_once()
+            self.assertEqual(fixture_server.request_count, 1)
         with psycopg.connect(dsn) as conn, conn.cursor() as cur:
             cur.execute(
                 "SELECT status,discovered_count,captured_count FROM source_runs WHERE id=%s",
