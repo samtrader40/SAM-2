@@ -17,6 +17,7 @@ on:
       - "tests/integration/**"
       - "pyproject.toml"
       - "ops/systemd/**"
+      - "ops/prometheus/**"
       - ".github/workflows/runtime.yml"
   workflow_dispatch:
 
