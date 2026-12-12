@@ -216,3 +216,14 @@ This matrix does not create source or endpoint records, initiate HTTP requests f
  
 
 
+
+
+## 6.5 Southeast Asia national research-funding coverage refinement (2026-12-13)
+
+| Country | Official source | Authority role and remaining validation |
+|---|---|---|
+| Vietnam | https://nafosted.gov.vn/portal-en/trang-chu.html | NAFOSTED national research funding portal with basic/applied/international cooperation and strategic technology calls; preserve Vietnamese originals and check legal eligibility/host conditions. |
+| Philippines | https://pcieerd.dost.gov.ph/agency/philippine-council-for-industry-energy-and-emerging-technology-dost-pcieerd/ | DOST-PCIEERD national sectoral research and development council with calls for eligible universities, institutes, companies and organisations. |
+| Indonesia | https://pendanaan-risnov.brin.go.id/ | BRIN official research funding portal; current calls can require BRIN-affiliated researchers and multi-institutional teams. |
+
+The entries are programme discovery leads. Their endpoint, parser, terms, access and source-governance status remains untested.
