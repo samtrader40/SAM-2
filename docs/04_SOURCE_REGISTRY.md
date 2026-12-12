@@ -6,7 +6,9 @@ This document defines the operating policy for the source registry. The normaliz
 The registry is the authoritative inventory of publishers and monitored origins SAM is permitted and configured to monitor. A source is not trusted merely because it is popular or frequently cited. Source authority, technical reliability, endpoint health, and claim verification are separate concepts.
 
 ## Source classes
-Official intergovernmental and government institutions; universities, research centers, journals, and scientific repositories; foundations and scholarship providers; conference organizers; recognized environmental NGOs and professional associations; reputable specialist media used primarily for discovery and corroboration.
+Official intergovernmental and government institutions; national ministries and public agencies; university admissions offices, graduate schools, scholarship offices, departments, laboratories, and research centres; foundations, trusts, scholarship providers, and funding bodies; research institutes and project owners; conference, workshop, hackathon, competition, award, incubator, and accelerator organizers; publishers, journals, and scientific repositories; recognized NGOs and professional associations; and reputable specialist media, directories, newsletters, and community listings used primarily for discovery and corroboration.
+
+For Education & Opportunities, source identity and authority must distinguish the original issuer/funder/host/organizer from a discovery directory or third-party application platform. See [Education & Opportunities Intelligence](28_EDUCATION_AND_OPPORTUNITIES_INTELLIGENCE.md).
 
 ## Authority tiers
 - Tier A — Primary authority: original issuing organization, official call page, policy text, dataset, journal article, or event organizer.
