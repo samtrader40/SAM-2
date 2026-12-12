@@ -113,7 +113,9 @@ def process_batch(database_url: str, batch_size: int = 25,
             status = result.get("status")
             if status in {"persisted_for_review","processed_candidates"}:
                 statuses = [x.get("status") for x in result.get("results", [])]
-                if status == "persisted_for_review" or "persisted_for_review" in statuses:
+                if status == "processed_candidates" and not statuses:
+                    outcome = "skipped"
+                elif status == "persisted_for_review" or "persisted_for_review" in statuses:
                     outcome = "partial" if "rejected" in statuses else "completed"
                 else:
                     outcome = "partial"
