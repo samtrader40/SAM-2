@@ -102,3 +102,8 @@ The current Operational Readiness & Controlled Source Onboarding workstream cont
 ### European and Pacific source-coverage continuation (2026-12-13)
 
 The discovery inventories now include a first European national research-funder cross-check and Pacific regional education, research and environment discovery sources (documents 27, 29, 30, 54 and 55). These additions are documentation-only and do not close the country-by-country university, environment, scholarship, event or local-language coverage requirement. The Operational Readiness & Controlled Source Onboarding workstream remains in progress; the Staging execution gate remains closed pending completion and acceptance of source mapping and its governance evidence.
+
+
+### Central America, Mexico, Chile and Caribbean source-coverage continuation (2026-12-13)
+
+Documents 27, 29, 30, 54 and 55 now record initial official research, scholarship and environmental discovery leads for Guatemala, Panama, Mexico, Chile, Costa Rica and selected Caribbean regional/Jamaican programmes. Cycle closures and nationality/institution restrictions are retained. This tranche does not close national coverage in Belize, El Salvador, Honduras, Nicaragua or the Caribbean, nor university, environment and local-language dimensions. Source mapping remains in progress and the Staging execution gate remains closed.
