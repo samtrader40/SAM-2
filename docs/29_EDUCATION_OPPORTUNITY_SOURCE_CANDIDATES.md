@@ -286,3 +286,18 @@ Retain the original Bangla policy/call text and use the English portal as a disc
 | Bahrain | Bahrain Ministry of Education scholarship information: https://www.bahrain.bh/wps/portal/en/BNP/HomeNationalPortal/ContentDetailsPage/%21ut/p/z0/dY9NT8JAEIb_ynrYo9mhaIGjSEI1QVAThb2Qbbu0A-1s2U6J_fe2xgQi8TiT9-N5lVZrpcmcMDOMjkzR3RsdbgdP9xCNHwFWs7sAXj8mb-F0MYDFfKjeLalnpS9F0ctqBuEyGo-C0XS4nAR9Cu6PR_2gdOKI7RerdUzV1pIEE7uGBedWHJCy1JUSYpN7gyRSzJBNITJ3sp5KSyz2rvFkWwneFoZtKthVmNQS-gCknfPlD7owlAp7YTQN584jt6Jm3zmz9i_29bb_sI2X0HYgosBd3yp-gSXYtEnO_dw_u1HXtGddneSuML7OsapVdZh_3urNzTdWxF5a/ ; application service: https://scholarship.moe.gov.bh | Ministry-funded scholarships for Bahraini school graduates, including study abroad and local study. The official service is citizen-focused; do not classify as an international scholarship for non-Bahrainis. |
 
 These are national scholarship discovery channels, not evidence of a currently open call for foreign applicants. The current ministry announcement and official portal terms control.
+
+
+### 14.6 African national scholarship and student-funding channels (2026-12-13)
+
+| Country | Official source | Opportunity type and eligibility boundary |
+|---|---|---|
+| Ghana | Ghana Scholarships Authority opportunities: https://scholarships.gov.gh/opportunities ; programmes: https://scholarships.gov.gh/programmes | Official national authority publishes domestic and foreign scholarship notices for eligible Ghanaians. Each notice controls country, degree level, nomination and citizenship rules. |
+| Ghana | Ghana Education Trust Fund (GETFund) scholarships: https://getfund.gov.gh/news/getfund-opens-applications-for-2026-27-undergraduate-and-postgraduate-local-scholarships | Official local undergraduate/postgraduate scholarship channel, including Master's and PhD study in Ghana; not an overseas scholarship by default. |
+| Nigeria | Federal Ministry of Education / Federal Scholarships Board: https://education.gov.ng/federal-scholarships-board-fsb/ | Official board coordinates local and foreign scholarship awards for Nigerian students. Important status control: the Ministry has clarified that new Bilateral Education Agreement (BEA) awards were discontinued; do not surface BEA as open unless a new official policy/call reverses that decision. |
+| Rwanda | Higher Education Council scholarship notices: https://www.hec.gov.rw/updates/scholarships ; HEC MIS: https://hecmis.hec.gov.rw/ | Official government scholarship notices and application management for eligible Rwandan applicants, including government-to-government and partner awards. Verify the exact scheme, nationality, degree level and deadline. |
+| Kenya | Ministry of Education scholarships: https://education.go.ke/scholarships/ | Official ministry noticeboard for bilateral and partner scholarship announcements, primarily for Kenyan applicants; each notice has its own destination, level and deadline. |
+| Kenya | Universities Fund: https://www.universitiesfund.go.ke/ | Government scholarships for eligible students placed in Kenyan public universities under the student-centred funding model; domestic student support, not international scholarship funding. |
+| Namibia | Namibia Students Financial Assistance Fund (NSFAF): https://www.nsfaf.na/ | Official student financial assistance fund providing loans, grants and scholarships for Namibian students pursuing tertiary study locally and abroad; verify citizenship, programme and funding model. |
+
+These portals are national scholarship discovery sources, not globally open awards. The official current notice is controlling. In particular, preserve Nigeria's BEA discontinuation status to avoid publishing obsolete calls.
