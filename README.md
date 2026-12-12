@@ -86,7 +86,7 @@ The specifications and implementation records are maintained in the docs directo
 
 **Current stage:** Secure Collection Runtime & Adapters — implementation and hardening in progress.
 
-The repository includes PostgreSQL migrations through 0015, the source registry and lifecycle control plane, a database-backed scheduler/run manager, a pinned-address HTTPS transport, strict RSS/Atom adapters, hardened XML parsing, lease- and governance-guarded idempotent observation persistence, conditional retrieval, bounded Retry-After retry scheduling, and PostgreSQL collection-health/queue metrics views.
+The repository includes PostgreSQL migrations through 0016, the source registry and lifecycle control plane, a database-backed scheduler/run manager, a pinned-address HTTPS transport, strict RSS/Atom adapters, hardened XML parsing, lease- and governance-guarded idempotent observation persistence, conditional retrieval, bounded Retry-After retry scheduling, and PostgreSQL collection-health/queue metrics views.
 
 The latest CI suite validates Python 3.11 and 3.12, PostgreSQL 16 migrations and SQL smoke tests, database ownership/idempotency checks, and a local HTTPS fixture that exercises the worker, real transport, parser, and PostgreSQL without contacting external sources. No production source endpoint is enabled. Monitoring exporters, alert delivery, dashboards, source-by-source production onboarding, and downstream normalization/validation/analysis/reporting services remain under development.
 
