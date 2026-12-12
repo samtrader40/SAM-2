@@ -228,7 +228,7 @@ No live source collection, production endpoint activation, paid API, external se
 
 ## 10. Acceptance criteria for this domain specification
 
-1. All six opportunity families and all 49 reviewed entries are represented.
+1. All six opportunity families and all 50 reviewed entries are represented.
 2. Global discovery does not exclude countries, universities, provider types, or opportunity funding models by default.
 3. Primary sources are authoritative for final consequential facts; discovery sources only identify leads.
 4. No opportunity is sent as verified without primary-source evidence.
