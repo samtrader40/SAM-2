@@ -259,3 +259,13 @@ Bahrain and Yemen remain not-yet-verified for a national research grant portal. 
 | Türkiye | https://tubitak.gov.tr/tr | National scientific and technological research council; preserve local-language calls. |
 
 The European and Latin American entries are initial national leads, not exhaustive university or national source inventories. Each programme must be checked for host-institution, citizenship, residency and career-stage eligibility.
+
+
+### 8.6 South and Southeast Asian research and fellowship authority leads (2026-12-13)
+
+| Country | Official authority / portal | Role and eligibility boundary |
+|---|---|---|
+| Singapore | https://www.nrf.gov.sg/grants/ | National Research Foundation research grants and fellowships; the NRF Fellowship welcomes all nationalities for research hosted in Singapore, subject to scheme requirements. |
+| Bangladesh | https://most.gov.bd/ ; https://ims.ictd.gov.bd/ | Science ministry R&D grants/NST fellowships and ICT Division research fellowships; ICT Division portal states citizen eligibility. |
+| Nepal | https://nhrc.gov.np/notice-call-for-health-research-grants-2026/ | Health research council grants including postgraduate and PhD grants; discipline-specific. |
+| India | https://www.pib.gov.in/PressReleasePage.aspx?PRID=2291153&lang=1&reg=1 | Government-confirmed ANRF research programmes; individual scheme and Indian host/institution eligibility must be verified. |
