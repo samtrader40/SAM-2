@@ -29,11 +29,12 @@ Install the package with:
 pip install -e .
 ~~~
 
-Run separate supervised processes:
+Run separate supervised processes and the read-only health snapshot command:
 
 ~~~bash
 sam2-scheduler
 sam2-worker
+sam2-healthcheck
 ~~~
 
 Required setting: SAM_DATABASE_URL. Optional settings include SAM_SCHEDULER_POLL_SECONDS, SAM_SCHEDULER_BATCH_SIZE, SAM_SCHEDULER_JITTER_SECONDS, SAM_WORKER_POLL_SECONDS, SAM_WORKER_LEASE_SECONDS, and SAM_WORKER_ID. The worker caps a single fetch timeout below its lease duration because the current worker does not hold a background heartbeat thread during a blocking request.
@@ -145,7 +146,7 @@ For parser breakage, keep the endpoint paused or held, retain the failing run, a
 
 Runtime logs contain timestamps, severity, component, run IDs, adapter identifiers, counters, and fixed safe failure summaries. They must not contain full URLs, query strings, credentials, response bodies, or raw external payloads.
 
-Until an alerting service and dashboard are deployed, review the SQL checks above and GitHub Actions after each release. Recommended initial alerts:
+Until an alerting service and dashboard are deployed, run sam2-healthcheck from the deployment monitor and review the SQL checks above and GitHub Actions after each release. It emits a safe JSON snapshot; exit code 0 means healthy, 1 means degraded, and 2 means the health query/configuration is unavailable. Configure SAM_HEALTH_MAX_QUEUE_AGE_SECONDS and SAM_HEALTH_FAILURE_THRESHOLD to staging-validated thresholds. Recommended initial alerts:
 - any expired worker lease;
 - oldest queued run exceeding twice its configured poll interval;
 - endpoint consecutive_failures >= 3;
