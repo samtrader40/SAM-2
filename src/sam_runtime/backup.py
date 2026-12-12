@@ -145,7 +145,9 @@ def inspect_latest_backup(directory: Path, *, now: datetime | None = None) -> di
             orphan_manifests = list(directory.glob("sam2-*.dump.json"))
             status = "invalid" if orphan_manifests else "missing"
             return {"status": status, "age_seconds": 0, "size_bytes": 0}
-        archives.sort(key=lambda item: item.lstat().st_mtime, reverse=True)
+        # The archive name embeds the UTC creation timestamp. Use that stable,
+        # validated naming order rather than mutable filesystem mtimes.
+        archives.sort(key=lambda item: item.name, reverse=True)
         latest = inspect_backup(archives[0])
         current = now or datetime.now(timezone.utc)
         if current.tzinfo is None:
