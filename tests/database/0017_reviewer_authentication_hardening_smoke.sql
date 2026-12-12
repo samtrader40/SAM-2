@@ -4,7 +4,7 @@ BEGIN
   IF NOT EXISTS (
     SELECT 1 FROM information_schema.columns
      WHERE table_schema='public' AND table_name='reviewer_login_attempts'
-       AND column_name='client_ip' AND data_type='inet'
+       AND column_name='client_ip' AND udt_name='inet'
   ) THEN
     RAISE EXCEPTION 'reviewer_login_attempts.client_ip inet column is missing';
   END IF;
