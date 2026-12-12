@@ -73,3 +73,8 @@ A dedicated read-only backup role, verified custom-format logical backup CLI, SH
 ### Backup freshness monitoring (Stage 46)
 
 The read-only health command now checks the latest managed backup for presence, age, manifest validity, size, and SHA-256 integrity. Missing and integrity failures create critical internal operational alerts; stale backups create warnings. A healthy snapshot resolves the active alert. This is database-persisted alert state only: no external notification delivery, backup creation, restore, or source activation is performed. See [Backup Freshness Monitoring and Failure Detection](46_BACKUP_FRESHNESS_MONITORING_AND_FAILURE_DETECTION.md).
+
+
+### Backup storage capacity guardrails (Stage 47)
+
+The healthcheck now reads filesystem free bytes, free percentage, and available inode percentage for the backup directory. Low capacity is warning-level; an unavailable filesystem check or invalid directory is critical. The check does not delete files, prune backups, or alter retention. Thresholds remain defaults pending owner approval. See [Backup Storage Capacity Monitoring and Retention Guardrails](47_BACKUP_STORAGE_CAPACITY_MONITORING_AND_RETENTION_GUARDRAILS.md).
