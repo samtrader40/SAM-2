@@ -144,3 +144,6 @@ Update this register with each material phase change. Record commit SHA, exact w
 
 
 - **Africa scholarship-source expansion:** commits `ed71c83e5a0f8bd16075251291b5257570788729` (29), `7e4f142feb579a2c15959b85c586801113ea26e8` (30), and `d648f9b47e40cab5c84cda7f5354f3dc27080c26` (55; regional section order corrected in follow-up) add Ghana Scholarships Authority/GETFund, Nigeria Federal Scholarships Board, Rwanda HEC, Kenya Ministry of Education/Universities Fund and Namibia NSFAF. Nigeria's discontinued new BEA scholarship awards are explicitly marked inactive. These are candidate discovery sources, not individual source approvals or eligibility determinations.
+
+
+- **Africa scholarship and coverage-gap refresh:** commits `ed71c83e5a0f8bd16075251291b5257570788729` (29), `7e4f142feb579a2c15959b85c586801113ea26e8` (30), `d648f9b47e40cab5c84cda7f5354f3dc27080c26` (55; section order corrected in follow-up), `721a622738c0d506c2bcf7c74ffbace2a0afbcc7` (54) and `523faeb3cbd0393bd593582cb958fabe08fd7705` (55) add or refresh African scholarship channels and explicitly update remaining regional gaps after the MENA, Asia, Europe and Americas tranches. Coverage is still non-exhaustive; this update is documentation-only.
