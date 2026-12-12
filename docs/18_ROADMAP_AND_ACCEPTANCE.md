@@ -125,3 +125,7 @@ The source inventory and country register now carry direct national publisher ev
 ### African national fund and innovation-source verification continuation (2026-12-13)
 
 The source inventory and country register now include direct publisher evidence for Angola (FUNDECIT), Mozambique (FNI), Namibia (NCRST), Rwanda (NCST/NRIF) and Botswana (Botswana Innovation Fund). Current-call closures, institutional restrictions and the distinction between research funding and private-sector commercialisation funding are explicit. National university and environmental source families remain incomplete; no source registration or live collection is authorized. Operational Readiness remains in progress and the Staging gate remains closed.
+
+### African research-policy and opportunity-discovery continuation (2026-12-13)
+
+Direct publisher checks now distinguish Ethiopia's HETRIIL aggregator, Senegal's MESRI/DFRSDT and ANRSA, Sierra Leone's MTHE/NSTIC coordination, Togo's policy ministry with a fund still under development, and Zimbabwe's RCZ opportunity and permit systems. Third-party grants are not attributed to national ministries, and expired calls are not presented as open. National university, environment and local-language source families remain incomplete; no source registration or live collection is authorized. Operational Readiness remains in progress and the Staging gate remains closed.
