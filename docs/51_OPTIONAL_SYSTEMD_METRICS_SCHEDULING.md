@@ -45,3 +45,8 @@ Do not enable the timer until the target directory exists, the group relationshi
 CI parses both units and asserts the oneshot type, service identity, group permissions, output path, filesystem access boundaries, hardening directives, hourly cadence, persistence, and randomized delay. CI does not run systemd, install the units, or enable the timer.
 
 No network listener, external notification, source collection, or Telegram publishing is enabled.
+
+
+## Read-only deployment preflight (Stage 52)
+
+Before enabling the timer, operators can run `sam2-preflight-metrics` to check service identities, environment-file permissions, backup and textfile directories, writer executable, installed systemd units, unit syntax, and read-only PostgreSQL connectivity. The command does not change systemd state or files. See [Read-only Metrics Deployment Preflight](52_READ_ONLY_METRICS_DEPLOYMENT_PREFLIGHT.md).

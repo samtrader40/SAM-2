@@ -61,3 +61,8 @@ The optional `sam2-metrics-file --output <path>` command atomically replaces a l
 ## Optional systemd metrics scheduling
 
 The repository includes an optional hardened oneshot service and hourly timer for `sam2-metrics-file` under `ops/systemd/`. They are not installed, enabled, or started by CI. The template assumes operator-provisioned `sam2` and `node-exporter` identities, a protected runtime environment file, a read-only backup directory, and one explicit writable textfile collector directory. Review the paths and permissions before enabling. See [Optional systemd Metrics Scheduling](51_OPTIONAL_SYSTEMD_METRICS_SCHEDULING.md).
+
+
+## Metrics deployment preflight
+
+The `sam2-preflight-metrics` CLI provides a read-only readiness report before an operator enables the optional metrics timer. It checks secure environment-file permissions, service identities, backup/textfile directory access, metrics writer executable, installed systemd unit validation, and a read-only PostgreSQL `SELECT 1` connection. It prints only fixed check identifiers and pass/fail states; it never prints paths, URLs, credentials, or raw errors, and it never modifies files or systemd state. See [Read-only Metrics Deployment Preflight](52_READ_ONLY_METRICS_DEPLOYMENT_PREFLIGHT.md).
