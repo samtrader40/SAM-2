@@ -84,7 +84,9 @@ The specifications and implementation records are maintained in the docs directo
 
 ## Project status
 
-**Current stage:** Secure Collection Runtime & Adapters — implementation and hardening in progress.
+**Latest accepted phase:** Secure Collection Runtime & Adapters — accepted for fixture-only collection after CI validation.
+
+**Next phase:** Operational Readiness & Controlled Source Onboarding. Production source activation remains disabled until monitoring, alert delivery, operational ownership, and source-specific governance are approved.
 
 The repository includes PostgreSQL migrations through 0016, the source registry and lifecycle control plane, a database-backed scheduler/run manager, a pinned-address HTTPS transport, strict RSS/Atom adapters, hardened XML parsing, lease- and governance-guarded idempotent observation persistence, conditional retrieval, bounded Retry-After retry scheduling, and PostgreSQL collection-health/queue metrics views.
 
