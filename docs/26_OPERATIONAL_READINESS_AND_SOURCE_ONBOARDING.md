@@ -1,7 +1,7 @@
 # Operational Readiness and Controlled Source Onboarding
 
 **Document ID:** OPS-003  
-**Status:** Next phase — design baseline. Production source activation remains disabled.
+**Status:** Implementation in progress. Production source activation remains disabled.
 
 ## 1. Objective
 
