@@ -120,17 +120,26 @@ Use separate database roles for migrations, application runtime, read-only repor
 
 Backups must cover the database and any external evidence object store references. Test restore into an isolated environment. Define retention periods before enabling large-scale raw-content capture.
 
-## 8. Migration sequence
+## 8. Implemented migration sequence
 
-- `0001_core_foundation.sql`: extensions, sources, source runs, observations, items, item-observation links, taxonomy versions/nodes/assignments, review tasks, audit events, constraints, indexes, and update timestamps.
-- `0002_facts_and_verification.sql`: typed facts, fact evidence, and claim verification.
-- `0003_deduplication.sql`: duplicate candidates, decisions, merge/split history.
-- `0004_analysis_and_assessment.sql`: analysis runs, model outputs, and four separate assessment dimensions.
-- `0005_reporting_and_delivery.sql`: reports, report items, destinations, delivery jobs, and attempts.
+The repository currently contains these ordered migrations:
 
-Each migration must be deterministic, tested against an empty database, and tested for safe re-application detection. Production migrations are not edited after release; corrections are new migration files.
+- `0001_core_foundation.sql`: sources, source runs, immutable source observations, canonical items, evidence links, taxonomy tables, review tasks, and audit events.
+- `0002_taxonomy_seed.sql`: initial taxonomy v1.0 seed (10 item types, 10 opportunity subtypes, 18 topic domains, 36 subtopics).
+- `0003_protect_observation_evidence.sql`: protects captured source evidence while allowing processing-state updates.
+- `0004_taxonomy_parent_integrity.sql`: enforces same-version parent references and valid parent node types.
+- `0005_facts_and_verification.sql`: typed item facts, fact evidence, claims, claim evidence, and append-only claim verification history.
+- `0006_deduplication_workflow.sql`: duplicate candidates, decisions, and human-authorized merge history.
 
-## 9. Acceptance tests for the first migration
+The CI workflow applies every migration in lexical order and executes every SQL smoke-test file in `tests/database/`. Production migration history is forward-only: once released, a migration is not edited; corrections are added as new migrations.
+
+## 9. Automated validation and acceptance tests
+
+The GitHub Actions workflow `.github/workflows/database.yml` starts PostgreSQL 16, applies all migrations with `ON_ERROR_STOP`, and runs all database smoke tests. A passing run is required to claim the database foundation is validated.
+
+The test suites cover core source/item/taxonomy integrity, fact and claim evidence/verification, and duplicate review/merge authorization.
+
+## 10. Acceptance tests for the first migration
 
 - A source can have multiple runs and observations.
 - A source observation cannot exist without a valid source.
@@ -144,6 +153,6 @@ Each migration must be deterministic, tested against an empty database, and test
 - Concurrent/retried intake does not create duplicate observations for the same source fingerprint when the adapter declares that fingerprint strategy.
 - Audit rows cannot be modified by the runtime role.
 
-## 10. Open implementation checks
+## 11. Open implementation checks
 
 Before production use, validate PostgreSQL major version, extension availability, connection strategy, backup target, raw evidence storage policy, Arabic search extension/configuration, and expected data volume. These are deployment checks, not reasons to delay the initial local migration and automated tests.
