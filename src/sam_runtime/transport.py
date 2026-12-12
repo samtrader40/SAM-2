@@ -1,5 +1,8 @@
 """Bounded HTTP transport that connects to validated, pinned DNS addresses."""
 from dataclasses import dataclass
+from datetime import datetime, timezone
+from email.utils import parsedate_to_datetime
+import math
 import http.client
 import ipaddress
 import socket
@@ -11,10 +14,30 @@ from .security import UnsafeDestination, resolve_public_target
 
 
 class FetchError(RuntimeError):
-    def __init__(self, failure_class: str, safe_message: str):
+    def __init__(self, failure_class: str, safe_message: str,
+                 retry_after_seconds: int | None = None):
         super().__init__(safe_message)
         self.failure_class = failure_class
         self.safe_message = safe_message
+        self.retry_after_seconds = retry_after_seconds
+
+
+def parse_retry_after(value: str | None, *, now: datetime | None = None,
+                      max_seconds: int = 3600) -> int | None:
+    if not value or len(value) > 128 or not 0 <= max_seconds <= 86400:
+        return None
+    value = value.strip()
+    if value.isdecimal():
+        return min(int(value), max_seconds)
+    try:
+        target = parsedate_to_datetime(value)
+        if target.tzinfo is None:
+            return None
+        current = now or datetime.now(timezone.utc)
+        seconds = math.ceil((target - current).total_seconds())
+        return min(max(0, seconds), max_seconds)
+    except (TypeError, ValueError, OverflowError):
+        return None
 
 
 @dataclass(frozen=True)
@@ -124,6 +147,16 @@ def fetch_bounded(url: str, *, max_bytes: int, timeout_seconds: int,
                 continue
             if response.status == 304:
                 return FetchResult(response.status, current, response_headers, b"")
+            if response.status == 429:
+                raise FetchError(
+                    "rate_limited", "Source rate limit requested a pause",
+                    parse_retry_after(response_headers.get("retry-after")),
+                )
+            if response.status == 503:
+                raise FetchError(
+                    "transient_network", "Source temporarily unavailable",
+                    parse_retry_after(response_headers.get("retry-after")),
+                )
             if response.status < 200 or response.status >= 300:
                 raise FetchError("http_status", "Source returned a non-success HTTP status")
             content_length = response_headers.get("content-length")
