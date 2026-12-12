@@ -120,7 +120,7 @@ FOR EACH ROW EXECUTE FUNCTION capture_reviewer_account_security_event();
 CREATE TABLE reviewer_security_incidents (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
   fingerprint text NOT NULL UNIQUE CHECK (fingerprint ~ '^[a-f0-9]{64}$'),
-  category text NOT NULL CHECK (category IN ('login_account_threshold','login_ip_threshold')),
+  category text NOT NULL CHECK (category IN ('login_account_threshold','login_ip_threshold','privilege_change')),
   severity text NOT NULL CHECK (severity IN ('medium','high','critical')),
   status text NOT NULL DEFAULT 'open' CHECK (status IN ('open','acknowledged','resolved')),
   title text NOT NULL CHECK (length(trim(title)) BETWEEN 5 AND 180),
