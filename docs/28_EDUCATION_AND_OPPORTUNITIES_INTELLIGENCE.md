@@ -252,5 +252,6 @@ No live source collection, production endpoint activation, paid API, external se
 - `18_ROADMAP_AND_ACCEPTANCE.md`: implementation gates.
 - `26_OPERATIONAL_READINESS_AND_SOURCE_ONBOARDING.md`: endpoint review and activation restrictions.
 - `27_OFFICIAL_SOURCE_CANDIDATE_INVENTORY.md`: initial environmental source candidates only; it is not the complete SAM-2 source universe.
+- `29_EDUCATION_OPPORTUNITY_SOURCE_CANDIDATES.md`: initial evidence-backed opportunity-source candidates; not exhaustive and not activated.
 
 **GitHub target:** `samtrader40/SAM-2`, branch `main`.
