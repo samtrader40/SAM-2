@@ -13,6 +13,9 @@ BEGIN
   IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname='sam2_backup') THEN
     EXECUTE 'CREATE ROLE sam2_backup NOLOGIN';
   END IF;
+  IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname='sam2_metrics') THEN
+    EXECUTE 'CREATE ROLE sam2_metrics NOLOGIN';
+  END IF;
 END;
 $$;
 
@@ -21,6 +24,7 @@ BEGIN
   EXECUTE format('GRANT CONNECT, CREATE ON DATABASE %I TO sam2_migration', current_database());
   EXECUTE format('GRANT CONNECT ON DATABASE %I TO sam2_runtime', current_database());
   EXECUTE format('GRANT CONNECT ON DATABASE %I TO sam2_backup', current_database());
+  EXECUTE format('GRANT CONNECT ON DATABASE %I TO sam2_metrics', current_database());
 END;
 $$;
 
@@ -28,6 +32,7 @@ REVOKE CREATE ON SCHEMA public FROM PUBLIC;
 GRANT USAGE, CREATE ON SCHEMA public TO sam2_migration;
 GRANT USAGE ON SCHEMA public TO sam2_runtime;
 GRANT USAGE ON SCHEMA public TO sam2_backup;
+GRANT USAGE ON SCHEMA public TO sam2_metrics;
 
 -- Existing objects, if this is an upgrade rehearsal. Ownership remains with the
 -- existing owner; these grants provide runtime access without granting ownership.
@@ -55,3 +60,5 @@ COMMENT ON ROLE sam2_runtime IS
   'NOLOGIN group role for SAM-2 application processes; intentionally has no schema CREATE or database CREATE privilege.';
 COMMENT ON ROLE sam2_backup IS
   'NOLOGIN read-only group role for SAM-2 logical backups; no application DML or schema changes.';
+COMMENT ON ROLE sam2_metrics IS
+  'NOLOGIN read-only group role for SAM-2 operational metrics; SELECT on approved health views only.';
