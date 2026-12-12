@@ -78,10 +78,12 @@ class DatabaseRoleSeparationTests(unittest.TestCase):
         self.assertFalse(row[2], "Metrics identity must not create databases")
         self.assertTrue(row[3], "Metrics identity requires public schema usage")
         self.assertFalse(row[4], "Metrics identity must not create schema objects")
-        self.assertEqual(row[5:8], (True, True, True),
-                         "Metrics identity must read only the approved aggregate health views")
-        self.assertEqual(row[8:12], (False, False, False, False),
-                         "Metrics identity must not read detailed endpoint/base/source/reviewer tables or write data")
+        self.assertTrue(row[5], "Metrics identity requires the aggregate endpoint-failure view")
+        self.assertFalse(row[6], "Metrics identity must not read the detailed per-endpoint health view")
+        self.assertEqual(row[7:9], (True, True),
+                         "Metrics identity requires aggregate failure and queue views")
+        self.assertEqual(row[9:12], (False, False, False),
+                         "Metrics identity must not read source/reviewer tables or write data")
         self.assertFalse(row[12], "Metrics identity must not inherit application runtime privileges")
         self.assertFalse(row[13], "Metrics identity must not inherit backup privileges")
         with psycopg.connect(dsn) as conn, conn.cursor() as cur:
