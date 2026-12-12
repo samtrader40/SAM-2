@@ -75,7 +75,19 @@ BEGIN
     IF SQLERRM='Backup path payload unexpectedly succeeded' THEN RAISE; END IF;
     IF SQLERRM NOT LIKE '%unsupported fields%' THEN RAISE; END IF;
   END;
+  PERFORM sync_operational_alerts('[]'::jsonb);
+  SELECT status INTO v_status
+    FROM operational_alerts WHERE alert_key=v_key;
+  IF v_status <> 'resolved' THEN
+    RAISE EXCEPTION 'Healthy recovery snapshot did not resolve backup alert';
+  END IF;
+  IF NOT EXISTS (
+    SELECT 1 FROM operational_alert_events
+    WHERE alert_key=v_key AND event_type='resolved'
+  ) THEN
+    RAISE EXCEPTION 'Backup alert resolution event was not persisted';
+  END IF;
 END;
-$$;
+$;
 
 ROLLBACK;
