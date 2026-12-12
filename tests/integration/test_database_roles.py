@@ -33,6 +33,20 @@ class DatabaseRoleSeparationTests(unittest.TestCase):
         self.assertTrue(row[7], "Runtime identity requires session lifecycle writes")
         self.assertTrue(row[8], "Runtime identity requires trigger-backed security event writes")
         self.assertTrue(row[9], "Runtime identity requires the health alert synchronization function")
+        with psycopg.connect(dsn) as conn, conn.cursor() as cur:
+            cur.execute(
+                "SELECT tableowner FROM pg_tables WHERE schemaname='public' AND tablename='reviewer_users'"
+            )
+            self.assertEqual(cur.fetchone()[0], "sam2_migration",
+                             "Schema objects must be owned by the migration role")
+            cur.execute(
+                "SELECT rolname,rolcanlogin,rolsuper FROM pg_roles WHERE rolname IN ('sam2_migration','sam2_runtime')"
+            )
+            roles = {name: (can_login, is_superuser) for name, can_login, is_superuser in cur.fetchall()}
+        self.assertEqual(roles, {
+            "sam2_migration": (False, False),
+            "sam2_runtime": (False, False),
+        })
 
 
 if __name__ == "__main__":
