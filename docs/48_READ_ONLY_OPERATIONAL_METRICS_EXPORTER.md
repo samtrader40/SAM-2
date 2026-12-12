@@ -63,3 +63,8 @@ No external notification delivery, live source collection, or Telegram publishin
 ## Alert rule pack (Stage 49)
 
 A separate version-controlled Prometheus rule group now references the metrics emitted by this CLI. The rules are checked by `promtool` in CI but are not deployed, and no Alertmanager or external receiver is configured. See [Prometheus Alert Rules and Operational Contract](49_PROMETHEUS_ALERT_RULES_AND_OPERATIONAL_CONTRACT.md).
+
+
+## Atomic textfile output (Stage 50)
+
+The `sam2-metrics-file` CLI writes the same exposition to an operator-selected local textfile using a same-directory temporary file, fsync, and atomic replacement. It rejects symlink destinations and does not create directories or enable a timer. See [Atomic Prometheus Textfile Output](50_ATOMIC_PROMETHEUS_TEXTFILE_OUTPUT.md).
