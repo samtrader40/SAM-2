@@ -183,7 +183,7 @@ This tranche extends the initial MENA list with official research-funding and sc
 |---|---|---|---|---|
 | SRT-GLOBAL-001 | Ghana | Ghana National Research Fund (GNRF) — https://www.gnrf.gov.gh/ | National research and innovation funding; official portal publishes calls and programme conditions. | Official HTML discovery; current call pages and terms require endpoint review. |
 | SRT-GLOBAL-002 | South Africa | National Research Foundation (NRF) — https://www.nrf.ac.za/funding/ | National research grants, postgraduate scholarships, postdoctoral, infrastructure and targeted funding programmes. | Official HTML discovery; application systems and applicant restrictions are scheme-specific. |
-| SRT-GLOBAL-003 | Kenya | National Commission for Science, Technology and Innovation (NACOSTI) — https://www.nacosti.go.ke/ | National science, technology and innovation system/regulatory discovery lead. | Verify exact grant issuer and current funding programmes; do not treat regulator status as proof of grant administration. |
+| SRT-GLOBAL-003 | Kenya | National Research Fund (NRF) — https://www.nrf.go.ke/funding-mechanisms-and-eligibility/; NACOSTI mandate — https://www.nacosti.go.ke/mandate-functions/ | NRF is the national research grant funder; NACOSTI coordinates priorities, regulates/accredits research and liaises with NRF. | Official funding-mechanism and statutory-role pages identified; exact calls, eligibility and endpoint access require source-specific review. |
 | SRT-GLOBAL-004 | Nigeria | Federal Ministry of Innovation, Science and Technology — https://fmst.gov.ng/ | National STI policy and agency discovery lead. | Map programme owner and grant application system separately; no single call endpoint assumed. |
 | SRT-GLOBAL-005 | Africa, multi-country | Science Granting Councils Initiative (SGCI) — https://sgci.africa/ | Network of national science-granting councils; official regional call platform demonstrates multi-country funding and council participation. | Regional discovery only; country/thematic eligibility and each national council's role must be checked per call. |
 | SRT-GLOBAL-006 | India | Department of Science and Technology (DST) — https://www.dst.gov.in/offerings/call-for-proposals | Official national research and science-policy call catalogue. | Official HTML calls; each call's PI, host, nationality and submission requirements apply. |
@@ -214,6 +214,8 @@ The source map must classify records across, at minimum: molecular biology; biot
 ### 11.3 Official evidence references and limits
 
 - Ghana National Research Fund: https://www.gnrf.gov.gh/
+- Kenya National Research Fund funding mechanisms: https://www.nrf.go.ke/funding-mechanisms-and-eligibility/
+- Kenya NACOSTI statutory mandate: https://www.nacosti.go.ke/mandate-functions/
 - South African NRF funding and 2026/2027 calls: https://www.nrf.ac.za/funding/ and https://www.nrf.ac.za/funding/nrf-call-for-proposals-for-funding-in-2026-and-2027/
 - SGCI regional council network: https://sgci.africa/ and official matchmaking/call portal: https://call.sgci.africa/
 - India DST calls: https://www.dst.gov.in/offerings/call-for-proposals
@@ -225,7 +227,7 @@ The source map must classify records across, at minimum: molecular biology; biot
 - United States NSF funding: https://www.nsf.gov/funding
 - Canada CIHR upcoming opportunities: https://cihr-irsc.gc.ca/e/51605.html
 - Australia ARC grants: https://www.arc.gov.au/funding-research/applying-grant
-- New Zealand Royal Society Te Apārangi: https://www.royalsociety.org.nz/what-we-do/funds-and-opportunities/
+- New Zealand Royal Society Te Apārangi: https://www.royalsociety.org.nz/what-we-do/funds-and-opportunities
 - Taiwan NSTC: https://www.nstc.gov.tw/
 
 The links above establish official discovery/authority leads only. They do not establish that all pages are machine-readable, that an RSS/Atom endpoint exists, that collection is permitted, or that any particular call is open or eligible for a given applicant.
