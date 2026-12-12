@@ -23,7 +23,8 @@ Database triggers capture events at the persistence boundary, including direct S
 The administrator security view derives active alerts from failed login attempts in a rolling 15-minute window:
 
 - **Account threshold:** at least five failed attempts for the same normalized username.
-- **Peer-IP threshold:** at least thirty failed attempts from the same observed peer IP.\n- **Privilege-change alert:** every reviewer role, enabled-state, or password credential change is surfaced to administrators in the same 15-minute view.
+- **Peer-IP threshold:** at least thirty failed attempts from the same observed peer IP.
+- **Privilege-change alert:** every reviewer role, enabled-state, or password credential change is surfaced to administrators in the same 15-minute view.
 
 The alert list is deterministic and read-only. It does not automatically block accounts, change roles, revoke sessions, or create an incident without administrator action. Existing authentication throttling remains authoritative and independent.
 
