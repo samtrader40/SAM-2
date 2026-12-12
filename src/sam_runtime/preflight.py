@@ -17,17 +17,16 @@ def _result(name: str, passed: bool) -> dict:
     return {"name": name, "status": "pass" if passed else "fail"}
 
 
-def _secure_env_file(path: Path) -> bool:
+def _secure_env_file(path: Path, service_uid: int) -> bool:
     try:
         if path.is_symlink():
             return False
         info = path.stat(follow_symlinks=False)
         if not stat.S_ISREG(info.st_mode):
             return False
-        return (stat.S_IMODE(info.st_mode) & 0o077) == 0
+        return info.st_uid in {0, service_uid} and (stat.S_IMODE(info.st_mode) & 0o077) == 0
     except OSError:
         return False
-
 
 def _directory_info(path: Path) -> os.stat_result | None:
     try:
@@ -56,15 +55,18 @@ def _metrics_directory_ready(path: Path, service_uid: int, exporter_gid: int) ->
     )
 
 
-def _backup_directory_ready(path: Path, service_uid: int) -> bool:
+def _backup_directory_ready(path: Path, service_uid: int, service_groups: set[int]) -> bool:
     info = _directory_info(path)
     if info is None:
         return False
     mode = stat.S_IMODE(info.st_mode)
     if info.st_uid == service_uid:
-        return (mode & 0o500) == 0o500
-    return os.access(path, os.R_OK | os.X_OK)
-
+        access_bits = (mode >> 6) & 0o7
+    elif info.st_gid in service_groups:
+        access_bits = (mode >> 3) & 0o7
+    else:
+        access_bits = mode & 0o7
+    return (access_bits & 0o5) == 0o5
 
 def _metrics_target_safe(path: Path, exporter_gid: int) -> bool:
     try:
@@ -76,7 +78,7 @@ def _metrics_target_safe(path: Path, exporter_gid: int) -> bool:
         if not stat.S_ISREG(info.st_mode):
             return False
         mode = stat.S_IMODE(info.st_mode)
-        return info.st_gid == exporter_gid and (mode & 0o007) == 0
+        return info.st_gid == exporter_gid and mode == 0o640
     except OSError:
         return False
 
@@ -109,23 +111,32 @@ def collect_preflight(environment: dict[str, str] | None = None) -> dict:
     env = dict(os.environ if environment is None else environment)
     checks: list[dict] = []
 
-    env_file = Path(env.get("SAM_PREFLIGHT_ENV_FILE", "/etc/sam2/runtime.env"))
-    checks.append(_result("runtime_environment_file_permissions", _secure_env_file(env_file)))
-
     try:
         service_user = pwd.getpwnam("sam2")
         exporter_group = grp.getgrnam("node-exporter")
-        grp.getgrnam("sam2")
+        service_group = grp.getgrnam("sam2")
+        service_groups = {service_user.pw_gid, service_group.gr_gid}
+        service_groups.update(
+            group.gr_gid for group in grp.getgrall()
+            if "sam2" in group.gr_mem
+        )
         identities_ok = True
     except KeyError:
         service_user = None
         exporter_group = None
+        service_groups = set()
         identities_ok = False
     checks.append(_result("service_user_and_groups", identities_ok))
 
+    env_file = Path(env.get("SAM_PREFLIGHT_ENV_FILE", "/etc/sam2/runtime.env"))
+    checks.append(_result(
+        "runtime_environment_file_permissions",
+        _secure_env_file(env_file, service_user.pw_uid) if service_user is not None else False,
+    ))
+
     backup_dir = Path(env.get("SAM_BACKUP_DIR", "/var/lib/sam2/backups"))
     backup_ok = (
-        _backup_directory_ready(backup_dir, service_user.pw_uid)
+        _backup_directory_ready(backup_dir, service_user.pw_uid, service_groups)
         if service_user is not None else False
     )
     checks.append(_result("backup_directory_read_access", backup_ok))
