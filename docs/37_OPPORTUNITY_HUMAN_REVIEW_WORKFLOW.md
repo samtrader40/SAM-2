@@ -9,7 +9,7 @@ The existing `review_tasks` table is reused as the work queue. Each immutable op
 ## Workflow
 
 1. The evidence service persists an immutable assessment and enqueues a linked review task in the same database transaction.
-2. A reviewer claims one pending task using a bounded lease. PostgreSQL `FOR UPDATE SKIP LOCKED` prevents two reviewers from claiming the same active task.
+2. A reviewer claims one pending task using a bounded lease and receives a unique opaque claim token. PostgreSQL `FOR UPDATE SKIP LOCKED` prevents two reviewers from claiming the same active task; the token prevents an expired session from acting after the task is reclaimed, even by the same reviewer identity.
 3. The reviewer receives the canonical item, cycle, assessment snapshot, per-field statuses, and task reason.
 4. The reviewer records one of:
    - `approve_verified`: all assessed fields must be machine-verified, explicitly confirmed by the reviewer, and linked to field-scoped official-primary evidence.
@@ -30,7 +30,7 @@ A reviewer cannot use this workflow to turn unknown, stale, conflicted, or incom
 
 - Review decisions, field dispositions, and reviewer-to-evidence links are append-only.
 - A decision must match the task, item, and exact assessment attached to the task.
-- Only the reviewer holding the current unexpired claim may decide the task.
+- Only the reviewer holding the current unexpired claim and its exact claim token may decide the task. Claim tokens rotate on every reclaim and are cleared when the task is completed or reopened.
 - A decision must supersede the latest previous decision for that task, if one exists.
 - Approval is rejected unless the machine assessment is overall `verified`, every assessed field has an explicit `confirm` disposition, and every field links evidence.
 - Database triggers enforce task ownership, assessment identity, field scope, cycle scope, official-primary authority for approvals, complete field coverage, and immutable decision history.
@@ -38,7 +38,7 @@ A reviewer cannot use this workflow to turn unknown, stale, conflicted, or incom
 
 ## Reviewer identity and authorization boundary
 
-The API requires a non-empty reviewer reference and matches it to the active task assignee. This is not a login system and does not authenticate a person by itself. In a future user interface or service deployment, the reviewer reference must come from an authenticated identity provider; callers must not be allowed to choose arbitrary reviewer identities. Role-based permissions and multi-person approval policies are not enabled by this stage.
+The API requires a non-empty reviewer reference and matches it to the active task assignee. This is not a login system and does not authenticate a person by itself. In a future user interface or service deployment, the reviewer reference must come from an authenticated identity provider; callers must not be allowed to choose arbitrary reviewer identities. Role-based permissions and multi-person approval policies are not enabled by this stage. The claim token is a concurrency/lease guard, not a substitute for authentication.
 
 ## Separation from publication
 
