@@ -41,7 +41,7 @@ class OpportunityEvidenceTests(unittest.TestCase):
   r=assess_opportunity_evidence([self.row(source_authority="unknown")],opportunity_cycle="2027",required_fields=["deadline"])
   self.assertEqual(r.fields["deadline"].status,"unknown")
  def test_complete_required_field_set_only_can_verify_when_all_supported(self):
-  rows=[self.row(field_key=k,evidence_id=k,claim_value="documented") for k in REQUIRED_FIELDS]
+  rows=[self.row(field_key=k,evidence_id=k,claim_value=("2027" if k=="cycle" else "documented")) for k in REQUIRED_FIELDS]
   self.assertEqual(assess_opportunity_evidence(rows,opportunity_cycle="2027").overall_status,"verified")
 
 if __name__=="__main__": unittest.main()
