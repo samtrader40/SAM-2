@@ -117,3 +117,7 @@ The source inventories now contain official environmental, education/scholarship
 ### Geographic scope control (2026-12-13)
 
 The active country-discovery scope is narrowed to the retained mainland coverage and the previously approved global workstreams. Exclude country/territory candidates and region-specific programmes associated with the removed geographic scope from future inventories, matrices, roadmaps and source onboarding. Belize remains part of Central America. This scope control does not authorize source registration, live collection or Staging; the existing acceptance gates remain unchanged.
+
+### African national research-funder verification continuation (2026-12-13)
+
+The source inventory and country register now carry direct national publisher evidence for Burkina Faso (FOSER), Côte d’Ivoire (FONSTI), Malawi (NCST), Tanzania (COSTECH), Uganda (UNCST) and Zambia (NSTC). Current-call closures and applicant/institution restrictions are explicit. These are research-funding discovery candidates, not general international scholarships. University-level, environmental, education and local-language source families remain to be mapped; no source registration or live collection is authorized. Operational Readiness remains in progress and the Staging gate remains closed.
