@@ -139,7 +139,7 @@ CREATE TABLE reviewer_security_incident_events (
   id bigserial PRIMARY KEY,
   incident_id uuid NOT NULL REFERENCES reviewer_security_incidents(id) ON DELETE RESTRICT,
   actor_user_id uuid REFERENCES reviewer_users(id) ON DELETE RESTRICT,
-  event_type text NOT NULL CHECK (event_type IN ('created','acknowledged','resolved','reopened')),
+  event_type text NOT NULL CHECK (event_type IN ('created','refreshed','acknowledged','resolved','reopened')),
   details jsonb NOT NULL DEFAULT '{}'::jsonb,
   reason text NOT NULL CHECK (length(trim(reason)) BETWEEN 5 AND 500),
   occurred_at timestamptz NOT NULL DEFAULT clock_timestamp()
