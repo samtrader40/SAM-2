@@ -8,7 +8,7 @@ This is intended for a host-managed Node Exporter textfile collector. It does no
 
 ## Usage
 
-Set `SAM_DATABASE_URL` and the same health/backup environment variables used by `sam2-healthcheck` and `sam2-metrics`. Then run:
+Set `SAM_METRICS_DATABASE_URL` to a dedicated login in the `sam2_metrics` read-only group role, plus the same health/backup environment variables used by `sam2-metrics`. Then run:
 
 ~~~bash
 sam2-metrics-file --output /var/lib/node_exporter/textfile_collector/sam2.prom
