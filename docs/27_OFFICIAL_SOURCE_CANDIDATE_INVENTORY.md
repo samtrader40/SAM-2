@@ -122,3 +122,15 @@ These entries improve Yemen's authority map but do not establish a verified RSS/
 ## 9. Updated acceptance boundary
 
 This document is a candidate inventory only. SRC-C016–SRC-C019 have not been endpoint-tested, terms-reviewed, assigned accountable source owners, registered in PostgreSQL, approved, or enabled. EEA's RSS directory is evidence that feeds are advertised, not evidence that a specific feed has passed SAM-2's transport/parser/security tests. Brazil and South Africa entries are HTML discovery surfaces and are not eligible for the current RSS/Atom-only collector without a separately reviewed adapter.
+
+
+## 10. Pacific regional environment discovery tranche (2026-12-13)
+
+| ID | Institution / official source surface | Coverage and relevance | Initial disposition |
+|---|---|---|---|
+| SRC-C022 | Secretariat of the Pacific Regional Environment Programme (SPREP): https://www.sprep.org/ | Regional intergovernmental environmental organisation supporting Pacific Island countries and territories on climate, biodiversity, pollution, ocean and environmental governance. | Regional discovery source; verify exact news/publication endpoints, terms, access and source-family overlap before onboarding. |
+| SRC-C023 | SPREP Pacific Regional Information System (PRISMSS) country profiles: https://prismss.sprep.org/country-profiles | Country/territory environmental profiles and biodiversity/invasive-species context across Pacific members. | Structured discovery/reference surface, not assumed to be a feed or authoritative national policy endpoint; identify data provenance and update cadence. |
+| SRC-C024 | Pacific Community (SPC): https://www.spc.int/ | Regional scientific and technical organisation publishing Pacific data, research, technical guidance and environmental/ocean-related information. | Regional discovery source; distinguish SPC technical outputs from national government policy and verify exact endpoints. |
+| SRC-C025 | Pacific Islands Forum Secretariat: https://forumsec.org/ | Regional intergovernmental policy, climate and sustainable-development announcements. | Discovery-only; not a national regulator or environmental permit authority. |
+
+SPREP, SPC and the Pacific Islands Forum have different mandates and membership boundaries. Their regional coverage must not be treated as complete national coverage. No feed endpoint, parser, access permission or source activation is established by these entries.
