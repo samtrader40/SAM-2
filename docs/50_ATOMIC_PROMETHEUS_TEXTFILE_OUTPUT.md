@@ -33,7 +33,7 @@ The process runs with the invoking user's ownership; group ownership must be pro
 
 ## Scheduling and collector integration
 
-This repository does not install or enable a systemd service/timer. The operator must choose a cadence based on database load and backup archive hashing cost, provision the output directory, configure Node Exporter's textfile collector directory, and ensure the exporter can read the file. Avoid overlapping jobs; use a single systemd timer or scheduler with a bounded runtime.
+Optional hardened systemd service and hourly timer templates are provided in `ops/systemd/sam2-metrics.service` and `ops/systemd/sam2-metrics.timer`; they are not installed or enabled. The operator must review their paths and service identity, choose a cadence based on database load and backup archive hashing cost, provision the output directory and group access, configure Node Exporter's textfile collector directory, and ensure the exporter can read the file. Avoid overlapping jobs; use a single timer or scheduler with a bounded runtime.
 
 The existing `sam2-metrics` stdout command remains available for shell pipelines and manual checks. `sam2-metrics-file` is the safer option when the result is consumed as a persistent textfile.
 
