@@ -15,7 +15,7 @@ Raw captures and canonical records are distinct. Reprocessing should be possible
 - ADR-004 — Taxonomy: use the versioned controlled taxonomy in [TAXONOMY_AND_CLASSIFICATION.md](TAXONOMY_AND_CLASSIFICATION.md) as the authoritative classification reference. Taxonomy assignments are data with stable identifiers and version references, not hard-coded labels scattered across services.
 
 ## Components
-- Source Registry: source metadata and collection policy.
+- Source Registry: normalized source identities, independently schedulable endpoints, append-only governance reviews, lifecycle gates, and derived health from run history. See [SOURCE_REGISTRY_ARCHITECTURE.md](20_SOURCE_REGISTRY_ARCHITECTURE.md).
 - Scheduler: triggers jobs and controls concurrency.
 - Adapters: RSS/Atom, documented APIs, HTML, and permitted browser-rendered pages only where necessary.
 - Processing: parsing, normalization, validation, matching, classification, scoring, and summarization. Classification resolves only approved taxonomy identifiers; taxonomy administration/versioning is separated from record-level assignment.
