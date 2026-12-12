@@ -43,6 +43,13 @@ class URLPolicyTests(unittest.TestCase):
         target = resolve_public_target("https://example.org", resolver=answers)
         self.assertEqual(target.addresses, ("2606:4700:4700::1111",))
 
+
+    def test_rejects_private_ipv4_mapped_ipv6(self):
+        def mapped(*args, **kwargs):
+            return [(socket.AF_INET6, socket.SOCK_STREAM, 6, "", ("::ffff:127.0.0.1", 443, 0, 0))]
+        with self.assertRaises(UnsafeDestination):
+            resolve_public_target("https://example.org", resolver=mapped)
+
     def test_dns_failure_fails_closed(self):
         def broken(*args, **kwargs):
             raise socket.gaierror("private resolver detail")
