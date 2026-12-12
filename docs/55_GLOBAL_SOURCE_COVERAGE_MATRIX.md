@@ -223,11 +223,11 @@ These are national scholarship channels for their own eligible populations. They
 
 This matrix is not complete country coverage. The next research cycle must systematically map every sovereign state and relevant territory:
 
-1. Complete MENA authorities, university directories and environment systems, including Yemen, Iraq, Palestine, Libya, Qatar, Bahrain, Syria, Sudan, Mauritania, Somalia, Comoros and Djibouti.
-2. Enumerate each SGCI national science-granting council and map its own official call portal; expand to North and Central Africa.
-3. Complete South/East/Southeast Asia, including China, Korea, Bangladesh, Nepal, Sri Lanka, Central Asia and smaller Southeast Asian systems.
-4. Map national research councils and university/recognition systems across Europe beyond Germany/France/UK.
-5. Map Latin America, Central America and Caribbean national research councils, state/provincial agencies and environmental authorities.
+1. Complete MENA authorities, university directories and environment systems. Qatar, Iraq, Yemen and Bahrain now have partial scholarship/research/environment leads; Palestine, Libya, Syria, Sudan, Mauritania, Somalia, Comoros and Djibouti still need authority-role and source-family completion. Resolve Libya's legal status before treating NAST as an established authority.
+2. Use the official SGCI 20-country directory as the sub-Saharan cross-check, then validate each member's direct grant portal and distinguish ministry/regulator/council roles; expand to North and Central Africa and non-SGCI countries.
+3. Complete South/East/Southeast Asia. Bangladesh, Nepal, Sri Lanka, India, Singapore, Thailand, Vietnam, Philippines and Indonesia now have research-funding leads; China, Republic of Korea, Malaysia, Mongolia, Central Asia and smaller systems remain to be mapped.
+4. Map national research councils and university/recognition systems across Europe beyond the current Germany, France, Poland, Portugal, Romania, Spain, Türkiye and UK leads; Italy, Netherlands, Nordics, Balkans and smaller states remain incomplete.
+5. Map Latin America, Central America and Caribbean national research councils, state/provincial agencies and environmental authorities. Argentina, Brazil, Colombia, Dominican Republic, Ecuador, Panama, Peru and Uruguay now have starting points; Chile, Mexico, additional Central American and Caribbean systems remain incomplete.
 6. Map Canada/Mexico and US domain-specific federal agency sources.
 7. Map Pacific island states and territories separately from Australia/New Zealand.
 8. For each country, add university-level sources from the competent regulator's institution list; no arbitrary shortlist substitutes for a regulator-derived inventory.
