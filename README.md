@@ -2,7 +2,7 @@
 
 SAM is an independent environmental and sustainability intelligence system. It discovers, verifies, organizes, analyzes, and communicates relevant opportunities and developments from traceable sources.
 
-Its planned primary delivery channel is Telegram, supported by a searchable archive and a future dashboard. This repository currently contains project specifications; documentation does not mean that software, integrations, or automated delivery have been implemented.
+Its planned primary delivery channel is Telegram, supported by a searchable archive and a future dashboard. The repository contains project specifications and an initial, CI-tested database implementation foundation; application services and automated delivery are still under development.
 
 ## Objectives
 
@@ -79,7 +79,7 @@ The specifications are maintained in the docs directory:
 
 **Current stage:** PostgreSQL data foundation and automated migration testing.
 
-The repository now includes a physical PostgreSQL schema, ordered migrations for core records, taxonomy, facts and verification, and duplicate-review workflow, plus database smoke tests and GitHub Actions automation. This does not yet constitute a running application, production database, collection pipeline, AI service, Telegram bot, or dashboard. The latest CI result must pass before the database layer is considered validated.
+The repository now includes a physical PostgreSQL schema, ordered migrations for core records, taxonomy, facts and verification, and duplicate-review workflow, separate analysis/assessment tables, plus database smoke tests and GitHub Actions automation. This does not yet constitute a running application, production database, collection pipeline, AI service, Telegram bot, or dashboard. The latest CI result must pass before the database layer is considered validated.
 
 ## Project independence
 
