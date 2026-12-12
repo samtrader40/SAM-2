@@ -182,6 +182,8 @@ LANGUAGE sql STABLE AS $$
 $$;
 
 -- Activation now requires immutable successful test evidence for the current revision.
+DROP TRIGGER trg_validate_source_endpoint_activation ON source_endpoints;
+
 CREATE OR REPLACE FUNCTION validate_source_endpoint_activation() RETURNS trigger
 LANGUAGE plpgsql AS $$
 DECLARE parent_status text;
@@ -206,6 +208,10 @@ BEGIN
   RETURN NEW;
 END;
 $$;
+
+CREATE TRIGGER trg_validate_source_endpoint_activation
+BEFORE INSERT OR UPDATE OF lifecycle_state,enabled,source_id ON source_endpoints
+FOR EACH ROW EXECUTE FUNCTION validate_source_endpoint_activation();
 
 CREATE OR REPLACE FUNCTION validate_source_activation() RETURNS trigger
 LANGUAGE plpgsql AS $$
