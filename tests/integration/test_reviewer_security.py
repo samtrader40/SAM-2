@@ -63,6 +63,19 @@ class ReviewerSecurityIntegrationTests(unittest.TestCase):
             subject=username, reason="Investigate repeated synthetic login failures",
         )
         self.assertEqual(created["status"], "open")
+        with psycopg.connect(self.dsn) as conn, conn.cursor() as cur:
+            cur.execute(
+                """INSERT INTO reviewer_users(username,display_name,password_salt,password_hash,
+                           password_iterations,role)
+                   VALUES (%s,'Synthetic Reader',%s,%s,310000,'reader') RETURNING id""",
+                (f"security.reader.{uuid4().hex}", b"0123456789abcdef", b"x" * 32),
+            )
+            reader_id = str(cur.fetchone()[0])
+        with self.assertRaises(ValueError):
+            update_incident(
+                self.dsn, actor_id=reader_id, incident_id=created["id"], status="acknowledged",
+                reason="Reader must not acknowledge security incidents",
+            )
         acknowledged = update_incident(
             self.dsn, actor_id=actor, incident_id=created["id"], status="acknowledged",
             reason="Administrator accepted synthetic incident for investigation",
