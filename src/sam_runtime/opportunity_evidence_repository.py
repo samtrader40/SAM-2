@@ -103,7 +103,7 @@ def persist_opportunity_assessment(
                    ) VALUES (
                      %s,%s,%s,%s,%s,%s,%s::jsonb,%s,%s,%s,
                      %s::timestamptz,%s::timestamptz,%s,
-                     CASE WHEN %s IS NULL THEN NULL ELSE now() END,%s
+                     CASE WHEN %s::text IS NULL THEN NULL ELSE now() END,%s
                    )
                    ON CONFLICT (item_id,fact_key,observation_id,claim_relation)
                    DO NOTHING RETURNING id""",
