@@ -13,7 +13,7 @@ _RULES = (
     ("call_for_papers", re.compile(r"\b(call\s+for\s+papers?|cfp|special\s+issue)\b", re.I)),
     ("scholarship", re.compile(r"\b(scholarships?|studentship|tuition\s+award)\b", re.I)),
     ("fellowship", re.compile(r"\b(fellowships?)\b", re.I)),
-    ("research_position", re.compile(r"\b(research\s+(position|assistantship)|doctoral\s+position|phd\s+position|postdoctoral\s+(position|fellow))\b", re.I)),
+    ("research_position", re.compile(r"\b(research\s+(position|assistantship|assistant\s+position)|doctoral\s+position|phd\s+position|postdoctoral\s+(position|fellow))\b", re.I)),
     ("internship", re.compile(r"\b(internships?|research\s+internships?)\b", re.I)),
     ("training", re.compile(r"\b(training\s+(program|programme|course)|summer\s+school|short\s+course|workshop\s+training)\b", re.I)),
     ("award", re.compile(r"\b(awards?|prizes?)\b", re.I)),
