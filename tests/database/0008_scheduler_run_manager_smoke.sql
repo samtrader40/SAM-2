@@ -102,8 +102,6 @@ BEGIN
   END IF;
 
   -- Expired worker leases are converted into failed attempts for explicit recovery.
-  UPDATE source_runs SET lease_expires_at=now()-interval '1 second'
-  WHERE id=run_id_a AND status='failed';
   -- Create a second claimed run to exercise lease expiry recovery.
   UPDATE source_endpoints SET next_due_at=now()-interval '1 second' WHERE id=endpoint_b;
   PERFORM enqueue_due_source_runs(10,0);
