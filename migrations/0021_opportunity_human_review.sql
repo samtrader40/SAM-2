@@ -14,8 +14,11 @@ UPDATE review_tasks
 ALTER TABLE review_tasks
   ADD CONSTRAINT review_task_claim_state_check
   CHECK (
-    (status='in_progress' AND assignee_ref IS NOT NULL AND claim_expires_at IS NOT NULL)
-    OR (status<>'in_progress' AND claim_expires_at IS NULL)
+    task_type<>'opportunity_verification'
+    OR (
+      (status='in_progress' AND assignee_ref IS NOT NULL AND claim_expires_at IS NOT NULL)
+      OR (status<>'in_progress' AND claim_expires_at IS NULL)
+    )
   );
 CREATE UNIQUE INDEX review_tasks_assessment_unique_idx
   ON review_tasks(assessment_id) WHERE assessment_id IS NOT NULL;
@@ -59,9 +62,13 @@ DECLARE
   assessment_item uuid;
   assessment_status text;
   prior_id uuid;
+  task_status text;
+  assigned_reviewer text;
+  claim_expiry timestamptz;
 BEGIN
-  SELECT item_id,assessment_id INTO task_item,task_assessment
-    FROM review_tasks WHERE id=NEW.review_task_id;
+  SELECT item_id,assessment_id,status,assignee_ref,claim_expires_at
+    INTO task_item,task_assessment,task_status,assigned_reviewer,claim_expiry
+    FROM review_tasks WHERE id=NEW.review_task_id FOR UPDATE;
   SELECT item_id,overall_status INTO assessment_item,assessment_status
     FROM opportunity_verification_assessments WHERE id=NEW.assessment_id;
 
@@ -69,10 +76,14 @@ BEGIN
      OR assessment_item IS DISTINCT FROM task_item THEN
     RAISE EXCEPTION 'Review decision task, item, and assessment must match';
   END IF;
+  IF task_status<>'in_progress' OR assigned_reviewer IS DISTINCT FROM NEW.reviewer_ref
+     OR claim_expiry IS NULL OR claim_expiry<=clock_timestamp() THEN
+    RAISE EXCEPTION 'Decision requires the active, unexpired claim held by this reviewer';
+  END IF;
 
   SELECT id INTO prior_id FROM opportunity_review_decisions
    WHERE review_task_id=NEW.review_task_id
-   ORDER BY decided_at DESC LIMIT 1;
+   ORDER BY decided_at DESC,id DESC LIMIT 1;
   IF prior_id IS DISTINCT FROM NEW.supersedes_decision_id THEN
     RAISE EXCEPTION 'Review decision must supersede the latest prior decision';
   END IF;
@@ -86,6 +97,31 @@ $$;
 CREATE TRIGGER trg_validate_opportunity_review_decision
 BEFORE INSERT ON opportunity_review_decisions
 FOR EACH ROW EXECUTE FUNCTION validate_opportunity_review_decision();
+
+
+CREATE FUNCTION validate_opportunity_review_field_decision() RETURNS trigger
+LANGUAGE plpgsql AS $
+DECLARE
+  assessment_value uuid;
+  field_status text;
+BEGIN
+  SELECT d.assessment_id INTO assessment_value
+    FROM opportunity_review_decisions d WHERE d.id=NEW.decision_id;
+  SELECT a.field_results_json->'fields'->NEW.field_key->>'status'
+    INTO field_status
+    FROM opportunity_verification_assessments a WHERE a.id=assessment_value;
+  IF field_status IS NULL THEN
+    RAISE EXCEPTION 'Reviewer field must exist in the linked assessment';
+  END IF;
+  IF NEW.disposition='confirm' AND field_status<>'verified' THEN
+    RAISE EXCEPTION 'A reviewer cannot confirm a field not verified by the evidence engine';
+  END IF;
+  RETURN NEW;
+END;
+$;
+CREATE TRIGGER trg_validate_opportunity_review_field_decision
+BEFORE INSERT ON opportunity_review_decision_fields
+FOR EACH ROW EXECUTE FUNCTION validate_opportunity_review_field_decision();
 
 CREATE FUNCTION validate_opportunity_review_field_evidence() RETURNS trigger
 LANGUAGE plpgsql AS $$
@@ -106,7 +142,13 @@ BEGIN
    WHERE f.id=NEW.decision_field_id;
   SELECT e.fact_key,e.source_authority,e.opportunity_cycle
     INTO evidence_field,evidence_authority,evidence_cycle
-    FROM opportunity_evidence_records e WHERE e.id=NEW.evidence_id;
+    FROM opportunity_evidence_records e
+    JOIN opportunity_assessment_evidence ae ON ae.evidence_id=e.id
+       AND ae.assessment_id=assessment_value
+   WHERE e.id=NEW.evidence_id;
+  IF NOT FOUND THEN
+    RAISE EXCEPTION 'Review evidence must be attached to the assessed evidence snapshot';
+  END IF;
   SELECT a.opportunity_cycle,a.field_results_json->'fields'->field_key_value->>'status'
     INTO assessment_cycle,field_status
     FROM opportunity_verification_assessments a WHERE a.id=assessment_value;
