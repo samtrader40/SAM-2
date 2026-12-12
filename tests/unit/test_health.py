@@ -56,7 +56,7 @@ class HealthSnapshotTests(unittest.TestCase):
     def test_degraded_snapshot_reports_expired_lease_queue_and_security_failure(self):
         result = self._run(
             (4, 900, 2, 1, 3), 2,
-            [("unsafe_url", 1), ("rate_limited", 2)],
+            [("unsafe_url", 1), ("unsafe_destination", 1), ("rate_limited", 2)],
         )
         self.assertEqual(result["status"], "degraded")
         self.assertEqual(
@@ -64,7 +64,7 @@ class HealthSnapshotTests(unittest.TestCase):
             {"expired_leases", "queue_age", "repeated_endpoint_failures",
              "collection_security_failures"},
         )
-        self.assertEqual(result["security_failures_24h"], 1)
+        self.assertEqual(result["security_failures_24h"], 2)
 
     def test_invalid_thresholds_are_rejected(self):
         with self.assertRaises(ValueError):
