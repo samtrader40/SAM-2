@@ -12,8 +12,9 @@ This stage does not create production passwords, provision a public database, de
 
 - `sam2_migration` is a NOLOGIN group role with database/schema CREATE privileges. Migration operators receive membership through a separately managed login and execute migrations using `SET ROLE sam2_migration`.
 - `sam2_runtime` is a NOLOGIN group role for application processes. It receives schema USAGE, data-plane SELECT/INSERT/UPDATE/DELETE on application tables, sequence USAGE/SELECT, and function EXECUTE.
+- `sam2_backup` is a NOLOGIN group role for logical backups. It receives database CONNECT, schema USAGE, and SELECT on tables and sequences only; it cannot perform application DML or schema changes.
 - The runtime role receives no database CREATE, schema CREATE, LOGIN, SUPERUSER, ownership, or migration authority.
-- CI creates a temporary `sam2_runtime_ci` login with a synthetic password and grants it membership in `sam2_runtime`. That credential exists only inside the ephemeral CI database and is not a deployment secret.
+- CI creates temporary `sam2_runtime_ci` and `sam2_backup_ci` logins with synthetic passwords and grants them membership in their respective restricted group roles. That credential exists only inside the ephemeral CI database and is not a deployment secret.
 
 Default privileges are configured for objects created by `sam2_migration`, so new migrations continue to grant the runtime role the required data-plane permissions.
 
@@ -46,7 +47,7 @@ This verifies permission separation on a fresh CI database. It is not a producti
 
 ## Remaining operational gates
 
-- Production login roles and credentials must be provisioned outside source control.
+- Production runtime, migration, and backup login roles and credentials must be provisioned outside source control.
 - Existing-database ownership transfer needs a separately reviewed plan.
 - Process supervision, restart policy, resource limits, stable worker IDs, and cooperative graceful shutdown now have tested runtime support and reviewed systemd templates (Stage 44); host installation, capacity measurement, and an operator-led in-flight shutdown/restart rehearsal remain outstanding.
 - Backup retention, recovery objectives, and an operator-led restore drill remain outstanding.
