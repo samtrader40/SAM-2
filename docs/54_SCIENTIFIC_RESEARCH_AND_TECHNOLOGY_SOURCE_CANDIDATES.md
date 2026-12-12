@@ -173,3 +173,59 @@ The following country systems remain unresolved in this research pass and must n
 - DFG country/region partner overview (cross-check context, not a national-source authority): https://www.dfg.de/en/research-funding/funding-opportunities/countries-regions
 
 This tranche improves the MENA institutional map but does not close the global or MENA coverage gap. Exact endpoints, legal/access terms, supported adapters, source-specific tests, accountable owners and approvals remain mandatory before source registration or activation.
+
+
+## 11. Global regional research-funder expansion
+
+This tranche extends the initial MENA list with official research-funding and science-system anchors across Africa, Asia, Europe, the Americas and Oceania. It is intentionally an institutional map, not a claim that each country has one central funder or that each portal accepts foreign individual applications.
+
+| ID | Country / region | Official institution / source | Role and evidence | Access / onboarding disposition |
+|---|---|---|---|---|
+| SRT-GLOBAL-001 | Ghana | Ghana National Research Fund (GNRF) — https://www.gnrf.gov.gh/ | National research and innovation funding; official portal publishes calls and programme conditions. | Official HTML discovery; current call pages and terms require endpoint review. |
+| SRT-GLOBAL-002 | South Africa | National Research Foundation (NRF) — https://www.nrf.ac.za/funding/ | National research grants, postgraduate scholarships, postdoctoral, infrastructure and targeted funding programmes. | Official HTML discovery; application systems and applicant restrictions are scheme-specific. |
+| SRT-GLOBAL-003 | Kenya | National Commission for Science, Technology and Innovation (NACOSTI) — https://www.nacosti.go.ke/ | National science, technology and innovation system/regulatory discovery lead. | Verify exact grant issuer and current funding programmes; do not treat regulator status as proof of grant administration. |
+| SRT-GLOBAL-004 | Nigeria | Federal Ministry of Innovation, Science and Technology — https://fmst.gov.ng/ | National STI policy and agency discovery lead. | Map programme owner and grant application system separately; no single call endpoint assumed. |
+| SRT-GLOBAL-005 | Africa, multi-country | Science Granting Councils Initiative (SGCI) — https://sgci.africa/ | Network of national science-granting councils; official regional call platform demonstrates multi-country funding and council participation. | Regional discovery only; country/thematic eligibility and each national council's role must be checked per call. |
+| SRT-GLOBAL-006 | India | Department of Science and Technology (DST) — https://www.dst.gov.in/offerings/call-for-proposals | Official national research and science-policy call catalogue. | Official HTML calls; each call's PI, host, nationality and submission requirements apply. |
+| SRT-GLOBAL-007 | Pakistan | Higher Education Commission (HEC) Research & Development — https://www.hec.gov.pk/english/services/RnD/Pages/Research-Grants.aspx | Official catalogue of competitive research, technology transfer, mobility, innovation and research-support grants. | Official HTML catalogue; many calls are institution/PI based and require university endorsement. |
+| SRT-GLOBAL-008 | Japan | Japan Society for the Promotion of Science (JSPS) — https://www.jsps.go.jp/english/e-programs/ | National research grants, KAKENHI, fellowships and international academic collaboration programmes. | Official programme catalogue; exact application rules and institutional route are scheme-specific. |
+| SRT-GLOBAL-009 | Brazil | National Council for Scientific and Technological Development (CNPq) — https://www.gov.br/cnpq/pt-br/chamadas/abertas-para-submissao | National research grants and public calls. | Official calls; complement with CAPES and state-level FAP agencies; verify each edital and applicant route. |
+| SRT-GLOBAL-010 | Germany | German Research Foundation (DFG) — https://www.dfg.de/en/research-funding/funding-opportunities/programmes | Broad national research-funding portfolio for individuals and institutions. | Official programme catalogue; many schemes require eligible German host/research institutions. |
+| SRT-GLOBAL-011 | France | French National Research Agency (ANR) — https://anr.fr/fr/appels/ | National and transnational research project calls. | Official call catalogue; language, consortium and eligibility rules vary by call. |
+| SRT-GLOBAL-012 | United States | National Science Foundation (NSF) — https://www.nsf.gov/funding | Science and engineering grants, cooperative agreements, fellowships and award discovery. | Official funding portal; most awards are institution/PI constrained, not individual international scholarships. |
+| SRT-GLOBAL-013 | Canada | Canadian Institutes of Health Research (CIHR) — https://cihr-irsc.gc.ca/e/51605.html | Health-research funding opportunities and upcoming-call notices. | Official health-domain source only; not a national all-discipline research inventory. |
+| SRT-GLOBAL-014 | Australia | Australian Research Council (ARC) — https://www.arc.gov.au/funding-research/applying-grant | National Competitive Grants Program and research-funding guidance. | Official funding guidance; ARC grants are made to eligible organisations, with submissions through their research offices. |
+| SRT-GLOBAL-015 | New Zealand | Royal Society Te Apārangi — https://www.royalsociety.org.nz/what-we-do/funds-and-opportunities/ | Research funds, fellowships and science opportunities. | Official funding directory candidate; programme-level eligibility and endpoint review required. |
+| SRT-GLOBAL-016 | Taiwan | National Science and Technology Council (NSTC) — https://www.nstc.gov.tw/ | National science and technology policy, research funding and international cooperation calls. | Official portal; specific English-language call and access surfaces require validation. |
+
+### 11.1 Regional discovery controls and retained gaps
+
+- **Africa:** SGCI is a useful cross-country discovery network, not a substitute for mapping each national council. The 2026 multilateral call demonstrates participating councils and thematic eligibility but is a dated call record, not a permanently open opportunity. Continue mapping all participating councils and national university/research-institute sources.
+- **Asia:** India, Pakistan, Japan and Taiwan now have official anchors. China, Republic of Korea, Bangladesh, Nepal, Sri Lanka, Indonesia, Malaysia, Thailand, Vietnam, Philippines, Mongolia and Central Asia remain country-level work items; do not infer that no national funder exists.
+- **Europe:** Germany and France are now mapped in addition to EU CORDIS. The United Kingdom, Spain, Italy, Netherlands, Nordics, Central/Eastern Europe, Balkans and smaller states still require separate national-council mapping. EU programmes do not replace national funders.
+- **Americas:** Brazil, United States and Canada now have official anchors. Argentina, Chile, Colombia, Mexico, Peru, Caribbean and Central American national systems remain to be mapped; state/provincial agencies may be material.
+- **Oceania/Pacific:** Australia and New Zealand have official funding leads. Pacific island country/territory systems and regional university/research centres remain unresolved.
+- **MENA:** section 10 remains the institutional baseline. Yemen, Iraq, Palestine, Libya, Qatar and Bahrain require further authority/issuer and current-call validation; the presence of a policy or innovation body is not proof of a general research-grant programme.
+
+### 11.2 Research taxonomy coverage
+
+The source map must classify records across, at minimum: molecular biology; biotechnology and bioengineering; microbiology and infectious disease; genomics, sequencing and gene technologies; immunology and virology; medical and public-health research; agriculture and food systems; biodiversity and environmental science; climate and water; AI/ML and data science; bioinformatics/computational biology; robotics and engineering; materials/energy; social sciences and interdisciplinary policy. A source's broad science mandate does not imply that every discipline or opportunity is present in its calls.
+
+### 11.3 Official evidence references and limits
+
+- Ghana National Research Fund: https://www.gnrf.gov.gh/
+- South African NRF funding and 2026/2027 calls: https://www.nrf.ac.za/funding/ and https://www.nrf.ac.za/funding/nrf-call-for-proposals-for-funding-in-2026-and-2027/
+- SGCI regional council network: https://sgci.africa/ and official matchmaking/call portal: https://call.sgci.africa/
+- India DST calls: https://www.dst.gov.in/offerings/call-for-proposals
+- Pakistan HEC research grants: https://www.hec.gov.pk/english/services/RnD/Pages/Research-Grants.aspx
+- Japan JSPS programmes: https://www.jsps.go.jp/english/e-programs/
+- Brazil CNPq open calls: https://www.gov.br/cnpq/pt-br/chamadas/abertas-para-submissao
+- Germany DFG programmes: https://www.dfg.de/en/research-funding/funding-opportunities/programmes
+- France ANR calls: https://anr.fr/fr/appels/
+- United States NSF funding: https://www.nsf.gov/funding
+- Canada CIHR upcoming opportunities: https://cihr-irsc.gc.ca/e/51605.html
+- Australia ARC grants: https://www.arc.gov.au/funding-research/applying-grant
+- New Zealand Royal Society Te Apārangi: https://www.royalsociety.org.nz/what-we-do/funds-and-opportunities/
+- Taiwan NSTC: https://www.nstc.gov.tw/
+
+The links above establish official discovery/authority leads only. They do not establish that all pages are machine-readable, that an RSS/Atom endpoint exists, that collection is permitted, or that any particular call is open or eligible for a given applicant.
