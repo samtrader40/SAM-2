@@ -134,11 +134,12 @@ def build_operational_alerts(snapshot: dict) -> list[dict]:
         "backup_age_seconds": int(backup.get("age_seconds", 0)),
         "backup_missing": int(backup.get("status") == "missing"),
         "backup_integrity_failures": int(backup.get("status") == "invalid"),
-        "backup_storage_free_bytes": int(storage.get("free_bytes", 0)),
-        "backup_storage_free_percent": float(storage.get("free_percent", 0.0)),
     }
-    if storage.get("free_inodes_percent") is not None:
-        payload["backup_storage_free_inodes_percent"] = float(storage["free_inodes_percent"])
+    if storage.get("status") in {"ok", "low_space", "low_inodes", "low_space_and_inodes"}:
+        payload["backup_storage_free_bytes"] = int(storage["free_bytes"])
+        payload["backup_storage_free_percent"] = float(storage["free_percent"])
+        if storage.get("free_inodes_percent") is not None:
+            payload["backup_storage_free_inodes_percent"] = float(storage["free_inodes_percent"])
     return [
         {"key": reason, "severity": severity_by_reason[reason], "payload": payload}
         for reason in sorted(set(snapshot.get("degradation_reasons", [])))
