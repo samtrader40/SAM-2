@@ -17,7 +17,7 @@ No production endpoint is enabled by the implementation baseline. Treat all onbo
 ## 2. Prerequisites
 
 - PostgreSQL 16 or a validated compatible major version, with migrations applied.
-- Separate migration and runtime database roles; the runtime role must not own schema objects.
+- Separate migration and runtime database roles; the runtime role must not own schema objects. The runtime role also needs narrowly scoped execute/insert/update rights for operational alert synchronization.
 - SAM_DATABASE_URL supplied through secret storage, never committed to source control.
 - Supervised scheduler and worker processes with stable worker IDs.
 - Backup and restore procedure verified before production source onboarding.
@@ -146,7 +146,7 @@ For parser breakage, keep the endpoint paused or held, retain the failing run, a
 
 Runtime logs contain timestamps, severity, component, run IDs, adapter identifiers, counters, and fixed safe failure summaries. They must not contain full URLs, query strings, credentials, response bodies, or raw external payloads.
 
-Until an alerting service and dashboard are deployed, run sam2-healthcheck from the deployment monitor and review the SQL checks above and GitHub Actions after each release. It emits a safe JSON snapshot; exit code 0 means healthy, 1 means degraded, and 2 means the health query/configuration is unavailable. Configure SAM_HEALTH_MAX_QUEUE_AGE_SECONDS and SAM_HEALTH_FAILURE_THRESHOLD to staging-validated thresholds. Recommended initial alerts:
+`sam2-healthcheck` emits a safe JSON snapshot and synchronizes durable alert state in `operational_alerts`; lifecycle transitions are appended to `operational_alert_events`. Exit code 0 means healthy, 1 means degraded, and 2 means the health query/configuration or alert-state synchronization is unavailable. This is durable alert evaluation/state, not external notification delivery; an approved delivery adapter and destination are still required before production activation. Configure SAM_HEALTH_MAX_QUEUE_AGE_SECONDS and SAM_HEALTH_FAILURE_THRESHOLD to staging-validated thresholds. Recommended initial alerts:
 - any expired worker lease;
 - oldest queued run exceeding twice its configured poll interval;
 - endpoint consecutive_failures >= 3;
@@ -154,7 +154,7 @@ Until an alerting service and dashboard are deployed, run sam2-healthcheck from 
 - governance review expired or endpoint operational_hold raised;
 - no successful run for an active endpoint across two expected polling intervals.
 
-These are operational thresholds to validate during staging, not a claim that alert delivery is already wired.
+Inspect active alert state with `SELECT alert_key,severity,status,first_seen_at,last_seen_at,occurrence_count FROM operational_alerts WHERE status='active' ORDER BY severity,last_seen_at DESC;` and lifecycle history with `SELECT alert_key,event_type,severity,created_at FROM operational_alert_events ORDER BY created_at DESC LIMIT 100;`. These thresholds must be validated in staging. Durable alert state is implemented; external alert delivery is not yet wired.
 
 ## 8. Release and recovery
 
