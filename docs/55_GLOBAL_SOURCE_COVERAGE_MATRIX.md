@@ -65,18 +65,18 @@ The entries below are official starting points or clearly labelled discovery lea
 | MENA | UAE | UAE Researcher Platform: https://u.ae/en/about-the-uae/science-and-technology/scientific-research/researcher-platform | Government research-funding discovery; trace each award to its issuer and add education/environment agencies. |
 | Africa | Ghana | Ghana National Research Fund: https://www.gnrf.gov.gh/ | National research funder identified; map national universities, scholarship bodies, environment and local-language sources. |
 | Africa | South Africa | NRF: https://www.nrf.ac.za/funding/ | National research/postgraduate funder identified; map universities, education and environmental regulators. |
-| Africa | Kenya | NACOSTI: https://www.nacosti.go.ke/ | National STI regulator/system lead; separately identify grant issuers, universities, scholarships and environmental agencies. |
+| Africa | Kenya | National Research Fund: https://www.nrf.go.ke/funding-mechanisms-and-eligibility/; NACOSTI mandate: https://www.nacosti.go.ke/mandate-functions/ | NRF is the national research grant funder; NACOSTI sets priorities, regulates/accredits research and liaises with NRF. Map universities, scholarships and environmental agencies separately. |
 | Africa | Nigeria | Federal Ministry of Innovation, Science and Technology: https://fmst.gov.ng/ | STI policy lead; map research funders, scholarship board, NUC, universities and environmental agencies. |
 | Africa | SGCI countries | SGCI: https://sgci.africa/ | Regional network of national science-granting councils; country and thematic eligibility vary. Use to map individual national councils, not as their substitute. |
 | Africa | Other national systems | Ethiopia, Uganda, Tanzania, Rwanda, Senegal, Botswana, Burkina Faso, Côte d'Ivoire, Malawi, Mozambique, Namibia, Sierra Leone, Zambia, Zimbabwe, Togo and others | Individual research councils, scholarship boards, universities, environment ministries and local-language portals remain to be mapped. |
 | South Asia | India | DST calls: https://www.dst.gov.in/offerings/call-for-proposals | National research-call anchor; map other councils, scholarship portals, universities and environment agencies. |
 | South Asia | Pakistan | HEC R&D: https://www.hec.gov.pk/english/services/RnD/Pages/Research-Grants.aspx | Research funding catalogue; many grants require local institutional PI/endorsement. Map foreign-student awards separately. |
-| South Asia | Bangladesh | UGC: https://ugc.gov.bd/ | National higher-education/research discovery lead; verify grant and scholarship sections and university regulator data. |
+| South Asia | Bangladesh | UGC research grants: https://ugc.portal.gov.bd/ | Official government portal advertises research projects, research assistance and MPhil/PhD/postdoctoral support; verify current notices, eligibility and canonical subpages. |
 | South Asia | Nepal / Sri Lanka | Country-specific higher-education and science agencies | Not yet systematically mapped; do not infer absence of funding or official scholarship sources. |
 | East Asia | Japan | JSPS: https://www.jsps.go.jp/english/e-programs/ | Research grants/fellowships identified; map MEXT, university and environment sources. |
-| East Asia | China | NSFC: https://www.nsfc.gov.cn/english/site_1/index.html | Candidate national research-funding authority; verify current English/canonical call surfaces and access terms. |
+| East Asia | China | NSFC international calls: https://www.nsfc.gov.cn/english/site_1/international/D6/index.html | Official national research funder and international-cooperation call surface; programme eligibility and current-cycle status must be checked per call. |
 | East Asia | Taiwan | NSTC: https://www.nstc.gov.tw/ | National science and technology authority; map scholarship and university systems. |
-| East Asia | Republic of Korea | NRF Korea: https://www.nrf.re.kr/eng/main | Candidate national research-funding authority; verify programme/call pages and language/access terms. |
+| East Asia | Republic of Korea | NRF Korea programmes: https://eng.nrf.re.kr/page/5301bb32-ad33-4031-8de1-a8b3275956a2 | Official programme catalogue for individual/group research, fellowships and institutional grants; verify each programme's applicant and host restrictions. |
 | Southeast Asia | Indonesia | KNB Scholarship: https://knb.kemdiktisaintek.go.id/; IGTS: https://igts.kemdiktisaintek.go.id/ | Education discovery leads; map BRIN, universities and environment agencies separately. |
 | Southeast Asia | Malaysia | MTCP: https://mtcp.kln.gov.my/scholarship | Scholarship programme lead; map MOSTI, universities, research grants and environment authorities. |
 | Southeast Asia | Thailand / Vietnam / Philippines | National science ministries and research councils | Country-level source mapping remains open; cross-border calls do not replace national authority. |
@@ -89,11 +89,11 @@ The entries below are official starting points or clearly labelled discovery lea
 | Americas | United States | NSF: https://www.nsf.gov/funding | National science funding lead; add NIH, NASA, agencies, universities and environmental regulators by domain. |
 | Americas | Canada | CIHR: https://cihr-irsc.gc.ca/e/51605.html | Health-research funder lead; add NSERC, SSHRC, federal/provincial scholarship and environment sources. |
 | Americas | Brazil | CNPq: https://www.gov.br/cnpq/pt-br/chamadas/abertas-para-submissao; CAPES: https://www.gov.br/capes/ | National research/postgraduate funding leads; add state FAPs, universities and environmental agencies. |
-| Americas | Colombia | ICETEX: https://snibce.icetex.gov.co/; Minciencias: https://minciencias.gov.co/ | Scholarship discovery and science-ministry leads; verify each call issuer and recognition register. |
+| Americas | Colombia | ICETEX: https://snibce.icetex.gov.co/; Minciencias calls: https://minciencias.gov.co/convocatorias/TODAS | Scholarship discovery and official science/technology calls; verify each call issuer, dates and recognition register. |
 | Americas | Mexico / Argentina / Chile / Peru | National science councils and scholarship authorities | Country-level source map remains open; identify national calls, universities, environment agencies and local-language systems. |
 | Americas | Caribbean and Central America | National scholarship, university, science and environment authorities | Not yet systematically mapped; include small-state and regional university systems. |
 | Oceania | Australia | ARC: https://www.arc.gov.au/funding-research/applying-grant | National research funding guidance; awards are made to eligible organisations, not directly to any individual. Map scholarships, universities and environment agencies. |
-| Oceania | New Zealand | Royal Society Te Apārangi: https://www.royalsociety.org.nz/what-we-do/funds-and-opportunities/ | Research funds/fellowships discovery; map Education NZ, universities and environment authorities. |
+| Oceania | New Zealand | Royal Society Te Apārangi: https://www.royalsociety.org.nz/what-we-do/funds-and-opportunities | Research funds/fellowships discovery; map Education NZ, universities and environment authorities. |
 | Pacific | Pacific island countries and territories | National ministries, regional universities and research institutions | Country/territory-specific coverage remains open; do not assume Australia/New Zealand sources cover the Pacific. |
 
 ## 5. Cross-domain global discovery sources
@@ -101,6 +101,11 @@ The entries below are official starting points or clearly labelled discovery lea
 - IAU/UNESCO World Higher Education Database: https://www.whed.net/
 - ENIC-NARIC recognised higher-education institutions and country pages: https://enic-naric.net/
 - Science Granting Councils Initiative: https://sgci.africa/
+- Kenya National Research Fund funding mechanisms: https://www.nrf.go.ke/funding-mechanisms-and-eligibility/
+- Bangladesh UGC research support portal: https://ugc.portal.gov.bd/
+- Minciencias Colombia calls: https://minciencias.gov.co/convocatorias/TODAS
+- National Research Foundation of Korea programme catalogue: https://eng.nrf.re.kr/page/5301bb32-ad33-4031-8de1-a8b3275956a2
+- NSFC international cooperation calls: https://www.nsfc.gov.cn/english/site_1/international/D6/index.html
 - TWAS opportunities and fellowships: https://twas.org/opportunities
 - European Commission CORDIS services: https://cordis.europa.eu/about/services
 - OpenAlex scholarly metadata: https://help.openalex.org/api/
