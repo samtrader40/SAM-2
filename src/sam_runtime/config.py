@@ -1,6 +1,7 @@
-"""Environment-based runtime configuration."""
+"""Validated environment-based runtime configuration."""
 from dataclasses import dataclass
 import os
+
 
 @dataclass(frozen=True)
 class Settings:
@@ -11,6 +12,20 @@ class Settings:
     worker_poll_seconds: float = 2.0
     worker_lease_seconds: int = 120
     worker_id: str = "sam2-worker"
+
+    def __post_init__(self) -> None:
+        if not self.database_url.startswith(("postgresql://", "postgres://")):
+            raise ValueError("database_url must use PostgreSQL")
+        if self.scheduler_poll_seconds <= 0 or self.worker_poll_seconds <= 0:
+            raise ValueError("poll intervals must be greater than zero")
+        if not 1 <= self.scheduler_batch_size <= 500:
+            raise ValueError("scheduler_batch_size must be between 1 and 500")
+        if not 0 <= self.scheduler_jitter_seconds <= 300:
+            raise ValueError("scheduler_jitter_seconds must be between 0 and 300")
+        if not 15 <= self.worker_lease_seconds <= 3600:
+            raise ValueError("worker_lease_seconds must be between 15 and 3600")
+        if not self.worker_id.strip():
+            raise ValueError("worker_id cannot be empty")
 
     @classmethod
     def from_env(cls) -> "Settings":
