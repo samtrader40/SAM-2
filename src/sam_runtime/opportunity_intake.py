@@ -79,57 +79,91 @@ def process_opportunity_observation(database_url: str, observation_id: str) -> d
             "observation_id": str(observation_uuid),
             "processing_status": processing_status,
         }
-    if not isinstance(payload, dict) or "opportunity_candidate" not in payload:
+    if not isinstance(payload, dict):
         return {"status": "not_an_opportunity_candidate", "observation_id": str(observation_uuid)}
 
-    candidate = payload.get("opportunity_candidate")
-    if not isinstance(candidate, dict):
-        _record_rejection(
-            database_url,
-            observation_uuid,
-            {"code": "invalid_candidate_payload", "message": "opportunity_candidate must be an object"},
-        )
-        return {"status": "rejected", "reason": "invalid_candidate_payload"}
+    if "opportunity_candidates" in payload:
+        candidates = payload.get("opportunity_candidates")
+        if not isinstance(candidates, list) or len(candidates) > 100:
+            _record_rejection(
+                database_url, observation_uuid,
+                {"code": "invalid_candidates_payload", "message": "opportunity_candidates must be a list of at most 100 objects"},
+            )
+            return {"status": "rejected", "reason": "invalid_candidates_payload"}
+        multiple = True
+    elif "opportunity_candidate" in payload:
+        candidates = [payload.get("opportunity_candidate")]
+        multiple = False
+    else:
+        return {"status": "not_an_opportunity_candidate", "observation_id": str(observation_uuid)}
 
-    raw = dict(candidate)
-    raw.setdefault("canonical_url", canonical_url or observed_url)
-    evidence_url = canonical_url or observed_url
-    evidence = Evidence(
-        source_id=str(source_key),
-        url=str(evidence_url),
-        role="discovery",
-        observed_at=retrieved_at.isoformat() if retrieved_at else None,
-        official=False,
-        evidence_ref=str(observation_uuid),
-    )
-    opportunity = normalize_opportunity(raw, [evidence])
-    validation = validate_opportunity(opportunity)
-    if not validation.valid:
-        _record_rejection(
-            database_url,
-            observation_uuid,
-            {
-                "code": "candidate_validation_failed",
-                "issues": [
-                    {"code": issue.code, "field": issue.field, "severity": issue.severity}
-                    for issue in validation.issues
-                ],
-            },
+    results = []
+    for index, candidate in enumerate(candidates):
+        if not isinstance(candidate, dict):
+            _record_rejection(
+                database_url, observation_uuid,
+                {"code": "invalid_candidate_payload", "candidate_index": index,
+                 "message": "Each opportunity candidate must be an object"},
+            )
+            results.append({"status": "rejected", "reason": "invalid_candidate_payload", "index": index})
+            continue
+
+        raw = dict(candidate)
+        candidate_url = raw.get("canonical_url") or raw.get("official_url") or raw.get("url")
+        raw.setdefault("canonical_url", candidate_url or canonical_url or observed_url)
+        evidence_url = candidate_url or canonical_url or observed_url
+        evidence = Evidence(
+            source_id=str(source_key),
+            url=str(evidence_url),
+            role="discovery",
+            observed_at=retrieved_at.isoformat() if retrieved_at else None,
+            official=False,
+            evidence_ref=str(observation_uuid),
         )
+        opportunity = normalize_opportunity(raw, [evidence])
+        validation = validate_opportunity(opportunity)
+        if not validation.valid:
+            issue_codes = [issue.code for issue in validation.issues if issue.severity == "error"]
+            _record_rejection(
+                database_url, observation_uuid,
+                {
+                    "code": "candidate_validation_failed",
+                    "candidate_index": index,
+                    "issues": [
+                        {"code": issue.code, "field": issue.field, "severity": issue.severity}
+                        for issue in validation.issues
+                    ],
+                },
+            )
+            results.append({
+                "status": "rejected",
+                "reason": "candidate_validation_failed",
+                "issue_codes": issue_codes,
+                "index": index,
+            })
+            continue
+
+        persisted = persist_opportunity(database_url, opportunity, validation)
+        results.append({
+            "status": "persisted_for_review",
+            "observation_id": str(observation_uuid),
+            "source_key": str(source_key),
+            "source_id": str(source_id),
+            "official_primary_evidence": False,
+            "human_review_required": True,
+            "validation_deliverable": validation.deliverable,
+            "persistence": persisted,
+            "index": index,
+        })
+
+    if multiple:
         return {
-            "status": "rejected",
-            "reason": "candidate_validation_failed",
-            "issue_codes": [issue.code for issue in validation.issues if issue.severity == "error"],
+            "status": "processed_candidates",
+            "observation_id": str(observation_uuid),
+            "candidate_count": len(candidates),
+            "results": results,
         }
-
-    persisted = persist_opportunity(database_url, opportunity, validation)
-    return {
-        "status": "persisted_for_review",
+    return results[0] if results else {
+        "status": "no_candidates",
         "observation_id": str(observation_uuid),
-        "source_key": str(source_key),
-        "source_id": str(source_id),
-        "official_primary_evidence": False,
-        "human_review_required": True,
-        "validation_deliverable": validation.deliverable,
-        "persistence": persisted,
     }
