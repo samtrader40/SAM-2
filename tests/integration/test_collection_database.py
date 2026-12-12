@@ -107,5 +107,91 @@ class CollectionDatabaseIntegrationTests(unittest.TestCase):
         self.assertTrue(finish_run(dsn, run_id, worker_id, "succeeded", discovered=1, captured=1))
 
 
+    def test_worker_executes_approved_feed_with_fixture_transport(self):
+        from unittest.mock import patch
+        from sam_runtime.config import Settings
+        from sam_runtime.transport import FetchResult
+        from sam_runtime.worker import Worker
+
+        dsn = os.environ["SAM_DATABASE_URL"]
+        suffix = uuid4().hex
+        source_key = f"worker-integration-{suffix}"
+        worker_id = f"worker-ci-{suffix}"
+        body = b'<rss><channel><item><title>Worker fixture grant</title><link>https://example.org/grant</link></item></channel></rss>'
+        with psycopg.connect(dsn) as conn, conn.cursor() as cur:
+            cur.execute(
+                """INSERT INTO sources(
+                       source_key,name,canonical_domain,source_class,authority_tier,
+                       access_method,terms_review_status,status,owner_label
+                   ) VALUES (%s,'Worker Fixture Source',%s,'test','A','manual','approved','testing','SAM CI')
+                   RETURNING id""",
+                (source_key, f"{suffix}.example.org"),
+            )
+            source_id = str(cur.fetchone()[0])
+            cur.execute(
+                """INSERT INTO source_reviews(source_id,review_type,outcome,reviewer_ref)
+                   SELECT %s, review_type, 'approved', 'sam-ci'
+                   FROM (VALUES ('terms'),('robots'),('privacy'),('copyright'),('access_policy')) r(review_type)""",
+                (source_id,),
+            )
+            cur.execute(
+                """INSERT INTO source_endpoints(
+                       source_id,endpoint_key,display_name,endpoint_type,endpoint_url,
+                       access_method,adapter_key,parser_key,parser_version,
+                       lifecycle_state,enabled,rate_limit_per_minute
+                   ) VALUES (%s,'feed','Worker Fixture Feed','rss','https://example.org/feed',
+                             'rss_atom','rss-v1','rss','rss-atom-v1','testing',false,600)
+                   RETURNING id,config_revision""",
+                (source_id,),
+            )
+            endpoint_id, revision = cur.fetchone()
+            endpoint_id = str(endpoint_id)
+            cur.execute(
+                """INSERT INTO source_endpoint_tests(
+                       source_id,endpoint_id,config_revision,outcome,tester_ref
+                   ) VALUES (%s,%s,%s,'success','sam-ci')""",
+                (source_id, endpoint_id, revision),
+            )
+            cur.execute(
+                "UPDATE source_endpoints SET lifecycle_state='active',enabled=true WHERE id=%s",
+                (endpoint_id,),
+            )
+            cur.execute("UPDATE sources SET status='active' WHERE id=%s", (source_id,))
+            cur.execute(
+                """INSERT INTO source_host_runtime(host_key,max_concurrent_runs,min_interval_ms,next_request_at)
+                   VALUES ('example.org',1,0,'-infinity')
+                   ON CONFLICT (host_key) DO UPDATE
+                   SET max_concurrent_runs=1,min_interval_ms=0,next_request_at='-infinity'""",
+            )
+            cur.execute(
+                "SELECT request_manual_source_run(%s,%s,'sam-ci','exercise worker integration')",
+                (endpoint_id, f"worker-manual-{suffix}"),
+            )
+            run_id = str(cur.fetchone()[0])
+
+        fixture = FetchResult(
+            200, "https://example.org/feed",
+            {"content-type": "application/rss+xml", "etag": '"worker-fixture-v1"'},
+            body,
+        )
+        worker = Worker(Settings(database_url=dsn, worker_id=worker_id))
+        with patch("sam_runtime.worker.fetch_bounded", return_value=fixture) as fetch:
+            self.assertTrue(worker.run_once())
+        fetch.assert_called_once()
+        with psycopg.connect(dsn) as conn, conn.cursor() as cur:
+            cur.execute(
+                "SELECT status,discovered_count,captured_count FROM source_runs WHERE id=%s",
+                (run_id,),
+            )
+            self.assertEqual(cur.fetchone(), ("succeeded", 1, 1))
+            cur.execute(
+                "SELECT extracted_payload->>'entry_count' FROM source_observations WHERE source_id=%s",
+                (source_id,),
+            )
+            self.assertEqual(cur.fetchone()[0], "1")
+            cur.execute("SELECT etag FROM source_endpoints WHERE id=%s", (endpoint_id,))
+            self.assertEqual(cur.fetchone()[0], '"worker-fixture-v1"')
+
+
 if __name__ == "__main__":
     unittest.main()
