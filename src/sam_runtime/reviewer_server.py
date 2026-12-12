@@ -25,7 +25,11 @@ class ReviewerSecurityMiddleware:
     def __call__(self, environ, start_response):
         method = environ.get("REQUEST_METHOD", "")
         path = environ.get("PATH_INFO", "")
-        host = environ.get("HTTP_HOST", "").split(":", 1)[0].lower()
+        host_header = environ.get("HTTP_HOST", "")
+        try:
+            host = (urlsplit("//" + host_header).hostname or "").lower()
+        except ValueError:
+            host = ""
         length_raw = environ.get("CONTENT_LENGTH", "")
         transfer_encoding = environ.get("HTTP_TRANSFER_ENCODING", "")
         if method not in {"GET", "POST", "PATCH"}:
