@@ -105,6 +105,33 @@ class BackupVerificationTests(unittest.TestCase):
                 "status": "ok", "age_seconds": 7215, "size_bytes": len(payload)
             })
 
+    def test_latest_backup_selection_uses_embedded_timestamp_not_mtime(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            entries = []
+            for name, created in [
+                ("sam2-20261210T153000123456Z.dump", datetime(2026, 12, 10, 15, 30, tzinfo=timezone.utc)),
+                ("sam2-20261211T153000123456Z.dump", datetime(2026, 12, 11, 15, 30, tzinfo=timezone.utc)),
+            ]:
+                archive = root / name
+                payload = name.encode()
+                archive.write_bytes(payload)
+                archive.with_name(name + ".json").write_text(json.dumps({
+                    "format": "postgresql-custom", "file": name,
+                    "created_at": created.isoformat(),
+                    "sha256": hashlib.sha256(payload).hexdigest(),
+                    "size_bytes": len(payload),
+                }))
+                entries.append(archive)
+            # Deliberately give the older archive a newer filesystem mtime.
+            os.utime(entries[0], None)
+            os.utime(entries[1], (1, 1))
+            health = inspect_latest_backup(
+                root, now=datetime(2026, 12, 12, 15, 30, tzinfo=timezone.utc)
+            )
+            self.assertEqual(health["status"], "ok")
+            self.assertEqual(health["age_seconds"], 86400)
+
     def test_latest_backup_health_distinguishes_missing_and_corrupt_archives(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
