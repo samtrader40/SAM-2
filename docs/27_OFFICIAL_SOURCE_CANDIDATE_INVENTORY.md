@@ -90,3 +90,25 @@ Before creating a source/endpoint record:
 ## 7. Acceptance status
 
 This research document is complete as an initial candidate list. It does not satisfy source-governance approval, exact endpoint verification for all candidates, live connectivity tests, or staging pilot acceptance. Source activation remains disabled.
+
+
+## 8. Additional regional environmental source tranche
+
+The following official institutional surfaces extend the initial list beyond UN/global publishers. They are manual-discovery candidates unless an exact RSS/Atom endpoint is explicitly identified. No HTML scraper or new adapter is implied.
+
+| ID | Country / coverage | Official source | Role and subject coverage | Access / disposition |
+|---|---|---|---|---|
+| SRC-C016 | European Union / Europe | European Environment Agency (EEA) — RSS feeds | Official European environmental reporting, indicators, publications, press releases and maps | Official RSS directory: https://www.eea.europa.eu/en/newsroom/rss-feeds . Individual feed URLs, terms and overlap require endpoint-level review. |
+| SRC-C017 | Brazil | Ministry of Environment and Climate Change (MMA) — News | National biodiversity, climate, conservation, environmental policy, restoration, water and land news | Official Portuguese HTML discovery: https://www.gov.br/mma/pt-br/noticias . No feed contract assumed; preserve Portuguese originals and use a reviewed HTML adapter only if separately approved. |
+| SRC-C018 | South Africa | Department of Forestry, Fisheries and the Environment (DFFE) — Media Releases | National biodiversity, conservation, forestry, fisheries, environmental policy and enforcement announcements | Official HTML discovery: https://www.dffe.gov.za/media-releases . No RSS/API verified in this pass. |
+| SRC-C019 | South Africa | South African Government — Environment portfolio | Government-level environmental policy and agency discovery | Official institutional overview: https://www.gov.za/about-sa/forestry-fisheries-and-environment . Discovery context only; follow through to the responsible department for primary notices. |
+
+### 8.1 Geographic coverage control
+
+The source map now has initial national environmental leads for Brazil and South Africa and a regional EU environmental publisher, in addition to the existing UN, FAO, UNEP, CBD, NOAA, WHO EMRO and UNFCCC surfaces. This is not a complete national environmental inventory. Each country still requires a separate scan of environment/climate ministry, meteorological and hydrological service, biodiversity authority, protected-area agency, environmental regulator, research institute, official data portal, and local-language channels. Missing rows mean **not yet mapped**, not that an agency or source does not exist.
+
+Priority follow-up regions: the remaining MENA national systems; West, East, Central and Southern Africa; South, East and Southeast Asia; Latin America and the Caribbean; national European agencies beyond EEA; Canada and Mexico; Australia, New Zealand and Pacific island administrations.
+
+## 9. Updated acceptance boundary
+
+This document is a candidate inventory only. SRC-C016–SRC-C019 have not been endpoint-tested, terms-reviewed, assigned accountable source owners, registered in PostgreSQL, approved, or enabled. EEA's RSS directory is evidence that feeds are advertised, not evidence that a specific feed has passed SAM-2's transport/parser/security tests. Brazil and South Africa entries are HTML discovery surfaces and are not eligible for the current RSS/Atom-only collector without a separately reviewed adapter.
