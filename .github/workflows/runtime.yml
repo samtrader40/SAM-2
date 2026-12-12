@@ -42,4 +42,4 @@ jobs:
       - name: Validate service template syntax and exposure guards
         run: python -m unittest discover -s tests/unit -p 'test_systemd_units.py' -v
       - name: Validate Prometheus alert rule syntax
-        run: docker run --rm -v "$PWD/ops/prometheus:/rules:ro" prom/prometheus:v3.5.0 promtool check rules /rules/sam2-alerts.yml
+        run: docker run --rm --entrypoint=/bin/promtool -v "$PWD/ops/prometheus:/rules:ro" prom/prometheus:v3.5.0 check rules /rules/sam2-alerts.yml
