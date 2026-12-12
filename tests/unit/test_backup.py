@@ -12,7 +12,7 @@ from unittest.mock import patch
 
 from sam_runtime.backup import (
     _connection_parts, _pg_environment, _pgpass_escape, _run,
-    create_backup, inspect_backup_storage, inspect_latest_backup,
+    create_backup, inspect_backup, inspect_backup_storage, inspect_latest_backup,
     prune_backups, verify_backup,
 )
 
