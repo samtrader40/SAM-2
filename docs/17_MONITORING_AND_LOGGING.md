@@ -27,3 +27,7 @@ Record administrative changes, source status changes, reviewer decisions, merges
 
 ## Retention and review
 Set retention for operational logs, audit events, raw captures, and reports. Apply rotation and storage limits. Review source health, quality, delivery, costs, and incidents periodically.
+
+## Runtime observability
+
+The scheduler logs per-cycle recovered, retried, and enqueued counts. The worker logs run claims/refusals and finalization outcomes without logging source credentials. PostgreSQL view `source_run_operations` provides queue, lease, retry, host, and terminal-state visibility. Alert integration and production dashboards remain later deployment tasks.
