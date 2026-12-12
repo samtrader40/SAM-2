@@ -168,7 +168,7 @@ Update this register with each material phase change. Record commit SHA, exact w
 - **Repository validation:** the five updated source/coverage documents were fetched from `main`; relative Markdown links resolved against the docs directory with zero broken links. This is static repository validation only.
 - **Commits:** matrix 55 `b061273d4f5504ad0b21bec8ce82e4ec3947c51b`; country register 30 `daa82e010a19c2c020b9117b8b825175f86cf944`; research inventory 54 final ID correction `e53944bd33db03b5bb385c10112a8b2180a7d376`; opportunity inventory 29 `858a8050558717ed09dab818e4db5eea3f09fd00`; environment inventory 27 `2de55fdb5fac465e43839c3c3bc823cff24c0bdf`.
 - **Test scope and limits:** documentation and source-discovery checks only; no CI/runtime test is claimed. No SAM-2 endpoint test, source registry insertion, live collection, Staging deployment, Telegram publication or external alert delivery occurred.
-- **Acceptance decision:** this is a completed discovery tranche only. Global source mapping remains incomplete; Belize, El Salvador, Honduras, Nicaragua, , and national university/environment/source-family coverage remain open. Do not advance to Staging execution or accept the Operational Readiness workstream.
+- **Acceptance decision:** this is a completed discovery tranche only. Global source mapping remains incomplete; Belize, El Salvador, Honduras, Nicaragua, and national university/environment/source-family coverage remain open. Do not advance to Staging execution or accept the Operational Readiness workstream.
 
 
 ## 13. Controlled continuation — Belize, El Salvador, Honduras and Nicaragua discovery tranche (2026-12-13)
