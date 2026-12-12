@@ -11,6 +11,7 @@ class Settings:
     scheduler_jitter_seconds: int = 30
     worker_poll_seconds: float = 2.0
     worker_lease_seconds: int = 120
+    worker_max_fetch_seconds: int = 30
     worker_id: str = "sam2-worker"
 
     def __post_init__(self) -> None:
@@ -24,6 +25,8 @@ class Settings:
             raise ValueError("scheduler_jitter_seconds must be between 0 and 300")
         if not 15 <= self.worker_lease_seconds <= 3600:
             raise ValueError("worker_lease_seconds must be between 15 and 3600")
+        if not 1 <= self.worker_max_fetch_seconds <= 300:
+            raise ValueError("worker_max_fetch_seconds must be between 1 and 300")
         if not self.worker_id.strip():
             raise ValueError("worker_id cannot be empty")
 
@@ -39,5 +42,6 @@ class Settings:
             scheduler_jitter_seconds=int(os.getenv("SAM_SCHEDULER_JITTER_SECONDS", "30")),
             worker_poll_seconds=float(os.getenv("SAM_WORKER_POLL_SECONDS", "2")),
             worker_lease_seconds=int(os.getenv("SAM_WORKER_LEASE_SECONDS", "120")),
+            worker_max_fetch_seconds=int(os.getenv("SAM_WORKER_MAX_FETCH_SECONDS", "30")),
             worker_id=os.getenv("SAM_WORKER_ID", "sam2-worker"),
         )
