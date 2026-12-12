@@ -31,10 +31,10 @@ class Worker:
         self.stopping = True
 
     def _finish(self, run_id, outcome, failure_class=None, safe_error=None,
-                discovered=0, captured=0, failed=0):
+                discovered=0, captured=0, failed=0, checkpoint=None):
         return finish_run(
             self.settings.database_url, run_id, self.settings.worker_id,
-            outcome, failure_class, safe_error, discovered, captured, failed,
+            outcome, failure_class, safe_error, discovered, captured, failed, checkpoint,
         )
 
     def run_once(self) -> bool:
@@ -142,7 +142,10 @@ class Worker:
         except UnsafeDestination:
             self._finish(run_id, "failed", "unsafe_url", "Source URL failed network safety policy", failed=1)
         except FetchError as exc:
-            self._finish(run_id, "failed", exc.failure_class, exc.safe_message, failed=1)
+            checkpoint = ({"retry_after_seconds": exc.retry_after_seconds}
+                          if exc.retry_after_seconds is not None else {})
+            self._finish(run_id, "failed", exc.failure_class, exc.safe_message,
+                         failed=1, checkpoint=checkpoint)
         except FeedParseError:
             self._finish(run_id, "failed", "parser_contract", "Feed XML failed safe parsing", failed=1)
         except (ValueError, TypeError):
