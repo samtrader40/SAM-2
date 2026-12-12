@@ -10,7 +10,7 @@ from contextlib import redirect_stdout
 from types import SimpleNamespace
 from unittest.mock import patch
 
-from sam_runtime.preflight import collect_preflight, main
+from sam_runtime.preflight import _check_database, collect_preflight, main
 
 
 class MetricsDeploymentPreflightTests(unittest.TestCase):
@@ -55,6 +55,19 @@ class MetricsDeploymentPreflightTests(unittest.TestCase):
             patch("sam_runtime.preflight.grp.getgrnam", return_value=group),
             patch("sam_runtime.preflight.grp.getgrall", return_value=[]),
         )
+
+    def test_database_connectivity_uses_read_only_session(self):
+        connection = unittest.mock.MagicMock()
+        connection.__enter__.return_value = connection
+        connection.cursor.return_value.__enter__.return_value = connection.cursor.return_value
+        connection.cursor.return_value.fetchone.return_value = (1,)
+        with patch("sam_runtime.preflight.psycopg.connect", return_value=connection) as connect:
+            self.assertTrue(_check_database("postgresql://synthetic"))
+        self.assertEqual(
+            connect.call_args.kwargs["options"],
+            "-c default_transaction_read_only=on",
+        )
+        self.assertEqual(connection.cursor.return_value.execute.call_args.args[0], "SELECT 1")
 
     def test_ready_host_passes_all_read_only_checks(self):
         with tempfile.TemporaryDirectory() as directory:
