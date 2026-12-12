@@ -36,12 +36,12 @@ Move the fixture-validated collector toward a controlled staging and production 
 
 1. Initial research baseline is documented in [Official Source Candidate Inventory](27_OFFICIAL_SOURCE_CANDIDATE_INVENTORY.md). It identifies official/primary global and MENA candidates, distinguishes feed-ready candidates from HTML discovery pages, and records unresolved endpoint/terms checks. None are registered or enabled.
 2. Refine and verify the candidate inventory across the approved global and MENA scope.
-2. For each candidate, document owner, domain, terms, robots policy, privacy, copyright, access method, endpoint format, expected cadence, and rate limits.
-3. Keep candidate records proposed/testing and disabled by default.
-4. Run endpoint tests against the exact current configuration revision.
-5. Require current governance approval and an accountable reviewer before activation.
-6. Start with one low-risk staging endpoint. Inspect logs, queue metrics, observation provenance, parser output, and retry behavior before considering another source.
-7. Do not enable production collection until the user has reviewed the candidate source list and the operational owner has approved each source.
+3. For each candidate, document owner, domain, terms, robots policy, privacy, copyright, access method, endpoint format, expected cadence, and rate limits.
+4. Keep candidate records proposed/testing and disabled by default.
+5. Run endpoint tests against the exact current configuration revision.
+6. Require current governance approval and an accountable reviewer before activation.
+7. Start with one low-risk staging endpoint. Inspect logs, queue metrics, observation provenance, parser output, and retry behavior before considering another source.
+8. Do not enable production collection until the user has reviewed the candidate source list and the operational owner has approved each source.
 
 ## 4. Explicit non-goals for this phase
 
