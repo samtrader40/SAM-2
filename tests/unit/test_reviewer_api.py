@@ -36,7 +36,34 @@ class ReviewerAPITests(unittest.TestCase):
         self.assertEqual(response["status"],"403 Forbidden")
         self.assertIn(b"This action requires reviewer permissions",payload)
 
-    def test_login_route_rejects_bad_credentials_without_leaking_details(self):
+
+    def test_reader_cannot_access_security_monitoring_api(self):
+        with patch("sam_runtime.reviewer_api.resolve_session", return_value={
+            "id":"00000000-0000-0000-0000-000000000001",
+            "username":"read.only","display_name":"Read Only","role":"reader"
+        }):
+            response,payload=self.request(
+                "/api/admin/security/events",
+                headers={"HTTP_AUTHORIZATION":"Bearer synthetic-valid-token"},
+            )
+        self.assertEqual(response["status"],"403 Forbidden")
+        self.assertIn(b"This action requires reviewer permissions",payload)
+
+    def test_admin_security_events_route_returns_event_feed(self):
+        with patch("sam_runtime.reviewer_api.resolve_session", return_value={
+            "id":"00000000-0000-0000-0000-000000000002",
+            "username":"security.admin","display_name":"Security Admin","role":"admin"
+        }), patch("sam_runtime.reviewer_api.list_security_events", return_value=[
+            {"id":1,"event_type":"auth.login_failure","severity":"warning"}
+        ]) as event_list:
+            response,payload=self.request(
+                "/api/admin/security/events",
+                headers={"HTTP_AUTHORIZATION":"Bearer synthetic-admin-token"},
+            )
+        self.assertEqual(response["status"],"200 OK")
+        self.assertIn(b"auth.login_failure",payload)
+        event_list.assert_called_once()
+\n    def test_login_route_rejects_bad_credentials_without_leaking_details(self):
         response,payload=self.request("/api/login","POST",body=b'{"username":"","password":""}')
         self.assertEqual(response["status"],"401 Unauthorized")
         self.assertIn(b"Invalid username or password",payload)
