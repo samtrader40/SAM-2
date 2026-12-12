@@ -23,7 +23,7 @@ Database triggers capture events at the persistence boundary, including direct S
 The administrator security view derives active alerts from failed login attempts in a rolling 15-minute window:
 
 - **Account threshold:** at least five failed attempts for the same normalized username.
-- **Peer-IP threshold:** at least thirty failed attempts from the same observed peer IP.
+- **Peer-IP threshold:** at least thirty failed attempts from the same observed peer IP.\n- **Privilege-change alert:** every reviewer role, enabled-state, or password credential change is surfaced to administrators in the same 15-minute view.
 
 The alert list is deterministic and read-only. It does not automatically block accounts, change roles, revoke sessions, or create an incident without administrator action. Existing authentication throttling remains authoritative and independent.
 
@@ -34,7 +34,7 @@ Incident fingerprints use a SHA-256 digest of the alert category, a digest of th
 - `open`: created from a currently active threshold alert.
 - `acknowledged`: an administrator accepts responsibility for investigation.
 - `resolved`: an administrator records the resolution reason.
-- A resolved case is immutable as a workflow state. A later alert window receives a distinct fingerprint and can create a new case.
+- A resolved case is immutable as a workflow state. A later alert window receives a distinct fingerprint and can create a new case. Repeated detections for an existing active fingerprint refresh the occurrence count and append a `refreshed` event; a resolved fingerprint may be reopened only if the same alert window is still active.
 - Every creation, acknowledgement, and resolution requires a 5–500 character reason and is written to an append-only, actor-attributed event history.
 
 The API provides administrator-only endpoints:
