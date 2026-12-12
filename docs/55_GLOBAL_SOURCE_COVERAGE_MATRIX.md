@@ -91,7 +91,7 @@ The entries below are official starting points or clearly labelled discovery lea
 | Americas | Brazil | CNPq: https://www.gov.br/cnpq/pt-br/chamadas/abertas-para-submissao; CAPES: https://www.gov.br/capes/ | National research/postgraduate funding leads; add state FAPs, universities and environmental agencies. |
 | Americas | Colombia | ICETEX: https://snibce.icetex.gov.co/; Minciencias calls: https://minciencias.gov.co/convocatorias/TODAS | Scholarship discovery and official science/technology calls; verify each call issuer, dates and recognition register. |
 | Americas | Mexico / Argentina / Chile / Peru | National science councils and scholarship authorities | Country-level source map remains open; identify national calls, universities, environment agencies and local-language systems. |
-| Americas | Caribbean and Central America | National scholarship, university, science and environment authorities | Not yet systematically mapped; include small-state and regional university systems. |
+| Americas | Central America | National scholarship, university, science and environment authorities | Not yet systematically mapped; include small-state and regional university systems. |
 | Oceania | Australia | ARC: https://www.arc.gov.au/funding-research/applying-grant | National research funding guidance; awards are made to eligible organisations, not directly to any individual. Map scholarships, universities and environment agencies. |
 | Oceania | New Zealand | Royal Society Te Apārangi: https://www.royalsociety.org.nz/what-we-do/funds-and-opportunities | Research funds/fellowships discovery; map Education NZ, universities and environment authorities. |
 | Pacific | Pacific island countries and territories | National ministries, regional universities and research institutions | Country/territory-specific coverage remains open; do not assume Australia/New Zealand sources cover the Pacific. |
@@ -159,7 +159,7 @@ These entries are candidate/discovery leads only. They have not been registered,
 | Latin America | Argentina | https://www.argentina.gob.ar/ciencia | Government science/technology authority and programme discovery; identify the issuer for each grant and map CONICET separately. |
 | Latin America | Brazil | https://www.gov.br/cnpq/pt-br ; https://confap.org.br/ | CNPq national scholarships/grants/calls; CONFAP is a federation of state research-support foundations, so map each state FAP separately. |
 | Latin America | Colombia | https://minciencias.gov.co/ | National Ministry of Science, Technology and Innovation; validate programme/call and eligibility. |
-| Latin America | Dominican Republic | https://mescyt.gob.do/ | Higher education, science and technology ministry; map scholarship and research programme families separately. |
+| Latin America |  | https://mescyt.gob.do/ | Higher education, science and technology ministry; map scholarship and research programme families separately. |
 | Latin America | Ecuador | https://www.educacionsuperior.gob.ec/ | SENESCYT national higher-education/science authority; validate current scholarship/research calls. |
 | Latin America | Panama | https://www.senacyt.gob.pa/ | SENACYT national science and technology authority; separate research, scholarship and innovation calls. |
 | Latin America | Peru | https://www.gob.pe/concytec | CONCYTEC national science/technology council; trace current calls to programme issuer. |
@@ -170,7 +170,7 @@ These entries are candidate/discovery leads only. They have not been registered,
 | Europe | Spain | https://www.aei.gob.es/ ; https://www.fecyt.es/ | AEI national research funding agency; FECYT is a supporting science-system foundation, not interchangeable with the grant issuer. |
 | Europe | Türkiye | https://tubitak.gov.tr/tr | TÜBİTAK national research council; preserve Turkish originals and validate scheme-specific English access. |
 
-The EU-CELAC funding-agency directory and DFG international partner overview are discovery cross-checks only. National official portals remain primary for mandates and calls. This tranche does not complete Latin America/Caribbean or Europe country coverage.
+The EU-CELAC funding-agency directory and DFG international partner overview are discovery cross-checks only. National official portals remain primary for mandates and calls. This tranche does not complete Latin America or Europe country coverage.
 
 
 ## 6.3 South and Southeast Asia national research funding tranche (2026-12-13)
@@ -227,7 +227,7 @@ This matrix is not complete country coverage. The next research cycle must syste
 2. Use the official SGCI 20-country directory as the sub-Saharan cross-check, then validate each member's direct grant portal and distinguish ministry/regulator/council roles; expand to North and Central Africa and non-SGCI countries.
 3. Complete South/East/Southeast Asia. Bangladesh, Nepal, Sri Lanka, India, Singapore, Thailand, Vietnam, Philippines and Indonesia now have research-funding leads; China, Republic of Korea, Malaysia, Mongolia, Central Asia and smaller systems remain to be mapped.
 4. Map national research councils and university/recognition systems across Europe beyond the current Germany, France, Poland, Portugal, Romania, Spain, Türkiye and UK leads; Italy, Netherlands, Nordics, Balkans and smaller states remain incomplete.
-5. Map Latin America, Central America and Caribbean national research councils, state/provincial agencies and environmental authorities. Argentina, Brazil, Colombia, Dominican Republic, Ecuador, Panama, Peru and Uruguay now have starting points; Chile, Mexico, additional Central American and Caribbean systems remain incomplete.
+5. Map Latin America, Central America and  national research councils, state/provincial agencies and environmental authorities. Argentina, Brazil, Colombia, Ecuador, Panama, Peru and Uruguay now have starting points; Chile, Mexico, additional Central American and  systems remain incomplete.
 6. Map Canada/Mexico and US domain-specific federal agency sources.
 7. Map Pacific island states and territories separately from Australia/New Zealand.
 8. For each country, add university-level sources from the competent regulator's institution list; no arbitrary shortlist substitutes for a regulator-derived inventory.
@@ -298,7 +298,7 @@ This matrix remains non-exhaustive. The next research cycle must systematically 
 2. Complete African national research councils, scholarship boards, universities and environmental regulators beyond the current SGCI cross-check and selected national tranches.
 3. Complete South/East/Southeast Asia, including China, Republic of Korea, Malaysia, Mongolia, Central Asia and smaller systems; keep national and university sources distinct.
 4. Extend European country coverage beyond the current funder leads to national education/scholarship portals, university recognition registers, environment regulators, local-language channels and current programme verification. The funder cross-check does not close national coverage.
-5. Complete Latin America, Central America and Caribbean national research councils, state/provincial agencies, scholarships, universities and environmental authorities; Chile, Mexico, much of Central America and the Caribbean remain open.
+5. Complete Latin America and Central America national research councils, state/provincial agencies, scholarships, universities and environmental authorities; Chile, Mexico, much of Central America  remain open.
 6. Complete Canada and United States domain-specific federal, provincial/state, scholarship, university and environment sources.
 7. Use Pacific regional institutions as cross-border discovery anchors, then map national education, research, university and environment authorities for each Pacific state and territory individually.
 8. For every country, derive university-level coverage from the competent regulator's official institution list; no arbitrary shortlist substitutes for a regulator-derived inventory.
@@ -306,7 +306,7 @@ This matrix remains non-exhaustive. The next research cycle must systematically 
 Every follow-up must record last-checked date, official evidence, unresolved authority/endpoint/access questions and source-family state. Do not mark a region complete while any required dimension is unassessed.
 
 
-## 6.9 Central America, Mexico, Chile and Caribbean funding discovery tranche (2026-12-13)
+## 6.9 Central America, Mexico and Chile funding discovery tranche (2026-12-13)
 
 | Region | Country / programme | Official starting point | Authority role and remaining validation |
 |---|---|---|---|
@@ -315,10 +315,8 @@ Every follow-up must record last-checked date, official evidence, unresolved aut
 | Central America | Costa Rica | MICITT: https://micitt.go.cr/ ; 2026 CTI scholarship discovery: https://micitt.go.cr/el-sector-informa/oportunidades-de-becas-2026 | National science, technology and telecommunications ministry; the scholarship page is a curated disclosure service, not the issuer of each award. Trace each opportunity to the cooperating institution and verify current cycle and nationality rules. |
 | Mexico | Mexico | SECIHTI research call: https://secihti.mx/sala-de-prensa/secihti-lanza-convocatoria-nacional-de-investigacion-cientifica-y-humanistica-2026/ ; national scholarships: https://secihti.mx/becas-nacionales/ ; AMEXCID foreign scholarships: https://www.gob.mx/amexcid/en/acciones-y-programas/becas-para-extranjeros-29785 | SECIHTI is the federal science, humanities, technology and innovation authority and publishes research calls and national postgraduate scholarships. National scholarship eligibility includes foreign nationals enrolled in eligible Mexican postgraduate programmes under each call. AMEXCID's 2026 foreign-student scholarship call is a separate international-student route; verify cycle and bilateral country eligibility. |
 | Chile | Chile | ANID: https://www.anid.cl/ ; Ministry funding/calls: https://minctci.gob.cl/financiamiento ; scholarship information: https://minctci.gob.cl/becas | ANID administers national research funding and human-capital scholarships; the ministry pages provide official programme discovery. Some national scholarship schemes require Chilean nationality or permanent residence; do not assume open international eligibility. |
-| Caribbean | Regional CCRIF scholarship | https://www.ccrif.org/scholarship?language_content_entity=en | 2026 postgraduate scholarships in disaster-risk, environmental and related programmes at named Caribbean universities. Eligibility is restricted to citizens of CARICOM member/associate countries and/or eligible CCRIF Caribbean member countries; Central American CCRIF members are excluded. Verify current cycle and programme list. |
-| Caribbean | Jamaica | Ministry of Finance scholarships: https://www.mof.gov.jm/scholarships/ ; Ministry of Agriculture postgraduate scholarship: https://www.moa.gov.jm/scholarship/ | Government scholarship and technical-assistance noticeboards for Jamaican citizens/residents. The 2026–27 agriculture postgraduate scheme includes science fields but the 2026 deadline shown was 15 June 2026; do not mark it open without a new notice. |
 
-**Unresolved country coverage after this tranche:** Belize, El Salvador, Honduras and Nicaragua now have country-level primary authority/discovery leads, but the remaining Central American national university/environment systems and Caribbean states are not mapped completely. A country lead is not proof of national research-funder coverage. Preserve Spanish-language originals and distinguish funder, policy ministry, scholarship administrator, university host and external programme issuer.
+**Unresolved country coverage after this tranche:** Belize, El Salvador, Honduras and Nicaragua now have country-level primary authority/discovery leads, but the remaining Central American national university/environment systems and  are not mapped completely. A country lead is not proof of national research-funder coverage. Preserve Spanish-language originals and distinguish funder, policy ministry, scholarship administrator, university host and external programme issuer.
 
 ## 7. Global gap register and next coverage pass
 
@@ -328,7 +326,7 @@ This matrix remains non-exhaustive. The next research cycle must systematically 
 2. Complete African national research councils, scholarship boards, universities and environmental regulators beyond the current SGCI cross-check and selected national tranches.
 3. Complete South/East/Southeast Asia, including China, Republic of Korea, Malaysia, Mongolia, Central Asia and smaller systems; keep national and university sources distinct.
 4. Extend European country coverage beyond current funder leads to national education/scholarship portals, university recognition registers, environment regulators, local-language channels and current programme verification.
-5. Complete Latin America, Central America and Caribbean national research councils, state/provincial agencies, scholarships, universities and environmental authorities. Chile and Mexico now have federal science/research leads; Guatemala and Panama have research-funding leads; country-level discovery leads have now been added for Belize, El Salvador, Honduras and Nicaragua; their national university, research-funder and environment sub-agency coverage remains partial, and much of the Caribbean remains open.
+5. Complete Latin America, Central America and  national research councils, state/provincial agencies, scholarships, universities and environmental authorities. Chile and Mexico now have federal science/research leads; Guatemala and Panama have research-funding leads; country-level discovery leads have now been added for Belize, El Salvador, Honduras and Nicaragua; their national university, research-funder and environment sub-agency coverage remains partial, and  remains open.
 6. Complete Canada and United States domain-specific federal, provincial/state, scholarship, university and environment sources.
 7. Use Pacific regional institutions as cross-border discovery anchors, then map national education, research, university and environment authorities for each Pacific state and territory individually.
 8. For every country, derive university-level coverage from the competent regulator's official institution list; no arbitrary shortlist substitutes for a regulator-derived inventory.
