@@ -3,7 +3,7 @@ BEGIN;
 
 ALTER TABLE review_tasks
   ADD COLUMN assessment_id uuid REFERENCES opportunity_verification_assessments(id) ON DELETE RESTRICT,
-  ADD COLUMN claim_expires_at timestamptz;
+  ADD COLUMN claim_expires_at timestamptz,\n  ADD COLUMN claim_token uuid;
 ALTER TABLE review_tasks
   ADD CONSTRAINT review_task_assessment_type_check
   CHECK (assessment_id IS NULL OR task_type='opportunity_verification');
@@ -64,7 +64,7 @@ DECLARE
   prior_id uuid;
   task_status text;
   assigned_reviewer text;
-  claim_expiry timestamptz;
+  claim_expiry timestamptz;\n  task_claim_token uuid;
 BEGIN
   SELECT item_id,assessment_id,status,assignee_ref,claim_expires_at
     INTO task_item,task_assessment,task_status,assigned_reviewer,claim_expiry
@@ -77,7 +77,7 @@ BEGIN
     RAISE EXCEPTION 'Review decision task, item, and assessment must match';
   END IF;
   IF task_status<>'in_progress' OR assigned_reviewer IS DISTINCT FROM NEW.reviewer_ref
-     OR claim_expiry IS NULL OR claim_expiry<=clock_timestamp() THEN
+     OR claim_expiry IS NULL OR claim_expiry<=clock_timestamp()\n     OR task_claim_token IS DISTINCT FROM NEW.claim_token THEN
     RAISE EXCEPTION 'Decision requires the active, unexpired claim held by this reviewer';
   END IF;
 
