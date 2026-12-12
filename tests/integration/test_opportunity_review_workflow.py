@@ -194,9 +194,16 @@ class OpportunityHumanReviewIntegrationTests(unittest.TestCase):
                 decision="defer", rationale="Expired claim.",
             )
         reclaimed = claim_next_opportunity_review_task(
-            self.dsn, reviewer_ref="reviewer:replacement", task_id=persisted["review_task_id"]
+            self.dsn, reviewer_ref="reviewer:owner", task_id=persisted["review_task_id"]
         )
         self.assertEqual(reclaimed["task_id"], persisted["review_task_id"])
+        self.assertNotEqual(reclaimed["claim_token"], claimed["claim_token"])
+        with self.assertRaises(OpportunityReviewError):
+            record_opportunity_review_decision(
+                self.dsn, task_id=reclaimed["task_id"], reviewer_ref="reviewer:owner",
+                claim_token=claimed["claim_token"], decision="defer",
+                rationale="Stale token from the previous lease.",
+            )
 
 
     def test_database_rejects_decision_from_non_assignee(self):
