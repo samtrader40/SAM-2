@@ -1,8 +1,6 @@
 """Lease-aware collection worker. Live retrieval is limited to approved feed adapters."""
 import hashlib
 import logging
-import signal
-import time
 from dataclasses import asdict
 
 from .config import Settings
