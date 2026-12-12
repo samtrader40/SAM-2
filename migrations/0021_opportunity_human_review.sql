@@ -100,7 +100,7 @@ FOR EACH ROW EXECUTE FUNCTION validate_opportunity_review_decision();
 
 
 CREATE FUNCTION validate_opportunity_review_field_decision() RETURNS trigger
-LANGUAGE plpgsql AS $
+LANGUAGE plpgsql AS $$
 DECLARE
   assessment_value uuid;
   field_status text;
@@ -118,7 +118,7 @@ BEGIN
   END IF;
   RETURN NEW;
 END;
-$;
+$$;
 CREATE TRIGGER trg_validate_opportunity_review_field_decision
 BEFORE INSERT ON opportunity_review_decision_fields
 FOR EACH ROW EXECUTE FUNCTION validate_opportunity_review_field_decision();
@@ -173,7 +173,7 @@ FOR EACH ROW EXECUTE FUNCTION validate_opportunity_review_field_evidence();
 
 
 CREATE FUNCTION validate_confirmed_review_field_has_evidence() RETURNS trigger
-LANGUAGE plpgsql AS $
+LANGUAGE plpgsql AS $$
 BEGIN
   IF NEW.disposition='confirm' AND NOT EXISTS (
     SELECT 1 FROM opportunity_review_decision_evidence
@@ -183,7 +183,7 @@ BEGIN
   END IF;
   RETURN NULL;
 END;
-$;
+$$;
 CREATE CONSTRAINT TRIGGER trg_confirmed_review_field_has_evidence
 AFTER INSERT ON opportunity_review_decision_fields
 DEFERRABLE INITIALLY DEFERRED
