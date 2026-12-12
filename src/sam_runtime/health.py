@@ -49,7 +49,7 @@ def collect_health(database_url: str, *, max_queue_age_seconds: int = 600,
 
     security_failures = sum(
         item["failures_24h"] for item in failures
-        if item["failure_class"] in {"unsafe_url", "tls_validation", "unsafe_redirect"}
+        if item["failure_class"] in {"unsafe_url", "unsafe_destination", "tls_validation", "unsafe_redirect"}
     )
     reasons = []
     if queue["expired_leases"] > 0:
