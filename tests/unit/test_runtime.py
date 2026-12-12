@@ -32,6 +32,18 @@ class SettingsTests(unittest.TestCase):
 
 
 class SchedulerTests(unittest.TestCase):
+    def test_scheduler_exits_without_starting_another_cycle_after_stop(self):
+        scheduler = Scheduler(settings())
+        scheduler.shutdown.install_signal_handlers = lambda: None
+        calls = []
+        def one_cycle():
+            calls.append("cycle")
+            scheduler.stop()
+            return 0
+        scheduler.run_once = one_cycle
+        scheduler.run_forever()
+        self.assertEqual(calls, ["cycle"])
+
     @patch("sam_runtime.scheduler.enqueue_due", return_value=3)
     @patch("sam_runtime.scheduler.process_retries", return_value=2)
     @patch("sam_runtime.scheduler.recover_expired_leases", return_value=1)
@@ -64,6 +76,18 @@ class WorkerTests(unittest.TestCase):
         args = finish.call_args.args
         self.assertEqual(args[3], "failed")
         self.assertEqual(args[4], "unsupported_adapter")
+
+    def test_worker_loop_exits_after_shutdown_without_second_claim(self):
+        worker = Worker(settings())
+        worker.shutdown.install_signal_handlers = lambda: None
+        calls = []
+        def one_cycle():
+            calls.append("cycle")
+            worker.stop()
+            return False
+        worker.run_once = one_cycle
+        worker.run_forever()
+        self.assertEqual(calls, ["cycle"])
 
     @patch("sam_runtime.worker.claim_one")
     def test_shutdown_before_claim_does_not_take_new_work(self, claim):
