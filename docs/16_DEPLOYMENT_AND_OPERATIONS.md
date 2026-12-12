@@ -35,3 +35,7 @@ Track hosting, database, bandwidth, storage, and AI usage. Set budgets and alert
 
 ## Production readiness
 Do not launch until monitoring, backups, access controls, secrets, recovery, source compliance, publication review, and operational ownership are confirmed.
+
+## Scheduler runtime operations
+
+Install the package with `pip install -e .`, configure `SAM_DATABASE_URL` and the optional `SAM_SCHEDULER_*` / `SAM_WORKER_*` environment variables, then run `sam2-scheduler` and `sam2-worker` as separate supervised processes. The scheduler only creates and maintains database runs. The worker currently refuses all adapters and performs no source network requests. Do not deploy this as a live collector or enable real endpoints until the adapter security and evidence-persistence gate is completed.
