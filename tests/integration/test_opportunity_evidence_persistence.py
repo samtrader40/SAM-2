@@ -32,23 +32,40 @@ class OpportunityEvidencePersistenceTests(unittest.TestCase):
  def test_append_only_assessments_and_evidence_idempotency(self):
   item,obs=self.fixtures(); rows=self.evidence(obs)
   assessment=assess_opportunity_evidence(rows,opportunity_cycle="2027",required_fields=["deadline"])
-  first=persist_opportunity_assessment(self.dsn,item_id=item,evidence=rows,assessment=assessment,rationale="Synthetic CI evidence review.",authority_reviewed=True)
-  second=persist_opportunity_assessment(self.dsn,item_id=item,evidence=rows,assessment=assessment,rationale="Repeat synthetic CI assessment.",authority_reviewed=True)
+  first=persist_opportunity_assessment(self.dsn,item_id=item,evidence=rows,assessment=assessment,rationale="Synthetic CI evidence review.",authority_reviewer_ref="ci-reviewer",authority_review_note="Fixture represents the official issuer domain.")
+  second=persist_opportunity_assessment(self.dsn,item_id=item,evidence=rows,assessment=assessment,rationale="Repeat synthetic CI assessment.",authority_reviewer_ref="ci-reviewer",authority_review_note="Fixture represents the official issuer domain.")
   self.assertEqual(len(first["evidence_ids"]),1); self.assertEqual(first["evidence_ids"],second["evidence_ids"])
   self.assertEqual(second["supersedes_assessment_id"],first["assessment_id"])
   with psycopg.connect(self.dsn) as conn, conn.cursor() as cur:
    cur.execute("SELECT count(*) FROM opportunity_evidence_records WHERE item_id=%s",(item,)); self.assertEqual(cur.fetchone()[0],1)
    cur.execute("SELECT count(*) FROM opportunity_verification_assessments WHERE item_id=%s",(item,)); self.assertEqual(cur.fetchone()[0],2)
    cur.execute("SELECT count(*) FROM opportunity_assessment_evidence WHERE assessment_id=%s",(second["assessment_id"],)); self.assertEqual(cur.fetchone()[0],1)
+   cur.execute("SELECT authority_reviewed_by,authority_reviewed_at,authority_review_note FROM opportunity_evidence_records WHERE id=%s",(first["evidence_ids"][0],))
+   reviewer,reviewed_at,note=cur.fetchone()
+   self.assertEqual(reviewer,"ci-reviewer"); self.assertIsNotNone(reviewed_at); self.assertIn("official issuer",note)
  def test_official_primary_requires_explicit_review_attestation(self):
   item,obs=self.fixtures(); rows=self.evidence(obs)
   assessment=assess_opportunity_evidence(rows,opportunity_cycle="2027",required_fields=["deadline"])
   with self.assertRaises(OpportunityEvidencePersistenceError):
-   persist_opportunity_assessment(self.dsn,item_id=item,evidence=rows,assessment=assessment,rationale="No attestation.")
+   persist_opportunity_assessment(self.dsn,item_id=item,evidence=rows,assessment=assessment,rationale="No attestation.",authority_review_note="Missing reviewer.")
+ def test_official_primary_requires_quote_timestamp_cycle_and_reviewer(self):
+  item,obs=self.fixtures(); rows=self.evidence(obs); rows[0]["quoted_text"]=None; rows[0]["locator"]=None
+  assessment=assess_opportunity_evidence(rows,opportunity_cycle="2027",required_fields=["deadline"])
+  with self.assertRaises(OpportunityEvidencePersistenceError):
+   persist_opportunity_assessment(self.dsn,item_id=item,evidence=rows,assessment=assessment,rationale="Missing source locator.",authority_reviewer_ref="ci-reviewer",authority_review_note="Reviewed fixture.")
+ def test_database_rejects_unattested_official_primary_evidence(self):
+  item,obs=self.fixtures()
+  with psycopg.connect(self.dsn) as conn, conn.cursor() as cur:
+   with self.assertRaises(psycopg.errors.CheckViolation):
+    cur.execute("""INSERT INTO opportunity_evidence_records(
+      item_id,fact_key,observation_id,evidence_role,source_authority,claim_relation,
+      claim_value_json,opportunity_cycle,quoted_text,observed_at
+     ) VALUES (%s,'deadline',%s,'primary','official_primary','supports',
+      '"2027-06-30"'::jsonb,'2027','Deadline is 30 June 2027','2026-12-01T00:00:00Z')""",(item,obs))
  def test_immutable_evidence_rejects_mutation(self):
   item,obs=self.fixtures(); rows=self.evidence(obs)
   assessment=assess_opportunity_evidence(rows,opportunity_cycle="2027",required_fields=["deadline"])
-  result=persist_opportunity_assessment(self.dsn,item_id=item,evidence=rows,assessment=assessment,rationale="Synthetic CI evidence review.",authority_reviewed=True)
+  result=persist_opportunity_assessment(self.dsn,item_id=item,evidence=rows,assessment=assessment,rationale="Synthetic CI evidence review.",authority_reviewer_ref="ci-reviewer",authority_review_note="Fixture represents the official issuer domain.")
   with psycopg.connect(self.dsn) as conn, conn.cursor() as cur:
    with self.assertRaises(psycopg.errors.RaiseException):
     cur.execute("UPDATE opportunity_evidence_records SET quoted_text='changed' WHERE id=%s",(result["evidence_ids"][0],))
