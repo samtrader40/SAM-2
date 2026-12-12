@@ -81,14 +81,15 @@ The specifications and implementation records are maintained in the docs directo
 | 23 | [Scheduler Safety Hardening](docs/23_SCHEDULER_SAFETY_HARDENING.md) |
 | 24 | [Secure Collection Runtime and Adapters](docs/24_SECURE_COLLECTION_RUNTIME_AND_ADAPTERS.md) |
 | 25 | [Collection Operations Runbook](docs/25_COLLECTION_OPERATIONS_RUNBOOK.md) |
+| 26 | [Operational Readiness and Source Onboarding](docs/26_OPERATIONAL_READINESS_AND_SOURCE_ONBOARDING.md) |
 
 ## Project status
 
 **Latest accepted phase:** Secure Collection Runtime & Adapters — accepted for fixture-only collection after CI validation.
 
-**Next phase:** Operational Readiness & Controlled Source Onboarding. Production source activation remains disabled until monitoring, alert delivery, operational ownership, and source-specific governance are approved.
+**Next phase:** Operational Readiness & Controlled Source Onboarding ([plan](docs/26_OPERATIONAL_READINESS_AND_SOURCE_ONBOARDING.md)). The read-only health snapshot is implemented; production source activation remains disabled until monitoring/alert delivery, operational ownership, and source-specific governance are approved.
 
-The repository includes PostgreSQL migrations through 0016, the source registry and lifecycle control plane, a database-backed scheduler/run manager, a pinned-address HTTPS transport, strict RSS/Atom adapters, hardened XML parsing, lease- and governance-guarded idempotent observation persistence, conditional retrieval, bounded Retry-After retry scheduling, and PostgreSQL collection-health/queue metrics views.
+The repository includes PostgreSQL migrations through 0016, the source registry and lifecycle control plane, a database-backed scheduler/run manager, a pinned-address HTTPS transport, strict RSS/Atom adapters, hardened XML parsing, lease- and governance-guarded idempotent observation persistence, conditional retrieval, bounded Retry-After retry scheduling, PostgreSQL collection-health/queue metrics views, and a read-only JSON healthcheck command.
 
 The latest CI suite validates Python 3.11 and 3.12, PostgreSQL 16 migrations and SQL smoke tests, database ownership/idempotency checks, and a local HTTPS fixture that exercises the worker, real transport, parser, and PostgreSQL without contacting external sources. No production source endpoint is enabled. Monitoring exporters, alert delivery, dashboards, source-by-source production onboarding, and downstream normalization/validation/analysis/reporting services remain under development.
 
