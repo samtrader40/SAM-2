@@ -11,7 +11,7 @@
 3. Resolve every hostname immediately before each request and redirect. Validate all A/AAAA answers; reject the destination if any answer is non-global, reserved, loopback, private, link-local, multicast, or otherwise non-public.
 4. The transport connects to one of the validated numeric addresses directly, preserves the original hostname for Host and TLS SNI/certificate verification, and verifies the connected peer address. It must not resolve the hostname again or inherit ambient HTTP proxy settings.
 5. Redirects are manual, bounded, and revalidated. HTTPS-to-HTTP downgrade is rejected. No redirect may bypass endpoint URL policy.
-6. TLS certificate verification is mandatory. Accept-Encoding: identity avoids decompression expansion; response bytes, elapsed time, socket timeout, redirect count, and content type are bounded.
+6. TLS certificate verification is mandatory. Accept-Encoding: identity avoids decompression expansion; response bytes, elapsed time, socket timeout, redirect count, content type, and content encoding are bounded. The feed parser has an independent 10 MiB and 100,000-node ceiling.
 7. Secrets are not accepted in URLs or logged. Error messages are fixed safe summaries, not raw exception strings or response bodies.
 8. XML is untrusted. DTD/entity expansion is rejected using a hardened parser. Feed links are recorded as evidence only; they are never fetched recursively.
 9. The worker checks cancellation and governance immediately before network access and at safe checkpoints. A lost/expired lease prevents persistence and completion.
