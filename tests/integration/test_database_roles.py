@@ -62,8 +62,8 @@ class DatabaseRoleSeparationTests(unittest.TestCase):
                           has_table_privilege(current_user,'public.reviewer_users','INSERT'),
                           has_table_privilege(current_user,'public.reviewer_users','UPDATE'),
                           has_table_privilege(current_user,'public.reviewer_users','DELETE'),
-                          has_sequence_privilege(current_user,'public.reviewer_users_id_seq','SELECT'),
-                          has_sequence_privilege(current_user,'public.reviewer_users_id_seq','UPDATE')
+                          has_sequence_privilege(current_user,'public.reviewer_login_attempts_id_seq','SELECT'),
+                          has_sequence_privilege(current_user,'public.reviewer_login_attempts_id_seq','UPDATE')
                      FROM pg_roles r WHERE r.rolname=current_user"""
             )
             row = cur.fetchone()
