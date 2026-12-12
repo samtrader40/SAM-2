@@ -266,10 +266,13 @@ class CollectionDatabaseIntegrationTests(unittest.TestCase):
             )
             self.assertEqual(cur.fetchone(), ("succeeded", 1, 1))
             cur.execute(
-                "SELECT extracted_payload->>'entry_count' FROM source_observations WHERE source_id=%s",
+                """SELECT extracted_payload->>'entry_count',
+                          extracted_payload->>'opportunity_candidate_count',
+                          extracted_payload->'opportunity_candidates'->0->>'subtype'
+                   FROM source_observations WHERE source_id=%s""",
                 (source_id,),
             )
-            self.assertEqual(cur.fetchone()[0], "1")
+            self.assertEqual(cur.fetchone(), ("1", "1", "grant"))
             cur.execute("SELECT etag FROM source_endpoints WHERE id=%s", (endpoint_id,))
             self.assertEqual(cur.fetchone()[0], '"worker-fixture-v1"')
 
