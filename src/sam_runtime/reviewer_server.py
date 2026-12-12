@@ -101,9 +101,9 @@ def main():
     proxy_values = [x.strip() for x in os.getenv("SAM_REVIEW_TRUSTED_PROXY_IPS", "").split(",") if x.strip()]
     for value in proxy_values:
         try:
-            ipaddress.ip_network(value, strict=False)
+            ipaddress.ip_address(value)
         except ValueError as exc:
-            raise SystemExit("SAM_REVIEW_TRUSTED_PROXY_IPS must contain IP addresses or CIDRs") from exc
+            raise SystemExit("SAM_REVIEW_TRUSTED_PROXY_IPS must contain exact proxy IP addresses") from exc
 
     loopback = host in {"127.0.0.1", "::1", "localhost"}
     allowed_hosts = [x.strip() for x in os.getenv("SAM_REVIEW_ALLOWED_HOSTS", "").split(",") if x.strip()]
