@@ -15,6 +15,10 @@ from sam_runtime.reviewer_admin import (
     ReviewerAdminError, create_reviewer, update_reviewer,
     revoke_reviewer_sessions, list_reviewers, list_admin_events,
 )
+from sam_runtime.reviewer_security import (
+    list_security_events, list_security_alerts, list_incidents,
+    create_incident, update_incident, incident_history,
+)
 
 _MAX_BODY = 256 * 1024
 _CONSOLE = """<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SAM-2 Reviewer Console</title>
