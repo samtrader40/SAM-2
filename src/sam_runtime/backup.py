@@ -28,7 +28,7 @@ def _connection_parts(database_url: str) -> dict[str, str]:
     if not parsed.hostname or not parsed.username or not parsed.path.strip("/"):
         raise ValueError("Backup connection must include host, username, and database")
     query = parse_qs(parsed.query)
-    return {
+    parts = {
         "host": parsed.hostname,
         "port": str(parsed.port or 5432),
         "database": unquote(parsed.path.lstrip("/")),
@@ -39,6 +39,10 @@ def _connection_parts(database_url: str) -> dict[str, str]:
         "sslcert": query.get("sslcert", [""])[0],
         "sslkey": query.get("sslkey", [""])[0],
     }
+    if any(any(ord(char) < 32 or ord(char) == 127 for char in value)
+           for value in parts.values()):
+        raise ValueError("Backup connection fields cannot contain control characters")
+    return parts
 
 
 def _pg_environment(database_url: str):
