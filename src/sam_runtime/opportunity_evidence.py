@@ -72,6 +72,10 @@ def assess_opportunity_evidence(evidence: Iterable[Mapping[str,Any]], *, opportu
   official=[r for r in usable if r.get("source_authority")=="official_primary" and r.get("evidence_role") in {"primary","update"}]
   contradictions=[r for r in official if r.get("claim_relation")=="contradicts"]
   supported=[r for r in official if r.get("claim_relation")=="supports" and "claim_value" in r]
+  if key=="cycle":
+   cycle_matches=[r for r in supported if str(r["claim_value"])==str(opportunity_cycle)]
+   if len(cycle_matches)!=len(supported): wrong_cycle=True
+   supported=cycle_matches
   distinct=[]
   for r in supported:
    if not any(_same_value(r["claim_value"],p["claim_value"]) for p in distinct): distinct.append(r)
