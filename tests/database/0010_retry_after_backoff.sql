@@ -13,6 +13,7 @@ DECLARE
   endpoint_failures bigint;
   rate_limited_failures bigint;
   v_queued_runs bigint;
+  v_rejected boolean;
 BEGIN
   INSERT INTO sources(
     source_key,name,canonical_domain,source_class,authority_tier,
@@ -78,6 +79,28 @@ BEGIN
   SELECT queued_runs INTO v_queued_runs FROM source_collection_queue_metrics;
   IF v_queued_runs < 1 THEN
     RAISE EXCEPTION 'Queue metrics view is incorrect';
+  END IF;
+
+  IF source_endpoint_host('https://EXAMPLE.ORG.:443/feed') <> 'example.org' THEN
+    RAISE EXCEPTION 'Host scheduling key was not canonicalized';
+  END IF;
+  v_rejected := false;
+  BEGIN
+    PERFORM source_endpoint_host('https://127.0.0.1/feed');
+  EXCEPTION WHEN OTHERS THEN
+    v_rejected := true;
+  END;
+  IF NOT v_rejected THEN
+    RAISE EXCEPTION 'IP-literal host scheduling key was accepted';
+  END IF;
+  v_rejected := false;
+  BEGIN
+    PERFORM source_endpoint_host('https://user@example.org/feed');
+  EXCEPTION WHEN OTHERS THEN
+    v_rejected := true;
+  END;
+  IF NOT v_rejected THEN
+    RAISE EXCEPTION 'Credential-bearing host scheduling key was accepted';
   END IF;
 END $$;
 ROLLBACK;
