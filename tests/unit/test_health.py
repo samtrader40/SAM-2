@@ -147,6 +147,8 @@ class HealthSnapshotTests(unittest.TestCase):
             collect_health("postgresql://test", max_queue_age_seconds=0)
         with self.assertRaises(ValueError):
             collect_health("postgresql://test", failure_threshold=0)
+        with self.assertRaises(ValueError):
+            collect_health("postgresql://test", max_backup_age_seconds=0)
 
 
 if __name__ == "__main__":
