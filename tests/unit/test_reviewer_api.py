@@ -63,7 +63,8 @@ class ReviewerAPITests(unittest.TestCase):
         self.assertEqual(response["status"],"200 OK")
         self.assertIn(b"auth.login_failure",payload)
         event_list.assert_called_once()
-\n    def test_login_route_rejects_bad_credentials_without_leaking_details(self):
+
+    def test_login_route_rejects_bad_credentials_without_leaking_details(self):
         response,payload=self.request("/api/login","POST",body=b'{"username":"","password":""}')
         self.assertEqual(response["status"],"401 Unauthorized")
         self.assertIn(b"Invalid username or password",payload)
