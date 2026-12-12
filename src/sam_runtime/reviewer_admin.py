@@ -34,6 +34,14 @@ def _reason(value: str) -> str:
     return value.strip()
 
 
+def _lock_admin_actor(cur, actor_id: str) -> None:
+    cur.execute("SELECT pg_advisory_xact_lock(721904223)")
+    cur.execute("SELECT role,enabled FROM reviewer_users WHERE id=%s FOR UPDATE", (actor_id,))
+    actor = cur.fetchone()
+    if actor is None or actor[0] != "admin" or not actor[1]:
+        raise ReviewerAdminError("An enabled administrator account is required")
+
+
 def list_reviewers(database_url: str) -> list[dict[str, Any]]:
     with connection(database_url) as conn, conn.cursor() as cur:
         cur.execute(
@@ -68,9 +76,7 @@ def create_reviewer(database_url: str, *, actor_id: str, username: str,
     salt = __import__("secrets").token_bytes(16)
     digest = _password_hash(password, salt)
     with connection(database_url) as conn, conn.cursor() as cur:
-        cur.execute("SELECT id FROM reviewer_users WHERE id=%s", (actor_id,))
-        if cur.fetchone() is None:
-            raise ReviewerAdminError("Administrator account no longer exists")
+        _lock_admin_actor(cur, actor_id)
         _set_audit_context(cur, actor_id, why)
         cur.execute(
             """INSERT INTO reviewer_users(username,display_name,password_salt,password_hash,
@@ -105,7 +111,7 @@ def update_reviewer(database_url: str, *, actor_id: str, target_id: str,
 
     with connection(database_url) as conn, conn.cursor() as cur:
         # Serialize privilege-sensitive changes and last-admin checks.
-        cur.execute("SELECT pg_advisory_xact_lock(721904223)")
+        _lock_admin_actor(cur, actor_id)
         cur.execute(
             """SELECT id,role,enabled FROM reviewer_users WHERE id=%s FOR UPDATE""",
             (target_id,),
@@ -153,6 +159,7 @@ def revoke_reviewer_sessions(database_url: str, *, actor_id: str, target_id: str
     actor_id, target_id = _uuid(actor_id), _uuid(target_id)
     why = _reason(reason)
     with connection(database_url) as conn, conn.cursor() as cur:
+        _lock_admin_actor(cur, actor_id)
         cur.execute("SELECT id FROM reviewer_users WHERE id=%s", (target_id,))
         if cur.fetchone() is None:
             raise ReviewerAdminError("Reviewer account not found")
