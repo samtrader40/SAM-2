@@ -53,7 +53,7 @@ class ReviewAPI:
                 return self._respond(start_response, "200 OK", _CONSOLE, "text/html; charset=utf-8")
             body = self._body(environ)
             if method == "POST" and path == "/api/login":
-                result = authenticate(self.database_url, username=body.get("username",""), password=body.get("password",""))
+                result = authenticate(self.database_url, username=body.get("username",""), password=body.get("password",""), client_ip=environ.get("REMOTE_ADDR"))
                 return self._json(start_response, "200 OK", result)
             token = self._bearer(environ)
             user = resolve_session(self.database_url, token) if token else None
@@ -188,14 +188,15 @@ class ReviewAPI:
     def _json(cls,start_response,status,data):
         return cls._respond(start_response,status,json.dumps(data,ensure_ascii=False),"application/json; charset=utf-8")
 
-def main():
+def dev_main():
+    """Loopback-only development server; never use this for production."""
     settings=Settings.from_env()
     host=os.getenv("SAM_REVIEW_HOST","127.0.0.1")
     port=int(os.getenv("SAM_REVIEW_PORT","8080"))
-    if host not in {"127.0.0.1","::1","localhost"} and os.getenv("SAM_REVIEW_ALLOW_INSECURE_BIND")!="1":
-        raise SystemExit("Non-loopback binding requires an explicitly configured TLS-terminating reverse proxy and SAM_REVIEW_ALLOW_INSECURE_BIND=1")
+    if host not in {"127.0.0.1","::1","localhost"}:
+        raise SystemExit("Development server is loopback-only; use sam2-review-api with a trusted TLS proxy")
     with make_server(host,port,ReviewAPI(settings.database_url)) as server:
-        print(f"SAM-2 reviewer API listening on {host}:{port}")
+        print(f"SAM-2 reviewer API DEVELOPMENT server listening on {host}:{port}")
         server.serve_forever()
 
-if __name__=="__main__": main()
+if __name__=="__main__": dev_main()
