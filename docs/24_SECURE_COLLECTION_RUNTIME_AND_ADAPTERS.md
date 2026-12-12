@@ -55,8 +55,7 @@ Verified CI:
 - PostgreSQL 16 migrations, all SQL smoke tests, and the Python collection database integration test.
 
 Still outstanding before this phase can be accepted:
-- A local socket-level HTTP fixture test that exercises the real pinned transport and worker without external network access.
-- Operational metrics, alerting, and collection runbooks.
+- Operational metrics export, alert delivery, and production dashboards. The operational procedures are documented in 25_COLLECTION_OPERATIONS_RUNBOOK.md, but alert delivery is not wired.
 - Source-by-source governance and endpoint test approval before any live source is enabled.
 
 The implementation remains fail-closed. No live endpoint has been enabled or fetched.
