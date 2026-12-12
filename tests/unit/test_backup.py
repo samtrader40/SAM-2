@@ -226,7 +226,12 @@ class BackupVerificationTests(unittest.TestCase):
                 output.write_bytes(b"synthetic-dump")
                 captured["env"] = env
                 return subprocess.CompletedProcess(command, 0, "", "")
-            with patch("sam_runtime.backup._run", side_effect=run):
+            started_at = datetime(2026, 12, 13, 1, 0, tzinfo=timezone.utc)
+            clock_values = iter([started_at, started_at + timedelta(minutes=10)])
+            clock = SimpleNamespace(now=lambda tz: next(clock_values))
+            with patch("sam_runtime.backup.datetime", clock), patch(
+                "sam_runtime.backup._run", side_effect=run
+            ):
                 archive = create_backup(
                     Path(directory),
                     "postgresql://backup_user:secret@localhost:5432/sam2",
@@ -238,6 +243,7 @@ class BackupVerificationTests(unittest.TestCase):
             self.assertNotIn("PGPASSWORD", captured["env"])
             self.assertNotIn("SAM_BACKUP_DATABASE_URL", captured["env"])
             self.assertTrue(archive.with_name(archive.name + ".json").exists())
+            self.assertEqual(inspect_backup(archive)["created_at"], started_at)
 
 
 class BackupRetentionTests(unittest.TestCase):
