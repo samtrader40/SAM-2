@@ -51,7 +51,7 @@ This is a target design, not an implemented pipeline.
 
 ## Documentation index
 
-The specifications are maintained in the docs directory:
+The specifications and implementation records are maintained in the docs directory:
 
 | # | Document |
 |---|---|
@@ -65,7 +65,7 @@ The specifications are maintained in the docs directory:
 | 08 | [Data Model](docs/08_DATA_MODEL.md) |
 | 09 | [AI Intelligence Engine](docs/09_AI_INTELLIGENCE_ENGINE.md) |
 | 10 | [Scoring and Classification](docs/10_SCORING_AND_CLASSIFICATION.md) |
-| — | [Unified Taxonomy and Classification Framework](docs/TAXONOMY_AND_CLASSIFICATION.md) |\n| 19 | [PostgreSQL Physical Schema Design](docs/19_POSTGRESQL_SCHEMA_DESIGN.md) |
+| — | [Unified Taxonomy and Classification Framework](docs/TAXONOMY_AND_CLASSIFICATION.md) |
 | 11 | [Reporting System](docs/11_REPORTING_SYSTEM.md) |
 | 12 | [Telegram Bot](docs/12_TELEGRAM_BOT.md) |
 | 13 | [Dashboard and Archive](docs/13_DASHBOARD_AND_ARCHIVE.md) |
@@ -74,12 +74,23 @@ The specifications are maintained in the docs directory:
 | 16 | [Deployment and Operations](docs/16_DEPLOYMENT_AND_OPERATIONS.md) |
 | 17 | [Monitoring and Logging](docs/17_MONITORING_AND_LOGGING.md) |
 | 18 | [Roadmap and Acceptance](docs/18_ROADMAP_AND_ACCEPTANCE.md) |
+| 19 | [PostgreSQL Physical Schema Design](docs/19_POSTGRESQL_SCHEMA_DESIGN.md) |
+| 20 | [Source Registry Architecture](docs/20_SOURCE_REGISTRY_ARCHITECTURE.md) |
+| 21 | [Source Lifecycle and Collection Operations](docs/21_SOURCE_LIFECYCLE_AND_COLLECTION_OPERATIONS.md) |
+| 22 | [Scheduler and Run Manager](docs/22_SCHEDULER_AND_RUN_MANAGER.md) |
+| 23 | [Scheduler Safety Hardening](docs/23_SCHEDULER_SAFETY_HARDENING.md) |
+| 24 | [Secure Collection Runtime and Adapters](docs/24_SECURE_COLLECTION_RUNTIME_AND_ADAPTERS.md) |
+| 25 | [Collection Operations Runbook](docs/25_COLLECTION_OPERATIONS_RUNBOOK.md) |
 
 ## Project status
 
-**Current stage:** PostgreSQL data foundation and automated migration testing.
+**Current stage:** Secure Collection Runtime & Adapters — implementation and hardening in progress.
 
-The repository now includes a physical PostgreSQL schema, ordered migrations for core records, taxonomy, facts and verification, and duplicate-review workflow, separate analysis/assessment tables, plus database smoke tests and GitHub Actions automation. This does not yet constitute a running application, production database, collection pipeline, AI service, Telegram bot, or dashboard. The latest CI result must pass before the database layer is considered validated.
+The repository includes PostgreSQL migrations through 0014, the source registry and lifecycle control plane, a database-backed scheduler/run manager, a pinned-address HTTPS transport, strict RSS/Atom adapters, hardened XML parsing, lease- and governance-guarded idempotent observation persistence, conditional retrieval, and bounded Retry-After retry scheduling.
+
+The latest CI suite validates Python 3.11 and 3.12, PostgreSQL 16 migrations and SQL smoke tests, database ownership/idempotency checks, and a local HTTPS fixture that exercises the worker, real transport, parser, and PostgreSQL without contacting external sources. No production source endpoint is enabled. Monitoring exporters, alert delivery, dashboards, source-by-source production onboarding, and downstream normalization/validation/analysis/reporting services remain under development.
+
+This is not yet a live production intelligence service, Telegram bot, AI service, or dashboard.
 
 ## Project independence
 
