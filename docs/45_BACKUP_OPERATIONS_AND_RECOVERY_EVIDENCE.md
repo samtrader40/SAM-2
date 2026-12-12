@@ -84,7 +84,7 @@ No RPO or RTO target is declared here. The service owner must define and approve
 - Approve retention and deletion policy; validate default 30 days / 14 copies against storage budget and legal requirements.
 - Define and approve RPO/RTO; add WAL/PITR only if required by those targets.
 - Perform an operator-led restore drill using a production-like staging backup and record measured recovery evidence.
-- Configure and test backup failure alerts and storage-capacity alerts.
+- Configure and test storage-capacity alerts and an approved external notification route. Internal backup freshness/integrity detection is implemented in [Backup Freshness Monitoring and Failure Detection](46_BACKUP_FRESHNESS_MONITORING_AND_FAILURE_DETECTION.md).
 - Install and enable the systemd service/timer only after staging approval.
 
 No live source collection, external alert delivery, or Telegram publishing is enabled by this stage.
