@@ -195,5 +195,24 @@ class WorkerTests(unittest.TestCase):
         fetch.assert_not_called()
         finish.assert_not_called()
 
+    @patch("sam_runtime.worker.finish_run", return_value=True)
+    @patch("sam_runtime.worker.fetch_bounded")
+    @patch("sam_runtime.worker.get_endpoint_validators", return_value=(None, None))
+    @patch("sam_runtime.worker.renew_lease", return_value=True)
+    @patch("sam_runtime.worker.cancellation_requested", return_value=False)
+    @patch("sam_runtime.worker.claim_one", return_value={
+        "id": "run-unsafe", "source_id": "source-1", "endpoint_id": "endpoint-1",
+        "effective_config": {
+            "adapter_key": "rss-v1", "parser_key": "rss",
+            "endpoint_url": "https://127.0.0.1/feed", "config_revision": 1
+        }
+    })
+    def test_unsafe_destination_is_terminal_failure(self, claim, cancelled, renew, validators, fetch, finish):
+        from sam_runtime.security import UnsafeDestination
+        fetch.side_effect = UnsafeDestination("private resolver detail")
+        self.assertTrue(Worker(settings()).run_once())
+        self.assertEqual(finish.call_args.args[3], "failed")
+        self.assertEqual(finish.call_args.args[4], "unsafe_url")
+
 if __name__ == "__main__":
     unittest.main()
