@@ -46,7 +46,6 @@ The following are verified official starting points discovered in this research 
 | Brazil | [CAPES — International Scholarships and Support](https://www.gov.br/capes/pt-br/acesso-a-informacao/acoes-e-programas/bolsas/bolsas-e-auxilios-internacionais) | National research and postgraduate funding programme index. Individual calls define eligible nationalities, institutions and modalities. |
 | Brazil | [CAPES — Foreigners in Brazil](https://www.gov.br/capes/en/access-to-information/actions-and-programs/scholarships-and-students/foreigners-in-brazil) | Official destination-side information for selected programmes involving foreign professors/researchers; not a blanket scholarship for all foreign students. |
 | Brazil | [CAPES — PEC-PG](https://www.gov.br/capes/pt-br/acesso-a-informacao/acoes-e-programas/bolsas/bolsas-e-auxilios-internacionais/bolsas-e-auxilios-internacionais/encontre-aqui/paises/multinacional/programa-de-estudantes-convenio-de-pos-graduacao-pec-pg) | Government cooperation route for postgraduate study in Brazil; listed benefits include stipend, health assistance and a return/arrival passage under the programme rules. Validate the active call and eligible partner countries. |
-| Dominican Republic | [MESCyT — International Scholarships](https://mescyt.gob.do/becas/internacionales/) | National outbound scholarship channel for Dominican citizens/residents. It also republishes cooperation offers from foreign governments and organisations; distinguish MESCyT's dissemination role from the actual award issuer. |
 | Colombia | [ICETEX — National Scholarship and Education Credit Information System](https://snibce.icetex.gov.co/) | National discovery/administration portal for scholarships and educational funding, including foreign university awards. Each listing must be followed to the university or funder's primary call. |
 
 ## 4. Country coverage status
@@ -59,7 +58,6 @@ The countries in section 3 are **initially mapped**, not fully covered. Their ne
 - Kenya: map Commission for University Education's recognised institution register, National Research Fund, university graduate schools and research centres; distinguish citizen-only support from international recruitment.
 - Nigeria: map NUC recognised institution listings, TETFund and national research/innovation agencies, university postgraduate schools and state scholarship boards.
 - Brazil: map CNPq and FAP agencies by state, CAPES programme calls, recognised postgraduate programme directories, university graduate programmes and research group pages.
-- Dominican Republic: map national university recognition/accreditation, MESCyT national and international calls, research/innovation programmes and university graduate schools.
 - Colombia: map Ministry of Education/SNIES and quality assurance, Minciencias calls, ICETEX, university graduate admissions and faculty/lab recruitment.
 
 ## 5. University-level discovery protocol
@@ -125,7 +123,7 @@ Continue in parallel workstreams, without treating this order as an exclusion:
 
 - Asia and Pacific: national higher-education regulators, scholarship agencies, research councils and university portals, including smaller and less-indexed systems.
 - Africa: ministries, national research funds, university commissions, public research institutes and university-level calls.
-- Latin America and Caribbean: national science agencies, higher-education information systems, public university postgraduate portals and national scholarship agencies.
+- Latin America and : national science agencies, higher-education information systems, public university postgraduate portals and national scholarship agencies.
 - Europe: country-level ministry and research council calls, university doctoral schools, faculty vacancies and internal doctoral funding.
 - Middle East and North Africa: ministries, national universities, research centres, bilateral cooperation offices and local-language notices.
 - North America: university graduate funding, research assistantships, federal/provincial/state research agencies, foundations and institution-specific calls.
@@ -212,7 +210,7 @@ No country in this section is declared fully covered. For every country, univers
 - **Africa:** all SGCI countries beyond the currently verified Ghana/South Africa examples, plus North/Central/West/East African systems and national environmental regulators, universities and research institutes.
 - **Asia:** Bangladesh, Nepal, Sri Lanka, China, Republic of Korea, Taiwan, Indonesia, Malaysia, Thailand, Vietnam, Philippines, Mongolia, Central Asia and national scholarship/university directories.
 - **Europe:** national research councils, education ministries, recognition registers and university-level calls for countries beyond Germany and France; national agencies remain distinct from EU-wide programmes.
-- **Americas:** Argentina, Chile, Colombia, Mexico, Peru, Caribbean states and state/provincial funding systems; complement Brazil with CAPES and state FAPs.
+- **Americas:** Argentina, Chile, Colombia, Mexico, Peru,  and state/provincial funding systems; complement Brazil with CAPES and state FAPs.
 - **Oceania/Pacific:** Australia and New Zealand university/funder mapping plus Pacific island country/territory education, environment and research authorities.
 
 This expansion is a structured discovery baseline. It does not claim exhaustive country coverage, exact endpoint verification, or permission to collect.
@@ -247,7 +245,6 @@ Bahrain and Yemen remain not-yet-verified for a national research grant portal. 
 | Argentina | https://www.argentina.gob.ar/ciencia | National science/technology policy and programme discovery; verify the actual issuer for each grant and map CONICET separately. |
 | Brazil | CNPq: https://www.gov.br/cnpq/pt-br ; CONFAP: https://confap.org.br/ | CNPq national scholarships/grants/calls; CONFAP coordinates state research foundations, which require individual mapping. |
 | Colombia | https://minciencias.gov.co/ | National science ministry and call discovery. |
-| Dominican Republic | https://mescyt.gob.do/ | Higher education, science and technology ministry; distinguish scholarships from research grants. |
 | Ecuador | https://www.educacionsuperior.gob.ec/ | SENESCYT national higher-education/science authority. |
 | Panama | https://www.senacyt.gob.pa/ | National science and technology authority. |
 | Peru | https://www.gob.pe/concytec | CONCYTEC national science/technology council. |
@@ -337,7 +334,7 @@ These entries close the earlier discovery gap for national scholarship channels,
 **Coverage note:** the Science Europe member directory is a discovery cross-check for national research-system organisations, not proof of open calls or foreign applicant eligibility. USP, SPC and SPREP serve regional mandates with different membership boundaries; their regional coverage does not replace country-level education, scholarship, university, research and environmental authority mapping.
 
 
-### 8.11 Central American and Caribbean authority leads (2026-12-13)
+### 8.11 Central American and  authority leads (2026-12-13)
 
 | Country / region | Official authority / programme | Role and coverage boundary |
 |---|---|---|
@@ -346,10 +343,8 @@ These entries close the earlier discovery gap for national scholarship channels,
 | Costa Rica | MICITT: https://micitt.go.cr/ ; scholarship discovery: https://micitt.go.cr/el-sector-informa/oportunidades-de-becas-2026 | National science and technology ministry. Its scholarship page aggregates external opportunities; MICITT is not necessarily the award issuer. Trace each programme to its source institution. |
 | Mexico | SECIHTI: https://secihti.mx/ ; AMEXCID foreign scholarships: https://www.gob.mx/amexcid/en/acciones-y-programas/becas-para-extranjeros-29785 | Federal science/humanities/technology authority and separate international cooperation scholarship channel. SECIHTI national postgraduate awards may include foreign students enrolled in eligible Mexican programmes; AMEXCID's foreign-student award has its own bilateral and cycle rules. |
 | Chile | ANID: https://www.anid.cl/ ; Ministry programme discovery: https://minctci.gob.cl/financiamiento ; scholarships: https://minctci.gob.cl/becas | National research funding and human-capital scholarship administration. National Magíster schemes may require Chilean nationality or permanent residence; confirm each call's exact conditions. |
-| Caribbean regional | CCRIF SPC postgraduate scholarship: https://www.ccrif.org/scholarship?language_content_entity=en | Regional disaster-risk/environment postgraduate scholarship route for eligible CARICOM/CCRIF Caribbean citizens at named universities; Central American CCRIF members are excluded. |
-| Jamaica | Ministry of Finance scholarships: https://www.mof.gov.jm/scholarships/ ; Ministry of Agriculture postgraduate scholarship: https://www.moa.gov.jm/scholarship/ | Official government scholarship/training noticeboards, principally for Jamaican citizens/residents. Cycle deadlines and bonding obligations are scheme-specific. |
 
-The entries above are country/region authority leads, not a completed national inventory. Belize, El Salvador, Honduras and Nicaragua are now covered by initial country-level authority leads in section 8.12; their university, research-funder and sub-agency inventories remain partial. Caribbean national science, university, scholarship and environment authorities still require country-by-country mapping.
+The entries above are country/region authority leads, not a completed national inventory. Belize, El Salvador, Honduras and Nicaragua are now covered by initial country-level authority leads in section 8.12; their university, research-funder and sub-agency inventories remain partial. remaining regional authorities still require country-by-country mapping.
 
 
 ### 8.12 Belize, El Salvador, Honduras and Nicaragua authority mapping (2026-12-13)
