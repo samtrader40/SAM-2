@@ -89,11 +89,15 @@ BEGIN
     END IF;
     IF EXISTS (
       SELECT 1 FROM jsonb_each(v_payload) AS entry(key,value)
-      WHERE entry.key <> 'status'
-        AND (jsonb_typeof(entry.value) <> 'number'
-             OR (entry.value #>> '{}')::numeric < 0)
+      WHERE entry.key <> 'status' AND jsonb_typeof(entry.value) <> 'number'
     ) THEN
-      RAISE EXCEPTION 'operational alert counters must be non-negative numbers';
+      RAISE EXCEPTION 'operational alert counters must be numbers';
+    END IF;
+    IF EXISTS (
+      SELECT 1 FROM jsonb_each(v_payload) AS entry(key,value)
+      WHERE entry.key <> 'status' AND (entry.value #>> '{}')::numeric < 0
+    ) THEN
+      RAISE EXCEPTION 'operational alert counters must be non-negative';
     END IF;
     IF v_key = ANY(v_active_keys) THEN
       RAISE EXCEPTION 'duplicate operational alert key';
