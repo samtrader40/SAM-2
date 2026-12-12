@@ -42,7 +42,7 @@ def _entry_link(node) -> str | None:
     return None
 
 
-def parse_feed(payload: bytes, *, max_entries: int = 500) -> list[FeedEntry]:
+def parse_feed(payload: bytes, *, max_entries: int = 500, expected_format: str | None = None) -> list[FeedEntry]:
     if not isinstance(payload, bytes) or not payload or len(payload) > 104857600:
         raise FeedParseError("Feed payload is empty or exceeds parser limit")
     if not 1 <= max_entries <= 5000:
@@ -51,7 +51,7 @@ def parse_feed(payload: bytes, *, max_entries: int = 500) -> list[FeedEntry]:
         root = ElementTree.fromstring(payload)
     except Exception as exc:
         raise FeedParseError("Feed XML is malformed or unsafe") from exc
-    entries = [node for node in root.iter() if _local(node.tag) in {"item", "entry"}]
+    root_name = _local(root.tag)\n    if expected_format == "rss" and root_name not in {"rss", "rdf"}:\n        raise FeedParseError("Response does not match the configured RSS format")\n    if expected_format == "atom" and root_name != "feed":\n        raise FeedParseError("Response does not match the configured Atom format")\n    if expected_format not in {None, "rss", "atom"}:\n        raise ValueError("Unsupported feed format")\n    entries = [node for node in root.iter() if _local(node.tag) in {"item", "entry"}]
     result = []
     for node in entries[:max_entries]:
         title = _child_text(node, {"title"}, 1000)
