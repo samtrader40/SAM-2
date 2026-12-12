@@ -227,3 +227,14 @@ This expansion is a structured discovery baseline. It does not claim exhaustive 
 | Angola, Botswana, Burkina Faso, Côte d’Ivoire, Ethiopia, Ghana, Kenya, Malawi, Mozambique, Namibia, Nigeria, Rwanda, Senegal, Sierra Leone, South Africa, Tanzania, Togo, Uganda, Zambia, Zimbabwe | Official SGCI council directory: https://sgciafrica.org/science-granting-councils/ | Cross-check for 20 sub-Saharan African research-system members and their named councils/ministry leads. Individual roles differ; SGCI membership does not prove that each member is itself a grant issuer. |
 
 The SGCI directory's 20-country membership is a useful regional completeness control for the research-council discovery layer. It is not a full national inventory and does not cover every African country, university, environment agency, scholarship programme or research institute.
+
+
+### 8.4 MENA research-system authority status refinement (2026-12-13)
+
+| Country | Official source | Role and status |
+|---|---|---|
+| Qatar | QRDI Council: https://qrdi.org.qa/en-US/Scientific-Research | National research and RDI programme family; official site describes a national research fund and scheme portfolio. Call and applicant eligibility are programme-specific. |
+| Iraq | Ministry of Higher Education and Scientific Research / Iraqi Research Management System: https://rms.mohesr.gov.iq/ | National research discovery and management platform, including proposal/funding workspace. The existence of a funding feature is not proof of current open calls or international applicant eligibility. |
+| Libya | National Authority for Science and Technology: https://www.nast.ly/ | Website advertises grants, while its April 2026 notices describe the establishing law as awaiting final parliamentary approval. Keep legal establishment and authority status unresolved. |
+
+Bahrain and Yemen remain not-yet-verified for a national research grant portal. Palestine's Higher Council for Innovation and Excellence is an innovation-support lead and must not be treated as a general national research-grant issuer without scheme evidence.
