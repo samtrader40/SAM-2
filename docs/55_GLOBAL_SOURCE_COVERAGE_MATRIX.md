@@ -192,3 +192,15 @@ Every follow-up must record last-checked date, official evidence, unresolved aut
 
 This matrix does not create source or endpoint records, initiate HTTP requests from the collector, authorize scraping or approve collection. No source may be added to PostgreSQL until authority, exact endpoint, access method, terms, robots/access policy, privacy, copyright, retention, rate limit, owner, reviewer, parser compatibility and source-specific tests are recorded and approved. The collector remains fixture-only; no live collection, Telegram publishing or external alert delivery is authorized by this document.
  
+
+
+## 6.3 South and Southeast Asia national research funding tranche (2026-12-13)
+
+| Region | Country | Official starting point | Authority role and remaining validation |
+|---|---|---|---|
+| South Asia | Bangladesh | https://most.gov.bd/ ; https://ims.ictd.gov.bd/ | Science ministry 2026–27 research grants/NST fellowships and ICT Division research/fellowship schemes. ICT Division programme eligibility is citizen-restricted; preserve Bangla originals. |
+| South Asia | Nepal | https://nhrc.gov.np/notice-call-for-health-research-grants-2026/ | Nepal Health Research Council official 2026 postgraduate, PhD, provincial and health research grants; health-specific, not a general science funder. |
+| South Asia | India | https://www.pib.gov.in/PressReleasePage.aspx?PRID=2291153&lang=1&reg=1 ; https://www.indiascienceandtechnology.gov.in/funding-opportunities-individual | Government-confirmed ANRF funding programmes and national individual research funding directory; verify scheme host and applicant restrictions. |
+| Southeast Asia | Singapore | https://www.nrf.gov.sg/grants/ ; https://www.nrf.gov.sg/grants/rgp/ | NRF grants catalogue and Research Grants Portal; NRF Fellowship explicitly accepts all nationalities for research conducted in Singapore, subject to programme/host requirements. |
+
+This tranche is a discovery baseline. It does not complete the remaining South Asian or Southeast Asian national systems, nor university-level coverage.
