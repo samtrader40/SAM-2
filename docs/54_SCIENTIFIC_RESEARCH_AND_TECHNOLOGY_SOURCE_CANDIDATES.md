@@ -337,3 +337,45 @@ Bahrain's research-funding gap is therefore narrowed to an institutional univers
 | SRT-ASIA-009 | Indonesia | BRIN research funding portal: https://pendanaan-risnov.brin.go.id/ ; official BRIN call announcement: https://www.brin.go.id/en/news/130703/brin-buka-rupa-future-society-2026-antisipasi-polikrisis-menuju-indonesia-emas | National Research and Innovation Agency (BRIN) publishes competitive research calls through its official funding portal; 2026 RUPA Future Society call describes team and BRIN researcher participation requirements. | Official funding portal identified. Current calls may require BRIN-affiliated team members and national institutional partners; verify per call. |
 
 These sources improve country coverage but do not complete the national university, scholarship, environmental, institute, or local-language map for these countries.
+
+
+## 7. European national research-funding candidate tranche (2026-12-13)
+
+| Candidate ID | Country | Official source surface | Authority role | Initial disposition |
+|---|---|---|---|---|
+| SRT-EU-001 | Austria | Austrian Science Fund (FWF): https://www.fwf.ac.at/ | Central national funding organisation for basic research. | Official funder identified; verify current call, exact programme endpoints, applicant/host eligibility and access terms. |
+| SRT-EU-002 | Belgium | F.R.S.-FNRS: https://www.frs-fnrs.be/ ; FWO: https://www.fwo.be/ | Distinct research funders for French-speaking and Flemish research systems. | Keep as separate sources; map regional university and environment authorities. |
+| SRT-EU-003 | Bulgaria | Bulgarian National Science Fund: https://www.fni.bg/ | National competitive research funding lead. | Verify current calls, legal applicants and official call documents. |
+| SRT-EU-004 | Croatia | Croatian Science Foundation: https://hrzz.hr/ | National research funding and science-development organisation. | Verify active programme and eligibility. |
+| SRT-EU-005 | Czechia | Czech Science Foundation: https://gacr.cz/ | Basic research funding organisation. | Distinguish basic research grants from applied-innovation funding. |
+| SRT-EU-006 | Denmark | Independent Research Fund Denmark: https://dff.dk/ ; Danish National Research Foundation: https://dg.dk/ | Separate national funders with distinct programme purposes. | Separate source identities; validate each call and host rule. |
+| SRT-EU-007 | Estonia | Estonian Research Council: https://etag.ee/ | National R&D funding and researcher-support organisation. | Verify call pages and Estonian/English coverage. |
+| SRT-EU-008 | Finland | Research Council of Finland: https://www.aka.fi/ | National public research funder. | Preserve Finnish, Swedish and English source content; verify programme restrictions. |
+| SRT-EU-009 | Hungary | National Research, Development and Innovation Office: https://nkfih.gov.hu/ | National RDI funding and programme administration. | Verify call-specific eligibility and endpoints. |
+| SRT-EU-010 | Iceland | Icelandic Centre for Research (Rannís): https://www.rannis.is/ | National research and innovation funding/administration. | Verify current programmes and international collaboration rules. |
+| SRT-EU-011 | Ireland | Research Ireland: https://www.researchireland.ie/ ; Health Research Board: https://www.hrb.ie/ | Cross-disciplinary national research funder and separate health-research funder. | Keep funding mandates separate; validate calls and applicant/host rules. |
+| SRT-EU-012 | Italy | Ministry of University and Research: https://www.mur.gov.it/ ; National Research Council: https://www.cnr.it/ | Ministry-level programme/policy authority and major public research-performing institution. | Do not classify CNR as the issuer of every national grant; trace each call to the competent programme owner. |
+| SRT-EU-013 | Latvia | Latvian Council of Science: https://lzp.gov.lv/ | National science policy and funding-programme lead. | Verify current programmes and local-language notices. |
+| SRT-EU-014 | Lithuania | Research Council of Lithuania: https://www.lmt.lt/ | National research funding and programme lead. | Verify calls, host rules and Lithuanian originals. |
+| SRT-EU-015 | Luxembourg | Luxembourg National Research Fund: https://www.fnr.lu/ | National research funder. | Verify investigator/host eligibility and current calls. |
+| SRT-EU-016 | Netherlands | Dutch Research Council (NWO): https://www.nwo.nl/ | National research funding organisation. | Preserve Dutch and English call details; verify scheme-level eligibility. |
+| SRT-EU-017 | Norway | Research Council of Norway: https://www.forskningsradet.no/en/ | National research and innovation funding organisation. | Verify calls, programme-specific international participation and host conditions. |
+| SRT-EU-018 | Serbia | Science Fund of the Republic of Serbia: https://fondzanauku.gov.rs/ | National research funding organisation. | Verify current call and international partner eligibility. |
+| SRT-EU-019 | Slovakia | Slovak Research and Development Agency: https://www.apvv.sk/ | National R&D funding agency. | Verify current programmes and Slovak-language coverage. |
+| SRT-EU-020 | Slovenia | Slovenian Research and Innovation Agency (ARIS): https://www.aris-rs.si/en/ | National research and innovation funding agency. | Verify current call, applicant and host rules. |
+| SRT-EU-021 | Sweden | Swedish Research Council: https://www.vr.se/ ; FORMAS: https://formas.se/en/ ; Vinnova: https://www.vinnova.se/en/ | Separate general research, environment/agriculture and innovation funders. | Maintain separate source identities and programme taxonomies. |
+| SRT-EU-022 | Switzerland | Swiss National Science Foundation: https://www.snf.ch/en | National research funder. | Verify current international collaboration and applicant conditions. |
+| SRT-EU-023 | Ukraine | National Research Foundation of Ukraine: https://nrfu.org.ua/ | National research funder. | Check current operational status, active calls and access before treating as current opportunity source. |
+
+**Discovery cross-check:** Science Europe's official member directory (https://www.scienceeurope.org/about-us/members/?type=Research+Funding+Organisation+(RFO)) identifies major national research funding organisations and distinguishes research funders from research-performing organisations. The directory is a discovery control only; the direct national agency remains primary for current calls and legal eligibility.
+
+## 8. Pacific regional research and postgraduate opportunity candidates
+
+| Candidate ID | Official source surface | Coverage and relevance | Initial disposition |
+|---|---|---|---|
+| SRT-PAC-001 | University of the South Pacific (USP) postgraduate research: https://www.usp.ac.fj/research/pg-affairs/post-graduate-scholarships/ | Regional postgraduate research scholarships, including Masters/PhD research opportunities for Pacific-related research. | Regional university candidate; verify each award's citizenship, host unit, degree prerequisites, deadline and award conditions. |
+| SRT-PAC-002 | USP Pacific Scholarship for Excellence in Research & Innovation (PSERI): https://www.usp.ac.fj/research/pg-affairs/post-graduate-scholarships/pacific-scholarship-for-excellence-in-research-innovation-pseri/ | Official 2027 Masters/PhD by-research call in USP strategic themes including climate resilience, oceans, health, wellbeing, innovation and sustainability. | Current call page identified; capture exact eligibility, close date and required host-unit acceptance from the live notice. |
+| SRT-PAC-003 | USP PEUMP II scholarship: https://www.usp.ac.fj/institute-of-marine-resources/pacific-european-union-marine-partnership-peump-ii-scholarship/ | 2027 Masters/PhD scholarship call for citizens of specified Pacific Island countries in fisheries, blue economy, oceans, ecosystems and climate. | Regional/citizenship-restricted opportunity; do not generalise to non-eligible nationalities. |
+| SRT-PAC-004 | Pacific Community (SPC): https://www.spc.int/ | Regional technical and scientific organisation publishing research, statistics, regional programme and event information. | Discovery candidate; identify exact publication endpoints and terms before adapter review. |
+
+These candidates extend discovery coverage only. They are not RSS/Atom endpoint approvals, source-registry entries or permission to collect.
