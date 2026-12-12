@@ -106,5 +106,25 @@ class WorkerTests(unittest.TestCase):
         self.assertEqual(finish.call_args.kwargs["outcome"] if finish.call_args.kwargs else finish.call_args.args[3], "succeeded")
 
 
+
+    @patch("sam_runtime.worker.finish_run", return_value=True)
+    @patch("sam_runtime.worker.get_endpoint_validators", side_effect=__import__("sam_runtime.database", fromlist=["RunNotEligible"]).RunNotEligible())
+    @patch("sam_runtime.worker.renew_lease", return_value=True)
+    @patch("sam_runtime.worker.cancellation_requested", return_value=False)
+    @patch("sam_runtime.worker.claim_one", return_value={
+        "id": "run-stale", "source_id": "source-1", "endpoint_id": "endpoint-1",
+        "effective_config": {
+            "adapter_key": "rss-v1", "parser_key": "rss",
+            "endpoint_url": "https://example.org/feed", "config_revision": 2
+        }
+    })
+    def test_stale_endpoint_revision_is_cancelled_not_retried(
+        self, claim, cancelled, renew, validators, finish
+    ):
+        worker = Worker(settings())
+        self.assertTrue(worker.run_once())
+        self.assertEqual(finish.call_args.args[3], "cancelled")
+        self.assertEqual(finish.call_args.args[4], "cancelled")
+
 if __name__ == "__main__":
     unittest.main()
