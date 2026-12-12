@@ -19,6 +19,7 @@ class OperationalReadinessIntegrationTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.dsn = os.environ["SAM_DATABASE_URL"]
+        cls.metrics_dsn = os.environ["SAM_METRICS_DATABASE_URL"]
 
     def test_health_snapshot_and_durable_alert_lifecycle(self):
         snapshot = collect_health(self.dsn)
@@ -197,7 +198,7 @@ class OperationalReadinessIntegrationTests(unittest.TestCase):
             self.assertEqual(cur.fetchone()[0], 2)
 
     def test_prometheus_exporter_uses_real_health_snapshot_without_private_data(self):
-        snapshot = collect_health(self.dsn)
+        snapshot = collect_health(self.metrics_dsn)
         rendered = render_prometheus(snapshot)
         self.assertIn("sam2_health_healthy", rendered)
         self.assertIn("sam2_collection_queued_runs", rendered)
