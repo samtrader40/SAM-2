@@ -164,5 +164,23 @@ class OpportunityIntakeIntegrationTests(unittest.TestCase):
             self.assertEqual(cur.fetchone()[0], 2)
 
 
+    def test_invalid_candidate_does_not_block_valid_sibling_candidate(self):
+        valid = self._valid_candidate()
+        valid["canonical_url"] = "https://issuer.example/valid-scholarship"
+        observation_id = self._observation({
+            "opportunity_candidates": ["malformed", valid],
+        })
+        result = process_opportunity_observation(self.dsn, observation_id)
+        self.assertEqual(result["status"], "processed_candidates")
+        self.assertEqual(result["results"][0]["status"], "rejected")
+        self.assertEqual(result["results"][1]["status"], "persisted_for_review")
+        with psycopg.connect(self.dsn) as conn, conn.cursor() as cur:
+            cur.execute(
+                "SELECT processing_status FROM source_observations WHERE id=%s",
+                (observation_id,),
+            )
+            self.assertEqual(cur.fetchone()[0], "normalized")
+
+
 if __name__ == "__main__":
     unittest.main()
