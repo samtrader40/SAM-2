@@ -1,4 +1,4 @@
-# Official Source Candidate Inventory — Initial Research Baseline
+# Initial Environmental Source Candidate Inventory — Research Baseline
 
 **Document ID:** SRC-001  
 **Status:** Research candidates only — none are registered, tested, approved, or enabled in SAM-2.  
@@ -7,7 +7,7 @@
 
 ## 1. Purpose and non-activation rule
 
-This inventory identifies official or primary institutional publishing surfaces that may be evaluated for controlled onboarding. It is not a source approval, endpoint test, legal/terms review, or authorization to collect.
+This inventory identifies official or primary institutional publishing surfaces for the Climate & Environment domain only. It is an initial environmental candidate list, not a complete source inventory for SAM-2's three-domain personal-intelligence scope. Education & Opportunities requirements are defined separately in [28_EDUCATION_AND_OPPORTUNITIES_INTELLIGENCE.md](28_EDUCATION_AND_OPPORTUNITIES_INTELLIGENCE.md). Scientific Research & Technology sources also require a separate inventory. These surfaces may be evaluated for controlled onboarding. It is not a source approval, endpoint test, legal/terms review, or authorization to collect.
 
 Every candidate must remain outside the active source registry until its owner, terms, robots policy, privacy, copyright, access method, endpoint URL, cadence, rate limits, and source-specific reviewer are documented. Where an official RSS/Atom URL has not been verified, the candidate is a discovery-only HTML page and is not eligible for the current collector.
 
