@@ -71,8 +71,11 @@ BEGIN
   RETURN NEW;
 END;
 $$;
-CREATE TRIGGER reviewer_session_security_event
-AFTER INSERT OR UPDATE OF revoked_at ON reviewer_sessions
+CREATE TRIGGER reviewer_session_created_security_event
+AFTER INSERT ON reviewer_sessions
+FOR EACH ROW EXECUTE FUNCTION capture_reviewer_session_security_event();
+CREATE TRIGGER reviewer_session_revoked_security_event
+AFTER UPDATE OF revoked_at ON reviewer_sessions
 FOR EACH ROW EXECUTE FUNCTION capture_reviewer_session_security_event();
 
 CREATE FUNCTION capture_reviewer_account_security_event() RETURNS trigger
