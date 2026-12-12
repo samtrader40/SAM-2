@@ -97,6 +97,14 @@ class FeedParserTests(unittest.TestCase):
 
 
 
+
+    def test_rejects_oversized_and_excessive_node_feeds(self):
+        with self.assertRaises(FeedParseError):
+            parse_feed(b"x" * (10 * 1024 * 1024 + 1))
+        many_nodes = b"<rss><channel>" + (b"<item/>" * 100001) + b"</channel></rss>"
+        with self.assertRaises(FeedParseError):
+            parse_feed(many_nodes)
+
 class TransportTests(unittest.TestCase):
     def _response(self, status, headers, body=b""):
         class Response:
@@ -227,6 +235,27 @@ class TransportTests(unittest.TestCase):
                 fetch_bounded("https://example.org/feed", max_bytes=1024,
                               timeout_seconds=5, resolver=lambda *a, **k: dns_answer("93.184.216.34"))
         self.assertEqual(raised.exception.failure_class, "tls_validation")
+
+
+    def test_compressed_response_is_rejected(self):
+        from sam_runtime.transport import fetch_bounded
+        response = self._response(200, {
+            "Content-Type": "application/rss+xml", "Content-Encoding": "gzip"
+        }, b"compressed")
+        class Connection:
+            def __init__(self, *args):
+                pass
+            def request(self, *args, **kwargs):
+                pass
+            def getresponse(self):
+                return response
+            def close(self):
+                pass
+        with patch("sam_runtime.transport._PinnedHTTPS", side_effect=Connection):
+            with self.assertRaises(FetchError) as raised:
+                fetch_bounded("https://example.org/feed", max_bytes=1024,
+                              timeout_seconds=5, resolver=lambda *a, **k: dns_answer("93.184.216.34"))
+        self.assertEqual(raised.exception.failure_class, "unsupported_content_encoding")
 
 if __name__ == "__main__":
     unittest.main()
