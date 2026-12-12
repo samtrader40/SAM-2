@@ -58,6 +58,7 @@ class DatabaseRoleSeparationTests(unittest.TestCase):
                           has_database_privilege(current_user,current_database(),'CREATE'),
                           has_schema_privilege(current_user,'public','USAGE'),
                           has_schema_privilege(current_user,'public','CREATE'),
+                          has_table_privilege(current_user,'public.source_collection_active_endpoint_failure_counts','SELECT'),
                           has_table_privilege(current_user,'public.source_collection_health','SELECT'),
                           has_table_privilege(current_user,'public.source_collection_failure_metrics','SELECT'),
                           has_table_privilege(current_user,'public.source_collection_queue_metrics','SELECT'),
@@ -78,11 +79,11 @@ class DatabaseRoleSeparationTests(unittest.TestCase):
         self.assertTrue(row[3], "Metrics identity requires public schema usage")
         self.assertFalse(row[4], "Metrics identity must not create schema objects")
         self.assertEqual(row[5:8], (True, True, True),
-                         "Metrics identity must read only the approved health views")
-        self.assertEqual(row[8:11], (False, False, False),
-                         "Metrics identity must not read base/source/reviewer tables or write data")
-        self.assertFalse(row[11], "Metrics identity must not inherit application runtime privileges")
-        self.assertFalse(row[12], "Metrics identity must not inherit backup privileges")
+                         "Metrics identity must read only the approved aggregate health views")
+        self.assertEqual(row[8:12], (False, False, False, False),
+                         "Metrics identity must not read detailed endpoint/base/source/reviewer tables or write data")
+        self.assertFalse(row[12], "Metrics identity must not inherit application runtime privileges")
+        self.assertFalse(row[13], "Metrics identity must not inherit backup privileges")
         with psycopg.connect(dsn) as conn, conn.cursor() as cur:
             cur.execute(
                 "SELECT rolcanlogin,rolsuper FROM pg_roles WHERE rolname='sam2_metrics'"
