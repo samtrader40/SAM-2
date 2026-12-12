@@ -127,7 +127,7 @@ class Worker:
                 raise RuntimeError("Observation persistence did not confirm a result")
             observation_id, inserted = stored
             if not save_endpoint_validators(
-                self.settings.database_url, str(endpoint_id), revision,
+                self.settings.database_url, str(endpoint_id), revision, run_id, self.settings.worker_id,
                 result.headers.get("etag"), result.headers.get("last-modified"),
             ):
                 self._finish(run_id, "cancelled", "cancelled",
