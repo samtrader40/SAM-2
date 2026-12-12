@@ -20,6 +20,7 @@ DO $$
 BEGIN
   EXECUTE format('GRANT CONNECT, CREATE ON DATABASE %I TO sam2_migration', current_database());
   EXECUTE format('GRANT CONNECT ON DATABASE %I TO sam2_runtime', current_database());
+  EXECUTE format('GRANT CONNECT ON DATABASE %I TO sam2_backup', current_database());
 END;
 $$;
 
