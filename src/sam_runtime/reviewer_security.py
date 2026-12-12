@@ -10,7 +10,7 @@ from uuid import UUID
 from sam_runtime.database import connection
 
 
-_ALLOWED_CATEGORIES = {"login_account_threshold", "login_ip_threshold"}
+_ALLOWED_CATEGORIES = {"login_account_threshold", "login_ip_threshold", "privilege_change"}
 
 
 def _actor(value: str) -> str:
@@ -103,6 +103,27 @@ def list_security_alerts(database_url: str) -> list[dict[str, Any]]:
                 "fingerprint": fingerprint, "count": count,
                 "first_seen_at": first_seen.isoformat(), "last_seen_at": last_seen.isoformat(),
                 "title": "Repeated failed logins from peer IP",
+            })
+        cur.execute(
+            """SELECT username_key,count(*),min(occurred_at),max(occurred_at)
+                 FROM reviewer_security_events
+                WHERE event_type IN ('account.created','account.updated')
+                  AND occurred_at>now()-interval '15 minutes'
+                GROUP BY username_key
+                ORDER BY count(*) DESC,max(occurred_at) DESC LIMIT 100"""
+        )
+        for username, count, first_seen, last_seen in cur.fetchall():
+            subject_hash = hashlib.sha256(username.encode("utf-8")).hexdigest()
+            bucket = math.floor(last_seen.timestamp() / 900)
+            fingerprint = hashlib.sha256(
+                f"privilege_change:{subject_hash}:{bucket}".encode()
+            ).hexdigest()
+            alerts.append({
+                "category": "privilege_change", "severity": "high",
+                "subject": username, "subject_hash": subject_hash,
+                "fingerprint": fingerprint, "count": count,
+                "first_seen_at": first_seen.isoformat(), "last_seen_at": last_seen.isoformat(),
+                "title": "Reviewer account or privilege change",
             })
     return sorted(alerts, key=lambda x: (x["severity"] != "critical", -x["count"]))
 
