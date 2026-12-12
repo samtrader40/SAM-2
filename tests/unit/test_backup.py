@@ -26,7 +26,7 @@ class BackupConnectionTests(unittest.TestCase):
         self.assertEqual(parts["username"], "backup_user")
         self.assertEqual(parts["password"], "p@ss:word")
         self.assertEqual(parts["sslmode"], "verify-full")
-        self.assertEqual(_pgpass_escape(r"a:b\\c"), r"a\\:b\\\\c")
+        self.assertEqual(_pgpass_escape(r"a:b\\c"), r"a\:b\\\\c")
 
     def test_pgpass_is_private_and_password_is_not_exported_as_environment_variable(self):
         parts, env, temp = _pg_environment(
