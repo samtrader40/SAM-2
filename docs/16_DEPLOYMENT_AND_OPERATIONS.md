@@ -49,3 +49,8 @@ The scheduler and worker handle SIGTERM/SIGINT cooperatively and stop accepting 
 ## Logical backups
 
 Use the dedicated read-only `sam2_backup` identity and `sam2-backup` CLI to create a custom-format PostgreSQL dump, SHA-256 manifest, and archive verification. The optional daily systemd timer is a template only. See [Backup Operations and Recovery Evidence](45_BACKUP_OPERATIONS_AND_RECOVERY_EVIDENCE.md) for the credential boundary, retention behavior, restore rehearsal, and outstanding encryption/RPO/RTO decisions. Do not store production backups unencrypted on the database host or treat a checksum/listing check as a restore drill.
+
+
+## Read-only Prometheus metrics identity
+
+The `sam2-metrics` and `sam2-metrics-file` commands require `SAM_METRICS_DATABASE_URL`, backed by a dedicated LOGIN member of the `sam2_metrics` NOLOGIN group role. That group can SELECT only the three approved collection-health views; it cannot read application base tables, mutate data, or synchronize alert state. Keep `SAM_DATABASE_URL` for application services and `sam2-healthcheck`, which must persist internal alert lifecycle changes. See [Database Role Separation and Runtime Permissions](43_DATABASE_ROLE_SEPARATION_AND_RUNTIME_PERMISSIONS.md). The optional metrics timer uses `/etc/sam2/metrics.env` and is not installed or enabled by this repository.
