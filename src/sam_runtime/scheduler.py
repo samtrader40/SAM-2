@@ -1,8 +1,8 @@
 """Database-backed scheduler. It enqueues work and never fetches source URLs."""
 import logging
-import signal
 import time
 from .config import Settings
+from .lifecycle import ShutdownController
 from .database import enqueue_due, process_retries, recover_expired_leases
 from .opportunity_processor import process_batch as process_opportunity_intake
 
@@ -12,10 +12,14 @@ log = logging.getLogger("sam_runtime.scheduler")
 class Scheduler:
     def __init__(self, settings: Settings):
         self.settings = settings
-        self.stopping = False
+        self.shutdown = ShutdownController()
+
+    @property
+    def stopping(self):
+        return self.shutdown.requested
 
     def stop(self, *_args):
-        self.stopping = True
+        self.shutdown.request()
 
     def run_once(self) -> int:
         recovered = recover_expired_leases(self.settings.database_url, 100)
@@ -37,8 +41,7 @@ class Scheduler:
         return enqueued
 
     def run_forever(self) -> None:
-        signal.signal(signal.SIGTERM, self.stop)
-        signal.signal(signal.SIGINT, self.stop)
+        self.shutdown.install_signal_handlers()
         while not self.stopping:
             started = time.monotonic()
             try:
@@ -46,13 +49,7 @@ class Scheduler:
             except Exception:
                 log.exception("scheduler cycle failed; will retry next cycle")
             delay = max(0.1, self.settings.scheduler_poll_seconds - (time.monotonic() - started))
-            self.stopping = self._sleep(delay)
-
-    def _sleep(self, seconds: float) -> bool:
-        deadline = time.monotonic() + seconds
-        while not self.stopping and time.monotonic() < deadline:
-            time.sleep(min(0.25, deadline - time.monotonic()))
-        return self.stopping
+            self.shutdown.wait(delay)
 
 
 def main() -> None:
