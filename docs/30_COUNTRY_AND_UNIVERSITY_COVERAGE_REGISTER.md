@@ -335,3 +335,18 @@ These entries close the earlier discovery gap for national scholarship channels,
 | Pacific regional | SPREP: https://www.sprep.org/ ; country profiles: https://prismss.sprep.org/country-profiles | Regional environment organisation and country-profile discovery; map national environment agencies separately. |
 
 **Coverage note:** the Science Europe member directory is a discovery cross-check for national research-system organisations, not proof of open calls or foreign applicant eligibility. USP, SPC and SPREP serve regional mandates with different membership boundaries; their regional coverage does not replace country-level education, scholarship, university, research and environmental authority mapping.
+
+
+### 8.11 Central American and Caribbean authority leads (2026-12-13)
+
+| Country / region | Official authority / programme | Role and coverage boundary |
+|---|---|---|
+| Guatemala | National Science and Technology Fund (FONACYT): https://fondo.senacyt.gob.gt/ ; SENACYT: https://senacyt.gob.gt/ | Competitive, non-reimbursable science/technology funding administered through SENACYT. Official open-calls page currently reports no active FONACYT calls; programme pages and 2026 calls are historical/discovery evidence. Applicant registration, citizenship and institutional eligibility apply. |
+| Panama | SENACYT: https://www.senacyt.gob.pa/convocatorias/ | National science/technology funding authority; research, innovation, researcher mobility and human-capital calls. The FID 2026 call closed 6 October 2026; current call status must be read from official open/in-process/closed listings. |
+| Costa Rica | MICITT: https://micitt.go.cr/ ; scholarship discovery: https://micitt.go.cr/el-sector-informa/oportunidades-de-becas-2026 | National science and technology ministry. Its scholarship page aggregates external opportunities; MICITT is not necessarily the award issuer. Trace each programme to its source institution. |
+| Mexico | SECIHTI: https://secihti.mx/ ; AMEXCID foreign scholarships: https://www.gob.mx/amexcid/en/acciones-y-programas/becas-para-extranjeros-29785 | Federal science/humanities/technology authority and separate international cooperation scholarship channel. SECIHTI national postgraduate awards may include foreign students enrolled in eligible Mexican programmes; AMEXCID's foreign-student award has its own bilateral and cycle rules. |
+| Chile | ANID: https://www.anid.cl/ ; Ministry programme discovery: https://minctci.gob.cl/financiamiento ; scholarships: https://minctci.gob.cl/becas | National research funding and human-capital scholarship administration. National Magíster schemes may require Chilean nationality or permanent residence; confirm each call's exact conditions. |
+| Caribbean regional | CCRIF SPC postgraduate scholarship: https://www.ccrif.org/scholarship?language_content_entity=en | Regional disaster-risk/environment postgraduate scholarship route for eligible CARICOM/CCRIF Caribbean citizens at named universities; Central American CCRIF members are excluded. |
+| Jamaica | Ministry of Finance scholarships: https://www.mof.gov.jm/scholarships/ ; Ministry of Agriculture postgraduate scholarship: https://www.moa.gov.jm/scholarship/ | Official government scholarship/training noticeboards, principally for Jamaican citizens/residents. Cycle deadlines and bonding obligations are scheme-specific. |
+
+The entries above are country/region authority leads, not a completed national inventory. Belize, El Salvador, Honduras, Nicaragua and Caribbean national science, university, scholarship and environment authorities remain to be mapped individually.
