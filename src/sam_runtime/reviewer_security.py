@@ -26,6 +26,15 @@ def _reason(value: str) -> str:
     return value.strip()
 
 
+def _lock_enabled_admin(cur, actor_id: str) -> None:
+    # Match reviewer administration's lock order and revalidate privilege in the write transaction.
+    cur.execute("SELECT pg_advisory_xact_lock(721904223)")
+    cur.execute("SELECT role,enabled FROM reviewer_users WHERE id=%s FOR UPDATE", (actor_id,))
+    actor = cur.fetchone()
+    if actor is None or actor[0] != "admin" or not actor[1]:
+        raise ValueError("An enabled administrator account is required")
+
+
 def list_security_events(database_url: str, *, limit: int = 50, offset: int = 0) -> list[dict[str, Any]]:
     if not isinstance(limit, int) or not 1 <= limit <= 100:
         raise ValueError("Limit must be between 1 and 100")
@@ -139,6 +148,7 @@ def create_incident(database_url: str, *, actor_id: str, category: str,
     if alert is None:
         raise ValueError("No active threshold alert matches this incident request")
     with connection(database_url) as conn, conn.cursor() as cur:
+        _lock_enabled_admin(cur, actor_id)
         cur.execute(
             """INSERT INTO reviewer_security_incidents(
                    fingerprint,category,severity,status,title,subject_hash,occurrence_count,
@@ -203,6 +213,7 @@ def update_incident(database_url: str, *, actor_id: str, incident_id: str,
     if status not in {"acknowledged", "resolved"}:
         raise ValueError("Incident status must be acknowledged or resolved")
     with connection(database_url) as conn, conn.cursor() as cur:
+        _lock_enabled_admin(cur, actor_id)
         cur.execute(
             "SELECT status FROM reviewer_security_incidents WHERE id=%s FOR UPDATE",
             (incident_id,),
