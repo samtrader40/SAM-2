@@ -49,6 +49,7 @@ def _metrics_directory_ready(path: Path, service_uid: int, exporter_gid: int) ->
         info.st_uid == service_uid
         and info.st_gid == exporter_gid
         and (mode & 0o200) != 0
+        and (mode & 0o040) != 0
         and (mode & 0o020) != 0
         and (mode & 0o100) != 0
         and (mode & 0o010) != 0
