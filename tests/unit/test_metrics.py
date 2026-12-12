@@ -81,7 +81,7 @@ class PrometheusMetricsTests(unittest.TestCase):
     def test_cli_requires_database_url_without_emitting_metrics(self):
         stdout = io.StringIO()
         stderr = io.StringIO()
-        with patch.dict("os.environ", {"SAM_DATABASE_URL": ""}, clear=False), \
+        with patch.dict("os.environ", {"SAM_METRICS_DATABASE_URL": ""}, clear=False), \
              redirect_stdout(stdout), redirect_stderr(stderr):
             with self.assertRaises(SystemExit) as raised:
                 main()
@@ -94,7 +94,7 @@ class PrometheusMetricsTests(unittest.TestCase):
                     "backup_storage": {"status": "missing"}, "degradation_reasons": []}
         stdout = io.StringIO()
         with patch.dict("os.environ", {"SAM_DATABASE_URL": "postgresql://synthetic"}, clear=False), \
-             patch("sam_runtime.metrics.collect_health_from_environment", return_value=snapshot), \
+             patch("sam_runtime.metrics.collect_metrics_health_from_environment", return_value=snapshot), \
              redirect_stdout(stdout):
             main()
         self.assertIn("sam2_health_healthy 1", stdout.getvalue())
