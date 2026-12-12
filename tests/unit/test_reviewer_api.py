@@ -34,7 +34,7 @@ class ReviewerAPITests(unittest.TestCase):
         }):
             response,payload=self.request("/api/admin/users",headers={"HTTP_AUTHORIZATION":"Bearer synthetic-valid-token"})
         self.assertEqual(response["status"],"403 Forbidden")
-        self.assertIn(b"Insufficient permission",payload)
+        self.assertIn(b"This action requires reviewer permissions",payload)
 
     def test_login_route_rejects_bad_credentials_without_leaking_details(self):
         response,payload=self.request("/api/login","POST",body=b'{"username":"","password":""}')
