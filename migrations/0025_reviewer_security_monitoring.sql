@@ -58,19 +58,24 @@ AFTER INSERT ON reviewer_login_attempts
 FOR EACH ROW EXECUTE FUNCTION capture_reviewer_login_security_event();
 
 CREATE FUNCTION capture_reviewer_session_security_event() RETURNS trigger
-LANGUAGE plpgsql AS $$
+LANGUAGE plpgsql AS $
+DECLARE
+  actor_id uuid;
 BEGIN
   IF TG_OP='INSERT' THEN
     INSERT INTO reviewer_security_events(event_type,severity,actor_user_id,session_id,details)
     VALUES ('session.created','info',NEW.user_id,NEW.id,'{}'::jsonb);
   ELSIF OLD.revoked_at IS NULL AND NEW.revoked_at IS NOT NULL THEN
+    actor_id := NULLIF(current_setting('sam.reviewer_actor_id',true),'')::uuid;
+    actor_id := COALESCE(actor_id,NEW.user_id);
     INSERT INTO reviewer_security_events(event_type,severity,actor_user_id,session_id,details)
-    VALUES ('session.revoked','warning',NEW.user_id,NEW.id,
-            jsonb_build_object('revoked_at',NEW.revoked_at));
+    VALUES ('session.revoked',
+            CASE WHEN actor_id=NEW.user_id THEN 'warning' ELSE 'high' END,
+            actor_id,NEW.id,jsonb_build_object('revoked_at',NEW.revoked_at));
   END IF;
   RETURN NEW;
 END;
-$$;
+$;
 CREATE TRIGGER reviewer_session_created_security_event
 AFTER INSERT ON reviewer_sessions
 FOR EACH ROW EXECUTE FUNCTION capture_reviewer_session_security_event();
