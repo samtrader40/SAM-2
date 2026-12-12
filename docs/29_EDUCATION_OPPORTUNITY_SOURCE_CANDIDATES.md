@@ -209,7 +209,7 @@ A source may serve more than one role, but the role is assigned per fact. For ex
 6. Keep all candidates unregistered and disabled until source governance and controlled onboarding are approved.
 
 
-## 9. Next inventory work
+## 13. Next inventory work
 
 The next research pass must expand this initial tranche by region and country, then by individual universities and providers. It must add official scholarship portals, university admission/scholarship pages, government funding agencies, research institutes, conference organizers, publishers, and competition organizers. Candidate discovery platforms should be assessed separately from primary sources.
 
