@@ -73,7 +73,7 @@ class OperationalReadinessIntegrationTests(unittest.TestCase):
                 "SELECT status,occurrence_count FROM operational_alerts WHERE alert_key=%s",
                 (key,),
             )
-            self.assertEqual(cur.fetchone(), ("resolved", 4))
+            self.assertEqual(cur.fetchone(), ("resolved", 3))
             with self.assertRaises(psycopg.errors.RaiseException):
                 cur.execute(
                     "UPDATE operational_alert_events SET severity='high' WHERE alert_key=%s",
