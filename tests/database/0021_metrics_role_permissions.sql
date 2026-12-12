@@ -17,12 +17,13 @@ BEGIN
      OR has_schema_privilege('sam2_metrics','public','CREATE') THEN
     RAISE EXCEPTION 'sam2_metrics must not create databases or schema objects';
   END IF;
-  IF NOT has_table_privilege('sam2_metrics','public.source_collection_health','SELECT')
+  IF NOT has_table_privilege('sam2_metrics','public.source_collection_active_endpoint_failure_counts','SELECT')
      OR NOT has_table_privilege('sam2_metrics','public.source_collection_failure_metrics','SELECT')
      OR NOT has_table_privilege('sam2_metrics','public.source_collection_queue_metrics','SELECT') THEN
     RAISE EXCEPTION 'sam2_metrics is missing approved health-view SELECT';
   END IF;
-  IF has_table_privilege('sam2_metrics','public.sources','SELECT')
+  IF has_table_privilege('sam2_metrics','public.source_collection_health','SELECT')
+     OR has_table_privilege('sam2_metrics','public.sources','SELECT')
      OR has_table_privilege('sam2_metrics','public.source_runs','SELECT')
      OR has_table_privilege('sam2_metrics','public.reviewer_users','SELECT') THEN
     RAISE EXCEPTION 'sam2_metrics must not read base/source/reviewer tables directly';
