@@ -288,3 +288,16 @@ These entries close the earlier discovery gap for national scholarship channels,
 | Vietnam | NAFOSTED: https://nafosted.gov.vn/portal-en/trang-chu.html | National research funding foundation with English and Vietnamese calls; legal applicant/host requirements vary by call. |
 | Philippines | DOST-PCIEERD: https://pcieerd.dost.gov.ph/ | Sectoral national R&D council for industry, energy and emerging technology; many calls are institution-led. |
 | Indonesia | BRIN funding portal: https://pendanaan-risnov.brin.go.id/ | National research funding call portal; verify BRIN affiliation and team composition requirements for each call. |
+
+
+### 8.9 African national scholarship and student-funding authorities (2026-12-13)
+
+| Country | Official authority | Role and eligibility boundary |
+|---|---|---|
+| Ghana | Ghana Scholarships Authority: https://scholarships.gov.gh/opportunities | National scholarship opportunities for eligible Ghanaian applicants; call-specific foreign study and local study rules. |
+| Ghana | GETFund: https://getfund.gov.gh/ | Domestic undergraduate/postgraduate local scholarship funding; not automatically overseas funding. |
+| Nigeria | Federal Scholarships Board: https://education.gov.ng/federal-scholarships-board-fsb/ | Federal Ministry of Education scholarship policy and implementation for Nigerians. New BEA awards were discontinued by official ministry decision; preserve that status unless reversed by a new official notice. |
+| Rwanda | Higher Education Council: https://www.hec.gov.rw/updates/scholarships | Government scholarship notices and bilateral/partner award announcements for eligible Rwandan applicants. |
+| Kenya | Ministry of Education: https://education.go.ke/scholarships/ | Official noticeboard for bilateral/partner scholarship opportunities for Kenyan applicants. |
+| Kenya | Universities Fund: https://www.universitiesfund.go.ke/ | Domestic public-university student-centred government scholarships; not international funding. |
+| Namibia | NSFAF: https://www.nsfaf.na/ | Student loans, grants and scholarships for eligible Namibian tertiary students locally and abroad. |
