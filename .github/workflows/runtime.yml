@@ -12,6 +12,7 @@ on:
     paths:
       - "src/sam_runtime/**"
       - "tests/unit/**"
+      - "tests/integration/**"
       - "pyproject.toml"
       - ".github/workflows/runtime.yml"
   workflow_dispatch:
