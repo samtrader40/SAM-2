@@ -169,8 +169,7 @@ class OperationalReadinessIntegrationTests(unittest.TestCase):
                 set(alert["payload"]),
                 {"status", "expired_leases", "oldest_queued_age_seconds",
                  "degraded_active_endpoints", "security_failures_24h",
-                 "backup_age_seconds", "backup_missing", "backup_integrity_failures",
-                 "backup_storage_free_bytes", "backup_storage_free_percent"},
+                 "backup_age_seconds", "backup_missing", "backup_integrity_failures"},
             )
 
 
