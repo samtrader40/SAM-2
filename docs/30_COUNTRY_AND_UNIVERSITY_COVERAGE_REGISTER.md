@@ -216,3 +216,14 @@ No country in this section is declared fully covered. For every country, univers
 - **Oceania/Pacific:** Australia and New Zealand university/funder mapping plus Pacific island country/territory education, environment and research authorities.
 
 This expansion is a structured discovery baseline. It does not claim exhaustive country coverage, exact endpoint verification, or permission to collect.
+ 
+### 8.3 Additional national authority leads (2026-12-13)
+
+| Country | Official authority / directory | Role and coverage boundary |
+|---|---|---|
+| Qatar | Ministry of Education Government Scholarship Platform: https://scholarship.edu.gov.qa | Current-year internal/external scholarship programme guidelines, approved universities, majors and application service. Scheme-specific nationality eligibility must be captured. |
+| Sri Lanka | National Research Council: https://www.nrc.gov.lk/index.php/investigator-driven-research-grants/ | National research funding for researchers affiliated with public R&D organisations; not an individual foreign-student scholarship. |
+| Thailand | National Research Council of Thailand: https://en.nrct.go.th/hilghlight/detail/488 | National research and innovation funding; proposals route through NRIIS, with scheme-specific eligibility. |
+| Angola, Botswana, Burkina Faso, Côte d’Ivoire, Ethiopia, Ghana, Kenya, Malawi, Mozambique, Namibia, Nigeria, Rwanda, Senegal, Sierra Leone, South Africa, Tanzania, Togo, Uganda, Zambia, Zimbabwe | Official SGCI council directory: https://sgciafrica.org/science-granting-councils/ | Cross-check for 20 sub-Saharan African research-system members and their named councils/ministry leads. Individual roles differ; SGCI membership does not prove that each member is itself a grant issuer. |
+
+The SGCI directory's 20-country membership is a useful regional completeness control for the research-council discovery layer. It is not a full national inventory and does not cover every African country, university, environment agency, scholarship programme or research institute.
