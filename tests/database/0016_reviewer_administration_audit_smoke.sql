@@ -1,0 +1,28 @@
+-- Reviewer administration audit must be append-only and omit password material.
+BEGIN;
+INSERT INTO reviewer_users(username,display_name,password_salt,password_hash,password_iterations,role)
+VALUES ('ci.admin.audit','CI Admin',decode('00112233445566778899aabbccddeeff','hex'),
+        decode('ffeeddccbbaa99887766554433221100ffeeddccbbaa99887766554433221100','hex'),
+        310000,'admin');
+INSERT INTO reviewer_users(username,display_name,password_salt,password_hash,password_iterations,role)
+VALUES ('ci.reader.audit','CI Reader',decode('00112233445566778899aabbccddeeff','hex'),
+        decode('ffeeddccbbaa99887766554433221100ffeeddccbbaa99887766554433221100','hex'),
+        310000,'reader');
+DO $$
+DECLARE audit_id bigint;
+BEGIN
+  SELECT id INTO audit_id FROM reviewer_admin_events
+   WHERE target_user_id=(SELECT id FROM reviewer_users WHERE username='ci.reader.audit')
+     AND event_type='account_created' ORDER BY id DESC LIMIT 1;
+  IF audit_id IS NULL THEN RAISE EXCEPTION 'Account creation was not audited'; END IF;
+  IF (SELECT details::text FROM reviewer_admin_events WHERE id=audit_id) LIKE '%password_hash%' THEN
+    RAISE EXCEPTION 'Password material leaked into audit event';
+  END IF;
+  BEGIN
+    UPDATE reviewer_admin_events SET reason='tampered' WHERE id=audit_id;
+    RAISE EXCEPTION 'Audit event update unexpectedly succeeded';
+  EXCEPTION WHEN raise_exception THEN
+    IF SQLERRM='Audit event update unexpectedly succeeded' THEN RAISE; END IF;
+  END;
+END $$;
+ROLLBACK;
