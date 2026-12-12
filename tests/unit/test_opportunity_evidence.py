@@ -28,6 +28,12 @@ class OpportunityEvidenceTests(unittest.TestCase):
   self.assertEqual(r.fields["deadline"].status,"stale")
   r=assess_opportunity_evidence([self.row(opportunity_cycle="2026")],opportunity_cycle="2027",required_fields=["deadline"])
   self.assertEqual(r.fields["deadline"].status,"review_required")
+ def test_cycle_claim_must_match_target_cycle(self):
+  r=assess_opportunity_evidence([self.row(field_key="cycle",claim_value="2026")],opportunity_cycle="2027",required_fields=["cycle"])
+  self.assertEqual(r.fields["cycle"].status,"review_required")
+ def test_supporting_source_does_not_verify(self):
+  r=assess_opportunity_evidence([self.row(source_authority="supporting_only",evidence_role="supporting")],opportunity_cycle="2027",required_fields=["deadline"])
+  self.assertEqual(r.fields["deadline"].status,"unknown")
  def test_missing_cycle_never_verifies(self):
   r=assess_opportunity_evidence([self.row(opportunity_cycle=None)],opportunity_cycle="2027",required_fields=["deadline"])
   self.assertEqual(r.fields["deadline"].status,"review_required")
