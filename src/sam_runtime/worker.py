@@ -56,7 +56,7 @@ class Worker:
         revision = config.get("config_revision")
         endpoint_id = run.get("endpoint_id")
         source_id = run.get("source_id")
-        if parser is None or not endpoint_url or not endpoint_id or not source_id or not isinstance(revision, int):
+        parser_key = config.get("parser_key")\n        parser_version = config.get("parser_version") or "rss-atom-v1"\n        expected_parser = {"rss-v1": "rss", "atom-v1": "atom"}.get(adapter_key)\n        if (parser is None or not endpoint_url or not endpoint_id or not source_id\n                or not isinstance(revision, int) or parser_key != expected_parser\n                or parser_version != "rss-atom-v1"):
             self._finish(run_id, "failed", "unsupported_adapter",
                          "Endpoint configuration or approved adapter is unavailable", failed=1)
             return True
