@@ -54,7 +54,7 @@ Move the fixture-validated collector toward a controlled staging and production 
 
 - Health snapshot unit tests pass on Python 3.11 and 3.12.
 - Health snapshot integration reads real PostgreSQL metric views without exposing URLs, credentials, or payloads.
-- Durable alert lifecycle and recovery transitions are tested; an approved external alert destination is configured and tested, or production activation remains blocked.
+- Durable alert lifecycle, safe payload enforcement, and recovery transitions are tested; an approved external alert destination is configured and tested, or production activation remains blocked.
 - Backup restore is demonstrated, not merely configured.
 - Source inventory and governance evidence are reviewed; each staging endpoint passes the current endpoint test and lifecycle gates.
 - A staging pilot completes without unsafe URL, TLS, redirect, parser, lease, or idempotency regressions.
