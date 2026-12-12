@@ -1,0 +1,123 @@
+# Scientific Research & Technology — Initial Source Candidate Inventory
+
+**Document ID:** SCI-TECH-SRC-001  
+**Status:** Initial research candidates only — none are registered, endpoint-tested, approved for collection, or enabled.  
+**Research date:** 2026-12-13  
+**Scope:** Global scientific research, publications, research projects and funding, emerging technologies, and research/innovation calls; MENA is a priority region, not an exclusion boundary.  
+**Language baseline:** Arabic and English discovery; Arabic-first reporting while preserving original titles, names, terminology, and source links.
+
+## 1. Purpose and non-activation rule
+
+This document establishes the first source-research tranche for SAM-2's Scientific Research & Technology coverage. It complements, and does not replace, the environmental candidate inventory (27), the Education & Opportunities source inventory (29), and the country/university coverage register (30).
+
+The inventory deliberately separates:
+- Primary funders and official research programme owners.
+- Institutional research repositories and scholarly metadata services.
+- Preprint services and publisher/repository feeds.
+- Secondary scholarly discovery indexes.
+
+A candidate appearing here is not an approved source, a tested endpoint, or permission to collect. No source URL is to be fetched by production workers because it appears in this document.
+
+The current collection runtime is limited to its implemented RSS/Atom adapters. API, OAI-PMH, SPARQL, bulk-download, HTML, and authenticated portal candidates remain discovery-only until the relevant adapter, endpoint contract, licensing/access review, and source-specific tests are separately approved.
+
+## 2. Candidate inventory
+
+| ID | Official source / service | Coverage and value | Access surface / evidence | Initial disposition |
+|---|---|---|---|---|
+| SCI-C001 | NCBI PubMed | Biomedical and life-science literature metadata, citations, abstracts, and query-based discovery | PubMed search pages and NCBI E-utilities; PubMed can create query-specific RSS feeds. Official E-utilities base: https://eutils.ncbi.nlm.nih.gov/entrez/eutils/ | High-priority discovery source. Query and feed definitions must be deliberately bounded; follow NCBI usage guidance and do not infer full-text reuse rights from metadata access. |
+| SCI-C002 | PubMed Central (PMC) | Repository metadata and full text for the subset of articles whose licences permit reuse | Official PMC developer services: https://pmc.ncbi.nlm.nih.gov/tools/developers/; OAI-PMH, BioC, E-utilities and other documented services | Metadata/full-text candidate with strict per-article licence handling. Automated retrieval must use the documented services; no systematic scraping of article pages. |
+| SCI-C003 | Europe PMC | Life-science literature metadata, abstracts, selected full text, preprints, and linked grant information | Official developer portal: https://dev.europepmc.org/developers; REST, OAI and bulk-download services | High-priority life-science discovery candidate. Confirm service-specific rate limits, data provenance, and article licence before storing or redistributing text. |
+| SCI-C004 | NIH RePORTER | NIH and selected non-NIH federal research awards, funded organisations, project descriptions, and linked publications | Official API: https://api.reporter.nih.gov/ | Primary authority for the award records it administers. US-focused coverage; API adapter and bounded query policy required. Do not generalise its coverage to global grants. |
+| SCI-C005 | CORDIS — European Commission | EU-funded research and innovation projects, organisations, results, and programme-level project discovery | Official services page: https://cordis.europa.eu/about/services; RSS feeds, search exports, SPARQL and open datasets | Primary institutional source for CORDIS project records. RSS is a possible first adapter candidate; test exact feed, pagination/updates, terms and overlap before onboarding. |
+| SCI-C006 | arXiv | Preprints across physics, mathematics, computer science, quantitative biology and related fields | Official service: https://arxiv.org/; RSS/Atom and API documentation must be verified from arXiv's own help pages before endpoint selection | Discovery source for preprints, not a peer-review or publication-quality signal. Preserve preprint status and version history; do not describe a preprint as peer-reviewed. |
+| SCI-C007 | bioRxiv | Biology preprints, including molecular biology, genomics, microbiology, immunology, bioinformatics and related fields | Official RSS directory: https://www.biorxiv.org/rss; official Atom feed service: https://connect.biorxiv.org/ | High-priority biology discovery candidate. Feeds expose recent preprints; retain preprint status, version, DOI and any later journal-publication relationship. |
+| SCI-C008 | medRxiv | Health and medical-science preprints | Official feed service: https://connect.medrxiv.org/ | Discovery-only. Clearly label preprints as not peer-reviewed; apply additional caution to clinical claims and do not treat them as medical guidance. |
+| SCI-C009 | OpenAlex | Cross-disciplinary scholarly works, authors, institutions, sources and topics | Official API documentation: https://help.openalex.org/api/; API base: https://api.openalex.org | Secondary discovery/indexing source, not the issuing authority or publisher. Basic access is available without a key, but rate limits and key/budget rules must be reviewed before any integration. |
+| SCI-C010 | NASA NSPIRES / NASA research proposal calls | NASA research announcements, proposal opportunities, and science/technology funding calls | NASA proposal information: https://www.nasa.gov/intelligent-systems-division/proposal-calls/; NSPIRES is the official NASA proposal system | Primary source for the specific NASA calls it administers. Discovery page is HTML; no current RSS/API contract assumed. Check eligibility and applicant/institution restrictions call by call. |
+| SCI-C011 | Kuwait Foundation for the Advancement of Sciences (KFAS) — Research Grants | Fundamental/applied research, research infrastructure, policy research, and young-researcher support | Official grant overview: https://www.kfas.org.kw/research/grants; research portal: https://research.kfas.org.kw/ | High-priority MENA institutional funding source. Confirm each programme's eligible applicant, institutional affiliation, geography, deadline, and current call rules. |
+| SCI-C012 | Saudi Research, Development and Innovation Authority (RDIA) — Funding | Saudi research grants, basic science, applied research, technology development, and innovation support | Official funding portal: https://rdia.gov.sa/en/programs/funding/ | High-priority MENA primary funder source. Eligibility and submission conditions vary by programme; endpoint is currently an HTML discovery surface. |
+| SCI-C013 | Saudi National Institute of Health (Saudi NIH) — Grants | National health research funding and related grant policies, forms and programme information | Official grants page: https://snih.gov.sa/en/our-services/grants/ | MENA health-research funding candidate. Verify the exact grant programme, applicant type, institutional requirements, and current call before reporting eligibility. |
+| SCI-C014 | Qatar University — Office of Research Support | Institutional research funding guidance and signposting to Qatar-based and external funders, including QRDI programmes | Official grants and funding page: https://www.qu.edu.qa/en-us/Research/offices/research-support/grants-and-funding/ | Institutional discovery source, not the primary authority for every external call. Follow each programme to the named funder and official call document. |
+| SCI-C015 | Qatar Research, Development and Innovation Council (QRDI) programmes | Academic research, national-priority research, graduate research sponsorship, technology development and innovation calls | Initial programme discovery through official university/funder references; QRDI call ownership and exact canonical pages require a separate direct verification pass | Priority MENA candidate family. Do not register a guessed endpoint or treat a university summary as the authoritative call. Verify the current QRDI domain, call documents and application route first. |
+
+## 3. Initial prioritization
+
+### Priority A — validate first
+1. PubMed / NCBI E-utilities and Europe PMC for biomedical and molecular-life-science metadata.
+2. CORDIS for official European research and innovation projects, beginning with its documented RSS service.
+3. bioRxiv and medRxiv for recent preprint discovery, with explicit non-peer-reviewed labelling.
+4. KFAS and Saudi RDIA for MENA research-funding discovery.
+5. NIH RePORTER for official US federal award records and linked publications.
+
+### Priority B — validate after the first controlled tests
+- arXiv for computer science, AI, quantitative biology, physics and mathematics.
+- OpenAlex as a secondary cross-disciplinary index, with source provenance retained.
+- NASA NSPIRES for research announcements and proposal opportunities.
+- Saudi NIH and Qatar-based institutional/QRDI funding routes after the primary programme pages are verified.
+
+## 4. Source authority and research-quality safeguards
+
+- A funder, grant administrator, university, research institute, publisher, or programme owner is authoritative only for the records it actually issues or administers.
+- Scholarly indexes (including OpenAlex) are discovery and metadata services; they do not replace the publisher, repository, funder, or institution for consequential claims.
+- Preprint services are not peer-review certification. Preserve preprint status and version; do not imply peer review, clinical validation, or consensus.
+- PubMed and Europe PMC records are bibliographic/metadata records. Full-text access and reuse depend on the relevant repository and article licence.
+- A grant record is not proof that a new funding call is open. Verify the current call, cycle, eligibility, budget, deadline, and official submission route.
+- A paper's abstract, title, or indexed keywords are not sufficient evidence for strong causal, clinical, or policy claims.
+- Conflicting records remain conflicted and require human review; do not silently resolve material differences using an aggregator.
+
+## 5. Required onboarding evidence per candidate
+
+Before creating an active source or endpoint record, capture:
+1. Source owner, canonical domain, authority tier, geographic scope, and record families.
+2. Exact endpoint URL and protocol (RSS, Atom, REST, OAI-PMH, SPARQL, bulk data, or manual HTML discovery).
+3. Official documentation linking the endpoint to the source owner.
+4. Terms, licence, copyright, privacy, robots/access policy, authentication, and permitted storage/reuse.
+5. Rate limits, request identification requirements, pagination, update cadence, response-size bounds, and failure behaviour.
+6. Adapter/parser key and version from the reviewed allowlist; unsupported formats remain manual/reviewer-assisted.
+7. Source-specific tests for redirects, TLS/DNS/IP safety, content type, timestamps, identifiers, pagination, and deduplication.
+8. Accountable source owner/reviewer and explicit source lifecycle approval.
+9. Evidence of primary-source traceability for every consequential claim.
+
+## 6. Taxonomy and scope gaps to resolve separately
+
+The existing taxonomy includes general research/publication item types but its initial topic-domain set is weighted toward environmental coverage. It does not yet provide a complete cross-disciplinary map for molecular biology, biotechnology, genomics, microbiology, AI, machine learning, computational biology, data science, robotics, and other technology areas.
+
+This inventory does not create new taxonomy values. A separate taxonomy-gap proposal must map candidate subject areas to existing domains, identify genuine gaps, assess database/reporting compatibility, and follow the taxonomy change-control process before any new topic-domain or subtopic is implemented.
+
+## 7. Geographic coverage gaps
+
+This is an initial global service inventory with a limited MENA funding tranche, not a country-by-country research map. Further research is required for:
+- Yemen and the wider Arabian Peninsula.
+- Jordan, Lebanon, Iraq, Palestine, Egypt, Morocco, Tunisia, Algeria and other MENA systems.
+- African national research councils and public research institutes.
+- South, East and Southeast Asian science agencies and research councils.
+- Latin American and Caribbean research funders and repositories.
+- European national research councils and institutional repositories beyond EU-level CORDIS.
+- North American agencies beyond NIH and NASA.
+- Oceania and Pacific research systems.
+
+No country is excluded because it is absent from this first tranche. Record mapped, verified, access-tested, approved and enabled states separately.
+
+## 8. Research references
+
+- NCBI E-utilities Quick Start: https://www.ncbi.nlm.nih.gov/books/NBK25500/
+- NCBI E-utilities In-Depth and usage guidance: https://www.ncbi.nlm.nih.gov/sites/books/NBK25499/
+- PMC developer services and reuse restrictions: https://pmc.ncbi.nlm.nih.gov/tools/developers/
+- Europe PMC developer resources: https://dev.europepmc.org/developers
+- NIH RePORTER API: https://api.reporter.nih.gov/
+- CORDIS services and reuse information: https://cordis.europa.eu/about/services
+- bioRxiv RSS: https://www.biorxiv.org/rss
+- bioRxiv Atom feeds: https://connect.biorxiv.org/
+- OpenAlex API reference and authentication: https://help.openalex.org/api/ and https://help.openalex.org/api/authentication/
+- NASA research proposal calls: https://www.nasa.gov/intelligent-systems-division/proposal-calls/
+- KFAS research grants: https://www.kfas.org.kw/research/grants
+- KFAS research portal: https://research.kfas.org.kw/
+- Saudi RDIA funding: https://rdia.gov.sa/en/programs/funding/
+- Saudi NIH grants: https://snih.gov.sa/en/our-services/grants/
+- Qatar University research grants and funding: https://www.qu.edu.qa/en-us/Research/offices/research-support/grants-and-funding/
+
+## 9. Acceptance status
+
+This document is complete as an initial candidate tranche only. It does not establish exhaustive global coverage, exact endpoint verification for every candidate, terms/licence approval, adapter implementation, live connectivity tests, staging acceptance, or source activation. All candidates remain outside the active source registry until the mandatory onboarding evidence is complete.
+
+**Next research step:** expand the MENA and country-level research-agency map, verify the QRDI primary call pages and official arXiv API/feed documentation, then select a small RSS/API pilot only after adapter and governance readiness are separately approved.
