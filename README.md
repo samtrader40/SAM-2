@@ -98,7 +98,8 @@ The specifications and implementation records are maintained in the docs directo
 | 40 | [Reviewer API Production Hardening](docs/40_REVIEWER_API_PRODUCTION_HARDENING.md) |
 | 41 | [Security Event Monitoring and Incident Response](docs/41_SECURITY_EVENT_MONITORING_AND_INCIDENT_RESPONSE.md) |
 | 42 | [Operational Alert Integrity and Recovery](docs/42_OPERATIONAL_ALERT_INTEGRITY_AND_RECOVERY.md) |
-| 43 | [Database Role Separation and Runtime Permissions](docs/43_DATABASE_ROLE_SEPARATION_AND_RUNTIME_PERMISSIONS.md) |\n| 44 | [Process Lifecycle and Graceful Shutdown](docs/44_PROCESS_LIFECYCLE_AND_GRACEFUL_SHUTDOWN.md) |
+| 43 | [Database Role Separation and Runtime Permissions](docs/43_DATABASE_ROLE_SEPARATION_AND_RUNTIME_PERMISSIONS.md) |
+| 44 | [Process Lifecycle and Graceful Shutdown](docs/44_PROCESS_LIFECYCLE_AND_GRACEFUL_SHUTDOWN.md) |
 
 ## Project status
 
