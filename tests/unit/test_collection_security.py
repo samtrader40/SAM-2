@@ -88,6 +88,10 @@ class FeedParserTests(unittest.TestCase):
         atom = b'<feed xmlns="http://www.w3.org/2005/Atom"><entry><title>Paper</title><link href="https://example.org/p"/><published>2026-02-01</published><id>p1</id></entry></feed>'
         self.assertEqual(parse_feed(rss)[0].title, "Grant")
         self.assertEqual(parse_feed(atom)[0].url, "https://example.org/p")
+        unsafe = b"<rss><channel><item><title>X</title><link>javascript:alert(1)</link></item></channel></rss>"
+        self.assertIsNone(parse_feed(unsafe)[0].url)
+        with self.assertRaises(FeedParseError):
+            parse_feed(b"<rss><channel>")
         with self.assertRaises(FeedParseError):
             parse_feed(atom, expected_format="rss")
         with self.assertRaises(FeedParseError):
@@ -263,6 +267,36 @@ class TransportTests(unittest.TestCase):
                 fetch_bounded("https://example.org/feed", max_bytes=1024,
                               timeout_seconds=5, resolver=lambda *a, **k: dns_answer("93.184.216.34"))
         self.assertEqual(raised.exception.failure_class, "unsupported_content_encoding")
+
+    def test_redirect_limit_is_enforced(self):
+        from sam_runtime.transport import fetch_bounded
+        responses = [self._response(302, {"Location": "/one"}), self._response(302, {"Location": "/two"})]
+        hosts = []
+        class Connection:
+            def __init__(self, host, port, address, timeout):
+                self.response = responses.pop(0)
+            def request(self, *args, **kwargs):
+                pass
+            def getresponse(self):
+                return self.response
+            def close(self):
+                pass
+        def resolver(host, port, **kwargs):
+            hosts.append(host)
+            return dns_answer("93.184.216.34")
+        with patch("sam_runtime.transport._PinnedHTTPS", side_effect=Connection):
+            with self.assertRaises(FetchError) as raised:
+                fetch_bounded("https://example.org/feed", max_bytes=1024, timeout_seconds=5, max_redirects=1, resolver=resolver)
+        self.assertEqual(raised.exception.failure_class, "unsafe_redirect")
+        self.assertEqual(len(hosts), 2)
+
+    def test_socket_timeout_is_classified_as_timeout(self):
+        import socket as socket_module
+        from sam_runtime.transport import fetch_bounded
+        with patch("sam_runtime.transport._PinnedHTTPS", side_effect=socket_module.timeout()):
+            with self.assertRaises(FetchError) as raised:
+                fetch_bounded("https://example.org/feed", max_bytes=1024, timeout_seconds=5, resolver=lambda *a, **k: dns_answer("93.184.216.34"))
+        self.assertEqual(raised.exception.failure_class, "timeout")
 
 if __name__ == "__main__":
     unittest.main()
