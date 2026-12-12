@@ -121,6 +121,9 @@ The following additions are based on official provider, government, ministry, or
 | EDU-S017 | Yemen Ministry of Higher Education and Scientific Research — Official Announcements | Yemen; national scholarship announcements and cultural-exchange calls | Government scholarships, nominations, announcements | Official ministry announcements and scholarship portal links. Verify the ministry domain, specific call, official application platform and current deadline. Treat social accounts only as secondary channels unless linked or confirmed by the ministry. |
 | EDU-S018 | OECD — Financial Support for International Students country/programme mapping | Comparative map across 36 OECD countries; 45 identified government-sponsored programmes in the reviewed report | Discovery and country coverage planning | Secondary comparative research, not an issuing authority and explicitly not exhaustive. Use it to generate country leads; confirm every programme on the responsible government's official page. |
 | EDU-S019 | U.S. Department of Commerce — Education Scholarship Information by Country | Cross-country directory of scholarship-granting entities | Discovery of national agencies and funders | U.S. government discovery directory; listed entities may be governments, universities, or private funders. Follow each listing to its actual provider and verify the live call there. |
+| EDU-S020 | Fulbright Foreign Student Program / Fulbright country offices | More than 160 countries; graduate study and research in the United States | Primary programme framework; country commission or U.S. Embassy administers local applications | Eligibility, programme availability, deadlines, placement model and award terms vary by country. The country page/commission is essential; if the country is not listed, do not assume eligibility. |
+| EDU-S021 | Swissuniversities — Government Scholarships | Government scholarship information by country, including foreign government offers | Swiss national higher-education umbrella body's discovery/reference page | Use as a discovery lead for bilateral scholarship calls; confirm with the issuing government and current official call. |
+
 
 ### 9.2 University discovery and recognition checks
 
@@ -140,6 +143,9 @@ The following additions are based on official provider, government, ministry, or
 | EDU-R009 | Canadian Institutes of Health Research (CIHR) — Upcoming Funding Opportunities | Canadian health research grants and fellowships | Primary Canadian federal health research funder | Upcoming notices are early intelligence only. Confirm full opportunity and eligibility in the official application system when published. |
 | EDU-R010 | National Council for Scientific and Technological Development (CNPq), Brazil — Open Calls | Brazilian science, technology, innovation grants, scholarships and event support | Primary Brazilian public research funder | Calls can require Brazilian institutions or eligible domestic partners. Preserve the official Portuguese call document and any amendments; translate the key conditions for reporting. |
 | EDU-R011 | Swiss National Science Foundation (SNSF) — Funding / Open Calls | Swiss research project funding, mobility, postdoctoral and other schemes | Primary Swiss research funder | Verify eligible host institution, applicant career stage, scheme-specific nationality/residence rules, deadline and current call status. |
+| EDU-R012 | CAPES — International Scholarships and Grants | Brazil; international research mobility, scholarships and cooperation programmes | Primary Brazilian federal agency for graduate education funding | Review the specific edital (call), target country, host institution, applicant profile, and whether the award is for Brazilian nationals going abroad or foreign students coming to Brazil. |
+| EDU-R013 | DAAD Sub-Saharan Africa / In-Country and In-Region Scholarships | Selected Sub-Saharan African students, universities and development-related graduate programmes | Official DAAD regional programme source | Calls are programme- and institution-specific; many are restricted to Sub-Saharan African applicants and preselected courses. Verify the exact call and host list. |
+
 
 ### 9.4 Geographic coverage strategy
 
@@ -166,7 +172,17 @@ Regional work queues:
 
 Do not mark a region or country "covered" merely because one national portal is listed. Maintain a country coverage matrix with source families discovered, official source links, gaps, last review date and responsible follow-up.
 
-## 10. Discovery intelligence and source hierarchy
+## 10. Conferences, events and competition discovery sources
+
+| ID | Candidate source | Coverage / use | Authority role | Initial handling |
+|---|---|---|---|---|
+| EDU-E001 | IEEE Conference Search | IEEE-sponsored and co-sponsored conferences worldwide; filter by keyword, date, location, sponsor and field | Official IEEE event discovery for IEEE-approved conferences | Verify event details and registration/abstract links on the individual conference's official site. Do not assume every event in the global scientific calendar is IEEE-sponsored. |
+| EDU-E002 | Official university, academy and scientific-society event calendars | Conferences, symposia, seminars, workshops and calls for abstracts | Primary when the institution/society is the organizer | Discover directly from organizers; preserve call documents, fees, deadlines, venue and travel-support details. |
+| EDU-E003 | National academies and professional scientific associations | Awards, meetings, student competitions, travel grants, early-career programmes | Primary for their own programmes and events | Build country and discipline-specific source records; verify membership, career-stage and country restrictions. |
+| EDU-I002 | Devpost Hackathons | Global/online hackathons and innovation challenges | Discovery platform and, for events hosted on Devpost, official event/application page | Verify named organizer, rules, eligibility, team requirements, costs, prizes and deadlines on the individual challenge page. A Devpost listing does not independently prove the organizer's legal identity or prize funding. |
+| EDU-I003 | Official national innovation agencies and challenge portals | Government-backed innovation challenges, startup competitions and entrepreneurship programmes | Primary for the agency's own calls | Discover via national science/technology ministries and innovation agencies; follow each challenge to its official rules. |
+
+## 11. Discovery intelligence and source hierarchy
 
 Use the following hierarchy for every record:
 
@@ -179,7 +195,7 @@ Use the following hierarchy for every record:
 
 A source may serve more than one role, but the role is assigned per fact. For example, a university can be primary for its own admission and scholarship, while an embassy is primary for the national nomination process of a government scholarship.
 
-## 11. Additional research references
+## 12. Additional research references
 
 - OECD, Financial support for international students: https://www.oecd.org/en/publications/international-student-mobility_2f807049-en/full-report/financial-support-for-international-students_8f0d3965.html
 - China Scholarship Council / Study in China: https://www.campuschina.org/ and https://studyinchina.csc.edu.cn/#/login
@@ -190,6 +206,11 @@ A source may serve more than one role, but the role is assigned per fact. For ex
 - Taiwan Scholarship portal: https://taiwanscholarship.moe.gov.tw/
 - Yemen Ministry of Higher Education announcements: https://www.moheye.net/ministry-ads/
 - U.S. Department of Commerce country scholarship information: https://www.trade.gov/education-scholarship-information-country
+- Fulbright Foreign Student Program: https://foreign.fulbrightonline.org/about/foreign-student-program
+- Swissuniversities Government Scholarships: https://www.swissuniversities.ch/en/service/scholarships-for-study-abroad/government-scholarships
+- CAPES International Scholarships and Grants: https://www.gov.br/capes/pt-br/acesso-a-informacao/acoes-e-programas/bolsas/bolsas-e-auxilios-internacionais
+- DAAD Sub-Saharan Africa scholarships: https://www.daad.org.za/en/find-funding/daad-scholarships/
+- IEEE Conference Search: https://events.ieee.org/search-ieee-conferences/
 - IAU / UNESCO WHED: https://iau.global/whed and https://whed.net/
 - ENIC-NARIC recognized HEIs: https://enic-naric.net/page-recognised-heis
 - TWAS Opportunities: https://twas.org/opportunities
@@ -199,7 +220,7 @@ A source may serve more than one role, but the role is assigned per fact. For ex
 - CNPq Open Calls: https://www.gov.br/cnpq/pt-br/chamadas/abertas-para-submissao
 - Swiss National Science Foundation Funding: https://www.snf.ch/en/ORgUpoSFePiH6QCp/page/get-a-grant
 
-## 12. Updated next steps
+## 13. Updated next steps
 
 1. Continue region-by-region and country-by-country source discovery; do not treat the current tranche as complete.
 2. Build the country coverage matrix and identify missing government, university, research, event, innovation and funding source families.
