@@ -31,7 +31,7 @@ BEGIN
   IF event_count <> 2 THEN RAISE EXCEPTION 'Failed login security events were not captured'; END IF;
 
   IF NOT EXISTS (SELECT 1 FROM reviewer_security_events
-      WHERE actor_user_id=security_user AND event_type='account.created') THEN
+      WHERE username_key='ci.security.admin' AND event_type='account.created') THEN
     RAISE EXCEPTION 'Reviewer account creation security event missing';
   END IF;
   IF (SELECT count(*) FROM reviewer_security_events
