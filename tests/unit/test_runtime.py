@@ -4,6 +4,7 @@ from unittest.mock import patch
 from sam_runtime.config import Settings
 from sam_runtime.scheduler import Scheduler
 from sam_runtime.worker import Worker
+from sam_runtime.database import RunNotEligible
 
 
 def settings():
@@ -108,7 +109,7 @@ class WorkerTests(unittest.TestCase):
 
 
     @patch("sam_runtime.worker.finish_run", return_value=True)
-    @patch("sam_runtime.worker.get_endpoint_validators", side_effect=__import__("sam_runtime.database", fromlist=["RunNotEligible"]).RunNotEligible())
+    @patch("sam_runtime.worker.get_endpoint_validators", side_effect=RunNotEligible())
     @patch("sam_runtime.worker.renew_lease", return_value=True)
     @patch("sam_runtime.worker.cancellation_requested", return_value=False)
     @patch("sam_runtime.worker.claim_one", return_value={
