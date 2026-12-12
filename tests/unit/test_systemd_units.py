@@ -58,6 +58,36 @@ class SystemdTemplateTests(unittest.TestCase):
         self.assertEqual(timer["Persistent"], "true")
         self.assertEqual(timer["Unit"], "sam2-backup.service")
 
+    def test_metrics_textfile_service_and_timer_are_hardened_and_optional(self):
+        service_unit = read_unit("sam2-metrics.service")
+        service = service_unit["Service"]
+        raw = (UNIT_DIR / "sam2-metrics.service").read_text(encoding="utf-8")
+        self.assertEqual(service["Type"], "oneshot")
+        self.assertEqual(service["User"], "sam2")
+        self.assertEqual(service["Group"], "node-exporter")
+        self.assertIn("sam2", service["SupplementaryGroups"])
+        self.assertIn("sam2-metrics-file", service["ExecStart"])
+        self.assertIn(
+            "SAM_METRICS_OUTPUT_FILE=/var/lib/node_exporter/textfile_collector/sam2.prom",
+            service["Environment"],
+        )
+        self.assertEqual(service["NoNewPrivileges"], "true")
+        self.assertEqual(service["ProtectSystem"], "strict")
+        self.assertEqual(service["ProtectHome"], "true")
+        self.assertIn("ReadOnlyPaths=/var/lib/sam2/backups", raw)
+        self.assertIn("ReadWritePaths=/var/lib/node_exporter/textfile_collector", raw)
+        self.assertNotIn("Restart=", raw)
+
+        timer = read_unit("sam2-metrics.timer")["Timer"]
+        self.assertEqual(timer["OnCalendar"], "hourly")
+        self.assertEqual(timer["Persistent"], "true")
+        self.assertEqual(timer["Unit"], "sam2-metrics.service")
+        self.assertEqual(timer["RandomizedDelaySec"], "5m")
+        self.assertEqual(
+            read_unit("sam2-metrics.timer")["Install"]["WantedBy"],
+            "timers.target",
+        )
+
     def test_reviewer_api_is_loopback_only_and_not_publicly_exposed(self):
         service = read_unit("sam2-review-api.service")["Service"]
         raw = (UNIT_DIR / "sam2-review-api.service").read_text(encoding="utf-8")
