@@ -2,35 +2,39 @@
 BEGIN;
 
 CREATE FUNCTION protect_operational_alert_state() RETURNS trigger
-LANGUAGE plpgsql AS $$
+LANGUAGE plpgsql AS $
 BEGIN
   IF TG_OP='DELETE' THEN
     RAISE EXCEPTION 'Operational alert state cannot be deleted; resolve it through synchronization';
   END IF;
-  IF OLD.alert_key IS DISTINCT FROM NEW.alert_key THEN
-    RAISE EXCEPTION 'Operational alert identity is immutable';
-  END IF;
   IF current_setting('sam.operational_alert_sync',true) IS DISTINCT FROM 'on' THEN
     RAISE EXCEPTION 'Operational alert state must be changed through sync_operational_alerts';
   END IF;
+  IF TG_OP='UPDATE' AND OLD.alert_key IS DISTINCT FROM NEW.alert_key THEN
+    RAISE EXCEPTION 'Operational alert identity is immutable';
+  END IF;
   RETURN NEW;
 END;
-$$;
+$;
 
 CREATE TRIGGER operational_alert_state_guard
-BEFORE UPDATE OR DELETE ON operational_alerts
+BEFORE INSERT OR UPDATE OR DELETE ON operational_alerts
 FOR EACH ROW EXECUTE FUNCTION protect_operational_alert_state();
 
-CREATE FUNCTION reject_operational_alert_event_mutation() RETURNS trigger
-LANGUAGE plpgsql AS $$
+CREATE FUNCTION protect_operational_alert_event() RETURNS trigger
+LANGUAGE plpgsql AS $
 BEGIN
-  RAISE EXCEPTION 'Operational alert events are immutable';
+  IF TG_OP='INSERT'
+     AND current_setting('sam.operational_alert_sync',true)='on' THEN
+    RETURN NEW;
+  END IF;
+  RAISE EXCEPTION 'Operational alert events are append-only and managed by synchronization';
 END;
-$$;
+$;
 
 CREATE TRIGGER operational_alert_events_immutable
-BEFORE UPDATE OR DELETE ON operational_alert_events
-FOR EACH ROW EXECUTE FUNCTION reject_operational_alert_event_mutation();
+BEFORE INSERT OR UPDATE OR DELETE ON operational_alert_events
+FOR EACH ROW EXECUTE FUNCTION protect_operational_alert_event();
 
 CREATE OR REPLACE FUNCTION sync_operational_alerts(p_alerts jsonb)
 RETURNS integer
@@ -51,6 +55,7 @@ BEGIN
     RAISE EXCEPTION 'operational alerts must be a JSON array';
   END IF;
 
+  PERFORM set_config('sam.operational_alert_sync','on',true);
   FOR item IN SELECT value FROM jsonb_array_elements(p_alerts)
   LOOP
     IF jsonb_typeof(item) <> 'object'
