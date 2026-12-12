@@ -22,9 +22,14 @@ BEGIN
   SELECT source_a, r.review_type, 'approved', 'smoke-test'
   FROM (VALUES ('terms'),('robots'),('privacy'),('copyright'),('access_policy')) AS r(review_type);
 
-  INSERT INTO source_endpoints(source_id,endpoint_key,display_name,endpoint_type,endpoint_url,access_method,adapter_key,lifecycle_state,enabled,last_tested_at)
-  VALUES(source_a,'rss-main','Main RSS','rss','https://shared.registry.invalid/feed.xml','rss_atom','rss-v1','active',true,now())
+  INSERT INTO source_endpoints(source_id,endpoint_key,display_name,endpoint_type,endpoint_url,access_method,adapter_key,lifecycle_state,enabled)
+  VALUES(source_a,'rss-main','Main RSS','rss','https://shared.registry.invalid/feed.xml','rss_atom','rss-v1','testing',false)
   RETURNING id INTO endpoint_a;
+
+  INSERT INTO source_endpoint_tests(source_id,endpoint_id,config_revision,outcome,tester_ref)
+  SELECT source_a,endpoint_a,config_revision,'success','smoke-test'
+  FROM source_endpoints WHERE id=endpoint_a;
+  UPDATE source_endpoints SET lifecycle_state='active',enabled=true WHERE id=endpoint_a;
 
   INSERT INTO source_endpoints(source_id,endpoint_key,display_name,endpoint_type,endpoint_url,access_method,adapter_key,lifecycle_state,enabled,last_tested_at)
   VALUES(source_a,'api-secondary','Secondary API','api','https://shared.registry.invalid/api','public_api','json-api-v1','paused',false,now())
