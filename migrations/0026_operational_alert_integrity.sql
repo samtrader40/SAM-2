@@ -2,7 +2,7 @@
 BEGIN;
 
 CREATE FUNCTION protect_operational_alert_state() RETURNS trigger
-LANGUAGE plpgsql AS $
+LANGUAGE plpgsql AS $$
 BEGIN
   IF TG_OP='DELETE' THEN
     RAISE EXCEPTION 'Operational alert state cannot be deleted; resolve it through synchronization';
@@ -15,14 +15,14 @@ BEGIN
   END IF;
   RETURN NEW;
 END;
-$;
+$$;
 
 CREATE TRIGGER operational_alert_state_guard
 BEFORE INSERT OR UPDATE OR DELETE ON operational_alerts
 FOR EACH ROW EXECUTE FUNCTION protect_operational_alert_state();
 
 CREATE FUNCTION protect_operational_alert_event() RETURNS trigger
-LANGUAGE plpgsql AS $
+LANGUAGE plpgsql AS $$
 BEGIN
   IF TG_OP='INSERT'
      AND current_setting('sam.operational_alert_sync',true)='on' THEN
@@ -30,7 +30,7 @@ BEGIN
   END IF;
   RAISE EXCEPTION 'Operational alert events are append-only and managed by synchronization';
 END;
-$;
+$$;
 
 CREATE TRIGGER operational_alert_events_immutable
 BEFORE INSERT OR UPDATE OR DELETE ON operational_alert_events
@@ -156,7 +156,7 @@ BEGIN
   PERFORM set_config('sam.operational_alert_sync','off',true);
   RETURN v_count;
 END;
-$;
+$$;
 
 COMMENT ON FUNCTION sync_operational_alerts(jsonb) IS
   'Synchronizes fixed, safe health counters only; rejects arbitrary fields and records durable lifecycle events.';
