@@ -12,7 +12,7 @@ DECLARE
   endpoint_runs bigint;
   endpoint_failures bigint;
   rate_limited_failures bigint;
-  queued_runs bigint;
+  v_queued_runs bigint;
 BEGIN
   INSERT INTO sources(
     source_key,name,canonical_domain,source_class,authority_tier,
@@ -75,8 +75,8 @@ BEGIN
   IF rate_limited_failures < 1 THEN
     RAISE EXCEPTION 'Failure-class metrics view is incorrect';
   END IF;
-  SELECT queued_runs INTO queued_runs FROM source_collection_queue_metrics;
-  IF queued_runs < 1 THEN
+  SELECT queued_runs INTO v_queued_runs FROM source_collection_queue_metrics;
+  IF v_queued_runs < 1 THEN
     RAISE EXCEPTION 'Queue metrics view is incorrect';
   END IF;
 END $$;
