@@ -107,6 +107,23 @@ sam2-preflight-metrics checks fixed host-readiness conditions, including service
 - **Fixture-only accepted:** secure collection and opportunity intake integration against local/synthetic fixtures.
 - **Not staging-verified:** no operator-led host installation, service restart rehearsal, live monitoring integration, or staging source pilot is evidenced here.
 - **Not production-approved or active:** production source collection, external alert delivery, Telegram publishing, and dashboard deployment.
-- **Still incomplete:** scientific research/technology source inventory; end-to-end scoring/evaluation/reporting/archive integration; production backup and recovery arrangements.
+- **Still incomplete:** exhaustive country-by-country coverage and endpoint/governance verification across the three source inventories; end-to-end scoring/evaluation/reporting/archive integration; production backup and recovery arrangements.
 
 The canonical status matrix, release gates, and next controlled sequence are in [Implementation Status and Acceptance Register](53_IMPLEMENTATION_STATUS_AND_ACCEPTANCE_REGISTER.md). Do not promote any capability to a later status without its own evidence.
+
+
+## 6. Global inventory and Staging preparation continuation
+
+The three source domains now have an expanded, linked discovery baseline:
+
+- [Environmental candidate inventory (27)](27_OFFICIAL_SOURCE_CANDIDATE_INVENTORY.md) includes additional regional institutional leads. HTML pages remain discovery-only unless a supported adapter is separately approved.
+- [Education & Opportunities candidate inventory (29)](29_EDUCATION_OPPORTUNITY_SOURCE_CANDIDATES.md) adds national funding and country-discovery anchors and reinforces issuer/host eligibility controls.
+- [Country and university coverage register (30)](30_COUNTRY_AND_UNIVERSITY_COVERAGE_REGISTER.md) now includes cross-domain country leads, authority-role distinctions and explicit unresolved systems.
+- [Scientific Research & Technology candidate inventory (54)](54_SCIENTIFIC_RESEARCH_AND_TECHNOLOGY_SOURCE_CANDIDATES.md) adds official research-funder anchors across multiple regions.
+- [Global Source Coverage Matrix (55)](55_GLOBAL_SOURCE_COVERAGE_MATRIX.md) is the consolidated country/region and source-family gap-control layer.
+
+These updates improve discovery coverage but do not complete every country's university, environment, research, scholarship, event or local-language source map. They do not verify exact endpoints, terms, adapter fit or eligibility for every source. No candidate is registered in PostgreSQL or enabled.
+
+The [Staging Operations Pack (56)](56_STAGING_OPERATIONS_PACK.md) consolidates host, identity, secrets, PostgreSQL, process supervision, backup/recovery, metrics, incident response, source-governance and acceptance evidence requirements. It is a preparation document only. There is no recorded staging host, operator-led rehearsal, off-host encrypted backup, staging restore drill, measured RPO/RTO, or staging acceptance in this update.
+
+The source-governance gate remains ahead of source registration. The staging pack must not be interpreted as authorization for live collection, Telegram, external alert delivery or production deployment.
