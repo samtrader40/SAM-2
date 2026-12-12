@@ -65,8 +65,12 @@ def resolve_public_target(url: str, *, resolver=socket.getaddrinfo,
             ip = ipaddress.ip_address(address)
         except ValueError as exc:
             raise UnsafeDestination("DNS returned an invalid address") from exc
-        if not ip.is_global:
-            raise UnsafeDestination("DNS resolved to a non-public address")
+        if (not ip.is_global or ip.is_private or ip.is_loopback or ip.is_link_local
+                or ip.is_multicast or ip.is_reserved or ip.is_unspecified
+                or getattr(ip, "ipv4_mapped", None) is not None
+                or getattr(ip, "sixtofour", None) is not None
+                or getattr(ip, "teredo", None) is not None):
+            raise UnsafeDestination("DNS resolved to a non-public or special-purpose address")
         normalized = ip.compressed
         if normalized not in addresses:
             addresses.append(normalized)
