@@ -74,7 +74,10 @@ def create_reviewer(database_url: str, *, actor_id: str, username: str,
         raise ReviewerAdminError("Unsupported reviewer role")
     why = _reason(reason)
     salt = __import__("secrets").token_bytes(16)
-    digest = _password_hash(password, salt)
+    try:
+        digest = _password_hash(password, salt)
+    except AuthenticationError as exc:
+        raise ReviewerAdminError(str(exc)) from exc
     with connection(database_url) as conn, conn.cursor() as cur:
         _lock_admin_actor(cur, actor_id)
         _set_audit_context(cur, actor_id, why)
@@ -107,7 +110,10 @@ def update_reviewer(database_url: str, *, actor_id: str, target_id: str,
     if password is not None:
         import secrets
         salt = secrets.token_bytes(16)
-        digest = _password_hash(password, salt)
+        try:
+            digest = _password_hash(password, salt)
+        except AuthenticationError as exc:
+            raise ReviewerAdminError(str(exc)) from exc
 
     with connection(database_url) as conn, conn.cursor() as cur:
         # Serialize privilege-sensitive changes and last-admin checks.
