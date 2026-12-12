@@ -164,6 +164,54 @@ def inspect_latest_backup(directory: Path, *, now: datetime | None = None) -> di
         return {"status": "invalid", "age_seconds": 0, "size_bytes": 0}
 
 
+def inspect_backup_storage(directory: Path, *, min_free_bytes: int = 5 * 1024**3,
+                           min_free_percent: float = 10.0,
+                           min_free_inodes_percent: float = 5.0) -> dict:
+    """Inspect filesystem capacity without walking files or changing storage."""
+    if min_free_bytes < 0 or not 0 <= min_free_percent <= 100 or not 0 <= min_free_inodes_percent <= 100:
+        raise ValueError("Backup storage thresholds are outside their valid range")
+    directory = directory.expanduser()
+    if directory.is_symlink():
+        return {"status": "invalid", "free_bytes": 0,
+                "free_percent": 0.0, "free_inodes_percent": None}
+    try:
+        if not directory.exists():
+            return {"status": "missing", "free_bytes": 0,
+                    "free_percent": 0.0, "free_inodes_percent": None}
+        if not directory.is_dir():
+            return {"status": "invalid", "free_bytes": 0,
+                    "free_percent": 0.0, "free_inodes_percent": None}
+        stats = os.statvfs(directory)
+        block_size = stats.f_frsize or stats.f_bsize
+        total_bytes = stats.f_blocks * block_size
+        free_bytes = stats.f_bavail * block_size
+        if total_bytes <= 0 or block_size <= 0:
+            return {"status": "unavailable", "free_bytes": 0,
+                    "free_percent": 0.0, "free_inodes_percent": None}
+        free_percent = round((free_bytes / total_bytes) * 100, 2)
+        free_inodes_percent = (
+            round((stats.f_favail / stats.f_files) * 100, 2)
+            if stats.f_files > 0 else None
+        )
+        low_space = free_bytes < min_free_bytes or free_percent < min_free_percent
+        low_inodes = (
+            free_inodes_percent is not None
+            and free_inodes_percent < min_free_inodes_percent
+        )
+        status = "low_space" if low_space else "low_inodes" if low_inodes else "ok"
+        if low_space and low_inodes:
+            status = "low_space_and_inodes"
+        return {
+            "status": status,
+            "free_bytes": int(free_bytes),
+            "free_percent": free_percent,
+            "free_inodes_percent": free_inodes_percent,
+        }
+    except OSError:
+        return {"status": "unavailable", "free_bytes": 0,
+                "free_percent": 0.0, "free_inodes_percent": None}
+
+
 def verify_backup(archive: Path) -> dict:
     metadata = inspect_backup(archive)
     listing = _run(["pg_restore", "--list", str(archive.expanduser().resolve(strict=True))])
