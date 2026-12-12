@@ -88,6 +88,6 @@ BEGIN
     RAISE EXCEPTION 'Backup alert resolution event was not persisted';
   END IF;
 END;
-$;
+$$;
 
 ROLLBACK;
