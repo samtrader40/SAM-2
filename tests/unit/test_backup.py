@@ -91,7 +91,7 @@ class BackupVerificationTests(unittest.TestCase):
             archive = Path(directory) / "sam2-20261212T153000123456Z.dump"
             payload = b"synthetic-postgres-custom-archive"
             archive.write_bytes(payload)
-            created = datetime(2026, 12, 12, 15, 0, tzinfo=timezone.utc)
+            created = datetime(2026, 12, 12, 15, 30, tzinfo=timezone.utc)
             archive.with_name(archive.name + ".json").write_text(json.dumps({
                 "format": "postgresql-custom",
                 "file": archive.name,
@@ -132,6 +132,19 @@ class BackupVerificationTests(unittest.TestCase):
             )
             self.assertEqual(health["status"], "ok")
             self.assertEqual(health["age_seconds"], 86400)
+
+    def test_latest_backup_rejects_manifest_timestamp_mismatch(self):
+        with tempfile.TemporaryDirectory() as directory:
+            archive = Path(directory) / "sam2-20261212T153000123456Z.dump"
+            payload = b"synthetic-archive"
+            archive.write_bytes(payload)
+            archive.with_name(archive.name + ".json").write_text(json.dumps({
+                "format": "postgresql-custom", "file": archive.name,
+                "created_at": datetime(2026, 12, 12, 12, 0, tzinfo=timezone.utc).isoformat(),
+                "sha256": hashlib.sha256(payload).hexdigest(),
+                "size_bytes": len(payload),
+            }))
+            self.assertEqual(inspect_latest_backup(Path(directory))["status"], "invalid")
 
     def test_latest_backup_health_distinguishes_missing_and_corrupt_archives(self):
         with tempfile.TemporaryDirectory() as directory:
