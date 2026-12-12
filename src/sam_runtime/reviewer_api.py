@@ -2,6 +2,7 @@
 from __future__ import annotations
 import json
 import os
+from urllib.parse import parse_qs
 from wsgiref.simple_server import make_server
 from typing import Any
 from sam_runtime.config import Settings
@@ -24,7 +25,7 @@ _CONSOLE = """<!doctype html><html lang="en"><meta charset="utf-8"><meta name="v
 <script>
 let token=null,active=null;
 async function api(path,method='GET',body){const r=await fetch('/api'+path,{method,headers:{'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{})},...(body?{body:JSON.stringify(body)}:{})});const d=await r.json();if(!r.ok)throw Error(d.error||'Request failed');return d}
-async function login(){try{const d=await api('/login','POST',{username:username.value,password:password.value});token=d.access_token;loginbox(false);who.textContent=d.user.display_name+' · '+d.user.role;document.getElementById('admin').hidden=d.user.role!=='admin';await loadQueue();if(d.user.role==='admin')await loadAdminUsers()}catch(e){loginmsg.textContent=e.message}}
+async function login(){try{const d=await api('/login','POST',{username:username.value,password:password.value});token=d.access_token;loginbox(false);who.textContent=d.user.display_name+' · '+d.user.role;document.getElementById('admin').hidden=d.user.role!=='admin';await loadQueue();if(d.user.role==='admin'){await loadAdminUsers();await loadAudit()}}catch(e){loginmsg.textContent=e.message}}
 function loginbox(on){document.getElementById('login').hidden=!on;document.getElementById('workspace').hidden=on}
 async function logout(){try{await api('/logout','POST',{})}catch(e){}token=null;active=null;loginbox(true);queue.innerHTML='';detail.innerHTML=''}
 async function loadQueue(){try{const d=await api('/reviews');queue.innerHTML='<h2>Review queue</h2>'+d.tasks.map(t=>'<section><b>'+esc(t.title)+'</b><p>'+esc(t.public_id)+' · '+esc(t.status)+' · '+esc(t.priority)+'</p><button onclick="claim(\''+t.id+'\')">Claim and review</button> <button onclick="historyView(&quot;'+t.id+'&quot;)">Review history</button></section>').join('')||'<p>No pending reviews.</p>'}catch(e){queue.textContent=e.message}}
@@ -94,9 +95,11 @@ class ReviewAPI:
                     )
                     return self._json(start_response, "200 OK", {"revoked_sessions":count})
                 if method == "GET" and path == "/api/admin/audit":
-                    limit = int(environ.get("QUERY_STRING","limit=50").split("limit=")[-1].split("&")[0])
+                    query = parse_qs(environ.get("QUERY_STRING", ""))
+                    limit = int(query.get("limit", ["50"])[0])
+                    offset = int(query.get("offset", ["0"])[0])
                     return self._json(start_response, "200 OK",
-                        {"events": list_admin_events(self.database_url, limit=limit)})
+                        {"events": list_admin_events(self.database_url, limit=limit, offset=offset)})
                 return self._json(start_response, "404 Not Found", {"error":"Not found"})
             if method == "GET" and path == "/api/reviews":
                 if user["role"] not in {"admin","reviewer","reader"}:
