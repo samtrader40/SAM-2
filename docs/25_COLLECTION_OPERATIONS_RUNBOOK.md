@@ -29,7 +29,7 @@ Install the package with:
 pip install -e .
 ~~~
 
-Run separate supervised processes and the read-only health snapshot command:
+Run separate supervised processes and the health snapshot plus durable alert-state command:
 
 ~~~bash
 sam2-scheduler
