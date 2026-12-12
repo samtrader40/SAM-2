@@ -46,3 +46,8 @@ The healthcheck also inspects the backup filesystem with `statvfs` without recur
 ## Prometheus text exposition
 
 The `sam2-metrics` one-shot CLI exports a fixed, bounded-cardinality set of health, queue, backup, and filesystem-capacity gauges in Prometheus text format. It uses the same environment thresholds as `sam2-healthcheck`, writes metrics only to stdout, and never emits paths, URLs, credentials, source IDs, or raw errors. It does not persist alert state or expose an HTTP listener. Schedule it through an operator-managed local collector/textfile workflow with a scrape cadence appropriate for archive hashing cost. See [Read-only Operational Metrics Exporter](48_READ_ONLY_OPERATIONAL_METRICS_EXPORTER.md).
+
+
+## Prometheus alert rules
+
+The versioned rule pack `ops/prometheus/sam2-alerts.yml` covers health degradation, collection backlog/leases, security-classified failures, backup freshness/integrity, and backup storage pressure. It is validated in CI with Prometheus `promtool`, but is not loaded into a live Prometheus server. Alertmanager, receivers, escalation, and notification delivery are separate operator-approved deployment tasks. See [Prometheus Alert Rules and Operational Contract](49_PROMETHEUS_ALERT_RULES_AND_OPERATIONAL_CONTRACT.md).
