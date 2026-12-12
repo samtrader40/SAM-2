@@ -2,6 +2,7 @@
 import json
 import os
 import unittest
+from unittest.mock import patch
 from uuid import uuid4
 
 import psycopg
@@ -103,6 +104,23 @@ class OpportunityProcessorIntegrationTests(unittest.TestCase):
             cur.execute("SELECT count(*) FROM item_observations WHERE observation_id=%s",
                         (observation,))
             self.assertEqual(cur.fetchone()[0], 1)
+
+    def test_transient_processing_failure_is_retried_with_backoff(self):
+        observation = self._observation({"opportunity_candidates": [self._candidate()]})
+        with patch("sam_runtime.opportunity_processor.process_opportunity_observation",
+                   side_effect=RuntimeError("synthetic transient failure")):
+            result = process_batch(self.dsn, batch_size=10, worker_id="processor-test-retry")
+        self.assertGreaterEqual(result["retried"], 1)
+        with psycopg.connect(self.dsn) as conn, conn.cursor() as cur:
+            cur.execute(
+                "SELECT status,attempts,last_error_code,available_at>now() FROM opportunity_intake_jobs WHERE observation_id=%s",
+                (observation,),
+            )
+            status, attempts, error_code, delayed = cur.fetchone()
+            self.assertEqual(status, "retry")
+            self.assertEqual(attempts, 1)
+            self.assertEqual(error_code, "RuntimeError")
+            self.assertTrue(delayed)
 
     def test_observation_without_candidates_is_not_enqueued(self):
         observation = self._observation({"entries": [{"title": "News"}]})
