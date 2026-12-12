@@ -1,0 +1,134 @@
+# Education & Opportunities — Country and University Coverage Register
+
+**Document ID:** EDU-SRC-002  
+**Status:** Coverage-control register and first country-level research tranche; all entries remain candidates until source-specific onboarding approval.  
+**Research date:** 2026-12-12  
+**Related documents:** [Education & Opportunities Intelligence](28_EDUCATION_AND_OPPORTUNITIES_INTELLIGENCE.md) · [Initial Global Source Candidate Inventory](29_EDUCATION_OPPORTUNITY_SOURCE_CANDIDATES.md)
+
+## 1. Purpose
+
+This register prevents the source programme from becoming a short list of famous international scholarship portals. Coverage must be built country by country and institution by institution, including national ministries, scholarship boards, research councils, quality-assurance authorities, university graduate schools, departmental laboratories, research offices, careers pages, event calendars, and innovation offices.
+
+This is a living work register, not a claim that every country, institution, or opportunity has already been covered. A country is not marked complete merely because one national scholarship portal is known.
+
+## 2. Coverage model
+
+For every country or territory, research and track these source families independently:
+
+| Coverage dimension | Required source discovery |
+|---|---|
+| Government / education | Ministry of higher education, education ministry, foreign affairs scholarship desk, national scholarship board |
+| Research funding | National research council, science/technology ministry, innovation agency, public grant portal |
+| Recognition | Official university register, national accreditation / quality assurance authority, competent recognition body |
+| Universities | Official institution directory, then each institution's admissions, graduate school, international office, scholarship, research office, department/lab, careers and events pages |
+| Research institutions | National academies, public laboratories, institutes, hospital research centres and university-affiliated centres |
+| Events and innovation | Official university calendars, scientific societies, academies, public challenge portals, incubators and innovation agencies |
+| Local-language discovery | Official pages and announcements in the country's principal language(s), with original titles retained |
+
+A dimension is recorded as **identified**, **verified**, **access-tested**, **approved**, or **enabled**. These are separate states. No country receives a complete-coverage label until its required dimensions have evidence and gaps are documented.
+
+## 3. First country-level tranche — official leads
+
+The following are verified official starting points discovered in this research tranche. They are not a complete national source map and do not imply eligibility for foreign applicants.
+
+| Country | Official source / portal | Source role and important limitation |
+|---|---|---|
+| Indonesia | [KNB Scholarship — Directorate General of Higher Education](https://knb.kemdiktisaintek.go.id/) | Government scholarship for international applicants; programme cycle, eligible countries, partner universities, language, age and benefit details must be checked against the current call and guideline. The published 2026 schedule is historical by this research date; do not label it open. |
+| Indonesia | [Indonesia Global Talent Service — official study portal](https://igts.kemdiktisaintek.go.id/) | Government discovery portal for universities, programmes and scholarships. Each listing must be traced to its issuer and host university; portal presence alone is not proof of a live call. |
+| Pakistan | [Higher Education Commission — Scholarships](https://www.hec.gov.pk/english/scholarshipsgrants/pages/default.aspx) | National scholarship and fellowship index, including some programmes for foreign nationals and many for Pakistani applicants. Check the individual scheme's nationality and nomination conditions. |
+| Pakistan | [HEC — Learning Opportunities Abroad](https://www.hec.gov.pk/english/scholarshipsgrants/lao/pages/default.aspx) | Mainly a national nomination/processing channel for Pakistani and AJK nationals applying to foreign-funded awards; not a general international-student scholarship portal. |
+| Bangladesh | [University Grants Commission — International Scholarships/Fellowships](https://ugc.gov.bd/service-details/scholarshipfellowship) | Official notices include overseas study, joint research and fellowship calls. Many are restricted to Bangladeshi university teachers or nationals; inspect each notice and attachment. |
+| Bangladesh | [UGC — Research Grants, Scholarships and Fellowships](https://ugc.gov.bd/service-details/grant-scholarship-fellowship-RqK6C1Ewj7) | National research-support and fellowship notices; check applicant type, institution and funding conditions in each call. |
+| Bangladesh | [ICT Division — Research, Fellowship and Special Grants](https://ims.ictd.gov.bd/?lang=english) | Government funding portal for research, innovation and technology programmes; eligibility is described as citizens and eligible national institutions/organisations, not a general foreign-applicant route. |
+| Kenya | [Higher Education Loans Board — Postgraduate Scholarship](https://www.helb.co.ke/helb-products/helb-scholarships/post-graduate-scholarship/) | National postgraduate support for Kenyan students enrolled in recognised local universities. The 2026–27 call's stated closing date is 31 August 2026 and is therefore not an open call on the research date. |
+| Nigeria | [Federal Ministry of Education — Federal Scholarships Board](https://education.gov.ng/federal-scholarships-board-fsb/) | National foreign/local scholarship and fellowship administration, primarily for Nigerian scholars; track bilateral and Commonwealth-related notices separately. |
+| Nigeria | [Federal Ministry of Education — Scholarship Award Department](https://education.gov.ng/scholarship-award-department/) | Official scholarship award functions and programme families; verify each active call and its intended applicant group. |
+| Brazil | [CAPES — International Scholarships and Support](https://www.gov.br/capes/pt-br/acesso-a-informacao/acoes-e-programas/bolsas/bolsas-e-auxilios-internacionais) | National research and postgraduate funding programme index. Individual calls define eligible nationalities, institutions and modalities. |
+| Brazil | [CAPES — Foreigners in Brazil](https://www.gov.br/capes/en/access-to-information/actions-and-programs/scholarships-and-students/foreigners-in-brazil) | Official destination-side information for selected programmes involving foreign professors/researchers; not a blanket scholarship for all foreign students. |
+| Brazil | [CAPES — PEC-PG](https://www.gov.br/capes/pt-br/acesso-a-informacao/acoes-e-programas/bolsas/bolsas-e-auxilios-internacionais/bolsas-e-auxilios-internacionais/encontre-aqui/paises/multinacional/programa-de-estudantes-convenio-de-pos-graduacao-pec-pg) | Government cooperation route for postgraduate study in Brazil; listed benefits include stipend, health assistance and a return/arrival passage under the programme rules. Validate the active call and eligible partner countries. |
+| Dominican Republic | [MESCyT — International Scholarships](https://mescyt.gob.do/becas/internacionales/) | National outbound scholarship channel for Dominican citizens/residents. It also republishes cooperation offers from foreign governments and organisations; distinguish MESCyT's dissemination role from the actual award issuer. |
+| Colombia | [ICETEX — National Scholarship and Education Credit Information System](https://snibce.icetex.gov.co/) | National discovery/administration portal for scholarships and educational funding, including foreign university awards. Each listing must be followed to the university or funder's primary call. |
+
+## 4. Country coverage status
+
+The countries in section 3 are **initially mapped**, not fully covered. Their next research tasks are:
+
+- Indonesia: identify official university international admissions and graduate scholarship pages for all KNB host universities; separately map university-funded awards and department/lab recruitment.
+- Pakistan: map national research funding and university graduate-school/faculty funding pages; separate domestic applicant programmes from foreign-student schemes.
+- Bangladesh: map UGC-recognised university directory, national research councils and individual university research grants, fellowships and graduate admission pages.
+- Kenya: map Commission for University Education's recognised institution register, National Research Fund, university graduate schools and research centres; distinguish citizen-only support from international recruitment.
+- Nigeria: map NUC recognised institution listings, TETFund and national research/innovation agencies, university postgraduate schools and state scholarship boards.
+- Brazil: map CNPq and FAP agencies by state, CAPES programme calls, recognised postgraduate programme directories, university graduate programmes and research group pages.
+- Dominican Republic: map national university recognition/accreditation, MESCyT national and international calls, research/innovation programmes and university graduate schools.
+- Colombia: map Ministry of Education/SNIES and quality assurance, Minciencias calls, ICETEX, university graduate admissions and faculty/lab recruitment.
+
+## 5. University-level discovery protocol
+
+For each country, build a candidate university list from the competent national regulator and cross-check it against the IAU/UNESCO World Higher Education Database (WHED). WHED is a discovery and recognition reference, not a complete list of every training provider; its listing criteria exclude some institution types. Use the country's regulator as the controlling authority where available.
+
+For each university, inspect and record separate official URLs for:
+
+1. International admissions and application portal.
+2. Graduate school / postgraduate admissions.
+3. Scholarships, tuition waivers and financial aid.
+4. Faculty/department pages relevant to research areas.
+5. Laboratory and principal-investigator pages, including funded project vacancies.
+6. Research office, graduate research assistantships and internal grant calls.
+7. Careers and vacancies, including research assistant, technician, doctoral and postdoctoral roles.
+8. International office, exchange and visiting researcher programmes.
+9. Conferences, seminars, workshops and official event calendars.
+10. Innovation office, entrepreneurship centre, incubator and challenge competitions.
+
+Do not assume a university has one central scholarship page. Internal awards and supervisor-funded positions may be advertised only by a faculty, laboratory, research centre, or individual call. Record the exact page and the last checked date.
+
+## 6. Cross-country institution discovery and recognition
+
+- [IAU / UNESCO WHED](https://www.whed.net/) — global higher-education systems and recognised institution discovery. WHED currently describes coverage across 196 countries and territories and more than 20,800 recognised institutions. Its inclusion criteria and terms must be respected; do not bulk-copy the database.
+- [ENIC-NARIC — Recognised Higher Education Institutions](https://enic-naric.net/page-recognised-heis) — directs users to official national lists and explains that the national authority is generally the most direct recognition source.
+- [ENIC-NARIC — Country Pages](https://enic-naric.net/page-countries-of-the-networks) — country-level education bodies, recognised institutions, quality assurance and verification sources.
+- [UNESCO SDG 4 Knowledge Hub — WHED](https://www.unesco.org/sdg4education2030/en/knowledge-hub/world-higher-education-database) — corroborating description of the WHED reference function.
+
+These directories are starting points only. A university's own website is still required to verify its current programmes, calls, deadlines, supervisor vacancies and award conditions.
+
+## 7. Source and opportunity evidence rules
+
+Every candidate source record must capture:
+
+- Country/territory, source owner, official domain, source type and authority role.
+- Exact page URL, language, topic/record families and relevant institution/programme identifiers.
+- Whether the page is a discovery index, a primary issuer page, a host institution page, or a national nomination channel.
+- Access method, robots/terms/licence review, authentication requirement, rate limits, contact route and observed technical constraints.
+- Last manually checked date, evidence notes, known gaps and source lifecycle state.
+
+Every opportunity must separately verify issuer, host, funder, eligible nationalities, degree/career level, field, host programme, deadline/time zone, current-cycle status, application route and all funding components (tuition, stipend, accommodation, insurance, travel, research/bench fees and exclusions). Do not infer full funding from a headline or a previous cycle.
+
+Discovery platforms and national aggregators can reveal opportunities, but primary issuer/host documentation must substantiate material claims. Preserve both records and their relationship.
+
+## 8. Onboarding and activation gate
+
+No candidate in this document is registered or enabled merely because it appears here. Before controlled onboarding:
+
+1. Confirm source ownership and authority role.
+2. Review terms of service, robots policy, copyright, privacy and jurisdiction.
+3. Inspect access controls, authentication, API/feed availability and permitted collection method.
+4. Test the exact endpoint manually and with a safe fixture; document redirects, TLS, DNS/IP behavior, response size, content type, parser compatibility and rate limits.
+5. Confirm source identity, content stability, timestamps, pagination and update behaviour.
+6. Add source-specific tests and provenance/deduplication expectations.
+7. Obtain the required governance approval and record an explicit lifecycle transition.
+8. Enable only after the relevant stage-gate acceptance; monitor and disable safely on policy or reliability changes.
+
+Until then, all sources remain research candidates and production collection remains disabled.
+
+## 9. Next research sequence
+
+Continue in parallel workstreams, without treating this order as an exclusion:
+
+- Asia and Pacific: national higher-education regulators, scholarship agencies, research councils and university portals, including smaller and less-indexed systems.
+- Africa: ministries, national research funds, university commissions, public research institutes and university-level calls.
+- Latin America and Caribbean: national science agencies, higher-education information systems, public university postgraduate portals and national scholarship agencies.
+- Europe: country-level ministry and research council calls, university doctoral schools, faculty vacancies and internal doctoral funding.
+- Middle East and North Africa: ministries, national universities, research centres, bilateral cooperation offices and local-language notices.
+- North America: university graduate funding, research assistantships, federal/provincial/state research agencies, foundations and institution-specific calls.
+- Oceania: national research councils, university graduate schools, regional mobility and Pacific scholarship programmes.
+
+Progress must be reported as mapped/verified/access-tested/approved/enabled counts by country and source family. Do not report a single raw source count as proof of completeness.
