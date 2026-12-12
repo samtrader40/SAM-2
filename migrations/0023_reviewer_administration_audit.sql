@@ -3,7 +3,7 @@ BEGIN;
 
 -- Enforce the last-enabled-administrator invariant even for direct SQL updates.
 CREATE FUNCTION protect_last_enabled_reviewer_admin() RETURNS trigger
-LANGUAGE plpgsql AS $
+LANGUAGE plpgsql AS $$
 DECLARE
   enabled_admin_count integer;
 BEGIN
@@ -24,7 +24,7 @@ BEGIN
   END IF;
   RETURN NEW;
 END;
-$;
+$$;
 CREATE TRIGGER reviewer_last_admin_guard
 BEFORE INSERT OR UPDATE OF role,enabled ON reviewer_users
 FOR EACH ROW EXECUTE FUNCTION protect_last_enabled_reviewer_admin();
