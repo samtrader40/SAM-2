@@ -4,7 +4,7 @@
 
 Stage 52 separates Prometheus metrics collection from the application's write-capable runtime identity. `sam2-metrics` and `sam2-metrics-file` now require `SAM_METRICS_DATABASE_URL`, which must authenticate as a LOGIN member of the `sam2_metrics` NOLOGIN group role.
 
-The metrics role can read only three aggregate operational views. It cannot read detailed endpoint records, source or reviewer tables, opportunity data, backup tables, or operational alert records. It cannot write data, use sequences, execute application functions, or inherit the runtime/backup roles.
+The metrics role can read only three aggregate operational views. It cannot read detailed endpoint records, source or reviewer tables, opportunity data, backup tables, or operational alert records. It cannot write data, use sequences, execute application functions, or inherit the runtime/backup roles. PUBLIC execution on application functions is revoked, while explicit function execution remains granted to `sam2_runtime`.
 
 The application `SAM_DATABASE_URL` remains reserved for the application runtime and `sam2-healthcheck`, which must persist alert-state transitions. The metrics commands do not fall back to `SAM_DATABASE_URL`.
 
@@ -18,7 +18,7 @@ Migration `0029_metrics_readonly_role.sql` creates `source_collection_active_end
 - `source_collection_failure_metrics`
 - `source_collection_queue_metrics`
 
-The existing detailed `source_collection_health` view remains inaccessible to `sam2_metrics`. No broad default table privileges are configured for the metrics role. Future metrics requirements must add a reviewed, minimal aggregate view and an explicit grant rather than widening table access.
+The existing detailed `source_collection_health` view remains inaccessible to `sam2_metrics`. PUBLIC function execution is revoked for application functions and explicitly granted to `sam2_runtime`; the metrics role receives no function execution. No broad default table privileges are configured for the metrics role. Future metrics requirements must add a reviewed, minimal aggregate view and an explicit grant rather than widening table access.
 
 ## Runtime configuration
 
