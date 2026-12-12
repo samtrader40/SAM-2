@@ -5,7 +5,7 @@ import math
 import os
 import sys
 
-from .health import collect_health_from_environment
+from .health import collect_metrics_health_from_environment
 
 
 _HEALTH_STATES = {"ok", "degraded"}
@@ -108,11 +108,11 @@ def render_prometheus(snapshot: dict) -> str:
 
 
 def main() -> None:
-    if not os.environ.get("SAM_DATABASE_URL", "").strip():
-        print("sam2-metrics: SAM_DATABASE_URL is required", file=sys.stderr)
+    if not os.environ.get("SAM_METRICS_DATABASE_URL", "").strip():
+        print("sam2-metrics: SAM_METRICS_DATABASE_URL is required", file=sys.stderr)
         raise SystemExit(2)
     try:
-        snapshot = collect_health_from_environment()
+        snapshot = collect_metrics_health_from_environment()
         output = render_prometheus(snapshot)
     except Exception:
         print("sam2-metrics: operational metrics are unavailable", file=sys.stderr)
