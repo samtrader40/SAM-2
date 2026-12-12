@@ -87,13 +87,13 @@ class PrometheusMetricsTests(unittest.TestCase):
                 main()
         self.assertEqual(raised.exception.code, 2)
         self.assertEqual(stdout.getvalue(), "")
-        self.assertIn("SAM_DATABASE_URL", stderr.getvalue())
+        self.assertIn("SAM_METRICS_DATABASE_URL", stderr.getvalue())
 
     def test_cli_exports_snapshot_without_mutating_alert_state(self):
         snapshot = {"status": "ok", "queue": {}, "backup": {"status": "missing"},
                     "backup_storage": {"status": "missing"}, "degradation_reasons": []}
         stdout = io.StringIO()
-        with patch.dict("os.environ", {"SAM_DATABASE_URL": "postgresql://synthetic"}, clear=False), \
+        with patch.dict("os.environ", {"SAM_METRICS_DATABASE_URL": "postgresql://synthetic"}, clear=False), \
              patch("sam_runtime.metrics.collect_metrics_health_from_environment", return_value=snapshot), \
              redirect_stdout(stdout):
             main()
