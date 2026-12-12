@@ -141,3 +141,6 @@ Update this register with each material phase change. Record commit SHA, exact w
 
 
 - **Southeast Asia source expansion:** commits `acb478d7e713d887a426d0347effe79f5d99413c` (54), `aed9671377b733894818d301cbb0ea6071c39b24` (55; section ordering corrected in follow-up), and `e19d430528ca60ece809d53670add67f606f8817` (30) add Vietnam NAFOSTED, Philippines DOST-PCIEERD and Indonesia BRIN official research-funding portals. Call-specific eligibility and host restrictions are retained; no source has been endpoint-tested or onboarded.
+
+
+- **Africa scholarship-source expansion:** commits `ed71c83e5a0f8bd16075251291b5257570788729` (29), `7e4f142feb579a2c15959b85c586801113ea26e8` (30), and `d648f9b47e40cab5c84cda7f5354f3dc27080c26` (55; regional section order corrected in follow-up) add Ghana Scholarships Authority/GETFund, Nigeria Federal Scholarships Board, Rwanda HEC, Kenya Ministry of Education/Universities Fund and Namibia NSFAF. Nigeria's discontinued new BEA scholarship awards are explicitly marked inactive. These are candidate discovery sources, not individual source approvals or eligibility determinations.
