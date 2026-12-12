@@ -47,7 +47,26 @@ BEGIN
     RAISE EXCEPTION 'Operational alert event mutation unexpectedly succeeded';
   EXCEPTION WHEN raise_exception THEN
     IF SQLERRM='Operational alert event mutation unexpectedly succeeded' THEN RAISE; END IF;
-    IF SQLERRM NOT LIKE '%immutable%' THEN RAISE; END IF;
+    IF SQLERRM NOT LIKE '%append-only%' THEN RAISE; END IF;
+  END;
+
+  BEGIN
+    INSERT INTO operational_alert_events(alert_id,alert_key,event_type,severity,payload)
+    SELECT id,alert_key,'opened','warning','{}'::jsonb
+      FROM operational_alerts WHERE alert_key=v_key;
+    RAISE EXCEPTION 'Direct operational alert event insertion unexpectedly succeeded';
+  EXCEPTION WHEN raise_exception THEN
+    IF SQLERRM='Direct operational alert event insertion unexpectedly succeeded' THEN RAISE; END IF;
+    IF SQLERRM NOT LIKE '%append-only%' THEN RAISE; END IF;
+  END;
+
+  BEGIN
+    INSERT INTO operational_alerts(alert_key,severity,status)
+    VALUES ('direct_alert_insert','warning','active');
+    RAISE EXCEPTION 'Direct operational alert insertion unexpectedly succeeded';
+  EXCEPTION WHEN raise_exception THEN
+    IF SQLERRM='Direct operational alert insertion unexpectedly succeeded' THEN RAISE; END IF;
+    IF SQLERRM NOT LIKE '%sync_operational_alerts%' THEN RAISE; END IF;
   END;
 
   BEGIN
