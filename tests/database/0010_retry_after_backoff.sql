@@ -9,6 +9,10 @@ DECLARE
   claimed source_runs%ROWTYPE;
   started_at timestamptz;
   retry_at timestamptz;
+  endpoint_runs bigint;
+  endpoint_failures bigint;
+  rate_limited_failures bigint;
+  queued_runs bigint;
 BEGIN
   INSERT INTO sources(
     source_key,name,canonical_domain,source_class,authority_tier,
@@ -59,6 +63,21 @@ BEGIN
   END IF;
   IF retry_source_run(rid,5,30,3600) IS DISTINCT FROM retry_id THEN
     RAISE EXCEPTION 'Retry-After retry creation was not idempotent';
+  END IF;
+
+  SELECT runs_24h,failures_24h INTO endpoint_runs,endpoint_failures
+  FROM source_collection_health WHERE endpoint_id=eid;
+  IF endpoint_runs < 1 OR endpoint_failures < 1 THEN
+    RAISE EXCEPTION 'Per-endpoint collection health view is incorrect';
+  END IF;
+  SELECT failures_24h INTO rate_limited_failures
+  FROM source_collection_failure_metrics WHERE failure_class='rate_limited';
+  IF rate_limited_failures < 1 THEN
+    RAISE EXCEPTION 'Failure-class metrics view is incorrect';
+  END IF;
+  SELECT queued_runs INTO queued_runs FROM source_collection_queue_metrics;
+  IF queued_runs < 1 THEN
+    RAISE EXCEPTION 'Queue metrics view is incorrect';
   END IF;
 END $$;
 ROLLBACK;
