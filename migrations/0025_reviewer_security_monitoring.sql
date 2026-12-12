@@ -98,12 +98,14 @@ BEGIN
   ELSE
     IF OLD.role IS NOT DISTINCT FROM NEW.role
        AND OLD.enabled IS NOT DISTINCT FROM NEW.enabled
-       AND OLD.password_hash IS NOT DISTINCT FROM NEW.password_hash THEN
+       AND OLD.password_hash IS NOT DISTINCT FROM NEW.password_hash
+       AND OLD.password_salt IS NOT DISTINCT FROM NEW.password_salt THEN
       RETURN NEW;
     END IF;
     before_data := jsonb_build_object('role',OLD.role,'enabled',OLD.enabled);
     after_data := jsonb_build_object('role',NEW.role,'enabled',NEW.enabled,
-      'password_changed',OLD.password_hash IS DISTINCT FROM NEW.password_hash);
+      'password_changed',(OLD.password_hash IS DISTINCT FROM NEW.password_hash
+                         OR OLD.password_salt IS DISTINCT FROM NEW.password_salt));
     INSERT INTO reviewer_security_events(event_type,severity,actor_user_id,username_key,details)
     VALUES ('account.updated','high',actor_id,lower(NEW.username),
       jsonb_build_object('before',before_data,'after',after_data));
