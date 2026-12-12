@@ -1,13 +1,13 @@
-# SAM — Sustainability & Environmental Intelligence
+# SAM — Personal Intelligence System
 
-SAM is an independent environmental and sustainability intelligence system. It discovers, verifies, organizes, analyzes, and communicates relevant opportunities and developments from traceable sources.
+SAM is a personal intelligence system spanning three primary domains: Climate & Environment; Education & Opportunities; and Scientific Research & Technology. It discovers, verifies, organizes, analyzes, and communicates relevant developments and opportunities from traceable sources.
 
 Its planned primary delivery channel is Telegram, supported by a searchable archive and a future dashboard. The repository contains project specifications and an initial, CI-tested database implementation foundation; application services and automated delivery are still under development.
 
 ## Objectives
 
-- Monitor relevant, permitted sources across environmental and sustainability domains.
-- Discover opportunities, research, publications, conferences, events, initiatives, policies, reports, and material developments.
+- Monitor relevant, permitted sources across climate and environment, education and opportunities, and scientific research and technology.
+- Discover scholarships, academic and research positions, training, conferences, events, competitions, funding calls, research, publications, initiatives, policies, reports, and material developments.
 - Preserve source provenance, original titles, publication/update dates, and collection timestamps.
 - Validate facts, distinguish uncertainty, and consolidate duplicates without losing evidence.
 - Produce concise Arabic intelligence reports while retaining original titles and source links.
@@ -28,7 +28,7 @@ These settings are approved requirements and must be reflected consistently in a
 
 ## Taxonomy baseline
 
-The initial controlled taxonomy is defined in [Taxonomy and Classification Framework](docs/TAXONOMY_AND_CLASSIFICATION.md). It separates 10 item types, 10 opportunity subtypes, 18 topic domains, subordinate subtopics, and four independent assessment dimensions. The taxonomy is versioned and may evolve through reviewed changes; the framework is not a claim that every category is already implemented in software.
+The initial controlled taxonomy is defined in [Taxonomy and Classification Framework](docs/TAXONOMY_AND_CLASSIFICATION.md). Global education and opportunity discovery, verification, and deduplication requirements are specified in [Education & Opportunities Intelligence](docs/28_EDUCATION_AND_OPPORTUNITIES_INTELLIGENCE.md). It separates 10 item types, 10 opportunity subtypes, 18 topic domains, subordinate subtopics, and four independent assessment dimensions. The taxonomy is versioned and may evolve through reviewed changes; the framework is not a claim that every category is already implemented in software.
 
 ## Operating principles
 
@@ -82,6 +82,8 @@ The specifications and implementation records are maintained in the docs directo
 | 24 | [Secure Collection Runtime and Adapters](docs/24_SECURE_COLLECTION_RUNTIME_AND_ADAPTERS.md) |
 | 25 | [Collection Operations Runbook](docs/25_COLLECTION_OPERATIONS_RUNBOOK.md) |
 | 26 | [Operational Readiness and Source Onboarding](docs/26_OPERATIONAL_READINESS_AND_SOURCE_ONBOARDING.md) |
+| 27 | [Initial Environmental Source Candidate Inventory](docs/27_OFFICIAL_SOURCE_CANDIDATE_INVENTORY.md) |
+| 28 | [Education and Opportunities Intelligence](docs/28_EDUCATION_AND_OPPORTUNITIES_INTELLIGENCE.md) |
 
 ## Project status
 
