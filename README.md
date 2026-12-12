@@ -86,6 +86,7 @@ The specifications and implementation records are maintained in the docs directo
 | 28 | [Education and Opportunities Intelligence](docs/28_EDUCATION_AND_OPPORTUNITIES_INTELLIGENCE.md) |
 | 29 | [Education Opportunity Source Candidates](docs/29_EDUCATION_OPPORTUNITY_SOURCE_CANDIDATES.md) |
 | 30 | [Country and University Coverage Register](docs/30_COUNTRY_AND_UNIVERSITY_COVERAGE_REGISTER.md) |
+| 31 | [Opportunity Intelligence Engine](docs/31_OPPORTUNITY_INTELLIGENCE_ENGINE.md) |
 
 ## Project status
 
@@ -93,9 +94,9 @@ The specifications and implementation records are maintained in the docs directo
 
 **Next phase:** Operational Readiness & Controlled Source Onboarding ([plan](docs/26_OPERATIONAL_READINESS_AND_SOURCE_ONBOARDING.md)). The read-only health snapshot is implemented; production source activation remains disabled until monitoring/alert delivery, operational ownership, and source-specific governance are approved.
 
-The repository includes PostgreSQL migrations through 0016, the source registry and lifecycle control plane, a database-backed scheduler/run manager, a pinned-address HTTPS transport, strict RSS/Atom adapters, hardened XML parsing, lease- and governance-guarded idempotent observation persistence, conditional retrieval, bounded Retry-After retry scheduling, PostgreSQL collection-health/queue metrics views, and a read-only JSON healthcheck command.
+The repository includes PostgreSQL migrations through 0017, the source registry and lifecycle control plane, a database-backed scheduler/run manager, a pinned-address HTTPS transport, strict RSS/Atom adapters, hardened XML parsing, lease- and governance-guarded idempotent observation persistence, conditional retrieval, bounded Retry-After retry scheduling, PostgreSQL collection-health/queue metrics views, and a read-only JSON healthcheck command.
 
-The latest CI suite validates Python 3.11 and 3.12, PostgreSQL 16 migrations and SQL smoke tests, database ownership/idempotency checks, and a local HTTPS fixture that exercises the worker, real transport, parser, and PostgreSQL without contacting external sources. No production source endpoint is enabled. Monitoring exporters, alert delivery, dashboards, source-by-source production onboarding, and downstream normalization/validation/analysis/reporting services remain under development.
+The latest CI suite validates Python 3.11 and 3.12, PostgreSQL 16 migrations and SQL smoke tests, database ownership/idempotency checks, and a local HTTPS fixture that exercises the worker, real transport, parser, and PostgreSQL without contacting external sources. No production source endpoint is enabled. Monitoring exporters, alert delivery, dashboards, source-by-source production onboarding, and The deterministic opportunity normalization and validation component is implemented and CI-tested on Python 3.11 and 3.12; database persistence integration, source-specific live onboarding, broader analysis/reporting orchestration, and downstream delivery remain under development.
 
 This is not yet a live production intelligence service, Telegram bot, AI service, or dashboard.
 

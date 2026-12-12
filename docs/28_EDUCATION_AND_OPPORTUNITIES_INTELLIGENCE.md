@@ -15,7 +15,7 @@ This document defines the editorial and source-governance requirements. It does 
 
 ## 2. Coverage catalogue
 
-All 49 user-reviewed entries are retained in the following six families.
+All 50 user-reviewed entries are retained in the following six families.
 
 ### 2.1 Scholarships
 
