@@ -1,4 +1,9 @@
 """PostgreSQL gateway. Transactional invariants live in SQL functions."""
+
+
+class RunNotEligible(RuntimeError):
+    """The worker no longer owns an eligible run or endpoint revision."""
+
 from contextlib import contextmanager
 from typing import Iterator, Any
 
@@ -78,7 +83,7 @@ def get_endpoint_validators(database_url: str, endpoint_id: str, config_revision
         )
         row = cur.fetchone()
         if row is None:
-            raise RuntimeError("Endpoint configuration revision is no longer current")
+            raise RunNotEligible("Endpoint configuration revision is no longer current")
         return row[0], row[1]
 
 
@@ -119,7 +124,7 @@ def persist_observation(database_url: str, *, source_id: str, run_id: str,
             (run_id, source_id, endpoint_id, worker_id, config_revision),
         )
         if cur.fetchone() is None:
-            raise RuntimeError("Run lease or endpoint eligibility changed before persistence")
+            raise RunNotEligible("Run lease or endpoint eligibility changed before persistence")
         cur.execute(
             """INSERT INTO source_observations(
                    source_id, source_run_id, observed_url, canonical_url, retrieved_at,
