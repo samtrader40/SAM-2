@@ -117,23 +117,26 @@ class TransportTests(unittest.TestCase):
         ]
         class Connection:
             def __init__(self, host, port, address, timeout):
+                self.host = host
                 self.response = responses.pop(0)
-                self.request_headers = None
             def request(self, method, path, headers):
-                self.request_headers = headers
+                captured_headers.append((self.host, dict(headers)))
             def getresponse(self):
                 return self.response
             def close(self):
                 pass
         hosts = []
+        captured_headers = []
         def resolver(host, port, **kwargs):
             hosts.append(host)
             return dns_answer("93.184.216.34")
         with patch("sam_runtime.transport._PinnedHTTPS", side_effect=Connection):
             result = fetch_bounded("https://example.org/feed", max_bytes=1024,
-                                  timeout_seconds=5, resolver=resolver)
+                                  timeout_seconds=5, etag='"source-etag"', resolver=resolver)
         self.assertEqual(result.status, 200)
         self.assertEqual(hosts, ["example.org", "other.example"])
+        self.assertIn("If-None-Match", captured_headers[0][1])
+        self.assertNotIn("If-None-Match", captured_headers[1][1])
 
     def test_https_downgrade_redirect_is_rejected(self):
         from sam_runtime.transport import fetch_bounded
@@ -191,6 +194,35 @@ class TransportTests(unittest.TestCase):
         self.assertEqual(captured["If-None-Match"], '"v2"')
         self.assertIn("If-Modified-Since", captured)
 
+
+
+    def test_tls_connection_preserves_hostname_for_sni(self):
+        from sam_runtime.transport import _PinnedHTTPS
+        class RawSocket:
+            def getpeername(self):
+                return ("93.184.216.34", 443)
+            def close(self):
+                pass
+        class Context:
+            def wrap_socket(self, raw, server_hostname):
+                self.server_hostname = server_hostname
+                return raw
+        context = Context()
+        with patch("sam_runtime.transport.socket.create_connection", return_value=RawSocket()), \
+             patch("sam_runtime.transport.ssl.create_default_context", return_value=context):
+            conn = _PinnedHTTPS("example.org", 443, "93.184.216.34", 5)
+            conn.connect()
+            self.assertEqual(context.server_hostname, "example.org")
+            conn.close()
+
+    def test_tls_certificate_failure_is_terminal(self):
+        import ssl
+        from sam_runtime.transport import fetch_bounded
+        with patch("sam_runtime.transport._PinnedHTTPS", side_effect=ssl.SSLCertVerificationError()):
+            with self.assertRaises(FetchError) as raised:
+                fetch_bounded("https://example.org/feed", max_bytes=1024,
+                              timeout_seconds=5, resolver=lambda *a, **k: dns_answer("93.184.216.34"))
+        self.assertEqual(raised.exception.failure_class, "tls_validation")
 
 if __name__ == "__main__":
     unittest.main()
