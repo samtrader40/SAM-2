@@ -12,6 +12,8 @@ on:
     paths:
       - "migrations/**"
       - "tests/database/**"
+      - "src/sam_runtime/database.py"
+      - "src/sam_runtime/worker.py"
       - ".github/workflows/database.yml"
   workflow_dispatch:
 
