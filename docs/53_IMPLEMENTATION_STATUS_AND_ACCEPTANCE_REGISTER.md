@@ -138,3 +138,6 @@ Update this register with each material phase change. Record commit SHA, exact w
 
 
 - **MENA country coverage refinement:** commits `d46a130497bc0f85cdc8a779b5135c09de8b2c42` (29), `92586d5a570d640fb337a2938809915d79487dfb` (30), `a388825209d2f9a2981ae316296ad9482d5ed1e2` (27), `dbeecd41b68c864dc85e169f49c78abf0400f272` (54), and `501368301da4adf1121d320968d06766749b2dbc` (55; section ordering corrected in follow-up) add Yemen ministry scholarship and environment authority leads, Bahrain ministry scholarship and university research funding leads, and clarify that Yemen's national research grant portal and Bahrain's national research funder remain unverified. Yemen NDC 3.0 is used as authority evidence for EPA/CCU roles, not as a machine collection endpoint. No live sources or database records were added.
+
+
+- **Southeast Asia source expansion:** commits `acb478d7e713d887a426d0347effe79f5d99413c` (54), `aed9671377b733894818d301cbb0ea6071c39b24` (55; section ordering corrected in follow-up), and `e19d430528ca60ece809d53670add67f606f8817` (30) add Vietnam NAFOSTED, Philippines DOST-PCIEERD and Indonesia BRIN official research-funding portals. Call-specific eligibility and host restrictions are retained; no source has been endpoint-tested or onboarded.
