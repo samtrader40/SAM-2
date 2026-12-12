@@ -144,25 +144,44 @@ def create_incident(database_url: str, *, actor_id: str, category: str,
                    fingerprint,category,severity,status,title,subject_hash,occurrence_count,
                    first_seen_at,last_seen_at,created_by
                ) VALUES (%s,%s,%s,'open',%s,%s,%s,%s,%s,%s)
-               ON CONFLICT(fingerprint) DO UPDATE SET
-                 severity=EXCLUDED.severity,
-                 status=CASE WHEN reviewer_security_incidents.status='resolved'
-                             THEN 'open' ELSE reviewer_security_incidents.status END,
-                 occurrence_count=EXCLUDED.occurrence_count,
-                 first_seen_at=EXCLUDED.first_seen_at,last_seen_at=EXCLUDED.last_seen_at,
-                 acknowledged_by=CASE WHEN reviewer_security_incidents.status='resolved'
-                                       THEN NULL ELSE reviewer_security_incidents.acknowledged_by END,
-                 acknowledged_at=CASE WHEN reviewer_security_incidents.status='resolved'
-                                       THEN NULL ELSE reviewer_security_incidents.acknowledged_at END,
-                 resolved_by=NULL,resolved_at=NULL,resolution='',
-                 updated_at=now()
-               RETURNING id,status,(xmax=0) AS inserted""",
+               ON CONFLICT(fingerprint) DO NOTHING RETURNING id,status""",
             (alert["fingerprint"], category, alert["severity"], alert["title"],
              alert["subject_hash"], alert["count"], alert["first_seen_at"],
              alert["last_seen_at"], actor_id),
         )
-        incident_id, status, inserted = cur.fetchone()
-        event_type = "created" if inserted else "reopened"
+        row = cur.fetchone()
+        if row is not None:
+            incident_id, status = row
+            event_type = "created"
+        else:
+            cur.execute(
+                "SELECT id,status FROM reviewer_security_incidents WHERE fingerprint=%s FOR UPDATE",
+                (alert["fingerprint"],),
+            )
+            incident_id, prior_status = cur.fetchone()
+            if prior_status == "resolved":
+                cur.execute(
+                    """UPDATE reviewer_security_incidents
+                          SET severity=%s,status='open',occurrence_count=%s,
+                              first_seen_at=%s,last_seen_at=%s,acknowledged_by=NULL,
+                              acknowledged_at=NULL,resolved_by=NULL,resolved_at=NULL,
+                              resolution='',updated_at=now()
+                        WHERE id=%s""",
+                    (alert["severity"], alert["count"], alert["first_seen_at"],
+                     alert["last_seen_at"], incident_id),
+                )
+                status, event_type = "open", "reopened"
+            else:
+                cur.execute(
+                    """UPDATE reviewer_security_incidents
+                          SET severity=%s,occurrence_count=%s,first_seen_at=%s,
+                              last_seen_at=%s,updated_at=now()
+                        WHERE id=%s RETURNING status""",
+                    (alert["severity"], alert["count"], alert["first_seen_at"],
+                     alert["last_seen_at"], incident_id),
+                )
+                status, = cur.fetchone()
+                event_type = "refreshed"
         cur.execute(
             """INSERT INTO reviewer_security_incident_events(
                    incident_id,actor_user_id,event_type,details,reason
