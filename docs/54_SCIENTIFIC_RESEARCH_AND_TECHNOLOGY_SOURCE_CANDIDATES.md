@@ -91,7 +91,7 @@ This is an initial global service inventory with a limited MENA funding tranche,
 - Jordan, Lebanon, Iraq, Palestine, Egypt, Morocco, Tunisia, Algeria and other MENA systems.
 - African national research councils and public research institutes.
 - South, East and Southeast Asian science agencies and research councils.
-- Latin American and Caribbean research funders and repositories.
+- Latin American research funders and repositories.
 - European national research councils and institutional repositories beyond EU-level CORDIS.
 - North American agencies beyond NIH and NASA.
 - Oceania and Pacific research systems.
@@ -203,7 +203,7 @@ This tranche extends the initial MENA list with official research-funding and sc
 - **Africa:** the official SGCI directory now provides a 20-country sub-Saharan council cross-check and this inventory has added a substantial tranche of its members. Direct call authority remains to be checked for ministry/regulator members and countries outside SGCI; North, Central and other non-member African systems plus national university/research-institute sources remain incomplete.
 - **Asia:** official research-funding anchors now include India, Pakistan, Japan, Taiwan, Singapore, Bangladesh, Nepal, Sri Lanka, Thailand, Vietnam, Philippines and Indonesia. China, Republic of Korea, Malaysia, Mongolia, Central Asia and additional national university/research institute systems remain country-level work items; do not infer that no national funder exists.
 - **Europe:** Germany, France, Poland, Portugal, Romania, Spain and Türkiye now have national research-agency leads in addition to EU CORDIS. The United Kingdom, Italy, Netherlands, Nordics, Central/Eastern Europe, Balkans and smaller states still require separate national-council mapping. EU programmes do not replace national funders.
-- **Americas:** Brazil, United States, Canada, Argentina, Colombia, Dominican Republic, Ecuador, Panama, Peru and Uruguay now have national authority leads. Chile, Mexico, other Central American states, Caribbean countries and state/provincial agencies remain to be mapped.
+- **Americas:** Brazil, United States, Canada, Argentina, Colombia, Ecuador, Panama, Peru and Uruguay now have national authority leads. Chile, Mexico, other Central American states, state/provincial agencies remain to be mapped.
 - **Oceania/Pacific:** Australia and New Zealand have official funding leads. Pacific island country/territory systems and regional university/research centres remain unresolved.
 - **MENA:** Qatar QRDI, Iraq's national research management portal, Yemen's higher-education ministry and environmental authorities, and Bahrain's scholarship/university research channels are now mapped. Libya's national science/technology authority has unresolved legal establishment; Palestine's innovation-support role is not a general research grant authority. Bahrain and Yemen still lack a verified national competitive research-grant portal in this pass. Syria, Sudan, Mauritania, Somalia, Comoros and Djibouti require further national authority mapping.
 
@@ -287,7 +287,6 @@ Qatar now has separate government scholarship (document 29) and national RDI/res
 | SRT-LAC-002 | Brazil | CNPq: https://www.gov.br/cnpq/pt-br | National Council for Scientific and Technological Development; official portal lists scholarships, grants, open calls, calls under evaluation and results. | Official national portal; current calls and individual/institutional eligibility must be checked per scheme. |
 | SRT-LAC-003 | Brazil | CONFAP: https://confap.org.br/ | National forum of state research-support foundations. | Federation/coordination layer; map each state FAP separately and avoid treating CONFAP as a single grant issuer. |
 | SRT-LAC-004 | Colombia | Minciencias: https://minciencias.gov.co/ | National Ministry of Science, Technology and Innovation; official government science and innovation programmes/calls. | Primary national authority; verify current call pages, eligibility and application system per programme. |
-| SRT-LAC-005 | Dominican Republic | MESCyT: https://mescyt.gob.do/ | Ministry of Higher Education, Science and Technology; national higher-education and science policy/programme authority. | Verify specific scholarship and research programme issuers and current call conditions. |
 | SRT-LAC-006 | Ecuador | SENESCYT: https://www.educacionsuperior.gob.ec/ | Secretariat for Higher Education, Science, Technology and Innovation; national higher-education/science authority. | Official government portal identified; verify current programmes and call-specific application route. |
 | SRT-LAC-007 | Panama | SENACYT: https://www.senacyt.gob.pa/ | National Secretariat for Science, Technology and Innovation; national science/technology programmes and calls. | Official national portal; distinguish scholarship, research and innovation call families. |
 | SRT-LAC-008 | Peru | CONCYTEC: https://www.gob.pe/concytec | National Council for Science, Technology and Technological Innovation. | Official government authority page; verify current funding programme and application portal links. |
@@ -303,7 +302,7 @@ Qatar now has separate government scholarship (document 29) and national RDI/res
 
 The EU-CELAC funding-agency directory is used as a secondary discovery cross-check for Latin American and European agency names; the linked national agency/government sites above are the preferred primary portals. DFG's country/region partner overview independently identifies national research cooperation partners in Latin America, including CONICET (Argentina), CNPq/CAPES (Brazil), partner institutions in Colombia, CONARE (Costa Rica), SENESCYT (Ecuador) and SECIHTI/UNAM (Mexico). These partnership records establish research-system relationships, not an open call or blanket eligibility for foreign applicants.
 
-The country map remains incomplete for Bolivia, Chile, Costa Rica, Cuba, Guatemala, Mexico's current restructured science authority, Paraguay, Venezuela, Caribbean states and European countries not listed above. Belize, El Salvador, Honduras and Nicaragua have separate candidate/status records in section 15; these do not establish a national grant funder in every country. Do not infer absence from this tranche.
+The country map remains incomplete for Bolivia, Chile, Costa Rica, Guatemala, Mexico's current restructured science authority, Paraguay, Venezuela,  and European countries not listed above. Belize, El Salvador, Honduras and Nicaragua have separate candidate/status records in section 15; these do not establish a national grant funder in every country. Do not infer absence from this tranche.
 
 
 ## 14. South and Southeast Asia — national funding and research programme leads (2026-12-13)
