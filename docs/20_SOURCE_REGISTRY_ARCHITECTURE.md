@@ -94,3 +94,8 @@ Use least-privilege database roles. Registry administrators manage configuration
 ## 10. Implementation boundary
 
 This design establishes the data model and governance rules. It does not yet implement a live scheduler, adapters, source-management UI, automatic discovery, or production source onboarding. Those are later stages and must consume only active, policy-cleared endpoints. The first implementation provides schema constraints, migration tests, and auditability without introducing microservices, queues, or paid dependencies.
+
+
+## Lifecycle and collection operations
+
+The authoritative lifecycle, governance-scope, endpoint-test, scheduling, run-state, idempotency, retry, and recovery contract is defined in [docs/21_SOURCE_LIFECYCLE_AND_COLLECTION_OPERATIONS.md](21_SOURCE_LIFECYCLE_AND_COLLECTION_OPERATIONS.md). The database and service implementation must conform to that contract.
