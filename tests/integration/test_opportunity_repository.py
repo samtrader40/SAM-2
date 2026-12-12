@@ -25,6 +25,7 @@ class OpportunityRepositoryIntegrationTests(unittest.TestCase):
                        access_method,terms_review_status,status,owner_label
                    ) VALUES (%s,'Opportunity CI Fixture',%s,'test','A','manual',
                              'pending','proposed','SAM CI')
+                   ON CONFLICT (source_key) DO UPDATE SET source_key=EXCLUDED.source_key
                    RETURNING id""",
                 (f"opportunity-ci-{suffix}", f"{suffix}.opportunity.test"),
             )
