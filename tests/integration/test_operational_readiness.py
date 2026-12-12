@@ -153,6 +153,48 @@ class OperationalReadinessIntegrationTests(unittest.TestCase):
             self.assertEqual(invalid["backup"]["status"], "invalid")
             self.assertIn("backup_integrity_failure", invalid["degradation_reasons"])
 
+    def test_backup_storage_capacity_alerts_persist_and_resolve(self):
+        snapshot = {
+            "status": "degraded",
+            "degradation_reasons": ["backup_storage_low_space", "backup_storage_low_inodes"],
+            "queue": {},
+            "backup": {"status": "ok", "age_seconds": 60, "size_bytes": 100},
+            "backup_storage": {
+                "status": "low_space_and_inodes",
+                "free_bytes": 2048,
+                "free_percent": 2.0,
+                "free_inodes_percent": 1.0,
+            },
+        }
+        alerts = build_operational_alerts(snapshot)
+        suffix = uuid4().hex
+        for alert in alerts:
+            alert["key"] = f"stage47_{alert['key']}_{suffix}"
+        self.assertEqual(sync_operational_alert_state(self.dsn, alerts), 2)
+        with psycopg.connect(self.dsn) as conn, conn.cursor() as cur:
+            cur.execute(
+                """SELECT alert_key,status,severity,
+                          payload->>'backup_storage_free_bytes',
+                          payload->>'backup_storage_free_percent',
+                          payload->>'backup_storage_free_inodes_percent'
+                     FROM operational_alerts
+                    WHERE alert_key LIKE %s ORDER BY alert_key""",
+                (f"stage47_%_{suffix}",),
+            )
+            rows = cur.fetchall()
+            self.assertEqual(len(rows), 2)
+            for row in rows:
+                self.assertEqual(row[1:3], ("active", "warning"))
+                self.assertEqual(row[3:], ("2048", "2.0", "1.0"))
+
+        self.assertEqual(sync_operational_alert_state(self.dsn, []), 0)
+        with psycopg.connect(self.dsn) as conn, conn.cursor() as cur:
+            cur.execute(
+                "SELECT COUNT(*) FROM operational_alerts WHERE alert_key LIKE %s AND status='resolved'",
+                (f"stage47_%_{suffix}",),
+            )
+            self.assertEqual(cur.fetchone()[0], 2)
+
     def test_health_alert_builder_emits_only_fixed_counter_payload(self):
         snapshot = {
             "status": "degraded",
