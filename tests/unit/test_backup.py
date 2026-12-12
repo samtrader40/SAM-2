@@ -11,7 +11,7 @@ from unittest.mock import patch
 
 from sam_runtime.backup import (
     _connection_parts, _pg_environment, _pgpass_escape, _run,
-    create_backup, prune_backups, verify_backup,
+    create_backup, inspect_latest_backup, prune_backups, verify_backup,
 )
 
 
@@ -83,6 +83,44 @@ class BackupVerificationTests(unittest.TestCase):
             self.assertEqual(result["size_bytes"], len(payload))
             self.assertEqual(result["restore_entries"], 1)
             self.assertEqual(run.call_args.args[0][0], "pg_restore")
+
+    def test_latest_backup_health_reports_age_without_pg_restore(self):
+        from datetime import datetime, timedelta, timezone
+        with tempfile.TemporaryDirectory() as directory:
+            archive = Path(directory) / "sam2-20261212T153000123456Z.dump"
+            payload = b"synthetic-postgres-custom-archive"
+            archive.write_bytes(payload)
+            created = datetime(2026, 12, 12, 15, 0, tzinfo=timezone.utc)
+            archive.with_name(archive.name + ".json").write_text(json.dumps({
+                "format": "postgresql-custom",
+                "file": archive.name,
+                "created_at": created.isoformat(),
+                "sha256": hashlib.sha256(payload).hexdigest(),
+                "size_bytes": len(payload),
+            }))
+            health = inspect_latest_backup(
+                Path(directory), now=created + timedelta(hours=2, seconds=15)
+            )
+            self.assertEqual(health, {
+                "status": "ok", "age_seconds": 7215, "size_bytes": len(payload)
+            })
+
+    def test_latest_backup_health_distinguishes_missing_and_corrupt_archives(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            self.assertEqual(
+                inspect_latest_backup(root)["status"], "missing"
+            )
+            archive = root / "sam2-20261212T153000123456Z.dump"
+            archive.write_bytes(b"corrupt")
+            self.assertEqual(
+                inspect_latest_backup(root)["status"], "invalid"
+            )
+            archive.unlink()
+            (root / (archive.name + ".json")).write_text("{}")
+            self.assertEqual(
+                inspect_latest_backup(root)["status"], "invalid"
+            )
 
     def test_verify_rejects_modified_archive(self):
         with tempfile.TemporaryDirectory() as directory:
