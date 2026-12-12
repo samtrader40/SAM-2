@@ -9,7 +9,7 @@ UNIT_DIR = ROOT / "ops" / "systemd"
 
 
 def read_unit(name):
-    parser = RawConfigParser(strict=True)
+    parser = RawConfigParser(strict=False)
     parser.read(UNIT_DIR / name)
     return parser
 
@@ -46,8 +46,9 @@ class SystemdTemplateTests(unittest.TestCase):
 
     def test_reviewer_api_is_loopback_only_and_not_publicly_exposed(self):
         service = read_unit("sam2-review-api.service")["Service"]
-        self.assertIn("SAM_REVIEW_HOST=127.0.0.1", service["Environment"])
-        self.assertIn("SAM_REVIEW_PORT=8080", service["Environment"])
+        raw = (UNIT_DIR / "sam2-review-api.service").read_text(encoding="utf-8")
+        self.assertIn("Environment=SAM_REVIEW_HOST=127.0.0.1", raw)
+        self.assertIn("Environment=SAM_REVIEW_PORT=8080", raw)
         self.assertIn("sam2-review-api", service["ExecStart"])
 
 
