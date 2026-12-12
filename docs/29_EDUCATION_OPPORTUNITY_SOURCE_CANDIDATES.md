@@ -166,7 +166,7 @@ Regional work queues:
 - Africa: North, West, Central, East and Southern Africa, including continental and regional scholarship/funder programmes.
 - Asia: East, South, Southeast, Central and West Asia, including country-specific government and university programmes.
 - Europe: EU/EEA and non-EU countries, national scholarship agencies, research councils and university portals.
-- Americas: North, Central, Caribbean and South America, national research councils, foreign-student programmes and university portals.
+- Americas: North, Central and South America, national research councils, foreign-student programmes and university portals.
 - Oceania and Pacific: Australia, New Zealand and Pacific island country/territory sources.
 - Cross-border: multilateral programmes, joint degrees, bilateral calls, international foundations and global professional/scientific associations.
 
@@ -315,15 +315,12 @@ These portals are national scholarship discovery sources, not globally open awar
 These are regional opportunity sources, not a substitute for national scholarship portals. Do not infer that Pacific regional scholarships are open to applicants outside the expressly listed eligible countries.
 
 
-## 9. Mexico and Caribbean postgraduate scholarship discovery tranche (2026-12-13)
+## 9. Mexico postgraduate scholarship discovery tranche (2026-12-13)
 
 | Candidate | Official source | Opportunity scope and eligibility boundary |
 |---|---|---|
 | Government of Mexico Excellence Scholarships for Foreigners 2026 (AMEXCID) | https://www.gob.mx/amexcid/en/acciones-y-programas/becas-para-extranjeros-29785 | Official Mexican Government call for foreign nationals from more than 170 countries under bilateral, multilateral and special agreements, with participating Mexican higher-education institutions. This is a cycle-specific 2026 notice; verify whether the call remains open and whether Yemen is included under the applicable bilateral/multilateral route. |
 | SECIHTI national postgraduate scholarships | https://secihti.mx/becas-nacionales/ | National postgraduate support for students enrolled in programmes registered in Mexico's National Postgraduate System; official page includes Mexican and foreign nationals subject to each call's rules. This is not funding for study outside Mexico. |
-| CCRIF SPC postgraduate scholarship 2026 | https://www.ccrif.org/scholarship?language_content_entity=en | Masters/MBA support in disaster-risk and related areas at named Caribbean universities. Restricted to citizens of CARICOM member/associate states and/or eligible CCRIF Caribbean member countries; Central American CCRIF members are excluded. Not open to applicants outside those groups. |
-| Jamaica Ministry of Finance scholarship and assistance notices | https://www.mof.gov.jm/scholarships/ | Government noticeboard for bilateral/multilateral training and study opportunities, primarily for eligible Jamaican applicants. Each notice controls nationality, level, destination and deadline. |
-| Jamaica Ministry of Agriculture postgraduate scholarship | https://www.moa.gov.jm/scholarship/ | Masters/PhD scholarships in agriculture and natural-science priorities, including molecular biology and biostatistics in the 2026–27 notice. The published 2026 deadline was 15 June 2026; treat as closed historical evidence unless a new cycle is published. Eligibility includes Jamaican citizenship/permanent residence and a service bond. |
 
 These are cycle-specific or nationality-restricted opportunities. Preserve the original English/Spanish notice, publication date, eligibility and deadline; never treat a closed call or a national scholarship as globally open.
 
