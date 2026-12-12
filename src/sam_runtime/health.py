@@ -147,34 +147,41 @@ def build_operational_alerts(snapshot: dict) -> list[dict]:
     ]
 
 
+def collect_health_from_environment(database_url: str | None = None) -> dict:
+    """Collect the configured health snapshot without mutating alert state."""
+    database_url = (database_url or os.environ.get("SAM_DATABASE_URL", "")).strip()
+    if not database_url:
+        raise ValueError("SAM_DATABASE_URL is required")
+    max_age = int(os.getenv("SAM_HEALTH_MAX_QUEUE_AGE_SECONDS", "600"))
+    failure_threshold = int(os.getenv("SAM_HEALTH_FAILURE_THRESHOLD", "3"))
+    backup_max_age = int(os.getenv("SAM_HEALTH_MAX_BACKUP_AGE_SECONDS", "129600"))
+    backup_min_free_bytes = int(os.getenv("SAM_HEALTH_MIN_BACKUP_FREE_BYTES", str(5 * 1024**3)))
+    backup_min_free_percent = float(os.getenv("SAM_HEALTH_MIN_BACKUP_FREE_PERCENT", "10"))
+    backup_min_free_inodes = float(os.getenv("SAM_HEALTH_MIN_BACKUP_FREE_INODES_PERCENT", "5"))
+    backup_dir = Path(os.getenv("SAM_BACKUP_DIR", "/var/lib/sam2/backups"))
+    return collect_health(
+        database_url, max_queue_age_seconds=max_age,
+        failure_threshold=failure_threshold, backup_dir=backup_dir,
+        max_backup_age_seconds=backup_max_age,
+        min_backup_free_bytes=backup_min_free_bytes,
+        min_backup_free_percent=backup_min_free_percent,
+        min_backup_free_inodes_percent=backup_min_free_inodes,
+    )
+
+
 def main() -> None:
     database_url = os.environ.get("SAM_DATABASE_URL", "").strip()
     if not database_url:
         print(json.dumps({"status": "unavailable", "error": "SAM_DATABASE_URL_missing"}))
         raise SystemExit(2)
     try:
-        max_age = int(os.getenv("SAM_HEALTH_MAX_QUEUE_AGE_SECONDS", "600"))
-        failure_threshold = int(os.getenv("SAM_HEALTH_FAILURE_THRESHOLD", "3"))
-        backup_max_age = int(os.getenv("SAM_HEALTH_MAX_BACKUP_AGE_SECONDS", "129600"))
-        backup_min_free_bytes = int(os.getenv("SAM_HEALTH_MIN_BACKUP_FREE_BYTES", str(5 * 1024**3)))
-        backup_min_free_percent = float(os.getenv("SAM_HEALTH_MIN_BACKUP_FREE_PERCENT", "10"))
-        backup_min_free_inodes = float(os.getenv("SAM_HEALTH_MIN_BACKUP_FREE_INODES_PERCENT", "5"))
-        backup_dir = Path(os.getenv("SAM_BACKUP_DIR", "/var/lib/sam2/backups"))
-        payload = collect_health(
-            database_url, max_queue_age_seconds=max_age,
-            failure_threshold=failure_threshold, backup_dir=backup_dir,
-            max_backup_age_seconds=backup_max_age,
-            min_backup_free_bytes=backup_min_free_bytes,
-            min_backup_free_percent=backup_min_free_percent,
-            min_backup_free_inodes_percent=backup_min_free_inodes,
-        )
+        payload = collect_health_from_environment(database_url)
         sync_operational_alert_state(database_url, build_operational_alerts(payload))
     except Exception:
         print(json.dumps({"status": "unavailable", "error": "health_query_failed"}))
         raise SystemExit(2)
     print(json.dumps(payload, ensure_ascii=False, separators=(",", ":")))
     raise SystemExit(1 if payload["status"] == "degraded" else 0)
-
 
 if __name__ == "__main__":
     main()
