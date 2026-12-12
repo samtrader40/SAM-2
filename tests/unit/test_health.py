@@ -91,6 +91,8 @@ class HealthSnapshotTests(unittest.TestCase):
     def test_invalid_thresholds_are_rejected(self):
         with self.assertRaises(ValueError):
             collect_health("postgresql://test", max_queue_age_seconds=0)
+        with self.assertRaises(ValueError):
+            collect_health("postgresql://test", failure_threshold=0)
 
 
 if __name__ == "__main__":

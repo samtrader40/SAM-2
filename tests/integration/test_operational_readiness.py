@@ -1,0 +1,103 @@
+"""PostgreSQL operational readiness integration: safe health snapshots and alert recovery."""
+import json
+import os
+import unittest
+from uuid import uuid4
+
+import psycopg
+
+from sam_runtime.database import sync_operational_alert_state
+from sam_runtime.health import build_operational_alerts, collect_health
+
+
+class OperationalReadinessIntegrationTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.dsn = os.environ["SAM_DATABASE_URL"]
+
+    def test_health_snapshot_and_durable_alert_lifecycle(self):
+        snapshot = collect_health(self.dsn)
+        self.assertIn(snapshot["status"], {"ok", "degraded"})
+        self.assertEqual(
+            set(snapshot),
+            {"generated_at", "status", "degradation_reasons", "queue",
+             "degraded_active_endpoints", "security_failures_24h", "failure_classes_24h"},
+        )
+        rendered = json.dumps(snapshot, ensure_ascii=False)
+        self.assertNotIn(self.dsn, rendered)
+        self.assertNotIn("endpoint_url", rendered)
+        self.assertNotIn("password", rendered)
+
+        key = f"stage42_{uuid4().hex}"
+        warning = {
+            "key": key,
+            "severity": "warning",
+            "payload": {
+                "status": "degraded", "expired_leases": 1,
+                "oldest_queued_age_seconds": 720,
+                "degraded_active_endpoints": 0, "security_failures_24h": 0,
+            },
+        }
+        self.assertEqual(sync_operational_alert_state(self.dsn, [warning]), 1)
+        with psycopg.connect(self.dsn) as conn, conn.cursor() as cur:
+            cur.execute(
+                "SELECT status,severity,occurrence_count FROM operational_alerts WHERE alert_key=%s",
+                (key,),
+            )
+            self.assertEqual(cur.fetchone(), ("active", "warning", 1))
+
+        critical = {
+            "key": key, "severity": "critical",
+            "payload": {
+                "status": "degraded", "expired_leases": 1,
+                "oldest_queued_age_seconds": 900,
+                "degraded_active_endpoints": 1, "security_failures_24h": 1,
+            },
+        }
+        sync_operational_alert_state(self.dsn, [critical])
+        sync_operational_alert_state(self.dsn, [])
+        sync_operational_alert_state(self.dsn, [critical])
+        sync_operational_alert_state(self.dsn, [])
+
+        with psycopg.connect(self.dsn) as conn, conn.cursor() as cur:
+            cur.execute(
+                """SELECT event_type FROM operational_alert_events
+                    WHERE alert_key=%s ORDER BY created_at,id""",
+                (key,),
+            )
+            self.assertEqual(
+                [row[0] for row in cur.fetchall()],
+                ["opened", "severity_changed", "resolved", "reopened", "resolved"],
+            )
+            cur.execute(
+                "SELECT status,occurrence_count FROM operational_alerts WHERE alert_key=%s",
+                (key,),
+            )
+            self.assertEqual(cur.fetchone(), ("resolved", 3))
+            with self.assertRaises(psycopg.errors.RaiseException):
+                cur.execute(
+                    "UPDATE operational_alert_events SET severity='high' WHERE alert_key=%s",
+                    (key,),
+                )
+
+    def test_health_alert_builder_emits_only_fixed_counter_payload(self):
+        snapshot = {
+            "status": "degraded",
+            "degradation_reasons": ["expired_leases", "collection_security_failures"],
+            "queue": {"expired_leases": 2, "oldest_queued_age_seconds": 800},
+            "degraded_active_endpoints": 1,
+            "security_failures_24h": 3,
+        }
+        alerts = build_operational_alerts(snapshot)
+        self.assertEqual({a["key"] for a in alerts},
+                         {"expired_leases", "collection_security_failures"})
+        for alert in alerts:
+            self.assertEqual(
+                set(alert["payload"]),
+                {"status", "expired_leases", "oldest_queued_age_seconds",
+                 "degraded_active_endpoints", "security_failures_24h"},
+            )
+
+
+if __name__ == "__main__":
+    unittest.main()
