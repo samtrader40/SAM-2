@@ -110,7 +110,7 @@ class BackupVerificationTests(unittest.TestCase):
                  f_frsize=4096, f_bsize=4096, f_blocks=1000, f_bavail=500,
                  f_files=1000, f_favail=200,
              )):
-            result = inspect_backup_storage(Path(directory))
+            result = inspect_backup_storage(Path(directory), min_free_bytes=1024 * 1024)
         self.assertEqual(result["status"], "ok")
         self.assertEqual(result["free_percent"], 50.0)
         self.assertEqual(result["free_inodes_percent"], 20.0)
