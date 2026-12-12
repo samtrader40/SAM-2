@@ -8,6 +8,7 @@ on:
       - "tests/integration/**"
       - "pyproject.toml"
       - "ops/systemd/**"
+      - "ops/prometheus/**"
       - ".github/workflows/runtime.yml"
   pull_request:
     paths:
@@ -16,6 +17,7 @@ on:
       - "tests/integration/**"
       - "pyproject.toml"
       - "ops/systemd/**"
+      - "ops/prometheus/**"
       - ".github/workflows/runtime.yml"
   workflow_dispatch:
 
@@ -39,3 +41,5 @@ jobs:
         run: python -m unittest discover -s tests/unit -v
       - name: Validate service template syntax and exposure guards
         run: python -m unittest discover -s tests/unit -p 'test_systemd_units.py' -v
+      - name: Validate Prometheus alert rule syntax
+        run: docker run --rm --entrypoint=/bin/promtool -v "$PWD/ops/prometheus:/rules:ro" prom/prometheus:v3.5.0 check rules /rules/sam2-alerts.yml

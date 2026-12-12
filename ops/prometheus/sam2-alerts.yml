@@ -1,0 +1,132 @@
+groups:
+  - name: sam2-operational-alerts
+    rules:
+      - alert: SAM2HealthDegraded
+        expr: sam2_health_healthy == 0
+        for: 5m
+        labels:
+          severity: critical
+          component: sam2
+        annotations:
+          summary: "SAM-2 operational health is degraded"
+          description: "The SAM-2 health snapshot has reported a degraded state for at least five minutes."
+
+      - alert: SAM2CollectionQueueAgeHigh
+        expr: sam2_collection_oldest_queued_age_seconds > 600
+        for: 10m
+        labels:
+          severity: warning
+          component: collection
+        annotations:
+          summary: "SAM-2 collection queue is delayed"
+          description: "The oldest queued collection run has exceeded the ten-minute baseline."
+
+      - alert: SAM2ExpiredCollectionLeases
+        expr: sam2_collection_expired_leases > 0
+        for: 5m
+        labels:
+          severity: warning
+          component: collection
+        annotations:
+          summary: "SAM-2 has expired collection leases"
+          description: "One or more collection leases remain expired across consecutive metric scrapes."
+
+      - alert: SAM2DegradedSourceEndpoints
+        expr: sam2_collection_degraded_active_endpoints > 0
+        for: 10m
+        labels:
+          severity: warning
+          component: collection
+        annotations:
+          summary: "SAM-2 source endpoints have repeated failures"
+          description: "At least one active endpoint remains above the configured repeated-failure threshold."
+
+      - alert: SAM2CollectionSecurityFailures
+        expr: sam2_collection_security_failures_24h > 0
+        for: 1m
+        labels:
+          severity: critical
+          component: security
+        annotations:
+          summary: "SAM-2 recorded collection security failures"
+          description: "Security-classified collection failures were recorded in the rolling 24-hour window."
+
+      - alert: SAM2BackupMissing
+        expr: sam2_backup_state{state="missing"} == 1
+        for: 5m
+        labels:
+          severity: critical
+          component: backup
+        annotations:
+          summary: "SAM-2 backup archive is missing"
+          description: "No managed backup archive is present in the configured backup directory."
+
+      - alert: SAM2BackupIntegrityFailure
+        expr: sam2_backup_state{state="invalid"} == 1
+        for: 1m
+        labels:
+          severity: critical
+          component: backup
+        annotations:
+          summary: "SAM-2 latest backup failed integrity checks"
+          description: "The latest managed backup archive or manifest failed validation."
+
+      - alert: SAM2BackupStale
+        expr: sam2_backup_age_seconds > 129600
+        for: 5m
+        labels:
+          severity: warning
+          component: backup
+        annotations:
+          summary: "SAM-2 latest backup is stale"
+          description: "The latest verified backup is older than the default 36-hour freshness limit."
+
+      - alert: SAM2BackupStorageLowBytes
+        expr: sam2_backup_storage_free_bytes < 5368709120
+        for: 10m
+        labels:
+          severity: warning
+          component: backup_storage
+        annotations:
+          summary: "SAM-2 backup filesystem has low free space"
+          description: "Available backup filesystem capacity is below the default five-GiB floor."
+
+      - alert: SAM2BackupStorageLowPercent
+        expr: sam2_backup_storage_free_percent < 10
+        for: 10m
+        labels:
+          severity: warning
+          component: backup_storage
+        annotations:
+          summary: "SAM-2 backup filesystem free percentage is low"
+          description: "Available backup filesystem capacity is below the default ten-percent floor."
+
+      - alert: SAM2BackupStorageLowInodes
+        expr: sam2_backup_storage_free_inodes_percent < 5
+        for: 10m
+        labels:
+          severity: warning
+          component: backup_storage
+        annotations:
+          summary: "SAM-2 backup filesystem has low free inodes"
+          description: "Available inode capacity is below the default five-percent floor."
+
+      - alert: SAM2BackupStorageUnavailable
+        expr: sam2_backup_storage_state{state="unavailable"} == 1
+        for: 1m
+        labels:
+          severity: critical
+          component: backup_storage
+        annotations:
+          summary: "SAM-2 backup filesystem capacity cannot be inspected"
+          description: "The metrics exporter could not read filesystem capacity statistics."
+
+      - alert: SAM2BackupStorageInvalid
+        expr: sam2_backup_storage_state{state="invalid"} == 1
+        for: 1m
+        labels:
+          severity: critical
+          component: backup_storage
+        annotations:
+          summary: "SAM-2 backup directory is invalid"
+          description: "The configured backup path is not a valid non-symlink directory."
