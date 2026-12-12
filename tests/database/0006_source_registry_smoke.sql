@@ -11,12 +11,12 @@ DECLARE
   review_type text;
 BEGIN
   INSERT INTO sources(source_key,name,canonical_domain,source_class,authority_tier,access_method,terms_review_status,status,owner_label)
-  VALUES
-    ('registry-source-a','Registry Source A','shared.registry.invalid','test','A','manual','approved','testing','SAM operations'),
-    ('registry-source-b','Registry Source B','shared.registry.invalid','test','B','manual','approved','testing','SAM operations')
+  VALUES('registry-source-a','Registry Source A','shared.registry.invalid','test','A','manual','approved','testing','SAM operations')
   RETURNING id INTO source_a;
 
-  SELECT id INTO source_b FROM sources WHERE source_key='registry-source-b';
+  INSERT INTO sources(source_key,name,canonical_domain,source_class,authority_tier,access_method,terms_review_status,status,owner_label)
+  VALUES('registry-source-b','Registry Source B','shared.registry.invalid','test','B','manual','approved','testing','SAM operations')
+  RETURNING id INTO source_b;
   IF source_a=source_b THEN RAISE EXCEPTION 'Source identities unexpectedly collided'; END IF;
 
   INSERT INTO source_reviews(source_id,review_type,outcome,reviewer_ref)
