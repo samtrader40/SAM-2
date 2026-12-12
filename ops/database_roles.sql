@@ -29,7 +29,6 @@ GRANT USAGE ON SCHEMA public TO sam2_runtime;
 GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA public TO sam2_runtime;
 GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA public TO sam2_runtime;
 GRANT EXECUTE ON ALL FUNCTIONS IN SCHEMA public TO sam2_runtime;
-GRANT USAGE ON ALL TYPES IN SCHEMA public TO sam2_runtime;
 
 -- Objects created by the migration role receive runtime DML/execute rights.
 ALTER DEFAULT PRIVILEGES FOR ROLE sam2_migration IN SCHEMA public
@@ -38,8 +37,6 @@ ALTER DEFAULT PRIVILEGES FOR ROLE sam2_migration IN SCHEMA public
   GRANT USAGE, SELECT ON SEQUENCES TO sam2_runtime;
 ALTER DEFAULT PRIVILEGES FOR ROLE sam2_migration IN SCHEMA public
   GRANT EXECUTE ON FUNCTIONS TO sam2_runtime;
-ALTER DEFAULT PRIVILEGES FOR ROLE sam2_migration IN SCHEMA public
-  GRANT USAGE ON TYPES TO sam2_runtime;
 
 COMMENT ON ROLE sam2_migration IS
   'NOLOGIN group role for schema migrations; use only through a separately managed migration identity.';
