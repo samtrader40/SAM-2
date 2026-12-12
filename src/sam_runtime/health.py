@@ -1,4 +1,4 @@
-"""Read-only operational health snapshot for external monitors."""
+"""Operational health snapshot and durable alert-state synchronization."""
 from datetime import datetime, timezone
 import json
 import os
