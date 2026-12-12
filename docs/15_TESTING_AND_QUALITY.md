@@ -53,3 +53,21 @@ Separate development, test, and production credentials/data. Telegram tests use 
 - Endpoint-specific limits and host-wide limits are both enforced by collection services.
 - Unsafe URLs, redirects, private/loopback/link-local/metadata destinations, and DNS rebinding attempts are rejected by URL/network validation.
 - Historical governance reviews, runs, and observations remain available after pause or retirement.
+
+
+## Source lifecycle and scheduler acceptance invariants
+
+- Invalid lifecycle transitions are rejected; retired source/endpoint identities cannot be reactivated.
+- Paused source/endpoint records are ineligible for new scheduled work; endpoint pause does not affect sibling endpoints.
+- Endpoint-specific governance overrides source-level reviews; missing, expired, unknown, restricted, or rejected effective reviews block collection.
+- A successful endpoint test must match the current configuration revision; a configuration change invalidates earlier tests.
+- Endpoint test and governance histories are append-only.
+- Only active, enabled, due, tested, policy-cleared endpoints with supported adapters are eligible.
+- Concurrent schedulers cannot claim the same endpoint schedule slot or create duplicate active runs for the same idempotency key.
+- Workers must re-check eligibility immediately before network access.
+- Run status transitions and lease recovery are deterministic; terminal runs cannot restart.
+- Retries are bounded and limited to transient failures; blocked, forbidden, policy-held, and unsafe-target outcomes are not retried automatically.
+- One failed endpoint does not stop unrelated endpoints.
+- Run snapshots preserve the exact endpoint config revision, adapter/parser versions, and effective limits used.
+- Lifecycle, governance, and operational state changes are auditable; evidence and historical runs survive pause/retirement.
+- No database smoke test performs external network retrieval or activates a production source.
