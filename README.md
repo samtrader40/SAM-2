@@ -90,7 +90,8 @@ The specifications and implementation records are maintained in the docs directo
 | 32 | [Opportunity PostgreSQL Integration](docs/32_OPPORTUNITY_POSTGRESQL_INTEGRATION.md) |
 | 33 | [Opportunity Candidate Intake](docs/33_OPPORTUNITY_CANDIDATE_INTAKE.md) |
 | 34 | [Opportunity Feed Extraction](docs/34_OPPORTUNITY_FEED_EXTRACTION.md) |
-| 35 | [Opportunity Intake Orchestration](docs/35_OPPORTUNITY_INTAKE_ORCHESTRATION.md) |\n| 36 | [Official Opportunity Evidence](docs/36_OFFICIAL_OPPORTUNITY_EVIDENCE.md) |\n| 37 | [Opportunity Human Review Workflow](docs/37_OPPORTUNITY_HUMAN_REVIEW_WORKFLOW.md) |
+| 35 | [Opportunity Intake Orchestration](docs/35_OPPORTUNITY_INTAKE_ORCHESTRATION.md) |
+| 36 | [Official Opportunity Evidence](docs/36_OFFICIAL_OPPORTUNITY_EVIDENCE.md) |\n| 37 | [Opportunity Human Review Workflow](docs/37_OPPORTUNITY_HUMAN_REVIEW_WORKFLOW.md) |
 
 ## Project status
 
