@@ -259,3 +259,11 @@ These anchors improve discovery but do not imply that every listed programme is 
 ### 14.2 Coverage and status rules
 
 Use the shared states **identified → authority-verified → endpoint/access-tested → governance-approved → enabled**. Do not collapse them into a single "verified" flag. A country is not complete because a scholarship aggregator, a research council, or one university is listed. Preserve original-language notices, local deadlines/time zones, nomination dependencies, application-system ownership and the exact issuer/host/funder relationship.
+ 
+### 14.3 Additional national scholarship discovery anchors (2026-12-13)
+
+| Country | Official source | Source role and important limitation |
+|---|---|---|
+| Qatar | Ministry of Education Government Scholarship Platform: https://scholarship.edu.gov.qa ; Ministry information page: https://www.edu.gov.qa/en/Content/scholarshipInOutQatar | Official portal for current-year internal/external scholarship guidelines, approved universities, majors and application services. Do not assume eligibility for non-Qatari applicants; check each current scheme's nationality and residency rules. |
+
+This is an official national discovery lead, not a promise that the current programme accepts international applicants. Preserve the current-year guidelines and application conditions as the controlling evidence.
