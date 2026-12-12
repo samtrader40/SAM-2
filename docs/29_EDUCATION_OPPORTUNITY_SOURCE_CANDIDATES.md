@@ -102,6 +102,113 @@ For each discovered item:
 - NIH Guide: https://www.grants.nih.gov/funding/nih-guide-for-grants-and-contracts
 - Devpost Hackathons: https://devpost.com/
 
+
+
+## 9. Expanded official scholarship and country-source tranche
+
+The following additions are based on official provider, government, ministry, or programme pages reviewed on 2026-12-12. They remain candidates pending endpoint-level access/governance review and source registration.
+
+### 9.1 Government and national scholarship programmes
+
+| ID | Candidate source | Country / coverage | Opportunity families | Authority and verification notes |
+|---|---|---|---|---|
+| EDU-S011 | China Scholarship Council — Study in China / CGSIS | China; international applicants through country/agency and university routes | Government scholarships, university programmes | Official CSC portal and application system. Embassy notices confirm the official portal and current cycle instructions; agency numbers and deadlines vary by nominating authority. Verify the specific embassy/university notice and current call, never reuse an agency number from another country. |
+| EDU-S012 | Stipendium Hungaricum | Hungary; partner countries on five continents | Government scholarships, full-degree and doctoral programmes | Official programme run by Tempus Public Foundation under the Hungarian Government. Eligibility and available fields depend on the bilateral sending-partner agreement; verify the applicant's country partner and current call. |
+| EDU-S013 | Indian Council for Cultural Relations (ICCR) — A2A Scholarship Portal | India; multiple country-specific schemes | Government scholarships, UG/PG/PhD and selected research study | Official Government of India council and scholarship portal. Scheme, nationality, course exclusions, available seats, benefits and costs differ by scheme; use the current scheme notice and portal, not a generic "ICCR fully funded" label. |
+| EDU-S014 | Study in Romania — MFA Scholarship Application Portal | Romania; non-EU applicants subject to programme exclusions | Government scholarships, bachelor/master/doctoral | Official Romanian MFA application portal. The national programme has language, degree-level and eligibility restrictions; its official overview states that personal expenses and international transport are not covered and accommodation arrangements may remain the student's responsibility. |
+| EDU-S015 | Malaysian Technical Cooperation Programme (MTCP) Scholarship | Malaysia; eligible developing-country partners | Government scholarships, postgraduate study | Official Malaysian Ministry of Foreign Affairs programme portal. Eligibility, supported universities, annual guidelines, tuition and allowances must be checked in the current call. |
+| EDU-S016 | Taiwan Scholarship — Ministry of Education | Taiwan; international applicants via local representative offices | Government scholarships, bachelor/master/doctoral | Official MOE programme and central scholarship portal. Funding may be capped for tuition/fees with a separate stipend; uncovered expenses must be shown. Country office quotas and deadlines may differ. |
+| EDU-S017 | Yemen Ministry of Higher Education and Scientific Research — Official Announcements | Yemen; national scholarship announcements and cultural-exchange calls | Government scholarships, nominations, announcements | Official ministry announcements and scholarship portal links. Verify the ministry domain, specific call, official application platform and current deadline. Treat social accounts only as secondary channels unless linked or confirmed by the ministry. |
+| EDU-S018 | OECD — Financial Support for International Students country/programme mapping | Comparative map across 36 OECD countries; 45 identified government-sponsored programmes in the reviewed report | Discovery and country coverage planning | Secondary comparative research, not an issuing authority and explicitly not exhaustive. Use it to generate country leads; confirm every programme on the responsible government's official page. |
+| EDU-S019 | U.S. Department of Commerce — Education Scholarship Information by Country | Cross-country directory of scholarship-granting entities | Discovery of national agencies and funders | U.S. government discovery directory; listed entities may be governments, universities, or private funders. Follow each listing to its actual provider and verify the live call there. |
+
+### 9.2 University discovery and recognition checks
+
+| ID | Candidate source | Coverage / use | Authority role | Initial handling |
+|---|---|---|---|---|
+| EDU-U001 | IAU / UNESCO World Higher Education Database (WHED) | Discovery and identity checking for recognized higher-education institutions and national higher-education systems | International institutional reference database built from national authorities and academic bodies | Use to discover institutions and official profiles. WHED has defined inclusion criteria and is not a complete list of every training provider or every institution type; confirm recognition with the relevant national regulator where needed. Respect WHED terms and intellectual-property restrictions; do not bulk-copy the database. |
+| EDU-U002 | ENIC-NARIC — Recognised Higher Education Institutions | Country-specific recognition and accreditation authority links | Recognition/quality-assurance discovery reference | Use to locate national competent authorities and their official lists. The national regulator remains authoritative for recognition and programme accreditation. |
+| EDU-U003 | National ministries and quality-assurance/accreditation agencies | All countries; official recognition lists, institution registers, programme accreditation | Primary national recognition authority | Build country-by-country links. Do not infer that a university is recognized solely because it appears in an aggregator or ranking. |
+| EDU-U004 | Individual university official portals | All countries and institutions | Primary source for the university's own admissions, scholarship, department, laboratory, vacancy, training, event and competition announcements | Maintain separate endpoints for admissions, graduate schools, scholarships, departments, research institutes, careers, events and innovation offices where available. |
+
+### 9.3 Research funding, fellowships and academic calls
+
+| ID | Candidate source | Coverage / use | Authority role | Initial handling |
+|---|---|---|---|---|
+| EDU-R007 | The World Academy of Sciences (TWAS) — Opportunities | International South-South PhD/postdoctoral fellowships, research grants, awards and project grants | Primary programme provider for TWAS calls | Check each programme's eligible countries, career stage, host requirements and open/closed status. Some standing grant schemes explicitly have no call in 2026; do not treat a programme page as an open call without a live deadline. |
+| EDU-R008 | German Research Foundation (DFG) — Funding Opportunities | Germany-based research grants and international collaboration | Primary German research funder | Many schemes require a researcher or eligible host institution in Germany; report host and applicant eligibility rather than presenting every grant as individually open worldwide. |
+| EDU-R009 | Canadian Institutes of Health Research (CIHR) — Upcoming Funding Opportunities | Canadian health research grants and fellowships | Primary Canadian federal health research funder | Upcoming notices are early intelligence only. Confirm full opportunity and eligibility in the official application system when published. |
+| EDU-R010 | National Council for Scientific and Technological Development (CNPq), Brazil — Open Calls | Brazilian science, technology, innovation grants, scholarships and event support | Primary Brazilian public research funder | Calls can require Brazilian institutions or eligible domestic partners. Preserve the official Portuguese call document and any amendments; translate the key conditions for reporting. |
+| EDU-R011 | Swiss National Science Foundation (SNSF) — Funding / Open Calls | Swiss research project funding, mobility, postdoctoral and other schemes | Primary Swiss research funder | Verify eligible host institution, applicant career stage, scheme-specific nationality/residence rules, deadline and current call status. |
+
+### 9.4 Geographic coverage strategy
+
+Build the inventory by country and territory, not by a short list of famous scholarship brands. For each country, seek and review:
+
+1. Ministry of higher education / education / science and research.
+2. Ministry of foreign affairs and embassy education/cultural sections.
+3. National scholarship agency and government scholarship portal.
+4. National research council and public funding agencies.
+5. National higher-education recognition and quality-assurance authority.
+6. Public university directories and official university admission portals.
+7. Major public/private universities' international office, graduate school and scholarship pages.
+8. National academies, research institutes, laboratories and research vacancy portals.
+9. Scientific associations, conference organizers, publishers and professional bodies.
+10. Innovation agencies, startup/technology agencies and official challenge organizers.
+
+Regional work queues:
+- Africa: North, West, Central, East and Southern Africa, including continental and regional scholarship/funder programmes.
+- Asia: East, South, Southeast, Central and West Asia, including country-specific government and university programmes.
+- Europe: EU/EEA and non-EU countries, national scholarship agencies, research councils and university portals.
+- Americas: North, Central, Caribbean and South America, national research councils, foreign-student programmes and university portals.
+- Oceania and Pacific: Australia, New Zealand and Pacific island country/territory sources.
+- Cross-border: multilateral programmes, joint degrees, bilateral calls, international foundations and global professional/scientific associations.
+
+Do not mark a region or country "covered" merely because one national portal is listed. Maintain a country coverage matrix with source families discovered, official source links, gaps, last review date and responsible follow-up.
+
+## 10. Discovery intelligence and source hierarchy
+
+Use the following hierarchy for every record:
+
+1. **Primary issuer:** government, funder, university, research institution, publisher, conference or competition organizer responsible for the call.
+2. **Official application system:** the portal designated by the issuer; verify that the issuer links to it.
+3. **Official country/embassy channel:** useful for nomination rules, local quotas, country-specific deadlines and agency identifiers.
+4. **Authoritative institutional directory:** WHED or national regulator for institution identity/recognition, not proof that a particular opportunity is open.
+5. **Discovery directory / aggregator:** useful for finding leads and cross-checking, never sufficient alone to verify a live opportunity.
+6. **Media/community/newsletter:** discovery only unless the content is itself the original organizer's official announcement.
+
+A source may serve more than one role, but the role is assigned per fact. For example, a university can be primary for its own admission and scholarship, while an embassy is primary for the national nomination process of a government scholarship.
+
+## 11. Additional research references
+
+- OECD, Financial support for international students: https://www.oecd.org/en/publications/international-student-mobility_2f807049-en/full-report/financial-support-for-international-students_8f0d3965.html
+- China Scholarship Council / Study in China: https://www.campuschina.org/ and https://studyinchina.csc.edu.cn/#/login
+- Stipendium Hungaricum: https://stipendiumhungaricum.hu/
+- ICCR Scholarship Schemes: https://iccr.gov.in/index.php/academics/scholarships/iccr-scholarship/iccr-scholarship-schemes and https://www.a2ascholarships.iccr.gov.in/
+- Study in Romania MFA Scholarship Portal: https://scholarships.studyinromania.gov.ro/
+- MTCP Scholarship: https://mtcp.kln.gov.my/scholarship
+- Taiwan Scholarship portal: https://taiwanscholarship.moe.gov.tw/
+- Yemen Ministry of Higher Education announcements: https://www.moheye.net/ministry-ads/
+- U.S. Department of Commerce country scholarship information: https://www.trade.gov/education-scholarship-information-country
+- IAU / UNESCO WHED: https://iau.global/whed and https://whed.net/
+- ENIC-NARIC recognized HEIs: https://enic-naric.net/page-recognised-heis
+- TWAS Opportunities: https://twas.org/opportunities
+- TWAS Fellowships: https://twas.org/opportunities/fellowships
+- DFG Individual Research Grants: https://www.dfg.de/en/research-funding/funding-opportunities/programmes/individual/research-grants
+- CIHR Upcoming Funding Opportunities: https://cihr-irsc.gc.ca/e/51605.html
+- CNPq Open Calls: https://www.gov.br/cnpq/pt-br/chamadas/abertas-para-submissao
+- Swiss National Science Foundation Funding: https://www.snf.ch/en/ORgUpoSFePiH6QCp/page/get-a-grant
+
+## 12. Updated next steps
+
+1. Continue region-by-region and country-by-country source discovery; do not treat the current tranche as complete.
+2. Build the country coverage matrix and identify missing government, university, research, event, innovation and funding source families.
+3. Verify exact official endpoints and access terms before adding sources to the operational registry.
+4. Create source adapters only for supported and permitted formats; RSS/Atom is not a universal website crawler.
+5. Test parsing, lifecycle changes, provenance retention, and deduplication with fixtures before any live collection.
+6. Keep all candidates unregistered and disabled until source governance and controlled onboarding are approved.
+
+
 ## 9. Next inventory work
 
 The next research pass must expand this initial tranche by region and country, then by individual universities and providers. It must add official scholarship portals, university admission/scholarship pages, government funding agencies, research institutes, conference organizers, publishers, and competition organizers. Candidate discovery platforms should be assessed separately from primary sources.
