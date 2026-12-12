@@ -33,7 +33,7 @@ The latest reviewed commit is Stage 52, bf572bd140aefdd600b164c61c00a67364aa51a9
 | PostgreSQL schema and source control plane (19–23) | Migrations, source registry/lifecycle, scheduler and run manager | Implemented; CI-tested | Deployment-specific database ownership, credentials, migration rehearsal, operator evidence. |
 | Secure collection runtime (24–25) | Pinned-address HTTPS transport, constrained RSS/Atom parsing, safe persistence, runbook | Fixture-only accepted; CI-tested | Source governance, endpoint-specific test, staging pilot, explicit activation approval. |
 | Operational readiness and onboarding (26) | Health snapshot, durable internal alert lifecycle, procedures | In progress | Staging host rehearsal, external alert route approval/testing, accountable operator, restore drill, source governance. |
-| Candidate inventories and domain policies (27–30, 54) | Environmental candidates; education/opportunity policy and candidate list; country coverage register; initial scientific research/technology candidate tranche | Partially documented | Expand country/region and institution coverage; verify each candidate's authority, endpoint, access terms and adapter fit. Documentation does not activate a source. |
+| Candidate inventories and domain policies (27–30, 54–55) | Expanded environmental, education/opportunity and scientific research candidate inventories; cross-domain country coverage register and global source coverage matrix | Expanded discovery baseline; non-exhaustive and not onboarded | Continue country-by-country university, environment, scholarship, research, event and local-language mapping; verify authority, exact endpoint, access terms and adapter fit for each candidate. Documentation does not activate a source. |
 | Opportunity processing and persistence (31–35) | Deterministic normalization, validation, PostgreSQL persistence, candidate intake, feed extraction/orchestration | Implemented; CI-tested on fixtures | Broader evidence-backed validation and controlled staging source pilot. No live source enabled. |
 | Official evidence and human review (36–40) | Field-level evidence, immutable assessments/decisions, reviewer leases, authenticated API/console, administration/hardening | Implemented; CI-tested | Operational deployment, security review, reviewer ownership and production access approval. |
 | Security events and operational alert lifecycle (41–42) | Append-only security/incident and alert transition records | Implemented; CI-tested | Staging validation and separately approved external delivery/incident escalation. |
@@ -64,18 +64,18 @@ The latest reviewed commit is Stage 52, bf572bd140aefdd600b164c61c00a67364aa51a9
 - No staging-host deployment or operator-led process restart rehearsal is evidenced by reviewed CI records.
 - No production encrypted/off-host backup arrangement, approved retention, RPO/RTO, or staging restore drill is evidenced.
 - External alert delivery, Alertmanager routing, and incident escalation are not configured or approved.
-- Scientific research and technology candidate-source inventory is incomplete.
+- Country-by-country coverage across all three source domains remains non-exhaustive; exact endpoint/access and source-governance verification are outstanding.
 - End-to-end scoring/evaluation/reporting/archive delivery is not accepted.
 - Telegram publishing and end-user dashboard delivery remain disabled/not accepted.
 
 ## 6. Next controlled sequence
 
-1. Complete the three-domain source candidate inventories, beginning with scientific research and technology.
-2. Prepare a staging operations pack: host assumptions, service identities, secret provisioning, process supervision, resource limits, backup target, metrics collector, and alert ownership.
+1. Continue the global country-by-country source mapping using the consolidated matrix (55), including all university, environment, research, scholarship, event and local-language dimensions; do not mark coverage complete from a single institutional lead.
+2. Use the Staging Operations Pack (56) to provision and review an isolated staging host, identities, secrets, process supervision, backup target, metrics collector and accountable operators.
 3. Execute operator-led staging rehearsals and record results; do not infer them from CI.
 4. Conduct a staging backup/restore drill and document recovery measurements and approved objectives.
-5. Approve and test one low-risk staging source only after its complete governance record is reviewed.
-6. Integrate scoring, evaluation, reporting, and archive as a separately tested phase.
+5. Approve and test one low-risk staging source only after its complete governance record is reviewed and the user/operational approval gate is satisfied.
+6. Integrate scoring, evaluation, reporting and archive as a separately tested phase.
 7. Revisit Telegram and dashboard only after preceding evidence and publication gates are accepted.
 
 ## 7. Change control
@@ -106,3 +106,12 @@ Update this register with each material phase change. Record commit SHA, exact w
 
 
 - **Scientific research/technology inventory expansion:** `docs/54_SCIENTIFIC_RESEARCH_AND_TECHNOLOGY_SOURCE_CANDIDATES.md` now includes an initial verified MENA institutional tranche (Algeria, Egypt, Jordan, Lebanon, Morocco, Tunisia, Kuwait, Oman, Saudi Arabia and UAE) plus a regional TWAS programme lead. The update records official institutional evidence and explicitly retains unresolved coverage for Yemen, Iraq, Palestine, Libya, Qatar, Bahrain and other countries. This is a documentation/research improvement only: it does not complete the global inventory, verify exact machine endpoints or access terms, create source records, or activate collection. Commit `104e56a9ba0348f620904438386b63ff1df5f27c`.
+
+
+## 10. Controlled continuation — global inventory and Staging pack
+
+- **Global source inventory expansion:** commits `0bf742a476c08211d1ffe3978f63572bccc87719` (27), `8e554ec7204b4a7b54294d134dd614b732a9dfcf` (29), `c3f80ab675382703fd7767afa98ffb537b3d8120` (30), and `2152f6c6ff8797988aba569a973aa99d4263b252` (54) add regional environmental, education/research-funding and cross-domain country leads. These are documentation/research updates, not endpoint tests or source approvals.
+- **Global coverage matrix:** document 55 consolidates source families, coverage states, regional leads and explicit gaps. It is a control register, not proof of exhaustive country or university coverage.
+- **Staging preparation:** document 56 defines a controlled staging runbook and evidence template for host isolation, secrets, PostgreSQL roles, process lifecycle, backups, metrics, alerting, source governance, rollback and acceptance.
+- **Current state:** Staging pack is prepared on paper only. No staging host was provisioned or tested by these commits. No source or endpoint records were inserted into PostgreSQL; no live collection, Telegram publishing or external alert delivery was enabled.
+- **Remaining evidence:** exhaustive country/university mapping; source-specific endpoint and legal/access review; staging host and operator rehearsal; encrypted off-host backup; staging restore drill; measured and approved RPO/RTO; monitoring/alert ownership; security review and signed staging acceptance.
