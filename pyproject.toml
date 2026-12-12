@@ -13,6 +13,7 @@ dependencies = ["psycopg[binary]>=3.2,<4", "defusedxml>=0.7.1,<1"]
 sam2-scheduler = "sam_runtime.scheduler:main"
 sam2-worker = "sam_runtime.worker:main"
 sam2-healthcheck = "sam_runtime.health:main"
+sam2-opportunity-intake = "sam_runtime.opportunity_processor:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
