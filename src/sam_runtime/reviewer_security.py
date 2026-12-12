@@ -107,7 +107,7 @@ def list_security_alerts(database_url: str) -> list[dict[str, Any]]:
         cur.execute(
             """SELECT username_key,count(*),min(occurred_at),max(occurred_at)
                  FROM reviewer_security_events
-                WHERE event_type IN ('account.created','account.updated')
+                WHERE event_type='account.updated'
                   AND occurred_at>now()-interval '15 minutes'
                 GROUP BY username_key
                 ORDER BY count(*) DESC,max(occurred_at) DESC LIMIT 100"""
@@ -123,7 +123,7 @@ def list_security_alerts(database_url: str) -> list[dict[str, Any]]:
                 "subject": username, "subject_hash": subject_hash,
                 "fingerprint": fingerprint, "count": count,
                 "first_seen_at": first_seen.isoformat(), "last_seen_at": last_seen.isoformat(),
-                "title": "Reviewer account or privilege change",
+                "title": "Reviewer privilege or credential change",
             })
     return sorted(alerts, key=lambda x: (x["severity"] != "critical", -x["count"]))
 
