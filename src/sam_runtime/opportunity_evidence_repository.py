@@ -188,8 +188,44 @@ def persist_opportunity_assessment(
                 (assessment_id, evidence_id),
             )
 
+        task_reason = json.dumps({
+            "status": "pending",
+            "automated_status": assessment.overall_status,
+            "policy_version": assessment.policy_version,
+            "rationale": rationale,
+            "note": "Human review is required; automated verification does not constitute reviewer approval.",
+        }, ensure_ascii=False, sort_keys=True)
+        cur.execute(
+            """WITH candidate AS (
+                 SELECT id FROM review_tasks
+                  WHERE item_id=%s AND task_type='opportunity_verification'
+                    AND assessment_id IS NULL AND status='pending'
+                  ORDER BY created_at,id FOR UPDATE SKIP LOCKED LIMIT 1
+               )
+               UPDATE review_tasks t
+                  SET assessment_id=%s,reason=%s,updated_at=now()
+                 FROM candidate c WHERE t.id=c.id
+               RETURNING t.id""",
+            (item_uuid, assessment_id, task_reason),
+        )
+        task_row = cur.fetchone()
+        if task_row:
+            review_task_id = task_row[0]
+        else:
+            cur.execute(
+                """INSERT INTO review_tasks(
+                     item_id,assessment_id,task_type,reason,priority,status
+                   ) VALUES (%s,%s,'opportunity_verification',%s,
+                     CASE WHEN %s IN ('conflicted','review_required','stale') THEN 'high' ELSE 'normal' END,
+                     'pending')
+                   RETURNING id""",
+                (item_uuid, assessment_id, task_reason, assessment.overall_status),
+            )
+            review_task_id = cur.fetchone()[0]
+
     return {
         "assessment_id": str(assessment_id),
+        "review_task_id": str(review_task_id),
         "evidence_ids": [str(value) for value in dict.fromkeys(inserted_ids)],
         "supersedes_assessment_id": str(previous[0]) if previous else None,
         "overall_status": assessment.overall_status,
