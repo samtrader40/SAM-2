@@ -39,7 +39,7 @@ def claim_next_opportunity_review_task(
 
     task_uuid = _uuid(task_id, "Task ID") if task_id is not None else None
     task_filter = "AND id=%s" if task_uuid is not None else ""
-    params = (reviewer, lease_seconds, task_uuid) if task_uuid is not None else (reviewer, lease_seconds)
+    params = (task_uuid, reviewer, lease_seconds) if task_uuid is not None else (reviewer, lease_seconds)
     with connection(database_url) as conn, conn.cursor() as cur:
         cur.execute(
             f"""WITH candidate AS (
