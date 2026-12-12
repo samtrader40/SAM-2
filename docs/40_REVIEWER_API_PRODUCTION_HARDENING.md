@@ -12,7 +12,7 @@ This stage does not deploy the service, expose it to the public internet, activa
 - `sam2-review-api-dev` is the built-in `wsgiref` development server and is strictly loopback-only.
 - Production defaults to loopback binding. A non-loopback bind requires all of:
   - `SAM_REVIEW_ALLOW_INSECURE_BIND=1` as an explicit acknowledgement that TLS is terminated by a reverse proxy;
-  - `SAM_REVIEW_TRUSTED_PROXY_IPS` containing exact proxy IPs/CIDRs;
+  - `SAM_REVIEW_TRUSTED_PROXY_IPS` containing exact proxy IP addresses;
   - `SAM_REVIEW_ALLOWED_HOSTS` containing the accepted hostnames.
 - Gunicorn trusts forwarded scheme headers only from the configured proxy addresses. The application never reads arbitrary `X-Forwarded-For` or `X-Forwarded-Proto` values itself.
 - No deployment manifest or public listener is created by this stage.
