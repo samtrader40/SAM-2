@@ -186,7 +186,8 @@ class HealthSnapshotTests(unittest.TestCase):
                 set(alert["payload"]),
                 {"status", "expired_leases", "oldest_queued_age_seconds",
                  "degraded_active_endpoints", "security_failures_24h",
-                 "backup_age_seconds", "backup_missing", "backup_integrity_failures",\n                 "backup_storage_free_bytes", "backup_storage_free_percent"},
+                 "backup_age_seconds", "backup_missing", "backup_integrity_failures",
+                 "backup_storage_free_bytes", "backup_storage_free_percent"},
             )
             self.assertNotIn("path", alert["payload"])
             self.assertNotIn("filename", alert["payload"])
@@ -201,6 +202,8 @@ class HealthSnapshotTests(unittest.TestCase):
             collect_health("postgresql://test", max_queue_age_seconds=0)
         with self.assertRaises(ValueError):
             collect_health("postgresql://test", failure_threshold=0)
+        with self.assertRaises(ValueError):
+            collect_health("postgresql://test", min_backup_free_percent=101)
 
 
 if __name__ == "__main__":
