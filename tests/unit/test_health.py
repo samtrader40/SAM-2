@@ -2,7 +2,7 @@
 import unittest
 from unittest.mock import patch
 
-from sam_runtime.health import collect_health
+from sam_runtime.health import build_operational_alerts, collect_health
 
 
 class FakeCursor:
@@ -65,6 +65,28 @@ class HealthSnapshotTests(unittest.TestCase):
              "collection_security_failures"},
         )
         self.assertEqual(result["security_failures_24h"], 2)
+
+    def test_operational_alerts_use_fixed_keys_and_safe_counts(self):
+        alerts = build_operational_alerts({
+            "status": "degraded",
+            "degradation_reasons": [
+                "collection_security_failures", "queue_age", "unknown_reason"
+            ],
+            "queue": {"expired_leases": 1, "oldest_queued_age_seconds": 901},
+            "degraded_active_endpoints": 2,
+            "security_failures_24h": 3,
+        })
+        self.assertEqual(
+            [(item["key"], item["severity"]) for item in alerts],
+            [("collection_security_failures", "critical"), ("queue_age", "warning")],
+        )
+        self.assertEqual(alerts[0]["payload"]["security_failures_24h"], 3)
+        self.assertNotIn("url", alerts[0]["payload"])
+
+    def test_healthy_snapshot_resolves_all_alerts(self):
+        self.assertEqual(build_operational_alerts({
+            "status": "ok", "degradation_reasons": [], "queue": {}
+        }), [])
 
     def test_invalid_thresholds_are_rejected(self):
         with self.assertRaises(ValueError):
