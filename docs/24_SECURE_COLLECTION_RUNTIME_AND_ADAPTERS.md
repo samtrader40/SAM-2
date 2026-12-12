@@ -1,7 +1,7 @@
 # Secure Collection Runtime and Adapter Boundary
 
 **Document ID:** COL-001  
-**Status:** Implementation in progress — live source activation remains disabled  
+**Status:** Accepted for fixture-only collection after CI validation — production source activation remains disabled  
 **Scope:** SSRF-safe HTTP transport, RSS/Atom parsing, evidence capture, worker integration, and security acceptance tests.
 
 ## 1. Safety invariants
@@ -55,7 +55,7 @@ Verified CI:
 - Python runtime tests on Python 3.11 and 3.12.
 - PostgreSQL 16 migrations, all SQL smoke tests, and the Python collection database integration test.
 
-Still outstanding before this phase can be accepted:
+Production activation gates still outstanding (tracked for the next operational-readiness phase):
 - Operational metrics export, alert delivery, and production dashboards. The operational procedures are documented in 25_COLLECTION_OPERATIONS_RUNBOOK.md, but alert delivery is not wired.
 - Source-by-source governance and endpoint test approval before any live source is enabled.
 
