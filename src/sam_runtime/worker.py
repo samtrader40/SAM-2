@@ -6,6 +6,7 @@ import time
 from dataclasses import asdict
 
 from .config import Settings
+from .lifecycle import ShutdownController
 from .database import (
     RunNotEligible, cancellation_requested, claim_one, finish_run, get_endpoint_validators,
     persist_observation, renew_lease, save_endpoint_validators,
@@ -21,15 +22,23 @@ log = logging.getLogger("sam_runtime.worker")
 class Worker:
     def __init__(self, settings: Settings):
         self.settings = settings
-        self.stopping = False
+        self.shutdown = ShutdownController()
         # Explicit allowlist. No dynamic imports or adapter selection from source data.
         self.adapters = {
             "rss-v1": lambda payload: parse_feed(payload, expected_format="rss"),
             "atom-v1": lambda payload: parse_feed(payload, expected_format="atom"),
         }
 
+    @property
+    def stopping(self):
+        return self.shutdown.requested
+
     def stop(self, *_args):
-        self.stopping = True
+        self.shutdown.request()
+
+    def _shutdown_run(self, run_id):
+        self._finish(run_id, "failed", "transient_network",
+                     "Worker shutdown interrupted this attempt; retry is safe", failed=1)
 
     def _finish(self, run_id, outcome, failure_class=None, safe_error=None,
                 discovered=0, captured=0, failed=0, checkpoint=None):
@@ -39,6 +48,8 @@ class Worker:
         )
 
     def run_once(self) -> bool:
+        if self.shutdown.requested:
+            return False
         run = claim_one(self.settings.database_url, self.settings.worker_id,
                         self.settings.worker_lease_seconds)
         if run is None:
@@ -46,6 +57,9 @@ class Worker:
 
         run_id = str(run["id"])
         config = run.get("effective_config") or {}
+        if self.shutdown.requested:
+            self._shutdown_run(run_id)
+            return True
         if cancellation_requested(self.settings.database_url, run_id, self.settings.worker_id):
             self._finish(run_id, "cancelled", "cancelled", "Cancellation or policy hold detected")
             return True
@@ -74,6 +88,9 @@ class Worker:
             etag, last_modified = get_endpoint_validators(
                 self.settings.database_url, str(endpoint_id), revision
             )
+            if self.shutdown.requested:
+                self._shutdown_run(run_id)
+                return True
             if cancellation_requested(self.settings.database_url, run_id, self.settings.worker_id):
                 self._finish(run_id, "cancelled", "cancelled", "Cancellation or policy hold detected")
                 return True
@@ -81,10 +98,15 @@ class Worker:
                 endpoint_url,
                 max_bytes=int(config.get("max_response_bytes", 5 * 1024 * 1024)),
                 timeout_seconds=min(int(config.get("timeout_seconds", 30)),
-                                    self.settings.worker_lease_seconds - 10),
+                                    self.settings.worker_lease_seconds - 10,
+                                    self.settings.worker_max_fetch_seconds),
+                cancel_event=self.shutdown.event,
                 etag=etag,
                 last_modified=last_modified,
             )
+            if self.shutdown.requested:
+                self._shutdown_run(run_id)
+                return True
             if cancellation_requested(self.settings.database_url, run_id, self.settings.worker_id):
                 self._finish(run_id, "cancelled", "cancelled", "Cancellation or policy hold detected")
                 return True
@@ -117,6 +139,9 @@ class Worker:
             parser_version = str(config.get("parser_version") or "rss-atom-v1")
             entry_payloads = [asdict(entry) for entry in entries]
             opportunity_candidates = extract_opportunity_candidates(entry_payloads)
+            if self.shutdown.requested:
+                self._shutdown_run(run_id)
+                return True
             payload = {"entries": entry_payloads,
                        "entry_count": len(entries), "feed_url": result.url,
                        "opportunity_candidates": opportunity_candidates,
@@ -161,8 +186,7 @@ class Worker:
         return True
 
     def run_forever(self) -> None:
-        signal.signal(signal.SIGTERM, self.stop)
-        signal.signal(signal.SIGINT, self.stop)
+        self.shutdown.install_signal_handlers()
         while not self.stopping:
             try:
                 did_work = self.run_once()
@@ -170,7 +194,7 @@ class Worker:
                 log.error("worker cycle failed; will retry next cycle")
                 did_work = False
             if not did_work:
-                time.sleep(self.settings.worker_poll_seconds)
+                self.shutdown.wait(self.settings.worker_poll_seconds)
 
 
 def main() -> None:
