@@ -36,3 +36,8 @@ The scheduler logs per-cycle recovered, retried, and enqueued counts. The worker
 ## Backup freshness and integrity checks
 
 The `sam2-healthcheck` command checks the latest managed logical backup under `SAM_BACKUP_DIR` (default `/var/lib/sam2/backups`). It validates the manifest, archive byte size, SHA-256 digest, and timezone-aware timestamp, then reports missing, stale, or invalid backup states using fixed safe counters. The default maximum age is 36 hours and is configurable with `SAM_HEALTH_MAX_BACKUP_AGE_SECONDS`. The checksum is recomputed on every healthcheck run, so schedule this check based on archive size and storage throughput rather than using it as a high-frequency liveness probe. Alerts are persisted in the existing PostgreSQL operational-alert lifecycle; no external notification is sent. See [Backup Freshness Monitoring and Failure Detection](46_BACKUP_FRESHNESS_MONITORING_AND_FAILURE_DETECTION.md).
+
+
+## Backup storage capacity
+
+The healthcheck also inspects the backup filesystem with `statvfs` without recursively walking files. Defaults are a 5 GiB free-byte floor, 10% free-space floor, and 5% free-inode floor; configure them with `SAM_HEALTH_MIN_BACKUP_FREE_BYTES`, `SAM_HEALTH_MIN_BACKUP_FREE_PERCENT`, and `SAM_HEALTH_MIN_BACKUP_FREE_INODES_PERCENT`. Disk and inode pressure create warning alert states; inability to inspect the filesystem or an invalid backup directory creates a critical state. Capacity values only are stored—no path, mount, or device identifiers. The check never deletes files or prunes backups. See [Backup Storage Capacity Monitoring and Retention Guardrails](47_BACKUP_STORAGE_CAPACITY_MONITORING_AND_RETENTION_GUARDRAILS.md).
