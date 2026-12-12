@@ -81,3 +81,14 @@ The source lifecycle control plane and database-backed scheduler/run manager are
 ## Backup and recovery delivery status
 
 Stage 45 adds a dedicated read-only PostgreSQL backup role, custom-format logical backup utility, SHA-256 manifest and archive verification, bounded retention, and a daily systemd timer template. CI performs a full isolated restore and compares core source records. Production encryption, off-host storage, approved retention, RPO/RTO, and an operator-led staging restore drill remain release gates.
+
+## Current implementation and operational acceptance status
+
+The numbered documents through Stage 52 describe a mixture of specifications, implemented components, and CI-tested artifacts. They must not be interpreted as 52 uniformly completed or production-accepted phases. The canonical per-area status and outstanding evidence are maintained in [Implementation Status and Acceptance Register](53_IMPLEMENTATION_STATUS_AND_ACCEPTANCE_REGISTER.md).
+
+At the reviewed baseline, the source lifecycle/scheduler, fixture-only secure collection, opportunity intake and persistence, field-scoped official evidence, human review and reviewer access controls, security/operational alert records, database role separation, backup utilities, and read-only metrics tooling are implemented in the repository. CI has validated relevant Python 3.11/3.12 and PostgreSQL 16 paths, including an isolated backup/restore roundtrip. These results do not establish a staging or production deployment.
+
+Operational Readiness remains in progress. Host installation, operator-led process restart rehearsal, production backup encryption/off-host replication/retention/RPO/RTO, staging restore drill, approved external alert routing, and a low-risk staging source pilot remain outstanding. The scientific research and technology source inventory is incomplete. No production source or live collection is enabled.
+
+Scoring/evaluation/reporting/archive integration and end-user Telegram/dashboard delivery are not accepted as complete. Telegram and downstream publication remain disabled pending their own implementation, testing, operational ownership, and release approval.
+
