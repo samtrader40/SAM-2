@@ -1,0 +1,140 @@
+# Collection Operations Runbook
+
+**Document ID:** OPS-002  
+**Status:** Initial operational procedure — production source activation is not authorized by this document alone.
+
+## 1. Scope and safety boundary
+
+The current collector supports only the reviewed RSS/Atom adapters:
+- adapter key: rss-v1 or atom-v1
+- parser key: rss or atom
+- parser version: rss-atom-v1
+
+Collection is HTTPS-only by default, on port 443, with public DNS destinations only. URL credentials, IP literals, localhost/private/reserved destinations, unsafe redirects, HTTPS downgrade, compressed responses, and unsupported content types are rejected. The feed parser has a 10 MiB and 100,000-node ceiling. Configure feed response limits at or below 10 MiB.
+
+No production endpoint is enabled by the implementation baseline. Treat all onboarding steps below as a controlled procedure requiring source-owner and governance approval.
+
+## 2. Prerequisites
+
+- PostgreSQL 16 or a validated compatible major version, with migrations applied.
+- Separate migration and runtime database roles; the runtime role must not own schema objects.
+- SAM_DATABASE_URL supplied through secret storage, never committed to source control.
+- Supervised scheduler and worker processes with stable worker IDs.
+- Backup and restore procedure verified before production source onboarding.
+- A named accountable source owner and documented access/terms review.
+
+Install the package with:
+
+~~~bash
+pip install -e .
+~~~
+
+Run separate supervised processes:
+
+~~~bash
+sam2-scheduler
+sam2-worker
+~~~
+
+Required setting: SAM_DATABASE_URL. Optional settings include SAM_SCHEDULER_POLL_SECONDS, SAM_SCHEDULER_BATCH_SIZE, SAM_SCHEDULER_JITTER_SECONDS, SAM_WORKER_POLL_SECONDS, SAM_WORKER_LEASE_SECONDS, and SAM_WORKER_ID. The worker caps a single fetch timeout below its lease duration because the current worker does not hold a background heartbeat thread during a blocking request.
+
+## 3. Source onboarding
+
+1. Create a source in proposed/testing state with an accountable owner.
+2. Create the endpoint disabled and in proposed/testing state. Use a stable endpoint key and a canonical HTTPS URL.
+3. Select only rss-v1 or atom-v1, the matching parser key, and parser version rss-atom-v1.
+4. Record current governance reviews for terms, robots, privacy, copyright, and access policy. Use approved or not_applicable only when supported by evidence. Endpoint-scoped decisions override source-wide decisions.
+5. Record a successful endpoint test against the current config_revision. A later failed test or any material configuration change invalidates earlier success.
+6. Activate the endpoint only after the latest test and effective governance gates pass.
+7. Activate the parent source only after at least one eligible endpoint is active and governance-cleared.
+8. Confirm endpoint host rate limits, response-size cap, timeout, polling interval, and operational hold state before allowing scheduled runs.
+
+Database triggers enforce activation prerequisites. Do not bypass them with direct state changes or disable constraints to force activation.
+
+## 4. Run behavior
+
+The scheduler enqueues due eligible endpoints. The worker claims one run, checks cancellation/policy state, renews its lease, retrieves a bounded response, parses the configured feed format, and persists one immutable observation using the response SHA-256 fingerprint.
+
+- One feed response is one source observation; entry-level canonicalization and item deduplication are later pipeline stages.
+- Feed links are recorded as evidence and are never fetched recursively.
+- ETag and Last-Modified are sent conditionally. HTTP 304 creates no new observation.
+- Repeated identical response bodies do not create duplicate source observations for the same source.
+- Only transient_network, timeout, rate_limited, and worker_lease_expired failures are retryable.
+- Retries are capped at five attempts, start at 30 seconds, and use exponential backoff up to one hour. Valid Retry-After hints from 429/503 responses are capped at one hour and used as a lower bound.
+- Unsafe URL, TLS validation, redirect, content type/encoding, parser, and configuration failures are terminal until an operator corrects the cause.
+
+## 5. Operational checks
+
+Queue age:
+
+~~~sql
+SELECT count(*) AS queued_runs,
+       max(now() - created_at) AS oldest_queue_age
+FROM source_runs
+WHERE status = 'queued';
+~~~
+
+Expired leases:
+
+~~~sql
+SELECT id, endpoint_id, lease_owner, lease_expires_at
+FROM source_runs
+WHERE status = 'running' AND lease_expires_at < now()
+ORDER BY lease_expires_at;
+~~~
+
+Endpoints with repeated failures:
+
+~~~sql
+SELECT id, source_id, endpoint_key, consecutive_failures,
+       last_attempt_at, last_success_at, operational_hold
+FROM source_endpoints
+WHERE consecutive_failures >= 3
+ORDER BY consecutive_failures DESC, last_attempt_at;
+~~~
+
+Current scheduling eligibility:
+
+~~~sql
+SELECT * FROM source_endpoint_scheduling_eligibility
+ORDER BY priority DESC, next_due_at;
+~~~
+
+Retry and run-state detail:
+
+~~~sql
+SELECT * FROM source_run_operations
+ORDER BY scheduled_for DESC NULLS LAST, created_at DESC
+LIMIT 100;
+~~~
+
+## 6. Pause and incident response
+
+For an unsafe source, suspected SSRF attempt, terms concern, or unexpected request volume:
+1. Set endpoint operational_hold=true and/or enabled=false immediately.
+2. If the source as a whole is affected, transition it to paused using the approved lifecycle operation.
+3. Confirm no new run is claimed; running workers must observe cancellation/policy state before another request and before persistence.
+4. Preserve run records, safe error summaries, and audit evidence. Do not delete evidence to hide the incident.
+5. Review endpoint URL, DNS answers, redirects, governance records, adapter/parser version, and host budget.
+6. Correct configuration, incrementing its revision as required; retest the endpoint and obtain current governance approval before reactivation.
+7. Resume from paused through testing. Never jump directly from paused to active.
+
+For parser breakage, keep the endpoint paused or held, retain the failing run, add a regression fixture, and deploy only after CI passes. For repeated transient failures, inspect retry count, Retry-After checkpoint, host budgets, and provider policy before increasing limits.
+
+## 7. Logging, alerting, and evidence
+
+Runtime logs contain timestamps, severity, component, run IDs, adapter identifiers, counters, and fixed safe failure summaries. They must not contain full URLs, query strings, credentials, response bodies, or raw external payloads.
+
+Until an alerting service and dashboard are deployed, review the SQL checks above and GitHub Actions after each release. Recommended initial alerts:
+- any expired worker lease;
+- oldest queued run exceeding twice its configured poll interval;
+- endpoint consecutive_failures >= 3;
+- any unsafe_url or tls_validation failure;
+- governance review expired or endpoint operational_hold raised;
+- no successful run for an active endpoint across two expected polling intervals.
+
+These are operational thresholds to validate during staging, not a claim that alert delivery is already wired.
+
+## 8. Release and recovery
+
+Apply forward-only migrations after backup and CI validation. Do not edit released migration files. Confirm Python 3.11/3.12 runtime tests, PostgreSQL 16 migrations, SQL smoke tests, and collection integration tests. Keep production endpoints disabled until source-specific access approval, operational ownership, monitoring, and restore readiness are confirmed.
