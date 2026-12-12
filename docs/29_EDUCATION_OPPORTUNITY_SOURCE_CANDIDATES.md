@@ -267,3 +267,12 @@ Use the shared states **identified → authority-verified → endpoint/access-te
 | Qatar | Ministry of Education Government Scholarship Platform: https://scholarship.edu.gov.qa ; Ministry information page: https://www.edu.gov.qa/en/Content/scholarshipInOutQatar | Official portal for current-year internal/external scholarship guidelines, approved universities, majors and application services. Do not assume eligibility for non-Qatari applicants; check each current scheme's nationality and residency rules. |
 
 This is an official national discovery lead, not a promise that the current programme accepts international applicants. Preserve the current-year guidelines and application conditions as the controlling evidence.
+
+
+### 14.4 Bangladesh research fellowship and scholarship discovery (2026-12-13)
+
+| Country | Official source | Opportunity type and eligibility boundary |
+|---|---|---|
+| Bangladesh | ICT Division Research, Fellowship and Special Grants: https://ims.ictd.gov.bd/ | Official government portal lists Master's, MPhil, doctoral and postdoctoral ICT research fellowships/scholarships, alongside innovation and special grants. The portal states eligibility is for Bangladeshi citizens and eligible local institutions/organisations; do not classify these as open international awards. |
+
+Retain the original Bangla policy/call text and use the English portal as a discovery aid. The current official notice and scheme policy control the application dates and conditions.
