@@ -81,6 +81,10 @@ class FeedParserTests(unittest.TestCase):
         atom = b'<feed xmlns="http://www.w3.org/2005/Atom"><entry><title>Paper</title><link href="https://example.org/p"/><published>2026-02-01</published><id>p1</id></entry></feed>'
         self.assertEqual(parse_feed(rss)[0].title, "Grant")
         self.assertEqual(parse_feed(atom)[0].url, "https://example.org/p")
+        with self.assertRaises(FeedParseError):
+            parse_feed(atom, expected_format="rss")
+        with self.assertRaises(FeedParseError):
+            parse_feed(rss, expected_format="atom")
 
     def test_rejects_entity_expansion_payload(self):
         malicious = b'<!DOCTYPE lolz [<!ENTITY lol "lol"><!ENTITY lol2 "&lol;&lol;&lol;">]><rss><channel><item><title>&lol2;</title></item></channel></rss>'
