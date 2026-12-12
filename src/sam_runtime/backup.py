@@ -238,7 +238,8 @@ def create_backup(output_dir: Path, database_url: str) -> Path:
     if not output_dir.is_dir():
         raise ValueError("Backup directory must be a real directory")
     os.chmod(output_dir, 0o700)
-    timestamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
+    created_at = datetime.now(timezone.utc)
+    timestamp = created_at.strftime("%Y%m%dT%H%M%S%fZ")
     archive = output_dir / f"sam2-{timestamp}.dump"
     with tempfile.NamedTemporaryFile(prefix=".sam2-backup-", suffix=".tmp",
                                      dir=output_dir, delete=False) as temporary:
@@ -263,7 +264,7 @@ def create_backup(output_dir: Path, database_url: str) -> Path:
         os.replace(temp_archive, archive)
         manifest = {
             "format": "postgresql-custom",
-            "created_at": datetime.now(timezone.utc).isoformat(),
+            "created_at": created_at.isoformat(),
             "database": parts["database"],
             "file": archive.name,
             "sha256": digest,
