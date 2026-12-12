@@ -41,7 +41,7 @@ Required setting: SAM_DATABASE_URL. Optional settings include SAM_SCHEDULER_POLL
 ## 3. Source onboarding
 
 1. Create a source in proposed/testing state with an accountable owner.
-2. Create the endpoint disabled and in proposed/testing state. Use a stable endpoint key and a canonical HTTPS URL.
+2. Create the endpoint disabled and in proposed/testing state. Use a stable endpoint key and a canonical HTTPS URL. Store DNS names as lowercase ASCII IDNA A-labels (punycode where needed), without a trailing dot. Host-wide scheduling keys normalize case and trailing dots and reject credentials, IP literals, local names, and malformed authorities.
 3. Select only rss-v1 or atom-v1, the matching parser key, and parser version rss-atom-v1.
 4. Record current governance reviews for terms, robots, privacy, copyright, and access policy. Use approved or not_applicable only when supported by evidence. Endpoint-scoped decisions override source-wide decisions.
 5. Record a successful endpoint test against the current config_revision. A later failed test or any material configuration change invalidates earlier success.
