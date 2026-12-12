@@ -334,7 +334,7 @@ These entries close the earlier discovery gap for national scholarship channels,
 **Coverage note:** the Science Europe member directory is a discovery cross-check for national research-system organisations, not proof of open calls or foreign applicant eligibility. USP, SPC and SPREP serve regional mandates with different membership boundaries; their regional coverage does not replace country-level education, scholarship, university, research and environmental authority mapping.
 
 
-### 8.11 Central American and  authority leads (2026-12-13)
+### 8.11 Central American authority leads (2026-12-13)
 
 | Country / region | Official authority / programme | Role and coverage boundary |
 |---|---|---|
@@ -344,7 +344,7 @@ These entries close the earlier discovery gap for national scholarship channels,
 | Mexico | SECIHTI: https://secihti.mx/ ; AMEXCID foreign scholarships: https://www.gob.mx/amexcid/en/acciones-y-programas/becas-para-extranjeros-29785 | Federal science/humanities/technology authority and separate international cooperation scholarship channel. SECIHTI national postgraduate awards may include foreign students enrolled in eligible Mexican programmes; AMEXCID's foreign-student award has its own bilateral and cycle rules. |
 | Chile | ANID: https://www.anid.cl/ ; Ministry programme discovery: https://minctci.gob.cl/financiamiento ; scholarships: https://minctci.gob.cl/becas | National research funding and human-capital scholarship administration. National Magíster schemes may require Chilean nationality or permanent residence; confirm each call's exact conditions. |
 
-The entries above are country/region authority leads, not a completed national inventory. Belize, El Salvador, Honduras and Nicaragua are now covered by initial country-level authority leads in section 8.12; their university, research-funder and sub-agency inventories remain partial. remaining regional authorities still require country-by-country mapping.
+The entries above are country/region authority leads, not a completed national inventory. Belize, El Salvador, Honduras and Nicaragua are now covered by initial country-level authority leads in section 8.12; their university, research-funder and sub-agency inventories remain partial. Further country-level authority mapping remains in progress.
 
 
 ### 8.12 Belize, El Salvador, Honduras and Nicaragua authority mapping (2026-12-13)
