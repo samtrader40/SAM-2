@@ -75,3 +75,12 @@ Do not treat run status as source authority or data quality. Do not combine the 
 The database host key is a normalized URL hostname used only for rate coordination. It is not a security validation. Runtime code must prevent SSRF, DNS rebinding, private/loopback/link-local/metadata-service access, unsafe redirects, and non-HTTP(S) schemes. Re-resolve and validate every redirect target. Never bypass authentication, paywalls, CAPTCHAs, access controls, or rate restrictions. Store only opaque secret references.
 
 This phase establishes database-level scheduling and worker coordination. It does not claim that a live scheduler, worker binary, adapter, or network collector has been deployed. The next phase must implement and test the application runtime against these SQL contracts before any source is activated for real collection.
+
+
+## 9. Runtime implementation status
+
+The initial runtime package is implemented in `src/sam_runtime/` with two executable entry points: `sam2-scheduler` and `sam2-worker`. The scheduler runs lease recovery, idempotent retry processing, and due-run enqueueing in that order. The worker atomically claims runs, checks cancellation/policy holds before dispatch, and fails closed when no explicitly approved adapter is registered. No source HTTP requests are made by this runtime release.
+
+Runtime configuration is environment-based and validates PostgreSQL DSN, poll intervals, batch size, jitter, lease duration, and worker identity. Python unit tests run on Python 3.11 and 3.12. Database integration contracts remain covered by PostgreSQL 16 migrations and smoke tests. Runtime deployment is not yet configured and no production process is running.
+
+The next implementation gate is the adapter security boundary: strict URL/DNS/IP and redirect validation, bounded HTTP transport, approved adapter/parser registry, lease heartbeat during long work, and idempotent observation persistence. Do not activate adapters or enable live collection until that gate and its integration tests pass.
