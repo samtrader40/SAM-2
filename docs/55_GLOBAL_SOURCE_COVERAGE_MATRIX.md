@@ -139,3 +139,33 @@ Every follow-up must record last-checked date, official evidence, unresolved aut
 ## 8. Non-activation and acceptance boundary
 
 This matrix does not create source or endpoint records, initiate HTTP requests from the collector, authorize scraping or approve collection. No source may be added to PostgreSQL until authority, exact endpoint, access method, terms, robots/access policy, privacy, copyright, retention, rate limit, owner, reviewer, parser compatibility and source-specific tests are recorded and approved. The collector remains fixture-only; no live collection, Telegram publishing or external alert delivery is authorized by this document.
+ 
+## 4.1 Additional country-level research and scholarship coverage (2026-12-13)
+
+| Region | Country | Official starting point | Authority role and remaining validation |
+|---|---|---|---|
+| MENA | Qatar | Government Scholarship Platform: https://scholarship.edu.gov.qa (discovery page: https://www.edu.gov.qa/en/Content/scholarshipInOutQatar) | Ministry scholarship platform with current-year guidelines, approved universities, majors, internal/external scholarship rules and application service. This is education-only; verify current-year applicant nationality and degree eligibility. |
+| Africa | Angola | SGCI council directory: https://sgciafrica.org/science-granting-councils/ | Foundation for Scientific and Technological Development (FUNDECIT) listed; direct national portal and call issuer need validation. |
+| Africa | Botswana | SGCI council directory: https://sgciafrica.org/science-granting-councils/ | Ministry of Tertiary Education, Research, Science and Technology listed; policy role is not automatically a competitive research grant programme. |
+| Africa | Burkina Faso | SGCI council directory: https://sgciafrica.org/science-granting-councils/ | FONRID listed as national research and innovation funding lead; verify official domain and current calls. |
+| Africa | Côte d’Ivoire | FONSTI: https://fonsti.org/fr | National research support fund; current call pages and language/access tests remain. |
+| Africa | Ethiopia | Ministry of Innovation and Technology: http://www.mint.gov.et/ | National STI policy/coordination lead; separate the ministry role from grant issuer. |
+| Africa | Malawi | NCST: https://www.ncst.mw/ | National science/technology/research advisory and coordination body; verify direct grant programmes. |
+| Africa | Mozambique | SGCI council directory: https://sgciafrica.org/science-granting-councils/ | Fundo Nacional de Investigação listed as research funding lead; verify current national domain and calls. |
+| Africa | Namibia | NCRST: https://ncrst.na/ | National research/science/technology coordination and promotion authority. |
+| Africa | Nigeria | TETFund: https://tetfund.gov.ng/ | Public tertiary institution intervention fund; do not classify institutional grants as individual scholarships. |
+| Africa | Rwanda | NCST: https://ncst.gov.rw/ | National science, technology and innovation coordination body; verify actual grant issuer. |
+| Africa | Senegal | SGCI council directory: https://sgciafrica.org/science-granting-councils/ | MESRI policy/research coordination lead; identify current separate grant issuer. |
+| Africa | Sierra Leone | MTHE: https://mthe.gov.sl/ | Tertiary/higher-education ministry; verify research-funding programmes separately. |
+| Africa | Tanzania | COSTECH: https://www.costech.or.tz/ | National science and technology coordination and research development body. |
+| Africa | Uganda | UNCST: https://www.uncst.go.ug/ | National science/research coordination body; distinguish regulation from funding. |
+| Africa | Zambia | NSTC: https://www.nstc.org.zm/ | National science and technology council; verify whether current schemes are direct grants or programme coordination. |
+| Africa | Zimbabwe | RCZ: https://www.rcz.ac.zw/ | National research promotion and coordination body; verify current funding calls. |
+| South Asia | Sri Lanka | National Research Council: https://www.nrc.gov.lk/index.php/investigator-driven-research-grants/ | Official investigator-driven research grants for researchers at Sri Lankan public R&D organisations; not an individual international scholarship. |
+| Southeast Asia | Thailand | NRCT funding: https://en.nrct.go.th/hilghlight/detail/488 | National research and innovation funding programmes; submission through NRIIS and scheme-specific eligibility. |
+
+**Regional evidence note:** SGCI's official directory identifies 20 participating sub-Saharan African countries: Angola, Botswana, Burkina Faso, Côte d’Ivoire, Ethiopia, Ghana, Kenya, Malawi, Mozambique, Namibia, Nigeria, Rwanda, Senegal, Sierra Leone, South Africa, Tanzania, Togo, Uganda, Zambia and Zimbabwe. The alliance is a discovery cross-check, not a substitute for each country's primary authority or a claim that all 20 entries are grant-making agencies. Togo's current profile describes a ministry-led research system and a fund still under development.
+
+**Education evidence note:** Qatar's Ministry of Education describes a government scholarship platform containing current-year guidelines, approved universities, majors and internal/external scholarship rules. It must be treated as a Qatar government scholarship channel; eligibility for non-Qatari applicants must be checked in the current call.
+
+These entries are candidate/discovery leads only. They have not been registered, endpoint-tested by SAM-2, governance-approved or enabled.
