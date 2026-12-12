@@ -1,6 +1,10 @@
 """PostgreSQL operational readiness integration: safe health snapshots and alert recovery."""
+import hashlib
 import json
 import os
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+import tempfile
 import unittest
 from uuid import uuid4
 
@@ -21,7 +25,7 @@ class OperationalReadinessIntegrationTests(unittest.TestCase):
         self.assertEqual(
             set(snapshot),
             {"generated_at", "status", "degradation_reasons", "queue",
-             "degraded_active_endpoints", "security_failures_24h", "failure_classes_24h"},
+             "degraded_active_endpoints", "security_failures_24h", "failure_classes_24h", "backup"},
         )
         rendered = json.dumps(snapshot, ensure_ascii=False)
         self.assertNotIn(self.dsn, rendered)
@@ -80,6 +84,75 @@ class OperationalReadinessIntegrationTests(unittest.TestCase):
                     (key,),
                 )
 
+    def test_backup_health_alert_is_durable_and_resolves_after_recovery(self):
+        key = f"stage46_backup_{uuid4().hex}"
+        missing_snapshot = {
+            "status": "degraded",
+            "degradation_reasons": ["backup_missing"],
+            "queue": {},
+            "degraded_active_endpoints": 0,
+            "security_failures_24h": 0,
+            "backup": {"status": "missing", "age_seconds": 0, "size_bytes": 0},
+        }
+        alerts = build_operational_alerts(missing_snapshot)
+        self.assertEqual(len(alerts), 1)
+        alerts[0]["key"] = key
+        self.assertEqual(sync_operational_alert_state(self.dsn, alerts), 1)
+        with psycopg.connect(self.dsn) as conn, conn.cursor() as cur:
+            cur.execute(
+                "SELECT status,severity,payload->>'backup_missing' FROM operational_alerts WHERE alert_key=%s",
+                (key,),
+            )
+            self.assertEqual(cur.fetchone(), ("active", "critical", "1"))
+
+        self.assertEqual(sync_operational_alert_state(self.dsn, []), 0)
+        with psycopg.connect(self.dsn) as conn, conn.cursor() as cur:
+            cur.execute(
+                "SELECT status FROM operational_alerts WHERE alert_key=%s",
+                (key,),
+            )
+            self.assertEqual(cur.fetchone()[0], "resolved")
+            cur.execute(
+                "SELECT event_type FROM operational_alert_events WHERE alert_key=%s ORDER BY created_at,id",
+                (key,),
+            )
+            self.assertEqual([row[0] for row in cur.fetchall()], ["opened", "resolved"])
+
+    def test_backup_directory_conditions_flow_into_real_health_snapshot(self):
+        with tempfile.TemporaryDirectory() as directory:
+            backup_dir = Path(directory)
+            missing = collect_health(
+                self.dsn, backup_dir=backup_dir, max_backup_age_seconds=129600
+            )
+            self.assertEqual(missing["backup"]["status"], "missing")
+            self.assertIn("backup_missing", missing["degradation_reasons"])
+
+            created = datetime.now(timezone.utc) - timedelta(hours=48)
+            name = "sam2-" + created.strftime("%Y%m%dT%H%M%S%fZ") + ".dump"
+            archive = backup_dir / name
+            content = b"synthetic-archive-for-health-integration-only"
+            archive.write_bytes(content)
+            manifest_path = archive.with_name(name + ".json")
+            manifest_path.write_text(json.dumps({
+                "format": "postgresql-custom",
+                "created_at": created.isoformat(),
+                "file": name,
+                "sha256": hashlib.sha256(content).hexdigest(),
+                "size_bytes": len(content),
+            }))
+            stale = collect_health(
+                self.dsn, backup_dir=backup_dir, max_backup_age_seconds=129600
+            )
+            self.assertEqual(stale["backup"]["status"], "ok")
+            self.assertIn("backup_stale", stale["degradation_reasons"])
+
+            archive.write_bytes(b"tampered-archive")
+            invalid = collect_health(
+                self.dsn, backup_dir=backup_dir, max_backup_age_seconds=129600
+            )
+            self.assertEqual(invalid["backup"]["status"], "invalid")
+            self.assertIn("backup_integrity_failure", invalid["degradation_reasons"])
+
     def test_health_alert_builder_emits_only_fixed_counter_payload(self):
         snapshot = {
             "status": "degraded",
@@ -95,7 +168,8 @@ class OperationalReadinessIntegrationTests(unittest.TestCase):
             self.assertEqual(
                 set(alert["payload"]),
                 {"status", "expired_leases", "oldest_queued_age_seconds",
-                 "degraded_active_endpoints", "security_failures_24h"},
+                 "degraded_active_endpoints", "security_failures_24h",
+                 "backup_age_seconds", "backup_missing", "backup_integrity_failures"},
             )
 
 

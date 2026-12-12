@@ -91,7 +91,8 @@ def _digest(path: Path) -> str:
     return hasher.hexdigest()
 
 
-def verify_backup(archive: Path) -> dict:
+def inspect_backup(archive: Path) -> dict:
+    """Verify manifest, archive identity, size, and SHA-256 without pg_restore."""
     archive = archive.expanduser()
     if archive.is_symlink():
         raise ValueError("Backup path must not be a symbolic link")
@@ -112,16 +113,69 @@ def verify_backup(archive: Path) -> dict:
     actual_digest = _digest(archive)
     if manifest.get("size_bytes") != actual_size or manifest.get("sha256") != actual_digest:
         raise ValueError("Backup checksum or size does not match manifest")
-    listing = _run(["pg_restore", "--list", str(archive)])
+    created_value = manifest.get("created_at")
+    if not isinstance(created_value, str):
+        raise ValueError("Backup manifest timestamp is missing")
+    created_at = datetime.fromisoformat(created_value)
+    if created_at.tzinfo is None:
+        raise ValueError("Backup manifest timestamp must include a timezone")
+    return {
+        "file": archive.name,
+        "created_at": created_at.astimezone(timezone.utc),
+        "sha256": actual_digest,
+        "size_bytes": actual_size,
+    }
+
+
+def inspect_latest_backup(directory: Path, *, now: datetime | None = None) -> dict:
+    """Return a fixed safe health summary for the newest backup candidate."""
+    directory = directory.expanduser()
+    if directory.is_symlink():
+        return {"status": "invalid", "age_seconds": 0, "size_bytes": 0}
+    try:
+        if not directory.exists():
+            return {"status": "missing", "age_seconds": 0, "size_bytes": 0}
+        if not directory.is_dir():
+            return {"status": "invalid", "age_seconds": 0, "size_bytes": 0}
+        archives = [
+            item for item in directory.iterdir()
+            if item.name.startswith("sam2-") and item.name.endswith(".dump")
+        ]
+        if not archives:
+            orphan_manifests = list(directory.glob("sam2-*.dump.json"))
+            status = "invalid" if orphan_manifests else "missing"
+            return {"status": status, "age_seconds": 0, "size_bytes": 0}
+        # The archive name embeds the UTC creation timestamp. Use that stable,
+        # validated naming order rather than mutable filesystem mtimes.
+        archives.sort(key=lambda item: item.name, reverse=True)
+        latest = inspect_backup(archives[0])
+        current = now or datetime.now(timezone.utc)
+        if current.tzinfo is None:
+            raise ValueError("Health clock must be timezone-aware")
+        age = (current.astimezone(timezone.utc) - latest["created_at"]).total_seconds()
+        if age < -300:
+            raise ValueError("Backup timestamp is unexpectedly in the future")
+        return {
+            "status": "ok",
+            "age_seconds": max(0, int(age)),
+            "size_bytes": latest["size_bytes"],
+        }
+    except (OSError, ValueError, KeyError, TypeError, json.JSONDecodeError):
+        return {"status": "invalid", "age_seconds": 0, "size_bytes": 0}
+
+
+def verify_backup(archive: Path) -> dict:
+    metadata = inspect_backup(archive)
+    listing = _run(["pg_restore", "--list", str(archive.expanduser().resolve(strict=True))])
     if not listing.stdout.strip():
         raise ValueError("Backup archive contains no restore entries")
     return {
-        "file": archive.name,
-        "sha256": actual_digest,
-        "size_bytes": actual_size,
-        "restore_entries": sum(1 for line in listing.stdout.splitlines() if line.strip() and not line.lstrip().startswith(";")),
+        "file": metadata["file"],
+        "sha256": metadata["sha256"],
+        "size_bytes": metadata["size_bytes"],
+        "restore_entries": sum(1 for line in listing.stdout.splitlines()
+                               if line.strip() and not line.lstrip().startswith(";")),
     }
-
 
 def create_backup(output_dir: Path, database_url: str) -> Path:
     output_dir = output_dir.expanduser()
