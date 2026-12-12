@@ -102,7 +102,7 @@ class OpportunityHumanReviewIntegrationTests(unittest.TestCase):
         _item, persisted, rows, assessment = self.fixture()
         self.assertEqual(assessment.overall_status, "verified")
         claimed = claim_next_opportunity_review_task(
-            self.dsn, reviewer_ref="reviewer:ci-1", lease_seconds=300
+            self.dsn, reviewer_ref="reviewer:ci-1", lease_seconds=300, task_id=persisted["review_task_id"]
         )
         self.assertIsNotNone(claimed)
         self.assertEqual(claimed["task_id"], persisted["review_task_id"])
@@ -131,7 +131,7 @@ class OpportunityHumanReviewIntegrationTests(unittest.TestCase):
     def test_incomplete_machine_assessment_cannot_be_approved(self):
         _item, persisted, _rows, assessment = self.fixture(complete=False)
         self.assertEqual(assessment.overall_status, "incomplete")
-        claimed = claim_next_opportunity_review_task(self.dsn, reviewer_ref="reviewer:ci-2")
+        claimed = claim_next_opportunity_review_task(self.dsn, reviewer_ref="reviewer:ci-2", task_id=persisted["review_task_id"])
         self.assertEqual(claimed["task_id"], persisted["review_task_id"])
         with self.assertRaises(OpportunityReviewError):
             record_opportunity_review_decision(
@@ -148,7 +148,7 @@ class OpportunityHumanReviewIntegrationTests(unittest.TestCase):
 
     def test_return_for_changes_reopen_and_append_decision_history(self):
         _item, persisted, _rows, _assessment = self.fixture()
-        first_claim = claim_next_opportunity_review_task(self.dsn, reviewer_ref="reviewer:ci-3")
+        first_claim = claim_next_opportunity_review_task(self.dsn, reviewer_ref="reviewer:ci-3", task_id=persisted["review_task_id"])
         first = record_opportunity_review_decision(
             self.dsn, task_id=first_claim["task_id"], reviewer_ref="reviewer:ci-3",
             decision="return_for_changes", rationale="The deadline requires a fresher source capture.",
@@ -162,7 +162,7 @@ class OpportunityHumanReviewIntegrationTests(unittest.TestCase):
             self.dsn, task_id=first_claim["task_id"], reviewer_ref="reviewer:ci-4",
             rationale="New evidence was attached; review again.",
         )
-        second_claim = claim_next_opportunity_review_task(self.dsn, reviewer_ref="reviewer:ci-4")
+        second_claim = claim_next_opportunity_review_task(self.dsn, reviewer_ref="reviewer:ci-4", task_id=first_claim["task_id"])
         second = record_opportunity_review_decision(
             self.dsn, task_id=second_claim["task_id"], reviewer_ref="reviewer:ci-4",
             decision="defer", rationale="Awaiting a final cycle status update.",
@@ -176,7 +176,7 @@ class OpportunityHumanReviewIntegrationTests(unittest.TestCase):
     def test_wrong_reviewer_cannot_decide_and_claim_can_expire(self):
         _item, persisted, _rows, _assessment = self.fixture()
         claimed = claim_next_opportunity_review_task(
-            self.dsn, reviewer_ref="reviewer:owner", lease_seconds=30
+            self.dsn, reviewer_ref="reviewer:owner", lease_seconds=30, task_id=persisted["review_task_id"]
         )
         with self.assertRaises(OpportunityReviewError):
             record_opportunity_review_decision(
@@ -194,13 +194,13 @@ class OpportunityHumanReviewIntegrationTests(unittest.TestCase):
                 decision="defer", rationale="Expired claim.",
             )
         reclaimed = claim_next_opportunity_review_task(
-            self.dsn, reviewer_ref="reviewer:replacement"
+            self.dsn, reviewer_ref="reviewer:replacement", task_id=persisted["review_task_id"]
         )
         self.assertEqual(reclaimed["task_id"], persisted["review_task_id"])
 
     def test_decision_records_are_immutable(self):
         _item, _persisted, _rows, _assessment = self.fixture()
-        claimed = claim_next_opportunity_review_task(self.dsn, reviewer_ref="reviewer:ci-5")
+        claimed = claim_next_opportunity_review_task(self.dsn, reviewer_ref="reviewer:ci-5", task_id=_persisted["review_task_id"])
         result = record_opportunity_review_decision(
             self.dsn, task_id=claimed["task_id"], reviewer_ref="reviewer:ci-5",
             decision="defer", rationale="Synthetic deferred review.",
