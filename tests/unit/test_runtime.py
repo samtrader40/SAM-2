@@ -214,5 +214,24 @@ class WorkerTests(unittest.TestCase):
         self.assertEqual(finish.call_args.args[3], "failed")
         self.assertEqual(finish.call_args.args[4], "unsafe_url")
 
+    @patch("sam_runtime.worker.finish_run", return_value=True)
+    @patch("sam_runtime.worker.fetch_bounded")
+    @patch("sam_runtime.worker.get_endpoint_validators", return_value=(None, None))
+    @patch("sam_runtime.worker.renew_lease", return_value=True)
+    @patch("sam_runtime.worker.cancellation_requested", return_value=False)
+    @patch("sam_runtime.worker.claim_one", return_value={
+        "id": "run-retry-after", "source_id": "source-1", "endpoint_id": "endpoint-1",
+        "effective_config": {
+            "adapter_key": "rss-v1", "parser_key": "rss",
+            "endpoint_url": "https://example.org/feed", "config_revision": 1
+        }
+    })
+    def test_retry_after_hint_is_persisted_in_run_checkpoint(self, claim, cancelled, renew, validators, fetch, finish):
+        from sam_runtime.transport import FetchError
+        fetch.side_effect = FetchError("rate_limited", "Source rate limit requested a pause", 90)
+        self.assertTrue(Worker(settings()).run_once())
+        self.assertEqual(finish.call_args.args[4], "rate_limited")
+        self.assertEqual(finish.call_args.args[9], {"retry_after_seconds": 90})
+
 if __name__ == "__main__":
     unittest.main()
