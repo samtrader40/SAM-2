@@ -8,7 +8,6 @@ DECLARE
   endpoint_b uuid;
   run_a uuid;
   rejected boolean;
-  review_type text;
 BEGIN
   INSERT INTO sources(source_key,name,canonical_domain,source_class,authority_tier,access_method,terms_review_status,status,owner_label)
   VALUES('registry-source-a','Registry Source A','shared.registry.invalid','test','A','manual','approved','testing','SAM operations')
@@ -20,7 +19,7 @@ BEGIN
   IF source_a=source_b THEN RAISE EXCEPTION 'Source identities unexpectedly collided'; END IF;
 
   INSERT INTO source_reviews(source_id,review_type,outcome,reviewer_ref)
-  SELECT source_a, review_type, 'approved', 'smoke-test'
+  SELECT source_a, r.review_type, 'approved', 'smoke-test'
   FROM (VALUES ('terms'),('robots'),('privacy'),('copyright'),('access_policy')) AS r(review_type);
 
   INSERT INTO source_endpoints(source_id,endpoint_key,display_name,endpoint_type,endpoint_url,access_method,adapter_key,lifecycle_state,enabled,last_tested_at)
