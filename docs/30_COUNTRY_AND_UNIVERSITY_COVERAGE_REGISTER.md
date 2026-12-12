@@ -279,3 +279,12 @@ The European and Latin American entries are initial national leads, not exhausti
 | Bahrain | Ministry of Education scholarship information: https://www.bahrain.bh/ ; online scholarship service: https://scholarship.moe.gov.bh | National scholarship information and service, principally for Bahraini students. Not a general foreign-student scholarship portal. |
 
 These entries close the earlier discovery gap for national scholarship channels, not the research-funding or full university/environment coverage gaps.
+
+
+### 8.8 Southeast Asian research-funding authorities (2026-12-13)
+
+| Country | Official authority | Coverage note |
+|---|---|---|
+| Vietnam | NAFOSTED: https://nafosted.gov.vn/portal-en/trang-chu.html | National research funding foundation with English and Vietnamese calls; legal applicant/host requirements vary by call. |
+| Philippines | DOST-PCIEERD: https://pcieerd.dost.gov.ph/ | Sectoral national R&D council for industry, energy and emerging technology; many calls are institution-led. |
+| Indonesia | BRIN funding portal: https://pendanaan-risnov.brin.go.id/ | National research funding call portal; verify BRIN affiliation and team composition requirements for each call. |
