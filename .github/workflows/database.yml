@@ -4,6 +4,7 @@ on:
   push:
     paths:
       - "migrations/**"
+      - "ops/**"
       - "tests/database/**"
       - "src/sam_runtime/database.py"
       - "src/sam_runtime/worker.py"
