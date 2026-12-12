@@ -77,6 +77,9 @@ BEGIN
     RAISE EXCEPTION 'Owner could not finish claimed run';
   END IF;
   retry_id := retry_source_run(run_id_a,3,1,10);
+  IF retry_source_run(run_id_a,3,1,10) <> retry_id THEN
+    RAISE EXCEPTION 'Repeated retry request created a second retry attempt';
+  END IF;
   IF retry_id IS NULL OR NOT EXISTS (
     SELECT 1 FROM source_runs WHERE id=retry_id AND status='queued'
       AND attempt_number=2 AND parent_run_id=run_id_a AND run_kind='retry'
