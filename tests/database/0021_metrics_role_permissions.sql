@@ -33,6 +33,9 @@ BEGIN
      OR has_table_privilege('sam2_metrics','public.source_runs','DELETE') THEN
     RAISE EXCEPTION 'sam2_metrics must not perform application DML';
   END IF;
+  IF has_function_privilege('sam2_metrics','public.sync_operational_alerts(jsonb)','EXECUTE') THEN
+    RAISE EXCEPTION 'sam2_metrics must not execute application functions';
+  END IF;
   IF pg_has_role('sam2_metrics','sam2_runtime','MEMBER')
      OR pg_has_role('sam2_metrics','sam2_backup','MEMBER') THEN
     RAISE EXCEPTION 'sam2_metrics must not inherit runtime or backup privileges';
