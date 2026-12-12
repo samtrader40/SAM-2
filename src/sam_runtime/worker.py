@@ -88,10 +88,13 @@ class Worker:
                 log.warning("run %s lease lost after retrieval; refusing persistence", run_id)
                 return True
             if result.status == 304:
-                save_endpoint_validators(
+                if not save_endpoint_validators(
                     self.settings.database_url, str(endpoint_id), revision,
                     result.headers.get("etag"), result.headers.get("last-modified"),
-                )
+                ):
+                    self._finish(run_id, "cancelled", "cancelled",
+                                 "Endpoint configuration changed during collection")
+                    return True
                 self._finish(run_id, "succeeded")
                 log.info("run %s unchanged (HTTP 304)", run_id)
                 return True
