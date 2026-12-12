@@ -79,7 +79,7 @@ jobs:
       - name: Install PostgreSQL client utilities
         run: |
           sudo apt-get update
-          sudo apt-get install -y postgresql-client-16
+          sudo apt-get install -y postgresql-client
       - name: Create and verify backup using read-only backup identity
         env:
           SAM_BACKUP_DATABASE_URL: postgresql://sam2_backup_ci:sam2-ci-backup-only@localhost:5432/sam_test
