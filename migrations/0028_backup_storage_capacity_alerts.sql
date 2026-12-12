@@ -48,7 +48,9 @@ BEGIN
       WHERE supplied.key NOT IN (
         'status','expired_leases','oldest_queued_age_seconds',
         'degraded_active_endpoints','security_failures_24h',
-        'backup_age_seconds','backup_missing','backup_integrity_failures',\n        'backup_storage_free_bytes','backup_storage_free_percent',\n        'backup_storage_free_inodes_percent'
+        'backup_age_seconds','backup_missing','backup_integrity_failures',
+        'backup_storage_free_bytes','backup_storage_free_percent',
+        'backup_storage_free_inodes_percent'
       )
     ) THEN
       RAISE EXCEPTION 'operational alert payload contains unsupported fields';
