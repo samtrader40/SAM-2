@@ -242,3 +242,65 @@ This matrix does not create source or endpoint records, initiate HTTP requests f
 
 
 
+
+
+## 6.7 European national research-funder cross-check (2026-12-13)
+
+Science Europe's official member directory identifies national research-funding organisations across 31 European countries and distinguishes funding organisations from research-performing organisations. It is used here as a discovery cross-check, not as a substitute for each agency's legal mandate, current call, eligibility rules or national university/environment source map.
+
+| Country | Official research-funder lead | Role and remaining validation |
+|---|---|---|
+| Austria | Austrian Science Fund (FWF): https://www.fwf.ac.at/ | National basic-research funding organisation; verify current programme and international applicant/host rules. |
+| Belgium | F.R.S.-FNRS: https://www.frs-fnrs.be/ ; Research Foundation Flanders (FWO): https://www.fwo.be/ | Separate funders for French-speaking and Flemish research systems; map regional education/environment authorities separately. |
+| Bulgaria | Bulgarian National Science Fund: https://www.fni.bg/ | National research-funding lead; verify current calls, legal applicant and host requirements. |
+| Croatia | Croatian Science Foundation: https://hrzz.hr/ | National research funding and science-development lead; verify programme eligibility. |
+| Czechia | Czech Science Foundation (GAČR): https://gacr.cz/ | Basic-research funding organisation; distinguish from applied-innovation agencies. |
+| Denmark | Independent Research Fund Denmark: https://dff.dk/ ; Danish National Research Foundation: https://dg.dk/ | Two distinct national funders with different grant purposes; validate each call independently. |
+| Estonia | Estonian Research Council: https://etag.ee/ | National research funding and researcher-support agency. |
+| Finland | Research Council of Finland: https://www.aka.fi/ | National public research funder; preserve Finnish/Swedish/English programme variants. |
+| Hungary | National Research, Development and Innovation Office: https://nkfih.gov.hu/ | National RDI funding and programme administration; check current calls and eligible applicants. |
+| Iceland | Icelandic Centre for Research (Rannís): https://www.rannis.is/ | National research and innovation funding/administration lead; verify current scheme and host conditions. |
+| Ireland | Research Ireland: https://www.researchireland.ie/ ; Health Research Board: https://www.hrb.ie/ | National cross-disciplinary research funder and separate health-research funder. |
+| Italy | Ministry of University and Research (MUR): https://www.mur.gov.it/ ; National Research Council (CNR): https://www.cnr.it/ | Ministry policy/programme authority and major public research-performing organisation are distinct roles; identify the actual grant issuer per call. |
+| Latvia | Latvian Council of Science: https://lzp.gov.lv/ | National science-policy and funding programme lead; validate call and language coverage. |
+| Lithuania | Research Council of Lithuania: https://www.lmt.lt/ | National research funding and programme lead. |
+| Luxembourg | Luxembourg National Research Fund: https://www.fnr.lu/ | National research funder; validate investigator/host eligibility. |
+| Netherlands | Dutch Research Council (NWO): https://www.nwo.nl/ | National research funding organisation; preserve Dutch and English call content. |
+| Norway | Research Council of Norway: https://www.forskningsradet.no/en/ | National research and innovation funding organisation. |
+| Serbia | Science Fund of the Republic of Serbia: https://fondzanauku.gov.rs/ | National research funding lead; validate current calls and foreign-partner eligibility. |
+| Slovakia | Slovak Research and Development Agency (APVV): https://www.apvv.sk/ | National R&D funding lead; verify programme and host restrictions. |
+| Slovenia | Slovenian Research and Innovation Agency (ARIS): https://www.aris-rs.si/en/ | National research and innovation funding agency. |
+| Sweden | Swedish Research Council: https://www.vr.se/ ; FORMAS: https://formas.se/en/ ; Vinnova: https://www.vinnova.se/en/ | Separate general research, environment/agriculture/spatial-planning, and innovation funders; do not merge their authority roles. |
+| Switzerland | Swiss National Science Foundation (SNSF): https://www.snf.ch/en | National research funder; check current international collaboration and applicant rules. |
+| Ukraine | National Research Foundation of Ukraine: https://nrfu.org.ua/ | National research funder; assess current operational status and call availability in the context of the country's conditions. |
+
+**Evidence and limits:** Science Europe's member directory (https://www.scienceeurope.org/about-us/members/?type=Research+Funding+Organisation+(RFO)) describes its members as major national research-system organisations and identifies their roles. It is a discovery cross-check. It does not establish that every listed institution accepts foreign individual applications or that a call is currently open. University directories, scholarships, environmental authorities, events and local-language channels remain separate work.
+
+## 6.8 Pacific regional education, research and environment coverage (2026-12-13)
+
+| Regional source | Official starting point | Authority role and coverage boundary |
+|---|---|---|
+| University of the South Pacific (USP) | https://www.usp.ac.fj/ | Regional tertiary institution jointly owned by 13 Pacific Island countries; maps education, postgraduate research, university events and regional research centres. It is not a substitute for each country's national university regulator. |
+| USP postgraduate research scholarships | https://www.usp.ac.fj/research/pg-affairs/post-graduate-scholarships/ | Official postgraduate scholarship discovery surface. The 2027 Pacific Scholarship for Excellence in Research & Innovation (PSERI) page advertises Masters/PhD research awards; eligibility, host-unit, nationality and deadline must be checked against the current call. |
+| USP PEUMP II scholarship | https://www.usp.ac.fj/institute-of-marine-resources/pacific-european-union-marine-partnership-peump-ii-scholarship/ | 2027 Masters/PhD call for eligible citizens of named Pacific Island countries in fisheries, oceans, ecosystems, climate, blue economy and related themes; not a general global award. |
+| Australia Awards Pacific Scholarships | https://www.dfat.gov.au/people-to-people/australia-awards/australia-awards-pacific-scholarships-aaps | Australian Government regional scholarship route for specified Pacific developing countries and Pacific tertiary institutions. Participating-country and host-country restrictions are explicit and can change. |
+| Pacific Community (SPC) | https://www.spc.int/ | Intergovernmental regional technical, scientific and research organisation serving Pacific members; discovery for regional research, data, technical publications and events, not a national grant authority. |
+| Pacific Regional Environment Programme (SPREP) | https://www.sprep.org/ ; country profiles: https://prismss.sprep.org/country-profiles | Regional environmental organisation and country-profile discovery layer for Pacific Island countries/territories; national environment ministries and regulators must still be mapped individually. |
+| Pacific Islands Forum Secretariat | https://forumsec.org/ | Regional intergovernmental policy and announcements source; not a national scholarship or research-funder substitute. |
+
+The USP is jointly owned by 13 Pacific Island governments, while SPREP and SPC have broader and different membership/mandate boundaries. Do not treat their membership lists as identical or infer that a regional programme covers every Pacific territory. The Australia Awards Pacific Scholarships page currently identifies participating countries and specific study locations; eligibility must be taken from the current official notice.
+
+## 7. Global gap register and next coverage pass
+
+This matrix remains non-exhaustive. The next research cycle must systematically map every sovereign state and relevant territory:
+
+1. Complete MENA authorities, university directories and environment systems. Qatar, Iraq, Yemen and Bahrain have partial scholarship/research/environment leads; Palestine, Libya, Syria, Sudan, Mauritania, Somalia, Comoros and Djibouti still need authority-role and source-family completion.
+2. Complete African national research councils, scholarship boards, universities and environmental regulators beyond the current SGCI cross-check and selected national tranches.
+3. Complete South/East/Southeast Asia, including China, Republic of Korea, Malaysia, Mongolia, Central Asia and smaller systems; keep national and university sources distinct.
+4. Extend European country coverage beyond the current funder leads to national education/scholarship portals, university recognition registers, environment regulators, local-language channels and current programme verification. The funder cross-check does not close national coverage.
+5. Complete Latin America, Central America and Caribbean national research councils, state/provincial agencies, scholarships, universities and environmental authorities; Chile, Mexico, much of Central America and the Caribbean remain open.
+6. Complete Canada and United States domain-specific federal, provincial/state, scholarship, university and environment sources.
+7. Use Pacific regional institutions as cross-border discovery anchors, then map national education, research, university and environment authorities for each Pacific state and territory individually.
+8. For every country, derive university-level coverage from the competent regulator's official institution list; no arbitrary shortlist substitutes for a regulator-derived inventory.
+
+Every follow-up must record last-checked date, official evidence, unresolved authority/endpoint/access questions and source-family state. Do not mark a region complete while any required dimension is unassessed.
