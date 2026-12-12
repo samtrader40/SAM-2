@@ -65,9 +65,9 @@ class AtomicMetricsFileTests(unittest.TestCase):
                     "backup_storage": {"status": "missing"}, "degradation_reasons": []}
         with tempfile.TemporaryDirectory() as directory:
             output = Path(directory) / "sam2.prom"
-            with patch.dict("os.environ", {"SAM_DATABASE_URL": "postgresql://synthetic"}, clear=False), \
+            with patch.dict("os.environ", {"SAM_METRICS_DATABASE_URL": "postgresql://synthetic"}, clear=False), \
                  patch.object(sys, "argv", ["sam2-metrics-file", "--output", str(output)]), \
-                 patch("sam_runtime.metrics_file.collect_health_from_environment", return_value=snapshot):
+                 patch("sam_runtime.metrics_file.collect_metrics_health_from_environment", return_value=snapshot):
                 main()
             self.assertIn("sam2_health_healthy 1", output.read_text(encoding="utf-8"))
             self.assertEqual(output.stat().st_mode & 0o777, 0o640)
