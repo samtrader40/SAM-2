@@ -9,7 +9,7 @@ User=sam2
 Group=node-exporter
 SupplementaryGroups=sam2
 WorkingDirectory=/opt/sam2/current
-EnvironmentFile=/etc/sam2/runtime.env
+EnvironmentFile=/etc/sam2/metrics.env
 Environment=SAM_METRICS_OUTPUT_FILE=/var/lib/node_exporter/textfile_collector/sam2.prom
 ExecStart=/opt/sam2/venv/bin/sam2-metrics-file
 UMask=0027
