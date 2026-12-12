@@ -20,7 +20,7 @@ class OpportunityReviewInputTests(unittest.TestCase):
         task_id = str(uuid4())
         with self.assertRaises(OpportunityReviewError):
             record_opportunity_review_decision(
-                "unused", task_id=task_id, reviewer_ref="reviewer",
+                "unused", task_id=task_id, reviewer_ref="reviewer", claim_token=str(uuid4()),
                 decision="publish", rationale="Not a review decision.",
             )
         with self.assertRaises(OpportunityReviewError):
@@ -32,7 +32,7 @@ class OpportunityReviewInputTests(unittest.TestCase):
     def test_return_requires_a_field_needing_attention(self):
         with self.assertRaises(OpportunityReviewError):
             record_opportunity_review_decision(
-                "unused", task_id=str(uuid4()), reviewer_ref="reviewer",
+                "unused", task_id=str(uuid4()), reviewer_ref="reviewer", claim_token=str(uuid4()),
                 decision="return_for_changes", rationale="Return to applicant.",
             )
 
