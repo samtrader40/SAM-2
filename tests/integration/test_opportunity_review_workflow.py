@@ -198,6 +198,54 @@ class OpportunityHumanReviewIntegrationTests(unittest.TestCase):
         )
         self.assertEqual(reclaimed["task_id"], persisted["review_task_id"])
 
+
+    def test_database_rejects_decision_from_non_assignee(self):
+        _item, persisted, _rows, _assessment = self.fixture()
+        claimed = claim_next_opportunity_review_task(
+            self.dsn, reviewer_ref="reviewer:owner-db", task_id=persisted["review_task_id"]
+        )
+        with psycopg.connect(self.dsn) as conn, conn.cursor() as cur:
+            with self.assertRaises(psycopg.errors.RaiseException):
+                cur.execute(
+                    """INSERT INTO opportunity_review_decisions(
+                         review_task_id,assessment_id,reviewer_ref,decision,rationale
+                       ) VALUES (%s,%s,'reviewer:impostor','defer','Attempted identity spoof')""",
+                    (claimed["task_id"], claimed["assessment_id"]),
+                )
+
+    def test_database_rejects_evidence_link_for_another_field(self):
+        _item, persisted, rows, _assessment = self.fixture()
+        claimed = claim_next_opportunity_review_task(
+            self.dsn, reviewer_ref="reviewer:field-scope", task_id=persisted["review_task_id"]
+        )
+        evidence_by_field = {
+            row["field_key"]: evidence_id
+            for row, evidence_id in zip(rows, persisted["evidence_ids"])
+        }
+        with psycopg.connect(self.dsn) as conn, conn.cursor() as cur:
+            cur.execute(
+                """INSERT INTO opportunity_review_decisions(
+                     review_task_id,assessment_id,reviewer_ref,decision,rationale
+                   ) VALUES (%s,%s,'reviewer:field-scope','defer','Field-scope guard test')
+                   RETURNING id""",
+                (claimed["task_id"], claimed["assessment_id"]),
+            )
+            decision_id = cur.fetchone()[0]
+            cur.execute(
+                """INSERT INTO opportunity_review_decision_fields(
+                     decision_id,field_key,disposition,rationale
+                   ) VALUES (%s,'deadline','challenge','Check exact evidence field')
+                   RETURNING id""",
+                (decision_id,),
+            )
+            field_id = cur.fetchone()[0]
+            with self.assertRaises(psycopg.errors.RaiseException):
+                cur.execute(
+                    """INSERT INTO opportunity_review_decision_evidence(decision_field_id,evidence_id)
+                       VALUES (%s,%s)""",
+                    (field_id, evidence_by_field["issuer"]),
+                )
+
     def test_decision_records_are_immutable(self):
         _item, _persisted, _rows, _assessment = self.fixture()
         claimed = claim_next_opportunity_review_task(self.dsn, reviewer_ref="reviewer:ci-5", task_id=_persisted["review_task_id"])
