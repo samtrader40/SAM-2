@@ -58,7 +58,7 @@ AFTER INSERT ON reviewer_login_attempts
 FOR EACH ROW EXECUTE FUNCTION capture_reviewer_login_security_event();
 
 CREATE FUNCTION capture_reviewer_session_security_event() RETURNS trigger
-LANGUAGE plpgsql AS $
+LANGUAGE plpgsql AS $$
 DECLARE
   actor_id uuid;
 BEGIN
@@ -75,7 +75,7 @@ BEGIN
   END IF;
   RETURN NEW;
 END;
-$;
+$$;
 CREATE TRIGGER reviewer_session_created_security_event
 AFTER INSERT ON reviewer_sessions
 FOR EACH ROW EXECUTE FUNCTION capture_reviewer_session_security_event();
