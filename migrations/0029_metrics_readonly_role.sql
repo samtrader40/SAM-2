@@ -17,7 +17,4 @@ GRANT SELECT ON
   source_collection_queue_metrics
 TO sam2_metrics;
 
-COMMENT ON ROLE sam2_metrics IS
-  'NOLOGIN read-only group role for SAM-2 operational metrics; SELECT on approved aggregate health views only.';
-
 COMMIT;
