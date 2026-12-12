@@ -128,5 +128,72 @@ class WorkerTests(unittest.TestCase):
         self.assertEqual(finish.call_args.args[3], "cancelled")
         self.assertEqual(finish.call_args.args[4], "cancelled")
 
+
+    @patch("sam_runtime.worker.finish_run", return_value=True)
+    @patch("sam_runtime.worker.persist_observation")
+    @patch("sam_runtime.worker.save_endpoint_validators", return_value=True)
+    @patch("sam_runtime.worker.fetch_bounded")
+    @patch("sam_runtime.worker.get_endpoint_validators", return_value=('"old"', None))
+    @patch("sam_runtime.worker.renew_lease", return_value=True)
+    @patch("sam_runtime.worker.cancellation_requested", return_value=False)
+    @patch("sam_runtime.worker.claim_one", return_value={
+        "id": "run-304", "source_id": "source-1", "endpoint_id": "endpoint-1",
+        "effective_config": {
+            "adapter_key": "rss-v1", "parser_key": "rss",
+            "endpoint_url": "https://example.org/feed", "config_revision": 1,
+            "max_response_bytes": 4096, "timeout_seconds": 30,
+            "parser_version": "rss-atom-v1"
+        }
+    })
+    def test_http_304_finishes_without_new_observation(
+        self, claim, cancelled, renew, validators, fetch, save, persist, finish
+    ):
+        from sam_runtime.transport import FetchResult
+        fetch.return_value = FetchResult(304, "https://example.org/feed", {"etag": '"old"'}, b"")
+        self.assertTrue(Worker(settings()).run_once())
+        persist.assert_not_called()
+        self.assertEqual(finish.call_args.args[3], "succeeded")
+
+    @patch("sam_runtime.worker.finish_run", return_value=True)
+    @patch("sam_runtime.worker.persist_observation")
+    @patch("sam_runtime.worker.save_endpoint_validators")
+    @patch("sam_runtime.worker.fetch_bounded")
+    @patch("sam_runtime.worker.get_endpoint_validators", return_value=(None, None))
+    @patch("sam_runtime.worker.renew_lease", return_value=True)
+    @patch("sam_runtime.worker.cancellation_requested", side_effect=[False, False, True])
+    @patch("sam_runtime.worker.claim_one", return_value={
+        "id": "run-cancel-after-fetch", "source_id": "source-1", "endpoint_id": "endpoint-1",
+        "effective_config": {
+            "adapter_key": "rss-v1", "parser_key": "rss",
+            "endpoint_url": "https://example.org/feed", "config_revision": 1
+        }
+    })
+    def test_cancellation_after_fetch_prevents_persistence(
+        self, claim, cancelled, renew, validators, fetch, save, persist, finish
+    ):
+        from sam_runtime.transport import FetchResult
+        fetch.return_value = FetchResult(
+            200, "https://example.org/feed", {"content-type": "application/rss+xml"},
+            b"<rss><channel><item><title>Fixture</title></item></channel></rss>",
+        )
+        self.assertTrue(Worker(settings()).run_once())
+        persist.assert_not_called()
+        save.assert_not_called()
+        self.assertEqual(finish.call_args.args[3], "cancelled")
+
+    @patch("sam_runtime.worker.finish_run", return_value=True)
+    @patch("sam_runtime.worker.fetch_bounded")
+    @patch("sam_runtime.worker.renew_lease", return_value=False)
+    @patch("sam_runtime.worker.cancellation_requested", return_value=False)
+    @patch("sam_runtime.worker.claim_one", return_value={
+        "id": "run-lease-lost", "effective_config": {"adapter_key": "rss-v1"}
+    })
+    def test_lease_renewal_failure_refuses_network_access(
+        self, claim, cancelled, renew, fetch, finish
+    ):
+        self.assertTrue(Worker(settings()).run_once())
+        fetch.assert_not_called()
+        finish.assert_not_called()
+
 if __name__ == "__main__":
     unittest.main()
