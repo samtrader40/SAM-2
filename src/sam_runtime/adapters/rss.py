@@ -43,7 +43,7 @@ def _entry_link(node) -> str | None:
 
 
 def parse_feed(payload: bytes, *, max_entries: int = 500, expected_format: str | None = None) -> list[FeedEntry]:
-    if not isinstance(payload, bytes) or not payload or len(payload) > 104857600:
+    if not isinstance(payload, bytes) or not payload or len(payload) > 10485760:
         raise FeedParseError("Feed payload is empty or exceeds parser limit")
     if not 1 <= max_entries <= 5000:
         raise ValueError("max_entries must be between 1 and 5000")
@@ -58,7 +58,7 @@ def parse_feed(payload: bytes, *, max_entries: int = 500, expected_format: str |
         raise FeedParseError("Response does not match the configured Atom format")
     if expected_format not in {None, "rss", "atom"}:
         raise ValueError("Unsupported feed format")
-    entries = [node for node in root.iter() if _local(node.tag) in {"item", "entry"}]
+    nodes = list(root.iter())\n    if len(nodes) > 100000:\n        raise FeedParseError("Feed contains too many XML nodes")\n    entries = [node for node in nodes if _local(node.tag) in {"item", "entry"}]
     result = []
     for node in entries[:max_entries]:
         title = _child_text(node, {"title"}, 1000)
