@@ -43,6 +43,8 @@ BEGIN
 
   INSERT INTO source_reviews(source_id,endpoint_id,review_type,outcome,reviewer_ref)
   VALUES(source_a,endpoint_a,'robots','approved','policy-reviewer');
+  UPDATE source_reviews SET reviewed_at=now()+interval '1 second'
+  WHERE source_id=source_a AND endpoint_id=endpoint_a AND review_type='robots' AND outcome='approved';
 
   UPDATE sources SET status='active' WHERE id=source_a;
   IF NOT EXISTS (SELECT 1 FROM source_endpoint_scheduling_eligibility WHERE endpoint_id=endpoint_a) THEN
