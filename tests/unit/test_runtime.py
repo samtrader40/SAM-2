@@ -100,7 +100,7 @@ class WorkerTests(unittest.TestCase):
         worker = Worker(settings())
         self.assertTrue(worker.run_once())
         persist.assert_called_once()
-        self.assertEqual(persist.call_args.kwargs["source_id"], "source-1")
+        self.assertEqual(persist.call_args.kwargs["source_id"], "source-1")\n        self.assertEqual(persist.call_args.kwargs["worker_id"], settings().worker_id)
         self.assertEqual(persist.call_args.kwargs["payload"]["entry_count"], 1)
         self.assertEqual(finish.call_args.kwargs["outcome"] if finish.call_args.kwargs else finish.call_args.args[3], "succeeded")
 
