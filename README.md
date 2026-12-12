@@ -85,6 +85,7 @@ The specifications and implementation records are maintained in the docs directo
 | 27 | [Initial Environmental Source Candidate Inventory](docs/27_OFFICIAL_SOURCE_CANDIDATE_INVENTORY.md) |
 | 28 | [Education and Opportunities Intelligence](docs/28_EDUCATION_AND_OPPORTUNITIES_INTELLIGENCE.md) |
 | 29 | [Education Opportunity Source Candidates](docs/29_EDUCATION_OPPORTUNITY_SOURCE_CANDIDATES.md) |
+| 30 | [Country and University Coverage Register](docs/30_COUNTRY_AND_UNIVERSITY_COVERAGE_REGISTER.md) |
 
 ## Project status
 
