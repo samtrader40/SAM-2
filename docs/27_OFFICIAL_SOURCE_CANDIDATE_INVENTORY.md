@@ -3,7 +3,7 @@
 **Document ID:** SRC-001  
 **Status:** Research candidates only — none are registered, tested, approved, or enabled in SAM-2.  
 **Research date:** 2026-12-12  
-**Active geographic scope:** North Africa; the Middle East including the Levant; the Gulf and Arabian Peninsula; East Asia; South Asia; and all of Europe. Global institutional publishers may be retained where their material is relevant to these regions; country-level expansion outside the approved regions is not active. Arabic and English discovery; RSS/Atom adapters only in the current collector.
+**Active geographic scope:** all 22 League of Arab States members across Africa and Asia, plus East Asia, South Asia and all of Europe. Global institutional publishers may be retained where their material is relevant to these regions; country-level expansion elsewhere is not active. Arabic and English discovery; RSS/Atom adapters only in the current collector.
 
 ## 1. Purpose and non-activation rule
 
@@ -269,4 +269,4 @@ The following are national primary-source discovery records. Their roles are del
 
 ## 20. Active-scope and historical-record control (2026-12-13)
 
-Only environmental sources relevant to the approved regions are active coverage candidates. The Pacific and Central American sections, the non-North-African African sections, and any other out-of-scope country records are historical references only; do not expand, refresh, or count them toward current coverage. The existing candidate IDs remain stable. A repeated ID in an acceptance note or cross-reference is not a second candidate record; the canonical candidate is the row in section 2 or its explicitly identified later update.
+Only environmental sources relevant to the active scope are active coverage candidates: all 22 Arab states, East Asia, South Asia and Europe. The Pacific, Central America and other non-Arab African/Asian out-of-scope country sections remain historical references only; do not expand, refresh or count them toward current coverage. The existing candidate IDs remain stable. A repeated ID in an acceptance note or cross-reference is not a second candidate record; the canonical candidate is the row in section 2 or its explicitly identified later update.
