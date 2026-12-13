@@ -3,7 +3,7 @@
 **Document ID:** SCI-TECH-SRC-001  
 **Status:** Initial research candidates only — none are registered, endpoint-tested, approved for collection, or enabled.  
 **Research date:** 2026-12-13  
-**Scope:** Global scientific research, publications, research projects and funding, emerging technologies, and research/innovation calls; MENA is a priority region, not an exclusion boundary.  
+**Active geographic scope:** North Africa; the Middle East including the Levant; the Gulf and Arabian Peninsula; East Asia; South Asia; and all of Europe. Global scholarly services and cross-border funders may be retained where relevant to these regions; country-specific expansion outside the approved scope is not active.  
 **Language baseline:** Arabic and English discovery; Arabic-first reporting while preserving original titles, names, terminology, and source links.
 
 ## 1. Purpose and non-activation rule
@@ -456,3 +456,8 @@ This pass upgrades existing SGCI-derived records with direct national evidence a
 | SRT-AFR-019 | Togo | Ministry of Higher Education and Research official portal and SGCI country profile. | National research/innovation fund remains under development; no operational competitive national grant portal verified. |
 
 **Control:** discovery aggregators, policy ministries, statutory councils, non-profit funds and actual grant issuers remain separate source roles. Do not collapse them into a single national-funder category.
+
+
+## 16. Active-scope and historical-record control (2026-12-13)
+
+MENA/Arab-region, European, East Asian and South Asian records are active only where they fall within the approved geographic scope. Latin American, North American, sub-Saharan African outside North Africa, Southeast Asian, Central Asian (except Mongolia, which is East Asia), Pacific and Oceania country tranches are historical references only; do not expand, refresh, or count them toward current coverage. Repeated SRT source IDs in later evidence tables are cross-references to the canonical candidate rows, not new source records. Maintain one canonical source identity and use evidence notes to update it rather than creating another ID.
