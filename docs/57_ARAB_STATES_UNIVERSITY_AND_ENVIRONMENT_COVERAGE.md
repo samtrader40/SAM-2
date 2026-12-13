@@ -50,14 +50,14 @@ Status note: the country is in scope but its complete national authority and ins
 | Country | Subregion | Higher-education regulator and official university register | Environmental regulator and ministry | Climate / meteorology / water / biodiversity | Research funding / scholarships | Overall |
 |---|---|---|---|---|---|---|
 | Algeria | North Africa | MESRS official university network and 2024/2025 sector aggregates identified | Ministry of Environment and Quality of Life official portal identified | Meteorological, hydrological, biodiversity and protected-area bodies remain to map | To verify | Partially mapped |
-| Comoros | East Africa / Indian Ocean | To verify from national primary sources | To verify from national primary sources | To verify | To verify | Open |
-| Djibouti | Horn of Africa | To verify from national primary sources | To verify from national primary sources | To verify | To verify | Open |
+| Comoros | East Africa / Indian Ocean | National ministry licensed universities and higher-school list identified | DGEF and ministry biodiversity focal-point leads identified | CBD protected-area, biodiversity and biosafety focal points identified; national climate/water data providers need mapping | To verify | Partially mapped |
+| Djibouti | Horn of Africa | MENSUR official portal and UNESCO-recognized institution framework identified | MESD national environment ministry and official focal-point leads identified | Environment/climate focal points and ORREC research observatory identified; meteorology/water need mapping | To verify | Partially mapped |
 | Egypt | North Africa | SCU official directory; 28 public, 33 national and 39 private universities reported | EEAA official operational/environmental services portal identified | Meteorological, hydrological, biodiversity and protected-area bodies remain to map | To verify | Partially mapped |
 | Libya | North Africa | NCQAAETI official accredited/recognized institution lists identified | Ministry of Environment official mandate page identified | Meteorological, hydrological, biodiversity and protected-area bodies remain to map | To verify | Partially mapped |
 | Mauritania | West Africa / Maghreb | MESRS official directory lists 17 public and 10 private higher-education establishments | ONEL official national environmental monitoring portal identified | Meteorological, hydrological and protected-area agencies remain to map | To verify | Partially mapped |
 | Morocco | North Africa / Maghreb | Ministry public-university statistics and private accredited-programme lists identified | Ministry Department of Environment, ONEM and LNESP identified | Meteorological, hydrological, biodiversity and protected-area bodies remain to map | To verify | Partially mapped |
-| Somalia | Horn of Africa | To verify from national primary sources | To verify from national primary sources | To verify | To verify | Open |
-| Sudan | Northeast Africa | To verify from national primary sources | To verify from national primary sources | To verify | To verify | Open |
+| Somalia | Horn of Africa | NCHE statutory regulator and HEMIS register lists 124 registered institutions | Federal MOECC official environment/climate portal identified | Federal and member-state climate/environment, water and marine authorities need mapping | To verify | Partially mapped |
+| Sudan | Northeast Africa | MoHE 2026/2027 admission guide and 2026 institution directory identified | HCENR official portal and UNEP national focal-point lead identified | Wildlife, forestry, protected areas and state-level environmental bodies need mapping | To verify | Partially mapped |
 | Tunisia | North Africa / Maghreb | MES official directory lists 13 universities and 206 supervised higher-education/research institutions | Ministry directory and ANPE, ANGED, APAL, ONAS, CITET and BNG identified | Meteorological and hydrological data authorities and protected-area coverage remain to map | To verify | Partially mapped |
 | Bahrain | Gulf | BQA higher-education review/listing register identified | Supreme Council for Environment official licensing service identified | National climate committee/focal points and marine/environment monitoring require deeper mapping | To verify | Partially mapped |
 | Iraq | Mesopotamia / West Asia | MoHESR 2025/2026 institutional ranking and KRG university register identified | Ministry of Environment official portal identified | Air quality, climate and nature-reserve data surfaces present; meteorology and hydrology need separate mapping | To verify | Partially mapped |
@@ -118,6 +118,19 @@ Official national university and environmental starting points have now been che
 | Yemen | CAQA portal lists higher-education institutions and separate accreditation records; Ministry licensing/recognition lists still require reconciliation. | Existing EPA and Ministry of Water and Environment leads remain; CBD national focal-point data identifies EPA. | Direct official EPA portal and ministry publication channels require confirmation; reconcile Sana'a/Aden authority and territorial coverage carefully. |
 
 **Batch state:** all seven Gulf/Arabian Peninsula states have official authority/directory leads. Their national coverage remains partial, and no source is ready for live onboarding.
+
+
+
+### 4.4 Remaining African Arab-state verification pass (2026-12-13)
+
+| Country | Higher-education evidence | Environmental evidence | Current limitation |
+|---|---|---|---|
+| Comoros | Ministry portal explicitly lists licensed universities and higher schools, including University of Comoros, island university centres and private/specialized providers. | CBD focal-point register identifies DGEF and ministry biodiversity/protected-area/biosafety contacts; current environment law was amended in 2025. | Direct national environment ministry portal and current regulator mandate still need confirmation; classify institutions by legal type and licence. |
+| Djibouti | MENSUR portal and UNESCO country profile identify MENSUR as competent authority and list public institutions and research affiliates. | MESD appears as designated authority and UNEP environment focal-point institution. | Obtain current official recognized-institution list; direct environmental ministry portal and data channels remain to be verified. |
+| Somalia | NCHE was established under the 2024 Higher Education Law; HEMIS lists 124 registered institutions. | Federal MOECC publishes climate, environmental policy, EIA and licensing services. | Reconcile federal member-state and Somaliland/Puntland institutional status; map state-level environment and water services. |
+| Sudan | MoHE's 2026/2027 digital admission guide lists government and private higher-education institutions; ministry portal states the directory is the legal/accreditation reference. | HCENR coordinates national environment/natural-resources work and protected-area partners; UNEP identifies it as a national focal point. | Confirm HCENR's current statutory status and enforcement remit; account for conflict-related institution closures, relocation and service continuity. |
+
+**Batch state:** all four remaining African Arab-state countries have national higher-education and environment authority discovery leads. Environmental authority completeness varies: Somalia has a direct ministry portal; Comoros, Djibouti and Sudan require additional direct national legal/publication verification.
 
 ## 5. University inventory method
 
