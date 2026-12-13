@@ -2,7 +2,7 @@
 
 **Register version:** 1.0  
 **Baseline branch:** main  
-**Latest repository checkpoint reviewed:** 863682fefb6f6a850bc21e9cb7c7ebb78d86b9c8 (main)  
+**Latest repository checkpoint reviewed:** 5b6c27913b4fef242f41f9313c7660e30d9d15e9 (main)  
 **Status:** Living governance record.
 
 ## 1. Status vocabulary
@@ -313,3 +313,26 @@ Update this register with each material phase change. Record commit SHA, exact w
 
 
 **Supersession note:** Earlier dated acceptance entries in this register that refer to global coverage, Africa-wide expansion, Pacific, Central America, Central Asia, or other out-of-scope regional work describe historical documentation increments only. They are not current work instructions and do not override the locked geographic scope in this section. Do not continue those regional workstreams.
+
+
+## 11. Approved-region inventory reconciliation and matrix consolidation (2026-12-13)
+
+**Scope:** North Africa; the Middle East including the Levant; the Gulf and Arabian Peninsula; East Asia; South Asia; and all of Europe. All other regional expansion is frozen as historical reference material.
+
+**Completed documentation changes:**
+- Document 55 was converted into the single active regional gap-control matrix. Its active table now groups the six approved regions, summarizes documented baseline coverage and outstanding work, and points to the detailed source inventories instead of copying their source rows.
+- Three repeated `Global gap register and next coverage pass` sections were removed from document 55 and replaced by one active in-scope gap register and controlled completion sequence.
+- Documents 18, 27, 29, 30 and 54 were aligned to the approved geographic scope. Out-of-scope regional tranches are explicitly historical and must not be expanded, refreshed or counted toward completion.
+- Existing source IDs were preserved. Repeated IDs in evidence/acceptance notes in documents 27 and 54 are cross-references to canonical candidate rows, not new source records; do not create replacement IDs.
+
+**Commits:**
+- Document 55 matrix consolidation: `93a8586ec1741d93ef423e9f8379426ec6e4df2d`.
+- Document 27 scope control: `6bfa99934963afd2eefd960a84241716b1faf099`.
+- Document 29 scope control: `e00ad724aadc0f69ab7ae223a626a3c3f108ad69`.
+- Document 30 scope control: `7b29724d6160ede6d07c0e17600678fbfc3ba563`.
+- Document 54 scope control: `97458caae79a4901ad957472437739bcb5f5172d`.
+- Document 18 roadmap supersession: `5b6c27913b4fef242f41f9313c7660e30d9d15e9`.
+
+**Validation performed:** post-write retrieval confirmed the scope language in all six updated documents. Document 55 now contains one active section 7 gap register; its active matrix has six regional groups and no out-of-scope region rows. This is a documentation/static consistency check only. No CI run is claimed for these documentation commits; no live endpoint test, PostgreSQL source registration, Staging deployment, Telegram publishing or production activation occurred.
+
+**Acceptance decision:** accept this increment as a documentation governance and deduplication-control improvement only. Do not mark country coverage complete. The next task is country-by-country reconciliation inside the approved regions, beginning with existing country and university records, before adding any genuinely missing source.
