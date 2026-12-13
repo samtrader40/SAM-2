@@ -206,3 +206,17 @@ This tranche closes part of the specialist climate-data gap without changing the
 | Tunisia | INM national meteorological and climatological institution (SRC-C080). | Public meteorological observations, forecasts, climate data and publications identified. National hydrological/water data, biodiversity and protected-area providers remain open. |
 
 **Validation boundary:** these are official institutional and mandate checks from national portals, government documents and WMO authority records. They are discovery-only. No SAM-2 endpoint was tested, no source was registered in PostgreSQL, no RSS/API adapter was approved, and no live collection or Staging activity occurred.
+
+
+### 4.7 North African water-resource and biodiversity provider verification (2026-12-13)
+
+Detailed candidate identities and URLs are maintained once in document 27. This country register records the role-level effect and remaining gaps; the source IDs below are references, not duplicate records.
+
+| Country | New specialist provider evidence | Coverage interpretation and remaining limitation |
+|---|---|---|
+| Libya | Ministry of Water Resources (SRC-C081); Libyan Authority for Heritage and Wildlife (SRC-C082). | Water-sector ministry and national biodiversity/heritage authority identified. The operational hydrological monitoring provider, national protected-area register and reusable datasets remain to verify. |
+| Mauritania | Ministry of Hydraulics and Sanitation / Directorate of Hydraulics and Directorate of Hydrology and Dams (SRC-C083); national biodiversity clearing-house and CBD focal-point directory (SRC-C084). | Official water-sector ministry/directorate and national biodiversity discovery framework identified. Water-monitoring station datasets, water-quality series and direct environment data publishers remain to map. |
+| Morocco | National Agency for Water and Forests (SRC-C085); Sebou Hydraulic Basin Agency data service (SRC-C086). | National forest/biodiversity/protected-area authority identified. One basin agency's water-data products and paid-access terms are verified; other basin agencies and their distinct datasets remain to map individually. |
+| Tunisia | SINEAU/ANPE national water-information system (SRC-C087); Ministry of Environment protected-area and nature-protection information (SRC-C088). | National water-information architecture and official protected-area legal register identified. SINEAU was described as being in testing/implementation; do not treat it as an operational open API. Forest and protected-area operational datasets remain outstanding. |
+
+**Validation boundary:** official ministry, statutory agency, government administrative-service, national clearing-house and basin-agency pages were reviewed. These are discovery records only. No endpoint, API, authentication, rate-limit, terms or parser test was executed by SAM-2; no source was registered or enabled.
