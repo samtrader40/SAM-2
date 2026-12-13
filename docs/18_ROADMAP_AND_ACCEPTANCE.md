@@ -168,3 +168,10 @@ Syria's Ministry of Local Administration and Environment now has a directly veri
 The next non-Arab Asia tranche identifies official national university/environment systems for China, Republic of Korea and Malaysia. China’s national list reports 3,196 mainland HEIs (including adult and vocational categories); Korea's AcademyInfo disclosure system covers 402 institutions, not 402 universities; Malaysia's 2026–2035 blueprint reports 544 HEIs across multiple categories, while MQA maintains programme accreditation records. These counts must not be conflated with university totals or international admissions eligibility.
 
 No source registration, endpoint testing by SAM-2, live collection or Staging is authorized by this documentation tranche. Continue country-level authority discovery, institution normalization, and scheme/eligibility checks before Operational Readiness can be accepted.
+
+
+### Central Asia and Mongolia authority verification (2026-12-13)
+
+Kazakhstan, Uzbekistan and Mongolia now have official higher-education and environmental authority leads documented in docs/30, docs/27 and docs/55. Kazakhstan's EPVO and the reported 132 HEIs require normalization; Uzbekistan's HEMIS-derived university page returned zero rows during retrieval and remains an explicit data-quality gap despite the government-reported 207 HEIs; Mongolia's 68 institutions comprise 46 universities and 22 colleges and require reconciliation against the MNECA accreditation register.
+
+Environmental responsibilities are separated between policy ministries/committees and specialist monitoring providers. No endpoint has been tested by SAM-2, no source has been registered or enabled, and no Staging or external publishing is authorized. Continue the remaining Central Asian and smaller Asian country systems, then reconcile source roles and university registers before considering Operational Readiness.
