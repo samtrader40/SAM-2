@@ -582,3 +582,12 @@ The top-level delivery register, current blockers and next controlled sequence p
 **Commits:** docs/30 `6f0e5e7f96f66faa247a6df3096613347296481e`; docs/57 `ae3c6c3a36a8bedcb62383d4aed060b167cdbd35`.
 
 **Acceptance decision:** accept as a partially verified four-country register refresh. The Somalia count is explicitly unresolved; Djibouti's exhaustive recognized list and current legal statuses remain open; Comoros and Sudan need institution-by-institution type and active-status normalization. No source registration, endpoint activation, CI/runtime/Staging or production test is claimed.
+
+
+## 25. Arab-state matrix evidence refresh (2026-12-13)
+
+Document 55's active matrix now reflects the country-level university-register evidence from the latest four batches and preserves the unresolved gaps rather than implying complete coverage. It records the Comoros/Djibouti/Somalia/Sudan register status (including the Somalia HEMIS count conflict), the Iraq/Jordan/Lebanon/Palestine/Syria distinctions, and the Bahrain/Kuwait/Oman/Qatar/Saudi/UAE/Yemen register categories. The matrix remains a gap-control summary, not a duplicate source inventory.
+
+**Commit:** `eea0dd6d9e3540388976bedbdf8aa381976ae336`.
+
+**Acceptance decision:** accept the matrix update as documentation alignment only. University authority discovery exists for all 22 Arab states, but the university-register subtask is still partially mapped because several legal/current lists and institution statuses remain unresolved. No source registration, endpoint activation, CI/runtime/Staging or production test is claimed.
