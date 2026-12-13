@@ -2,7 +2,7 @@
 
 **Document ID:** SRC-001  
 **Status:** Research candidates only — none are registered, tested, approved, or enabled in SAM-2.  
-**Research date:** 2026-12-12  
+**Research date:** 2026-12-13  
 **Active geographic scope:** all 22 League of Arab States members across Africa and Asia, plus East Asia, South Asia and all of Europe. Global institutional publishers may be retained where their material is relevant to these regions; country-level expansion elsewhere is not active. Arabic and English discovery; RSS/Atom adapters only in the current collector.
 
 ## 1. Purpose and non-activation rule
