@@ -382,3 +382,26 @@ Update this register with each material phase change. Record commit SHA, exact w
 **Validation performed:** post-write retrieval confirmed all three modified documents. Each new ID SRC-C081 through SRC-C088 appears once in the canonical environmental inventory. This is official-source discovery/documentation only. No SAM-2 endpoint/API/authentication/TLS/parser/terms test, source-governance approval, PostgreSQL registration, live collection, CI/runtime test, Staging deployment, Telegram publication or production activation is claimed.
 
 **Acceptance decision:** accept as a partially verified North Africa water/biodiversity discovery increment. The six North African countries remain partially mapped. Do not treat any of these leads as a completed national data service; continue only with the remaining source-family gaps and institution-level coverage.
+
+
+## 14. North Africa education and research authority reconciliation (2026-12-13)
+
+**Countries covered:** Algeria, Egypt, Libya, Mauritania, Morocco and Tunisia.
+
+**Canonical education/opportunity records added to document 29:**
+- `EDU-S026` — Algeria, Study in Algeria (MESRS).
+- `EDU-S027` — Egypt, Study in Egypt (Ministry / Central Administration for International Students).
+- `EDU-S028` — Mauritania, MESRS Directorate of Orientation, Scholarships and International Cooperation.
+- `EDU-S029` — Morocco, Moroccan Agency for International Cooperation (AMCI).
+- `EDU-S030` — Tunisia, MESRS International Cooperation and International Students channels.
+
+**Canonical research-system record added to document 54:**
+- `SRT-MENA-015` — Mauritania MESRS Directorate of Scientific Research and Innovation. This is a research coordination/evaluation authority, not a verified competitive grant issuer.
+
+**Country and matrix updates:** document 30 now records the six-country scholarship/research-system status. Document 55's North Africa row reflects the new official channels and explicitly retains Libya's scholarship-channel gap, Mauritania's unverified competitive grant-issuer gap, and Libya's pending NAST legal status.
+
+**Eligibility and status safeguards:** the 2026 Study in Algeria application cycle is closed; Study in Egypt admission is not itself a scholarship award; AMCI awards depend on partner-country agreements/quotas; Tunisia distinguishes tuition-based international admission from bilateral scholarship quotas; Mauritania's directorate is not treated as a national grant funder; no Libya Ministry scholarship portal was confirmed.
+
+**Validation performed:** post-write retrieval confirmed all four modified documents. Each new ID has one canonical source row; later occurrences are status cross-references only. This is official-source discovery/documentation only. No endpoint test, source-governance approval, PostgreSQL registration, live collection, CI/runtime test, Staging deployment, Telegram publication or production activation is claimed.
+
+**Acceptance decision:** accept as a partially verified North Africa education/research discovery increment. All six countries remain partially mapped. Institution-level postgraduate admissions, university scholarships, laboratory/research vacancies, events and local-language source coverage remain outstanding. Continue with the existing gaps only; do not duplicate these records.
