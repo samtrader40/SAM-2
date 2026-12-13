@@ -3,7 +3,7 @@
 **Document ID:** GOV-SRC-055  
 **Status:** Active regional gap-control register; not exhaustive and not an onboarding approval.  
 **Research date:** 2026-12-13  
-**Domains:** Education & Opportunities; Climate & Environment; Scientific Research & Technology.  
+**Domains:** Education & Opportunities; Environment & Conservation; Scientific Research & Technology.  
 **Active geographic policy:** all 22 League of Arab States members across Africa and Asia, plus East Asia, South Asia and all of Europe. Arabic/English discovery with local-language preservation.  
 **Operational boundary:** Inclusion does not register, endpoint-test, approve or enable a source.
 
