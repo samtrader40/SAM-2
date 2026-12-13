@@ -630,3 +630,12 @@ Syria's higher-education register gap is narrowed. The Ministry issued a domesti
 **Static validation:** the education inventory now contains 49 unique candidate IDs; Arab-state national/official discovery sources are represented for all 22 states, with Somalia's national-portal gap explicitly preserved and project/bilateral/regional sources separated. Eligibility and closed-call states are retained; no opportunity is marked open solely because a portal exists.
 
 **Acceptance decision:** accept the Arab-state scholarship-source discovery tranche as a completed inventory increment, not as complete opportunity coverage. Somalia's central portal, Libya's nationwide authority alignment, current calls and eligibility must be reconciled per opportunity. No source registration, endpoint activation, CI/runtime/Staging or production test is claimed.
+
+
+## 11. Operational scope alignment correction (2026-12-13)
+
+- **Change:** document 26 now states the locked scope explicitly as all 22 League of Arab States members across Africa and Asia, plus East Asia, South Asia and all of Europe. It explicitly prevents narrowing the Arab-state commitment to North Africa, the Levant or the Gulf, and repeats the permanent exclusion of weather, meteorological, climate-observation, early-warning, hydrological-monitoring, air/water-quality monitoring-feed and raw environmental time-series work.
+- **Terminology:** document 55 now labels the environmental domain as **Environment & Conservation**, rather than the broader and potentially misleading **Climate & Environment** label.
+- **Commits:** document 26 082d65f6df89621c3245be835f1acafb41cadd08; document 55 0cf9905bf95a667a1d5c3ef93476bc9dedb27b6f.
+- **Verification:** both files were fetched again from main after their updates; the new scope/label text was present and the replaced wording absent. Relative Markdown links in the seven reviewed source/operations documents (26, 27, 29, 30, 54, 55, 57) resolved against the repository tree.
+- **Test boundary:** these were documentation-only changes. GitHub reported no workflow runs and no commit status checks for either commit; no CI, runtime, endpoint, PostgreSQL, Staging, live collection or production test is claimed. Existing source onboarding and operational release gates remain unchanged.
