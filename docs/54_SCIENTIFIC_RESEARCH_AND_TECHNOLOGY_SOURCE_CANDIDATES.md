@@ -464,7 +464,7 @@ This pass upgrades existing SGCI-derived records with direct national evidence a
 
 ## 16. Active-scope and historical-record control (2026-12-13)
 
-MENA/Arab-region, European, East Asian and South Asian records are active only where they fall within the approved geographic scope. Latin American, North American, sub-Saharan African outside North Africa, Southeast Asian, Central Asian (except Mongolia, which is East Asia), Pacific and Oceania country tranches are historical references only; do not expand, refresh, or count them toward current coverage. Repeated SRT source IDs in later evidence tables are cross-references to the canonical candidate rows, not new source records. Maintain one canonical source identity and use evidence notes to update it rather than creating another ID.
+All 22 Arab League member states across Africa and Asia, East Asian, South Asian and European records are active. Latin American, North American, non-Arab sub-Saharan African, Southeast Asian, Central Asian, Pacific and Oceania country tranches are historical references only; do not expand, refresh or count them toward current coverage. Repeated SRT source IDs in later evidence tables are cross-references to the canonical candidate rows, not new source records. Maintain one canonical source identity and use evidence notes to update it rather than creating another ID.
 
 
 ## 17. North African research-system status reconciliation (2026-12-13)
