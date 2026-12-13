@@ -410,3 +410,12 @@ The detailed country-by-country work register is [docs/57 — Arab States Univer
 | Mongolia | Ministry of Education and Science 2026/2027 statistics (https://moe.gov.mn/statistics-industry?category_id=11403); MNCEA is listed as an affiliated accreditation body. | Ministry of Environment and Climate Change policy page (https://mecc.gov.mn/en/Policy%20and%20Priorities). | Ministry reports 68 universities and colleges (46 universities, 22 colleges); obtain current MNCEA accreditation register. Environmental ministry mandate verified; monitoring, hydrology, meteorology and biodiversity data systems remain to map. |
 
 **Coverage effect:** three Central Asian/Mongolian country systems now have official higher-education and environment authority leads. The Uzbekistan live HEI list retrieval failure and the need for MNCEA accreditation records remain explicit gaps. No source has been registered, endpoint-tested or enabled.
+
+
+## 6.17 Uganda — national higher-education and environmental authority verification (2026-12-13)
+
+| Country | Higher-education authority/register | Environmental authority/data source | Coverage and limitations |
+|---|---|---|---|
+| Uganda | NCHE live licensed-institutions register (https://unche.or.ug/institutions/) and university list (https://unche.or.ug/universities/); Ministry of Education and Sports higher-education page (https://www.education.go.ug/higher-education/). | National Environment Management Authority (NEMA): https://www.nema.go.ug/en/ ; institutional framework: https://www.nema.go.ug/en/institutional-framework/ ; National Environment Act 2019. | NCHE lists 170 mixed higher-learning entries: 64 universities, 21 ODAIs, 68 OTIs and 17 campuses. These categories must not be conflated. NEMA is the principal national environmental regulator; Ministry of Water and Environment and specialist water, meteorological and biodiversity data providers remain separate mapping tasks. |
+
+**Coverage effect:** Uganda's regulator-derived institution list and statutory environmental regulator are now directly identified. Institution-level graduate/research channels and specialist environmental data services remain outstanding. No source registration, endpoint test, live collection or Staging is authorized by this documentation update.
