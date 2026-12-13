@@ -1,11 +1,13 @@
 # Education & Opportunities — Country and University Coverage Register
 
 **Document ID:** EDU-SRC-002  
-**Status:** Coverage-control register and first country-level research tranche; all entries remain candidates until source-specific onboarding approval.  
+**Status:** Approved-region coverage-control register; all entries remain candidates until source-specific onboarding approval.  
 **Research date:** 2026-12-12  
 **Related documents:** [Education & Opportunities Intelligence](28_EDUCATION_AND_OPPORTUNITIES_INTELLIGENCE.md) · [Initial Global Source Candidate Inventory](29_EDUCATION_OPPORTUNITY_SOURCE_CANDIDATES.md)
 
 ## 1. Purpose
+
+**Active geographic scope:** North Africa; the Middle East including the Levant; the Gulf and Arabian Peninsula; East Asia; South Asia; and all of Europe. Country-level research outside these regions is historical only and must not be expanded or counted toward current completion.
 
 This register prevents the source programme from becoming a short list of famous international scholarship portals. Coverage must be built country by country and institution by institution, including national ministries, scholarship boards, research councils, quality-assurance authorities, university graduate schools, departmental laboratories, research offices, careers pages, event calendars, and innovation offices.
 
@@ -489,3 +491,8 @@ The following official national portals provide regulator or ministry-level univ
 **Environmental authority:** National Environment Management Authority (NEMA), https://www.nema.go.ug/en/; its statutory mandate and institutional position are recorded as SRC-C072 in docs/27. NEMA is the principal regulator; Ministry of Water and Environment and specialist water, meteorological, biodiversity and protected-area bodies must remain separate where they have distinct mandates.
 
 **Coverage effect:** Uganda now has a primary regulator-derived institution register and a directly verified environmental regulator. Individual university graduate-school, scholarship, research-office and programme channels remain to be mapped. The country remains partially mapped, not complete.
+
+
+## 8.24 Active-scope and historical-record control (2026-12-13)
+
+Sections covering North Africa, the Levant/Iraq, the Gulf/Arabian Peninsula, East Asia, South Asia and Europe are active. The Pacific, Central America, Latin America, sub-Saharan Africa outside North Africa, Southeast Asia, and Central Asia country tranches are retained as historical references only; do not expand, refresh, or count them toward current coverage. Within mixed sections, retain only the entries in the approved regions as active (for example, Europe rows in the Europe/Pacific section, South Asian rows in mixed Asia sections, and China/Republic of Korea/Mongolia in Asian sections). Document 55 is the sole active regional gap-control matrix; this file retains country/university evidence and must not duplicate its gap register.
