@@ -49,16 +49,16 @@ Status note: the country is in scope but its complete national authority and ins
 
 | Country | Subregion | Higher-education regulator and official university register | Environmental regulator and ministry | Climate / meteorology / water / biodiversity | Research funding / scholarships | Overall |
 |---|---|---|---|---|---|---|
-| Algeria | North Africa | To verify from national primary sources | To verify from national primary sources | To verify | To verify | Open |
+| Algeria | North Africa | MESRS official university network and 2024/2025 sector aggregates identified | Ministry of Environment and Quality of Life official portal identified | Meteorological, hydrological, biodiversity and protected-area bodies remain to map | To verify | Partially mapped |
 | Comoros | East Africa / Indian Ocean | To verify from national primary sources | To verify from national primary sources | To verify | To verify | Open |
 | Djibouti | Horn of Africa | To verify from national primary sources | To verify from national primary sources | To verify | To verify | Open |
-| Egypt | North Africa | To verify from national primary sources | To verify from national primary sources | To verify | To verify | Open |
-| Libya | North Africa | To verify from national primary sources | To verify from national primary sources | To verify | To verify | Open |
-| Mauritania | West Africa / Maghreb | To verify from national primary sources | To verify from national primary sources | To verify | To verify | Open |
-| Morocco | North Africa / Maghreb | To verify from national primary sources | To verify from national primary sources | To verify | To verify | Open |
+| Egypt | North Africa | SCU official directory; 28 public, 33 national and 39 private universities reported | EEAA official operational/environmental services portal identified | Meteorological, hydrological, biodiversity and protected-area bodies remain to map | To verify | Partially mapped |
+| Libya | North Africa | NCQAAETI official accredited/recognized institution lists identified | Ministry of Environment official mandate page identified | Meteorological, hydrological, biodiversity and protected-area bodies remain to map | To verify | Partially mapped |
+| Mauritania | West Africa / Maghreb | MESRS official directory lists 17 public and 10 private higher-education establishments | ONEL official national environmental monitoring portal identified | Meteorological, hydrological and protected-area agencies remain to map | To verify | Partially mapped |
+| Morocco | North Africa / Maghreb | Ministry public-university statistics and private accredited-programme lists identified | Ministry Department of Environment, ONEM and LNESP identified | Meteorological, hydrological, biodiversity and protected-area bodies remain to map | To verify | Partially mapped |
 | Somalia | Horn of Africa | To verify from national primary sources | To verify from national primary sources | To verify | To verify | Open |
 | Sudan | Northeast Africa | To verify from national primary sources | To verify from national primary sources | To verify | To verify | Open |
-| Tunisia | North Africa / Maghreb | To verify from national primary sources | To verify from national primary sources | To verify | To verify | Open |
+| Tunisia | North Africa / Maghreb | MES official directory lists 13 universities and 206 supervised higher-education/research institutions | Ministry directory and ANPE, ANGED, APAL, ONAS, CITET and BNG identified | Meteorological and hydrological data authorities and protected-area coverage remain to map | To verify | Partially mapped |
 | Bahrain | Gulf | To verify from national primary sources | To verify from national primary sources | To verify | To verify | Open |
 | Iraq | Mesopotamia / West Asia | To verify from national primary sources | To verify from national primary sources | To verify | To verify | Open |
 | Jordan | Levant | To verify from national primary sources | To verify from national primary sources | To verify | To verify | Open |
@@ -71,6 +71,23 @@ Status note: the country is in scope but its complete national authority and ins
 | Syria | Levant | To verify from national primary sources | To verify from national primary sources | To verify | To verify | Open |
 | United Arab Emirates | Gulf | To verify from national primary sources | To verify from national primary sources | To verify | To verify | Open |
 | Yemen | Arabian Peninsula | Existing leads in docs/27 and docs/30 require current mandate/channel verification | Existing leads in docs/27 and docs/30 require current mandate/channel verification | To verify | Existing leads in docs/29 and docs/54 require country-level completion | Open |
+
+
+
+### 4.1 North African first verification pass (2026-12-13)
+
+Official national university and environmental starting points have now been checked for Algeria, Egypt, Libya, Mauritania, Morocco and Tunisia. The evidence is recorded in docs/30 (higher education) and docs/27 (environment).
+
+| Country | Higher-education evidence | Environmental evidence | Current limitation |
+|---|---|---|---|
+| Algeria | MESRS network pages enumerate universities, centres and national schools; 2024/2025 aggregates report 117 establishments under the ministry. | Ministry of Environment and Quality of Life official policy portal. | Reconcile the university network with current legal lists; map environmental sub-agencies, meteorology, water and biodiversity bodies. |
+| Egypt | SCU publishes the national university/institution directory and current categories. | EEAA portal publishes EIA, inspection/compliance, licensing and environmental services. | Confirm all institution categories and map national meteorology, hydrology, nature-protection and waste authorities. |
+| Libya | NCQAAETI publishes recognized public institutions and accredited-institution categories. | Ministry of Environment page defines policy mandate and documents transition from the former General Environment Authority. | Confirm the current consolidated national register and map the ministry's operational/regional directorates and scientific data services. |
+| Mauritania | MESRS searchable directory lists public and private institutions. | ONEL publishes national environment/coast indicators, maps, reports and databases as a public institution under the environment ministry. | Distinguish universities from schools/institutes; map meteorology, water and protected-area authorities. |
+| Morocco | Ministry statistics and accreditation lists provide public-university and private-programme leads. | Environment ministry department, ONEM and LNESP provide policy, monitoring and pollution-study leads. | The retrieved public-university statistics are 2022/2023; retrieve latest lists and map water, meteorology, biodiversity and protected-area bodies. |
+| Tunisia | MES lists 13 universities and 206 supervised higher-education/research institutions. | Ministry directory identifies ANPE, ANGED, APAL, ONAS, CITET and BNG with distinct mandates. | 206 is not a count of universities; obtain current university-by-university institution list and map meteorological/hydrological data sources. |
+
+**Batch state:** six countries have official starting authorities identified in both education and environment. Their national coverage is only partially mapped; none is complete or ready for source onboarding.
 
 ## 5. University inventory method
 
