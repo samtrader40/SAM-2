@@ -175,6 +175,10 @@ The following country systems remain unresolved in this research pass and must n
 This tranche improves the MENA institutional map but does not close the global or MENA coverage gap. Exact endpoints, legal/access terms, supported adapters, source-specific tests, accountable owners and approvals remain mandatory before source registration or activation.
 
 
+
+| SRT-MENA-015 | Mauritania | Ministry of Higher Education and Scientific Research (MESRS), Directorate of Scientific Research and Innovation: https://www.mesrs.gov.mr/fr/directions | Official ministry directorate responsible for orienting and evaluating scientific research activities; the ministry also identifies a separate Directorate of Orientation, Scholarships and International Cooperation. | National research-system authority/coordination lead verified. No distinct competitive national research-funding portal, grant issuer or current call was confirmed in this pass. Do not classify the directorate as a grant funder without programme evidence. |
+
+
 ## 11. Global regional research-funder expansion
 
 This tranche extends the initial MENA list with official research-funding and science-system anchors across Africa, Asia, Europe, the Americas and Oceania. It is intentionally an institutional map, not a claim that each country has one central funder or that each portal accepts foreign individual applications.
@@ -461,3 +465,15 @@ This pass upgrades existing SGCI-derived records with direct national evidence a
 ## 16. Active-scope and historical-record control (2026-12-13)
 
 MENA/Arab-region, European, East Asian and South Asian records are active only where they fall within the approved geographic scope. Latin American, North American, sub-Saharan African outside North Africa, Southeast Asian, Central Asian (except Mongolia, which is East Asia), Pacific and Oceania country tranches are historical references only; do not expand, refresh, or count them toward current coverage. Repeated SRT source IDs in later evidence tables are cross-references to the canonical candidate rows, not new source records. Maintain one canonical source identity and use evidence notes to update it rather than creating another ID.
+
+
+## 17. North African research-system status reconciliation (2026-12-13)
+
+- Algeria: DGRSDT remains the national scientific research and technological development authority lead (SRT-MENA-001); current scheme and endpoint validation remain open.
+- Egypt: STDF is the identified national research-funding authority (SRT-MENA-002); individual call eligibility and endpoint review remain open.
+- Libya: NAST remains a pending institutional/legal lead (SRT-MENA-014); its own notices described the establishing law as awaiting final approval. No national grant authority is accepted as established from that evidence.
+- Mauritania: MESRS's Directorate of Scientific Research and Innovation is now recorded as a research coordination/evaluation authority (SRT-MENA-015); no separate competitive national grant issuer was confirmed.
+- Morocco: CNRST remains the national research call/support lead (SRT-MENA-005); verify each call and its institutional applicant rules.
+- Tunisia: ANPR remains the research-promotion and project-support lead (SRT-MENA-006); distinguish programme management from the original call issuer.
+
+This is an authority-role reconciliation only. It does not assert that any national grant is currently open or that an individual international applicant is eligible.
