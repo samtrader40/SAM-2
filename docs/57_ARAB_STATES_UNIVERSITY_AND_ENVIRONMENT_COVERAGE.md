@@ -59,18 +59,18 @@ Status note: the country is in scope but its complete national authority and ins
 | Somalia | Horn of Africa | To verify from national primary sources | To verify from national primary sources | To verify | To verify | Open |
 | Sudan | Northeast Africa | To verify from national primary sources | To verify from national primary sources | To verify | To verify | Open |
 | Tunisia | North Africa / Maghreb | MES official directory lists 13 universities and 206 supervised higher-education/research institutions | Ministry directory and ANPE, ANGED, APAL, ONAS, CITET and BNG identified | Meteorological and hydrological data authorities and protected-area coverage remain to map | To verify | Partially mapped |
-| Bahrain | Gulf | To verify from national primary sources | To verify from national primary sources | To verify | To verify | Open |
+| Bahrain | Gulf | BQA higher-education review/listing register identified | Supreme Council for Environment official licensing service identified | National climate committee/focal points and marine/environment monitoring require deeper mapping | To verify | Partially mapped |
 | Iraq | Mesopotamia / West Asia | MoHESR 2025/2026 institutional ranking and KRG university register identified | Ministry of Environment official portal identified | Air quality, climate and nature-reserve data surfaces present; meteorology and hydrology need separate mapping | To verify | Partially mapped |
 | Jordan | Levant | MOHE official/private university lists and AQAC regulator identified | Ministry of Environment official portal and e-services identified | Climate, air/water/soil monitoring and nature-conservation themes present; meteorology/hydrology need separate mapping | To verify | Partially mapped |
-| Kuwait | Gulf | To verify from national primary sources | To verify from national primary sources | To verify | To verify | Open |
+| Kuwait | Gulf | Government civil-university/college list and NBAQ foreign recommendation system identified | Environment Public Authority official portal identified | Air quality, marine/coastal, biodiversity and climate surfaces present; meteorology/water need mapping | To verify | Partially mapped |
 | Lebanon | Levant | MEHE licensing and higher-education procedures identified | Ministry of Environment official portal and organizational chart identified | Environmental monitoring and protected-area information present; national climate/water data bodies need mapping | To verify | Partially mapped |
-| Oman | Arabian Peninsula / Gulf | To verify from national primary sources | To verify from national primary sources | To verify | To verify | Open |
+| Oman | Arabian Peninsula / Gulf | MOE Universities Guide lists 106 mixed university/college entries | Environment Authority official open-data, protected-area and permitting portal identified | Climate, conservation, pollution monitoring and environmental indicators present; meteorology/water need mapping | To verify | Partially mapped |
 | Palestine | Levant | MOHE university/college list and national accreditation commission identified | Environment Quality Authority official portal identified | Biodiversity and sensitive-area responsibilities identified; meteorology/hydrology need separate mapping | To verify | Partially mapped |
-| Qatar | Gulf | To verify from national primary sources | To verify from national primary sources | To verify | To verify | Open |
-| Saudi Arabia | Arabian Peninsula / Gulf | To verify from national primary sources | To verify from national primary sources | To verify | To verify | Open |
+| Qatar | Gulf | MOEHE public/private institution and approved-programme lists identified | MECC environmental assessment and permitting department identified | Climate, biodiversity, meteorology and water data providers need separate mapping | To verify | Partially mapped |
+| Saudi Arabia | Arabian Peninsula / Gulf | MOE public-university directory and NCAAA accreditation body identified | NCEC official environmental compliance and permitting portal identified | Air-quality monitoring present; meteorology, water, biodiversity and protected areas need mapping | To verify | Partially mapped |
 | Syria | Levant | To verify from national primary sources | To verify from national primary sources | To verify | To verify | Open |
-| United Arab Emirates | Gulf | To verify from national primary sources | To verify from national primary sources | To verify | To verify | Open |
-| Yemen | Arabian Peninsula | Existing leads in docs/27 and docs/30 require current mandate/channel verification | Existing leads in docs/27 and docs/30 require current mandate/channel verification | To verify | Existing leads in docs/29 and docs/54 require country-level completion | Open |
+| United Arab Emirates | Gulf | CAA federal institution register and 2025 national-register law identified | MOCCAE federal ministry portal identified | Emirate-level environment agencies and climate/water/marine data providers need mapping | To verify | Partially mapped |
+| Yemen | Arabian Peninsula | CAQA accreditation/institution portal identified; ministry licensing and regional lists require reconciliation | Existing EPA and Ministry of Water and Environment leads retained in docs/27 | EPA biodiversity focal points identified; water and climate data providers need mapping | To verify | Partially mapped |
 
 
 
@@ -102,6 +102,22 @@ Official national university and environmental starting points have now been che
 | Syria | Official ministry-domain lead is referenced in the Ministry's 2026/2027 admissions notices; current direct web access and complete register remain unverified. | Ministry of Local Administration and Environment is a discovery lead, but its current official web publication surface was not directly verified. | Keep both education and environment authority records open until direct official portals and current legal/register evidence are confirmed. |
 
 **Batch state:** four countries have direct primary authority leads in both education and environment. Syria remains unresolved at the direct official-portal level; do not fill that gap with unofficial directories.
+
+
+
+### 4.3 Gulf and Arabian Peninsula first verification pass (2026-12-13)
+
+| Country | Higher-education evidence | Environmental evidence | Current limitation |
+|---|---|---|---|
+| Bahrain | BQA institutional review/listing register includes current providers and licensing-body information. | Supreme Council for Environment government licensing service and national environment mandate identified. | Reconcile with the current Higher Education Council licensing list; map climate, marine and environmental data providers. |
+| Kuwait | Government portal lists civil universities and colleges; NBAQ recommended-university search applies to foreign institutions. | Environment Public Authority portal publishes air-quality, marine, biodiversity, climate and waste services/data. | Separate domestic university licensing from foreign-university recommendation; map water and meteorology sources. |
+| Oman | MOE Universities Guide reports 106 mixed university/college entries and programme results. | Environment Authority publishes open data, protected areas, climate, pollution monitoring and environmental permits. | 106 is not a university-only count; map institution types and separate national meteorological/water agencies. |
+| Qatar | MOEHE publishes public/private institution lists and recognized programmes. | MECC department defines EIA, permitting, inspection and environmental approvals. | Distinguish university campuses, partnerships and professional academies; map separate climate, water and meteorological services. |
+| Saudi Arabia | MOE publishes 29 public university entries; NCAAA accredits public and private institutions/programmes. | NCEC operates environmental compliance, permitting and air-quality monitoring. | Add private universities and reconcile current licensing/accreditation; map biodiversity, water and protected-area bodies. |
+| United Arab Emirates | CAA register includes active and revoked-licence entries; 2025 federal law establishes national registers for licensed institutions/programmes. | MOCCAE identified as federal climate/environment policy ministry. | Separate active licences, revoked licences, emirate-level regulators and free-zone institutions. |
+| Yemen | CAQA portal lists higher-education institutions and separate accreditation records; Ministry licensing/recognition lists still require reconciliation. | Existing EPA and Ministry of Water and Environment leads remain; CBD national focal-point data identifies EPA. | Direct official EPA portal and ministry publication channels require confirmation; reconcile Sana'a/Aden authority and territorial coverage carefully. |
+
+**Batch state:** all seven Gulf/Arabian Peninsula states have official authority/directory leads. Their national coverage remains partial, and no source is ready for live onboarding.
 
 ## 5. University inventory method
 
