@@ -129,6 +129,8 @@ The [Staging Operations Pack (56)](56_STAGING_OPERATIONS_PACK.md) consolidates h
 The source-governance gate remains ahead of source registration. The staging pack must not be interpreted as authorization for live collection, Telegram, external alert delivery or production deployment.
 
 
-## 7. Locked geographic scope (2026-12-13)
+## 7. Locked geographic and environmental scope (2026-12-13)
 
-Operational readiness and controlled source onboarding apply only to North Africa, the Middle East including the Levant, the Gulf and Arabian Peninsula, East Asia, South Asia, and all of Europe. Do not expand or refresh source discovery in other regions. Existing out-of-scope records are legacy references only. The consolidated matrix (55) is the sole geographic gap-control layer; do not create parallel regional inventories.
+Operational readiness and controlled source onboarding apply only to **all 22 League of Arab States members across Africa and Asia**, plus **East Asia, South Asia, and all of Europe**. The Arab-state commitment explicitly includes Comoros, Djibouti, Somalia and Sudan; do not narrow it to North Africa, the Levant or the Gulf. Do not expand or refresh source discovery in any other region. Existing out-of-scope records are legacy references only and must not be counted toward active coverage. The consolidated matrix (55) is the sole geographic gap-control layer; do not create parallel regional inventories.
+
+Environmental coverage is limited to official policy and regulatory publications, reports and studies, biodiversity and protected-area information, conservation programmes, calls, competitions, awards, initiatives, projects, training and events. Weather forecasts, city temperatures, meteorological services, climate observations/bulletins, early-warning products, hydrological monitoring, air/water-quality monitoring feeds and raw environmental time-series data are excluded in every country. Water-sector authorities may be considered only for their policy, report, programme, tender and opportunity publications.
