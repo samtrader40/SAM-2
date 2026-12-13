@@ -516,3 +516,36 @@ The top-level delivery register, current blockers and next controlled sequence p
 **Static checks:** 22/22 country rows in docs/57; 22/22 countries represented in docs/27 environmental candidates; 22/22 represented in docs/30; 76/76 environmental source IDs unique; all 22 active in docs/55. These are repository consistency and discovery-presence checks, not independent legal verification of every authority, not endpoint tests, and not proof that every university or agency has been enumerated.
 
 **Acceptance decision:** accept the all-22 authority discovery baseline as a completed documentation subtask. All 22 countries remain **partially mapped**, not complete. Next work is institution-level university register normalization and the country-specific environmental report, biodiversity/protected-area, conservation programme and opportunity publisher lists. No source registration, endpoint activation, live collection, Staging, Telegram or production operation is authorized by this result.
+
+
+## 21. North African university-register refresh (2026-12-13)
+
+**Countries refreshed:** Algeria, Egypt, Libya, Mauritania, Morocco and Tunisia. Documents 30 and 57 now use current official ministry/regulator material and distinguish legal institution categories rather than treating every listed establishment as a university.
+
+**Verified updates:**
+- Algeria: live MESRS network page lists universities by region and separately identifies university centres, national higher schools, normal schools and approved private institutions. Dynamic counters returned zero during retrieval; no live total is asserted. The 117-establishment 2024/2025 figure is retained only as a dated baseline.
+- Egypt: SCU's current portal reports 28 public, 33 national, 39 private and 12 public technological universities, plus separate foreign-branch/special-category registers.
+- Libya: NCQAAETI separates recognized government, accredited government, accredited private and private institutions; its private-accredited category currently reports 57 universities, 4 colleges, 8 schools and 3 institutes. These are category counts, not a complete legal count.
+- Mauritania: MESRS's live directory reports 17 public and 10 private higher-education establishments and distinguishes universities, schools and institutes.
+- Morocco: 2023/2024 ministry statistics identify 11 public universities, 163 component establishments and 3 research institutes; 2024/2025 authorized-private and state-recognition lists are separate.
+- Tunisia: the 13-university/206-institution figure is explicitly marked historical (2015/2016). Current ministry material includes a 2025/2026 licensed-private list and 2025 circulars; the current consolidated public register remains open.
+
+**Commits:** docs/30 `e21bd7230917ffda1f4937b9ffa82cf9e53b7a0a`; docs/57 `7fcf8b226c2f4804bdbe0e0849848f6f9855eda9`.
+
+**Acceptance decision:** accept as a partially verified six-country university-register refresh. Do not equate mixed university/college/institute counts or stale statistics with current legal university counts. Institution-by-institution normalization and postgraduate/research/opportunity channels remain open. No source registration, endpoint activation, CI/runtime/Staging or production test is claimed.
+
+
+## 22. Levant and Iraq university-register refresh (2026-12-13)
+
+**Countries refreshed:** Iraq, Jordan, Lebanon, Palestine and Syria. Documents 30 and 57 now distinguish current official register evidence from rankings, recognition lists and limited programme-specific subsets.
+
+**Verified updates:**
+- Iraq: MoHESR's 2026/2027 central-admission and private-university guides are current institution/programme channels; the 2025 ranking evaluated 103 institutions but is not the legal register. KRG registers remain separate.
+- Jordan: MOHE's direct register separates official/private universities, university colleges, special-law universities, regional institutions and recognized foreign universities; AQAC remains the quality/accreditation authority.
+- Lebanon: MEHE's current licensing and recognition process is official; the 15-institution freshman-year authorization list is only a limited subset, and the general 41-university statement is not accepted as a current legal count.
+- Palestine: MOHE's live university, university-college and community-college lists plus the 2026 guidance bulletin provide current names, categories, addresses and official websites. The 2023/2024 count of 51 institutions remains a dated baseline.
+- Syria: a current domestic register is still not directly verified. A 2026 Ministry decision about recognition of foreign institutions is not treated as the Syrian domestic university list.
+
+**Commits:** docs/30 `57e7d2d7efb52a0a82ecfb996c1d5df35d7b050d`; docs/57 `5157f5bba23fe7c96cd7ae1c3019b055c869ad2f`.
+
+**Acceptance decision:** accept as a partially verified five-country university-register refresh. Syria remains an explicit register gap; Lebanon's complete current legal register also requires retrieval. Preserve public/private, university-college, community-college, research-centre and foreign-recognition distinctions. No source registration, endpoint activation, CI/runtime/Staging or production test is claimed.
