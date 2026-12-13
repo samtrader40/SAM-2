@@ -501,3 +501,18 @@ The top-level delivery register, current blockers and next controlled sequence p
 **Commit:** `45a4d61fa0ec8fbc5f4309e70bcd441b6e2d5e7e`.
 
 **Validation boundary:** post-write retrieval/static wording checks only; no CI/runtime/Staging or source activation claim. This closes a documentation consistency defect, not the country/source coverage workstream.
+
+
+## 20. All-22 Arab-state authority discovery baseline — static reconciliation (2026-12-13)
+
+**Scope checked:** all 22 League of Arab States members across Africa and Asia.
+
+**Repository reconciliation results:**
+- docs/57 contains exactly 22 country-control rows; each of the 22 named Arab states has a row.
+- docs/27 contains 76 canonical environmental source-candidate rows with 76 unique source IDs; every one of the 22 Arab states has at least one country-specific environmental authority/source candidate.
+- docs/30 contains country/university authority evidence for all 22 Arab states; institution categories and register links remain subject to country-specific normalization.
+- docs/55 includes all 22 Arab states as active coverage workstreams, grouped across North Africa, other African Arab states, the Levant/Iraq and the Gulf/Arabian Peninsula.
+
+**Static checks:** 22/22 country rows in docs/57; 22/22 countries represented in docs/27 environmental candidates; 22/22 represented in docs/30; 76/76 environmental source IDs unique; all 22 active in docs/55. These are repository consistency and discovery-presence checks, not independent legal verification of every authority, not endpoint tests, and not proof that every university or agency has been enumerated.
+
+**Acceptance decision:** accept the all-22 authority discovery baseline as a completed documentation subtask. All 22 countries remain **partially mapped**, not complete. Next work is institution-level university register normalization and the country-specific environmental report, biodiversity/protected-area, conservation programme and opportunity publisher lists. No source registration, endpoint activation, live collection, Staging, Telegram or production operation is authorized by this result.
