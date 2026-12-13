@@ -1,15 +1,15 @@
-# Education & Opportunities Intelligence — Global Coverage and Verification
+# Education & Opportunities Intelligence — Approved Regional Coverage and Verification
 
 **Document ID:** EDU-001  
 **Status:** Approved planning baseline; source onboarding and live collection are not authorized by this document alone.  
-**Scope:** Global; all countries, universities, public bodies, funders, research institutions, organizers, and eligible opportunity providers.  
+**Scope:** North Africa; the Middle East including the Levant; the Gulf and Arabian Peninsula; East Asia; South Asia; and all of Europe. Within these regions, cover relevant countries, universities, public bodies, funders, research institutions, organizers, and eligible opportunity providers.  
 **Language baseline:** Arabic and English discovery; Arabic-first reporting while preserving original titles, names, terminology, and source links.
 
 ## 1. Purpose
 
 This document defines SAM-2's second personal-intelligence domain: worldwide discovery and verified reporting of education, academic, research, training, event, innovation, competition, and funding opportunities.
 
-The discovery scope is intentionally open. No country, university, institution, provider type, academic level, discipline, delivery format, or opportunity funding model is excluded by default. Coverage is expanded continuously; SAM-2 must not claim that it has exhaustively indexed every institution or opportunity worldwide.
+The discovery scope is comprehensive within the approved regions. No country, university, institution, provider type, academic level, discipline, delivery format, or opportunity funding model is excluded by default within those regions. Do not add countries or sources from other regions. Coverage is expanded only to close verified gaps in the approved scope; SAM-2 must not claim exhaustive indexing.
 
 This document defines the editorial and source-governance requirements. It does not activate sources, authorize arbitrary crawling, or make the current RSS/Atom collector capable of ingesting every website.
 
@@ -112,7 +112,7 @@ The six families above are editorial groupings, not six new primary item types. 
 
 Do not create new database enum values or silently expand the controlled taxonomy as a side effect of source discovery. If a genuine taxonomy gap is found, document it and follow the taxonomy change-control process.
 
-## 4. Global source discovery model
+## 4. Approved-region source discovery model
 
 ### 4.1 Primary and authoritative sources
 
@@ -136,7 +136,7 @@ A discovery source is a lead, not final authority. Its record must be traced to 
 
 ### 4.3 Source registry growth
 
-The source registry must support continuous addition of new countries, universities, government agencies, funders, institutes, organizers, publishers, and discovery services. A fixed shortlist must not be treated as the global universe.
+The source registry must support controlled addition of countries, universities, government agencies, funders, institutes, organizers, publishers, and discovery services only within the approved regions. A fixed shortlist must not be treated as complete coverage.
 
 For every source, record stable identity, canonical domain, source class, authority role, language, geography, topic hints, access method, terms/robots/privacy/copyright review evidence, endpoint details, owner/reviewer, lifecycle state, and last review. A publisher may have multiple independently governed endpoints.
 
@@ -218,7 +218,7 @@ Arabic-first reports should show:
 
 ## 9. Search, collection, and operational constraints
 
-Global coverage is a discovery objective, not permission for unrestricted crawling. Use documented public APIs, official RSS/Atom feeds, official downloadable datasets, and permitted pages in accordance with source terms and applicable governance.
+Coverage within the approved regions is a discovery objective, not permission for unrestricted crawling. Use documented public APIs, official RSS/Atom feeds, official downloadable datasets, and permitted pages in accordance with source terms and applicable governance.
 
 The current collection runtime is limited to its implemented adapters (currently RSS/Atom). HTML discovery pages, browser-rendered portals, APIs, PDFs, and other formats require separately reviewed and tested adapters or manual/reviewer-assisted discovery. Never treat an HTML page as a feed, recursively crawl arbitrary links, bypass login/paywalls/CAPTCHAs, or evade access controls.
 
@@ -229,7 +229,7 @@ No live source collection, production endpoint activation, paid API, external se
 ## 10. Acceptance criteria for this domain specification
 
 1. All six opportunity families and all 50 reviewed entries are represented.
-2. Global discovery does not exclude countries, universities, provider types, or opportunity funding models by default.
+2. Discovery within the approved regions does not exclude countries, universities, provider types, or opportunity funding models by default.
 3. Primary sources are authoritative for final consequential facts; discovery sources only identify leads.
 4. No opportunity is sent as verified without primary-source evidence.
 5. Funding, fees, eligibility, dates, and application routes are separately captured; unknowns are not fabricated.
@@ -244,7 +244,7 @@ No live source collection, production endpoint activation, paid API, external se
 ## 11. Relationship to other documents
 
 - `01_PROJECT_VISION_AND_SCOPE.md`: overall personal-intelligence scope and three primary domains.
-- `02_SOFTWARE_REQUIREMENTS.md`: functional requirements for global opportunity discovery, verification, and deduplication.
+- `02_SOFTWARE_REQUIREMENTS.md`: functional requirements for approved-region opportunity discovery, verification, and deduplication.
 - `04_SOURCE_REGISTRY.md`: source classes, authority, and governance.
 - `06_DATA_VALIDATION.md`: evidence, dates, eligibility, and verification checks.
 - `07_DEDUPLICATION_ENGINE.md`: canonical identity and update handling.
@@ -255,3 +255,8 @@ No live source collection, production endpoint activation, paid API, external se
 - `29_EDUCATION_OPPORTUNITY_SOURCE_CANDIDATES.md`: initial evidence-backed opportunity-source candidates; not exhaustive and not activated.
 
 **GitHub target:** `samtrader40/SAM-2`, branch `main`.
+
+
+## 15. Geographic scope lock (2026-12-13)
+
+The active geographic scope is limited to North Africa, the Middle East including the Levant, the Gulf and Arabian Peninsula, East Asia, South Asia, and all of Europe. Other regions are not eligible for new discovery, expansion, refresh, or completion accounting. Existing out-of-scope references remain historical only. The cross-domain matrix (55) controls regional gap tracking; do not create duplicate regional lists in this document.
