@@ -615,3 +615,18 @@ Syria's higher-education register gap is narrowed. The Ministry issued a domesti
 **Commits:** Lebanon docs/30 `478eee0576f7d0f227895d61855dca4e90f9639b`, docs/57 `d4b4b9fbcae8322548123bff4b09eb600388d23b`, docs/55 `725024616c2f888fc0fb89c48dacab329756595c`; Tunisia docs/30 `ccbfcc40161ba47e8e08e5923351da56e173b949`, docs/57 `4bf43da8a4aa4961b0d03212e03c987d1b3fd275`.
 
 **Acceptance decision:** accept as official directory/channel evidence refinement. Lebanon's complete current legal register and Tunisia's consolidated public list remain open; neither country is marked complete. No source registration, endpoint activation, CI/runtime/Staging or production test is claimed.
+
+
+## 28. Arab-state education and scholarship source expansion (2026-12-13)
+
+**New canonical candidates:** EDU-S031–EDU-S046 add official scholarship/mobility publishers for Bahrain, Comoros, Djibouti, Iraq, Jordan, Kuwait, Lebanon, Libya (Ministry portal and separate FDRL public-fund portal), Oman, Palestine, Qatar, Saudi Arabia, Sudan, Syria and the UAE. Existing Yemen source EDU-S017 now includes the direct 2026/2027 Ministry scholarship-results portal. The inventory records citizenship, residency, regional and degree-level eligibility rather than implying universal access.
+
+**Somalia refinement:** EDU-S047 records the Ministry of Agriculture/S-FSRP project scholarship (2026 call closed); EDU-S048 records the Ministry of Foreign Affairs' 120-scholarship annual Morocco quota under the 2026–2028 bilateral roadmap (application route not yet published); EDU-S049 records Banadir's regional scholarship administration (not national). Somalia has no verified central national scholarship portal in this pass, but official project, bilateral and regional sources now exist.
+
+**Documents updated:** docs/29 and docs/55. The top-level scope in docs/29 and docs/54 now aligns with all 22 Arab states plus East Asia, South Asia and Europe.
+
+**Commits:** docs/29 main expansion `b0a41bdd67a3d1493f1a5fb867dc84a6ed964646`; docs/29 scope/section reconciliation `9173b3d04c151833bf2632df924ef9d3bc9d1de9`; docs/54 scope `0940be0662b78d38548b2edf441f00a3c3c35904`; docs/55 matrix `6df587f00677cd560c006adfcbd61c3f58d968b4`; Somalia refinement docs/29 `a597a4fbf04190ed78516dc60ccd8acc022c8027`, matrix `25b3aa6c13880e208d5f8980da3d21316dec6e09`, final notes `f1e1b5ea37a5ec512dfe91e085ebe554928f0356`.
+
+**Static validation:** the education inventory now contains 49 unique candidate IDs; Arab-state national/official discovery sources are represented for all 22 states, with Somalia's national-portal gap explicitly preserved and project/bilateral/regional sources separated. Eligibility and closed-call states are retained; no opportunity is marked open solely because a portal exists.
+
+**Acceptance decision:** accept the Arab-state scholarship-source discovery tranche as a completed inventory increment, not as complete opportunity coverage. Somalia's central portal, Libya's nationwide authority alignment, current calls and eligibility must be reconciled per opportunity. No source registration, endpoint activation, CI/runtime/Staging or production test is claimed.
