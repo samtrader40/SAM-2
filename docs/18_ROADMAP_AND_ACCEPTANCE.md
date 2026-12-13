@@ -154,3 +154,9 @@ Syria remains open because its current official ministry website and complete in
 The Gulf/Arabian Peninsula batch now has national authority or register leads for Bahrain, Kuwait, Oman, Qatar, Saudi Arabia, the United Arab Emirates and Yemen. The sources and limitations are recorded in docs/27, docs/30 and docs/57. The register distinguishes provider reviews from licences, foreign-university recommendations from domestic registers, mixed institution guides from university-only counts, public from private universities, and active from revoked UAE licences.
 
 All seven states remain partially mapped. Yemen's EPA and Ministry of Water and Environment channels require additional direct verification and territorial reconciliation. These updates do not register sources, test endpoints or authorize live collection or Staging. Operational Readiness remains in progress and the Staging gate remains closed.
+
+### Remaining African Arab-state verification (2026-12-13)
+
+Comoros, Djibouti, Somalia and Sudan now have national higher-education authority/register leads and environmental authority or focal-point leads in docs/30 and docs/27. The register distinguishes Comoros' universities from higher schools, Djibouti's universities from research affiliates, Somalia's 124 HEMIS registered institutions from university-only counts, and Sudan's admission directory from proof of current operating status during conflict.
+
+Somalia has a direct federal environment ministry portal; Comoros, Djibouti and Sudan require further direct legal/portal confirmation for environmental authority mandates. Syria also remains open at direct official portal/register verification. No source registration, endpoint test, live collection or Staging is authorized. Operational Readiness remains in progress and the Staging gate remains closed.
