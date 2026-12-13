@@ -4,8 +4,10 @@
 **Status:** Cross-domain discovery baseline; not exhaustive and not an onboarding approval.  
 **Research date:** 2026-12-13  
 **Domains:** Education & Opportunities; Climate & Environment; Scientific Research & Technology.  
-**Default policy:** Global coverage, MENA priority, Arabic/English discovery with local-language preservation.  
+**Active geographic policy:** North Africa; the Middle East including the Levant; the Gulf and Arabian Peninsula; East Asia; South Asia; and all of Europe. Arabic/English discovery with local-language preservation.  
 **Operational boundary:** Inclusion does not register, endpoint-test, approve or enable a source.
+
+**Scope lock (2026-12-13):** Only the regions in the active geographic policy above are maintained and counted toward project completion. All other regional entries already present in this historical matrix are legacy reference material only: do not expand, refresh, or count them as active coverage. Do not add new regional sections or duplicate country/source entries. East Asia and South Asia are in scope; Southeast Asia is not included unless a country is independently within one of the explicitly approved regions.
 
 ## 1. Purpose
 
