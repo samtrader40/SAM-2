@@ -14,7 +14,7 @@
 Phases may overlap only when dependencies and acceptance evidence permit. Do not skip foundational gates for visible features.
 
 ## Approved project scope baseline
-- Geography: restricted to North Africa; the Middle East (including the Levant); the Gulf and Arabian Peninsula; East Asia; South Asia; and all of Europe. No other region is in the active project scope.
+- Geography: all 22 League of Arab States members across Africa and Asia, plus East Asia, South Asia and all of Europe. The all-22 Arab-state commitment explicitly includes Comoros, Djibouti, Somalia and Sudan; do not exclude an Arab member solely because it falls outside the narrower North Africa/Middle East/Gulf subregions. Other regions remain out of active scope.
 - Collection languages: Arabic and English.
 - Reporting: Arabic first, retaining original titles, organization names, official terminology, dates, and source links.
 - Editorial priority: opportunities and research first, followed by significant environmental and scientific developments; this is a ranking preference, not an exclusion rule.
@@ -184,14 +184,14 @@ The country coverage registers now include Uganda's NCHE licensed-institution re
 
 ## Regional scope lock and execution checkpoint (2026-12-13)
 
-The active geographic scope is limited to North Africa, the Middle East including the Levant, the Gulf and Arabian Peninsula, East Asia, South Asia, and all of Europe. Do not add or expand coverage in any other region. Existing out-of-scope records in the historical inventories are retained only as legacy reference material; they are not active work, must not be expanded, and must not be counted toward completion. Do not create replacement inventories or duplicate country/source records. Continue from the existing consolidated inventories and the acceptance register.
+The active geographic scope is all 22 League of Arab States members across Africa and Asia, plus East Asia, South Asia and all of Europe. The 22 Arab states are active regardless of whether a member falls within the narrower North Africa, Levant, or Gulf subregions. Do not expand any other region. Existing out-of-scope records remain historical only; do not refresh or count them. Do not create replacement inventories or duplicate country/source records. Continue from the existing consolidated inventories and the acceptance register.
 
 The current documented implementation checkpoint is Stage 52 (read-only metrics deployment preflight). Stage 52 has CI evidence, but it is not a staging deployment. The next project work remains the existing Operational Readiness and controlled source-onboarding sequence, bounded by the regional scope above. No live source, staging host, external alert route, Telegram publishing, or production deployment is enabled by this checkpoint.
 
 
 ## Regional scope supersession (2026-12-13)
 
-This scope lock supersedes earlier dated roadmap entries that described global, Africa-wide, Pacific, Central American, Latin American, North American, Southeast Asian or Central Asian expansion. Those entries remain historical evidence of prior documentation work, not current tasks. The active scope is North Africa; the Middle East including the Levant; the Gulf and Arabian Peninsula; East Asia; South Asia; and all of Europe. Document 55 is the sole active regional gap-control matrix. No parallel region lists or new coverage documents are to be created.
+This scope lock supersedes earlier dated roadmap entries that described global, Africa-wide, Pacific, Central American, Latin American, North American, Southeast Asian or Central Asian expansion, except that all 22 Arab League members are explicitly active under the later user-directed Arab-state commitment. The active scope is all 22 Arab states across Africa and Asia, East Asia, South Asia and all of Europe. Document 55 is the sole active regional gap-control matrix. No parallel region lists or new coverage documents are to be created.
 
 
 ### Environmental scope correction — weather and operational monitoring excluded (2026-12-13)
