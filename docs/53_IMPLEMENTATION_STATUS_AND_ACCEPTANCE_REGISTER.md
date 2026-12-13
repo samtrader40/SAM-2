@@ -492,3 +492,12 @@ Update this register with each material phase change. Record commit SHA, exact w
 **Validation boundary:** official publication/mandate discovery only. No endpoint transport/parser test, terms approval, PostgreSQL registration, activation, live collection, CI/runtime, Staging, Telegram or production activity is claimed. Yemen remains partially mapped; reconcile Sana'a/Aden institutional and territorial arrangements and map the remaining environmental reports, conservation programmes, calls and events.
 
 **Acceptance decision:** accept the source-identity and publication-surface discovery increment only. Continue country-level coverage reconciliation; do not mark Yemen complete.
+
+
+## 19. Acceptance-register scope consistency correction (2026-12-13)
+
+The top-level delivery register, current blockers and next controlled sequence previously retained the superseded six-subregion wording after the all-22 Arab-state scope decision. Those active instructions now explicitly use all 22 Arab states across Africa and Asia, plus East Asia, South Asia and Europe. The earlier narrower scope paragraph is labelled as a superseded baseline for audit only. The matrix grouping is correctly described as seven active coverage sets, including “Other African Arab states.”
+
+**Commit:** `45a4d61fa0ec8fbc5f4309e70bcd441b6e2d5e7e`.
+
+**Validation boundary:** post-write retrieval/static wording checks only; no CI/runtime/Staging or source activation claim. This closes a documentation consistency defect, not the country/source coverage workstream.
