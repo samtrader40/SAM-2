@@ -496,3 +496,17 @@ The following official national portals provide regulator or ministry-level univ
 ## 8.24 Active-scope and historical-record control (2026-12-13)
 
 Sections covering North Africa, the Levant/Iraq, the Gulf/Arabian Peninsula, East Asia, South Asia and Europe are active. The Pacific, Central America, Latin America, sub-Saharan Africa outside North Africa, Southeast Asia, and Central Asia country tranches are retained as historical references only; do not expand, refresh, or count them toward current coverage. Within mixed sections, retain only the entries in the approved regions as active (for example, Europe rows in the Europe/Pacific section, South Asian rows in mixed Asia sections, and China/Republic of Korea/Mongolia in Asian sections). Document 55 is the sole active regional gap-control matrix; this file retains country/university evidence and must not duplicate its gap register.
+
+
+## 8.25 North African scholarship and research-system reconciliation (2026-12-13)
+
+| Country | Official education / scholarship channel | Research-system authority | Current status and unresolved work |
+|---|---|---|---|
+| Algeria | MESRS Study in Algeria international-student platform (document 29, EDU-S026). | DGRSDT (document 54, SRT-MENA-001). | Official admission and research-system leads identified. The 2026 Study in Algeria application cycle has closed; next cycle, award funding and current eligibility require confirmation. |
+| Egypt | Study in Egypt national initiative under the Ministry and Central Administration for International Students (EDU-S027). | STDF (SRT-MENA-002). | Official international-student admission/discovery portal and research-funder lead identified. Scholarship awards and research calls remain scheme-specific; do not conflate admission with funding. |
+| Libya | No current canonical Ministry scholarship portal verified in this pass. | NAST remains a pending legal/institutional lead (SRT-MENA-014). | Explicit open gap. Verify the current Ministry of Higher Education and Scientific Research scholarship/foreign-student administration route and legal status of research-funding bodies before recording a source. |
+| Mauritania | MESRS Directorate of Orientation, Scholarships and International Cooperation (EDU-S028). | MESRS Directorate of Scientific Research and Innovation (SRT-MENA-015). | Ministry directorates and mandates identified, but no single public scholarship database or competitive national research-funder portal confirmed. |
+| Morocco | AMCI official international cooperation and Kingdom scholarship channel (EDU-S029). | CNRST (SRT-MENA-005). | Official scholarship/cooperation and research-call leads identified. AMCI awards are governed by partner-country agreements/quotas; CNRST calls require scheme-specific institutional eligibility. |
+| Tunisia | MESRS international cooperation and international-student channels (EDU-S030). | ANPR (SRT-MENA-006). | Official scholarship/international offer discovery and research-promotion leads identified. Separate bilateral quota awards, tuition-based international admission, and research grants; verify each issuer and cycle. |
+
+**Coverage effect:** the North African education and research map now has official scholarship/admission or ministry-cooperation leads for five of six countries, and research-system authority leads for all six with Libya explicitly unresolved and Mauritania's grant-issuer gap retained. This does not complete institution-level postgraduate, laboratory, graduate-research, university scholarship or event coverage.
