@@ -495,7 +495,7 @@ The following official national portals provide regulator or ministry-level univ
 
 ## 8.24 Active-scope and historical-record control (2026-12-13)
 
-Sections covering North Africa, the Levant/Iraq, the Gulf/Arabian Peninsula, East Asia, South Asia and Europe are active. The Pacific, Central America, Latin America, sub-Saharan Africa outside North Africa, Southeast Asia, and Central Asia country tranches are retained as historical references only; do not expand, refresh, or count them toward current coverage. Within mixed sections, retain only the entries in the approved regions as active (for example, Europe rows in the Europe/Pacific section, South Asian rows in mixed Asia sections, and China/Republic of Korea/Mongolia in Asian sections). Document 55 is the sole active regional gap-control matrix; this file retains country/university evidence and must not duplicate its gap register.
+All 22 Arab League member states across Africa and Asia, East Asia, South Asia and Europe are active. The Pacific, Central America, Latin America, non-Arab sub-Saharan Africa, Southeast Asia and Central Asia country tranches are historical references only; do not expand, refresh or count them toward current coverage. Within mixed sections, retain only active-scope entries. Document 55 is the sole active regional gap-control matrix; this file retains country/university evidence and must not duplicate its gap register.
 
 
 ## 8.25 North African scholarship and research-system reconciliation (2026-12-13)
