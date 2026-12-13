@@ -549,3 +549,21 @@ The top-level delivery register, current blockers and next controlled sequence p
 **Commits:** docs/30 `57e7d2d7efb52a0a82ecfb996c1d5df35d7b050d`; docs/57 `5157f5bba23fe7c96cd7ae1c3019b055c869ad2f`.
 
 **Acceptance decision:** accept as a partially verified five-country university-register refresh. Syria remains an explicit register gap; Lebanon's complete current legal register also requires retrieval. Preserve public/private, university-college, community-college, research-centre and foreign-recognition distinctions. No source registration, endpoint activation, CI/runtime/Staging or production test is claimed.
+
+
+## 23. Gulf and Arabian Peninsula university-register refresh (2026-12-13)
+
+**Countries refreshed:** Bahrain, Kuwait, Oman, Qatar, Saudi Arabia, United Arab Emirates and Yemen. Documents 30 and 57 now distinguish domestic legal directories, accreditation lists, programme registers, foreign-recognition systems and mixed institution categories.
+
+**Verified updates:**
+- Bahrain: BQA's live higher-education reports directory exposes providers, active/listing status, NQF status, institutional-review judgements and reports through 2026.
+- Kuwait: Government Online's July 2026 list names four private civil universities and separately lists private colleges; NBAQ's recommended-universities search is for foreign institutions.
+- Oman: Ministry guide reports 106 mixed university/college entries and 2,577 programme/specialty results; this is not 106 universities.
+- Qatar: MOEHE's recognized-institutions list and 2026/2027 programme-alignment material are recorded with branch, partnership and teaching-location distinctions.
+- Saudi Arabia: MOE public-university directory is dated 2 February 2025; its live directories page returns 29 government-university results. NCAAA public/private accreditation remains a separate dataset.
+- UAE: CAA's all-institutions register is the federal licensing/accreditation primary list; emirate-level and free-zone licensing routes remain distinct under the 2025 framework.
+- Yemen: CAQA's institution display and accreditation-records database are separate. The institution display alone does not establish current accreditation/licensing; reconcile each record with Ministry decisions.
+
+**Commits:** docs/30 `6c65adfd8bc9b266b91670f791a38ec2cff7e9e0`; docs/57 `7acc592894cc4153062d6f2864cfb0c1a11c5489`.
+
+**Acceptance decision:** accept as a partially verified seven-country directory refresh. Institution-level legal status and current recognition remain unresolved where the public directory does not expose the status directly. No source registration, endpoint activation, CI/runtime/Staging or production test is claimed.
