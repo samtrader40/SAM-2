@@ -423,3 +423,23 @@ Update this register with each material phase change. Record commit SHA, exact w
 **Repository cleanup performed:** removed the North African meteorological provider records and monitoring-data-only candidates from document 27, including SRC-C073–SRC-C080 and data-only records SRC-C086/SRC-C087; removed legacy weather-service candidates SRC-C031, SRC-C034 and SRC-C036; removed the Arab-state specialist meteorological/hydrological tranche and the SRC-C086 basin data-service reference from document 57. (No new source IDs were allocated.) NOAA's broad feed is restricted to relevant environmental research/ecosystem topics; weather/forecast feeds are excluded. Water-sector ministries may remain only as publishers of policy, reports, tenders, programmes and opportunities—not as raw monitoring-data sources. Historical notes in this acceptance register preserve the earlier work solely for audit; they are not active source candidates or roadmap tasks.
 
 **Validation and acceptance boundary:** post-write retrieval and static repository-wide searches must confirm no meteorological/weather source records, no weather/forecast/temperature/early-warning work packages, and no raw monitoring-feed requirements remain in active scope. Historical implementation notes may describe the deleted tranche solely to document this reversal. This is documentation/scope governance only: no CI, runtime, endpoint, PostgreSQL, Staging, Telegram or production test is claimed by this correction. Staging remains closed.
+
+
+## 15. Active-scope reconciliation — all 22 Arab states (2026-12-13)
+
+**User-directed scope clarification:** the active Arab-state coverage requirement is all 22 League of Arab States members across Africa and Asia. Comoros, Djibouti, Somalia and Sudan are active workstreams alongside North Africa, the Levant/Iraq and the Gulf/Arabian Peninsula; they must not be excluded because they sit outside a narrower subregional label. East Asia, South Asia and all of Europe remain active. Other regions remain historical/out of scope.
+
+**Documents aligned:** docs/18, docs/27, docs/29, docs/30, docs/53, docs/54 and docs/55. Document 55 now includes a separate “Other African Arab states” row for Comoros, Djibouti, Somalia and Sudan, and its top-level active-scope policy and accounting now reflect the all-22 commitment. Document 57 remains the canonical 22-country list and authority-first research method.
+
+**Commits:**
+- docs/18 roadmap scope baseline and supersession: `329a9a8cd8923f3073a40e2f424b2e0862d6debc`.
+- docs/53 active-scope checkpoint: `47354e0b2b0ca59b81c4bfbf3d232a645ac637f8`.
+- docs/27 environmental inventory scope: `0f2c56c930ce7cc5e25f2f0aeca4e0161b3db3dc`.
+- docs/29 education inventory scope: `b21270fe80b12e796cc62c2bacc4b846ae849dff`.
+- docs/30 country register scope: `bc90cf0bacbc5ef965cff4fa477f578e480b6c94`.
+- docs/54 research inventory scope: `c00f8b05efc6fe13455853584966c5ef7fd64b1e`.
+- docs/55 matrix scope and other-African-Arab row: `2ebe8b5b281e2e163c635bce4f6053612c04ad7f`, followed by matrix reconciliation `a669b03f19b0e8d47048603ccee3831724353896`.
+
+**Static validation:** post-write retrieval confirmed the active-scope wording across the roadmap and all three domain inventories; the 22 Arab-state names are present in docs/57 and docs/55; Comoros, Djibouti, Somalia and Sudan are explicitly active in the matrix; the prior matrix exclusions for those states are removed. The existing weather/meteorological/temperature/early-warning and raw environmental monitoring-data exclusion remains in force. This was a documentation-only scope reconciliation: no source was registered, no endpoint was tested, no live collection or Staging was run, and no CI/runtime success is claimed.
+
+**Acceptance decision:** accept the scope-reconciliation increment as a documentation consistency correction only. Country/source coverage remains partially mapped; no country is declared complete. Continue the existing matrix sequence with country normalization and source-family gap closure before any source-governance or Staging gate.
