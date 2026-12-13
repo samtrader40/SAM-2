@@ -94,17 +94,17 @@ Scoring/evaluation/reporting/archive integration and end-user Telegram/dashboard
 
 
 
-## Global source coverage and Staging readiness continuation
+## Approved regional source coverage and Staging readiness continuation
 
 The current Operational Readiness & Controlled Source Onboarding workstream continues after the Stage 52 read-only metrics preflight. Documents [54](54_SCIENTIFIC_RESEARCH_AND_TECHNOLOGY_SOURCE_CANDIDATES.md), [55](55_GLOBAL_SOURCE_COVERAGE_MATRIX.md) and [56](56_STAGING_OPERATIONS_PACK.md) expand the research-source inventory, consolidate country/source-family gaps, and specify the Staging operations and evidence requirements. These are documentation and discovery deliverables only. Country coverage remains non-exhaustive; sources are not registered or enabled; Staging is not verified until an operator executes the host-side runbook and supplies deployment evidence.
 
 
-### European and Pacific source-coverage continuation (2026-12-13)
+### European source-coverage continuation and Pacific historical record (2026-12-13)
 
 The discovery inventories now include a first European national research-funder cross-check and Pacific regional education, research and environment discovery sources (documents 27, 29, 30, 54 and 55). These additions are documentation-only and do not close the country-by-country university, environment, scholarship, event or local-language coverage requirement. The Operational Readiness & Controlled Source Onboarding workstream remains in progress; the Staging execution gate remains closed pending completion and acceptance of source mapping and its governance evidence.
 
 
-### Central America, Mexico and Chile source-coverage continuation (2026-12-13)
+### Historical out-of-scope source-coverage record — Central America, Mexico and Chile (2026-12-13)
 
 Documents 27, 29, 30, 54 and 55 now record initial official research, scholarship and environmental discovery leads for Guatemala, Panama, Mexico, Chile, Costa Rica and Mexico and Central America programmes. Cycle closures and nationality/institution restrictions are retained. This tranche does not close national coverage in Belize, El Salvador, Honduras, Nicaragua , nor university, environment and local-language dimensions. Source mapping remains in progress and the Staging execution gate remains closed.
 
@@ -116,7 +116,7 @@ The source inventories now contain official environmental, education/scholarship
 
 ### Geographic scope control (2026-12-13)
 
-The active country-discovery scope is narrowed to the retained mainland coverage and the previously approved global workstreams. Exclude country/territory candidates and region-specific programmes associated with the removed geographic scope from future inventories, matrices, roadmaps and source onboarding. Belize remains part of Central America. This scope control does not authorize source registration, live collection or Staging; the existing acceptance gates remain unchanged.
+The current active country-discovery scope is limited to North Africa, the Middle East including the Levant, the Gulf and Arabian Peninsula, East Asia, South Asia and all of Europe. All other regions are historical references only and must not be expanded, refreshed or counted toward completion. This scope control does not authorize source registration, live collection or Staging; the existing acceptance gates remain unchanged.
 
 ### African national research-funder verification continuation (2026-12-13)
 
@@ -161,7 +161,7 @@ Comoros, Djibouti, Somalia and Sudan now have national higher-education authorit
 
 Somalia has a direct federal environment ministry portal; Comoros, Djibouti and Sudan require further direct legal/portal confirmation for environmental authority mandates. Syria also remains open at direct official portal/register verification. No source registration, endpoint test, live collection or Staging is authorized. Operational Readiness remains in progress and the Staging gate remains closed.
 
-### Syria and East/Southeast Asian authority verification (2026-12-13)
+### Syria and East Asian authority verification; Southeast Asia historical only (2026-12-13)
 
 Syria's Ministry of Local Administration and Environment now has a directly verified official portal at molae.gov.sy, resolving the environment-ministry website gap. The Ministry of Higher Education domain did not load during the direct check, so the current domestic university register remains unresolved. The country stays partially mapped.
 
@@ -174,7 +174,7 @@ No source registration, endpoint testing by SAM-2, live collection or Staging is
 
 Kazakhstan, Uzbekistan and Mongolia now have official higher-education and environmental authority leads documented in docs/30, docs/27 and docs/55. Kazakhstan's EPVO and the reported 132 HEIs require normalization; Uzbekistan's HEMIS-derived university page returned zero rows during retrieval and remains an explicit data-quality gap despite the government-reported 207 HEIs; Mongolia's 68 institutions comprise 46 universities and 22 colleges and require reconciliation against the MNCEA accreditation register.
 
-Environmental responsibilities are separated between policy ministries/committees and specialist monitoring providers. No endpoint has been tested by SAM-2, no source has been registered or enabled, and no Staging or external publishing is authorized. Continue the remaining Central Asian and smaller Asian country systems, then reconcile source roles and university registers before considering Operational Readiness.
+Environmental responsibilities are separated between policy ministries/committees and specialist monitoring providers. No endpoint has been tested by SAM-2, no source has been registered or enabled, and no Staging or external publishing is authorized. Continue only the remaining East Asian and South Asian country systems inside the approved scope, then reconcile source roles and university registers before considering Operational Readiness. Central Asia outside Mongolia is not an active workstream.
 
 
 ### Uganda university and environmental authority continuation (2026-12-13)
@@ -187,3 +187,8 @@ The country coverage registers now include Uganda's NCHE licensed-institution re
 The active geographic scope is limited to North Africa, the Middle East including the Levant, the Gulf and Arabian Peninsula, East Asia, South Asia, and all of Europe. Do not add or expand coverage in any other region. Existing out-of-scope records in the historical inventories are retained only as legacy reference material; they are not active work, must not be expanded, and must not be counted toward completion. Do not create replacement inventories or duplicate country/source records. Continue from the existing consolidated inventories and the acceptance register.
 
 The current documented implementation checkpoint is Stage 52 (read-only metrics deployment preflight). Stage 52 has CI evidence, but it is not a staging deployment. The next project work remains the existing Operational Readiness and controlled source-onboarding sequence, bounded by the regional scope above. No live source, staging host, external alert route, Telegram publishing, or production deployment is enabled by this checkpoint.
+
+
+## Regional scope supersession (2026-12-13)
+
+This scope lock supersedes earlier dated roadmap entries that described global, Africa-wide, Pacific, Central American, Latin American, North American, Southeast Asian or Central Asian expansion. Those entries remain historical evidence of prior documentation work, not current tasks. The active scope is North Africa; the Middle East including the Levant; the Gulf and Arabian Peninsula; East Asia; South Asia; and all of Europe. Document 55 is the sole active regional gap-control matrix. No parallel region lists or new coverage documents are to be created.
