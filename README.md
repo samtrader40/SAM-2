@@ -18,7 +18,7 @@ Its planned primary delivery channel is Telegram, supported by a searchable arch
 
 The following project-level settings are approved:
 
-- **Geography:** Global coverage, with priority attention to the Middle East and North Africa (MENA). This is a priority, not an exclusion of other regions.
+- **Geography:** North Africa; the Middle East including the Levant; the Gulf and Arabian Peninsula; East Asia; South Asia; and all of Europe. All other regions are outside the active project scope.
 - **Collection languages:** Arabic and English.
 - **Reporting language:** Arabic first. Preserve original titles, organization names, official terminology, and source links alongside Arabic summaries.
 - **Editorial priority:** Opportunities and research first, followed by significant environmental and scientific developments. This is a ranking preference, not an exclusion rule.
@@ -28,7 +28,7 @@ These settings are approved requirements and must be reflected consistently in a
 
 ## Taxonomy baseline
 
-The initial controlled taxonomy is defined in [Taxonomy and Classification Framework](docs/TAXONOMY_AND_CLASSIFICATION.md). Global education and opportunity discovery, verification, and deduplication requirements are specified in [Education & Opportunities Intelligence](docs/28_EDUCATION_AND_OPPORTUNITIES_INTELLIGENCE.md). It separates 10 item types, 10 opportunity subtypes, 18 topic domains, subordinate subtopics, and four independent assessment dimensions. The taxonomy is versioned and may evolve through reviewed changes; the framework is not a claim that every category is already implemented in software.
+The initial controlled taxonomy is defined in [Taxonomy and Classification Framework](docs/TAXONOMY_AND_CLASSIFICATION.md). Approved-region education and opportunity discovery, verification, and deduplication requirements are specified in [Education & Opportunities Intelligence](docs/28_EDUCATION_AND_OPPORTUNITIES_INTELLIGENCE.md). It separates 10 item types, 10 opportunity subtypes, 18 topic domains, subordinate subtopics, and four independent assessment dimensions. The taxonomy is versioned and may evolve through reviewed changes; the framework is not a claim that every category is already implemented in software.
 
 ## Operating principles
 
