@@ -129,3 +129,10 @@ The source inventory and country register now include direct publisher evidence 
 ### African research-policy and opportunity-discovery continuation (2026-12-13)
 
 Direct publisher checks now distinguish Ethiopia's HETRIIL aggregator, Senegal's MESRI/DFRSDT and ANRSA, Sierra Leone's MTHE/NSTIC coordination, Togo's policy ministry with a fund still under development, and Zimbabwe's RCZ opportunity and permit systems. Third-party grants are not attributed to national ministries, and expired calls are not presented as open. National university, environment and local-language source families remain incomplete; no source registration or live collection is authorized. Operational Readiness remains in progress and the Staging gate remains closed.
+
+
+### All 22 Arab States — national university and environmental authority coverage baseline (2026-12-13)
+
+The Arab-state source-coverage workstream is explicitly expanded to all 22 League of Arab States members across Africa and Asia. It is not limited to North Africa or to the African continent. The country-by-country control register is documented in [docs/57](57_ARAB_STATES_UNIVERSITY_AND_ENVIRONMENT_COVERAGE.md) and linked from docs/30 and docs/55.
+
+The next research batches will verify national higher-education regulators and recognized-university registers, then institution-level graduate/research channels, environmental regulators, climate and meteorological services, water/hydrological authorities, biodiversity agencies, research funders and scholarship routes. Regional directories are discovery aids only; national primary authorities remain the source of legal recognition and mandate evidence. This documentation baseline does not mark the 22 countries complete, register or activate sources, or authorize Staging. Operational Readiness remains in progress and the Staging gate remains closed.
