@@ -2,7 +2,7 @@
 
 **Register version:** 1.0  
 **Baseline branch:** main  
-**Baseline commit reviewed:** 14827c280e3419bbc2db978a62f38a044a2a52a7  
+**Latest repository checkpoint reviewed:** 863682fefb6f6a850bc21e9cb7c7ebb78d86b9c8 (main)  
 **Status:** Living governance record.
 
 ## 1. Status vocabulary
@@ -23,7 +23,7 @@ A passing CI run cannot establish Staging-verified, Production-approved, or Acti
 
 The repository contains numbered records through Stage 52 plus the taxonomy framework. The implementation baseline includes PostgreSQL migrations, source lifecycle and scheduler services, fixture-based secure collection, opportunity intake/evidence processing, human review and reviewer access controls, security/operational alert records, backup tooling, and read-only metrics artifacts.
 
-The latest reviewed commit is Stage 52, bf572bd140aefdd600b164c61c00a67364aa51a9. The latest recorded runtime CI passed on Python 3.11 and 3.12. Stage 51 PostgreSQL workflow passed migration, smoke/integration, backup, and isolated restore checks. These establish automated test evidence only, not staging or production deployment.
+The implementation checkpoint is Stage 52, `bf572bd140aefdd600b164c61c00a67364aa51a9`, followed by documentation-only regional inventory updates through `863682fefb6f6a850bc21e9cb7c7ebb78d86b9c8`. Stage 52 Runtime CI run `48997151305` (#341) completed successfully. Stage 51 PostgreSQL workflow and backup/restore CI evidence are recorded separately below. These establish automated test evidence only, not staging or production deployment.
 
 ## 3. Delivery register
 
@@ -33,7 +33,7 @@ The latest reviewed commit is Stage 52, bf572bd140aefdd600b164c61c00a67364aa51a9
 | PostgreSQL schema and source control plane (19–23) | Migrations, source registry/lifecycle, scheduler and run manager | Implemented; CI-tested | Deployment-specific database ownership, credentials, migration rehearsal, operator evidence. |
 | Secure collection runtime (24–25) | Pinned-address HTTPS transport, constrained RSS/Atom parsing, safe persistence, runbook | Fixture-only accepted; CI-tested | Source governance, endpoint-specific test, staging pilot, explicit activation approval. |
 | Operational readiness and onboarding (26) | Health snapshot, durable internal alert lifecycle, procedures | In progress | Staging host rehearsal, external alert route approval/testing, accountable operator, restore drill, source governance. |
-| Candidate inventories and domain policies (27–30, 54–55) | Expanded environmental, education/opportunity and scientific research candidate inventories; cross-domain country coverage register and global source coverage matrix | Expanded discovery baseline; non-exhaustive and not onboarded | Continue country-by-country university, environment, scholarship, research, event and local-language mapping; verify authority, exact endpoint, access terms and adapter fit for each candidate. Documentation does not activate a source. |
+| Candidate inventories and domain policies (27–30, 54–55) | Expanded environmental, education/opportunity and scientific research candidate inventories; cross-domain country coverage register and global source coverage matrix | Existing discovery baseline; in-scope regional completeness remains non-exhaustive and sources are not onboarded | Complete and reconcile only North Africa, the Middle East/Levant, the Gulf/Arabian Peninsula, East Asia, South Asia and Europe. Do not expand other regions. Verify authority, exact endpoint, access terms and adapter fit before any source-specific onboarding. Documentation does not activate a source. |
 | Opportunity processing and persistence (31–35) | Deterministic normalization, validation, PostgreSQL persistence, candidate intake, feed extraction/orchestration | Implemented; CI-tested on fixtures | Broader evidence-backed validation and controlled staging source pilot. No live source enabled. |
 | Official evidence and human review (36–40) | Field-level evidence, immutable assessments/decisions, reviewer leases, authenticated API/console, administration/hardening | Implemented; CI-tested | Operational deployment, security review, reviewer ownership and production access approval. |
 | Security events and operational alert lifecycle (41–42) | Append-only security/incident and alert transition records | Implemented; CI-tested | Staging validation and separately approved external delivery/incident escalation. |
@@ -64,13 +64,13 @@ The latest reviewed commit is Stage 52, bf572bd140aefdd600b164c61c00a67364aa51a9
 - No staging-host deployment or operator-led process restart rehearsal is evidenced by reviewed CI records.
 - No production encrypted/off-host backup arrangement, approved retention, RPO/RTO, or staging restore drill is evidenced.
 - External alert delivery, Alertmanager routing, and incident escalation are not configured or approved.
-- Country-by-country coverage across all three source domains remains non-exhaustive; exact endpoint/access and source-governance verification are outstanding.
+- Coverage across the approved regions (North Africa, Middle East/Levant, Gulf/Arabian Peninsula, East Asia, South Asia and Europe) remains non-exhaustive; exact endpoint/access and source-governance verification are outstanding. Out-of-scope regions are frozen as legacy reference material and must not receive further expansion.
 - End-to-end scoring/evaluation/reporting/archive delivery is not accepted.
 - Telegram publishing and end-user dashboard delivery remain disabled/not accepted.
 
 ## 6. Next controlled sequence
 
-1. Continue the global country-by-country source mapping using the consolidated matrix (55), including all university, environment, research, scholarship, event and local-language dimensions; do not mark coverage complete from a single institutional lead.
+1. Reconcile the existing inventories against the locked regional scope only: North Africa, the Middle East/Levant, the Gulf/Arabian Peninsula, East Asia, South Asia and all of Europe. Deduplicate country, institution and source records across documents 27, 29, 30, 54 and 55. Do not add or expand any other region.
 2. Use the Staging Operations Pack (56) to provision and review an isolated staging host, identities, secrets, process supervision, backup target, metrics collector and accountable operators.
 3. Execute operator-led staging rehearsals and record results; do not infer them from CI.
 4. Conduct a staging backup/restore drill and document recovery measurements and approved objectives.
@@ -301,3 +301,12 @@ Update this register with each material phase change. Record commit SHA, exact w
 - **Evidence:** NCHE register https://unche.or.ug/institutions/ ; university list https://unche.or.ug/universities/ ; Ministry higher-education page https://www.education.go.ug/higher-education/ ; NEMA https://www.nema.go.ug/en/ ; statutory Act https://nema.go.ug/sites/all/themes/nema/docs/National%20Environment%20Act%2C%202019%20%281%29.pdf.
 - **Validation boundary:** official-source discovery and documentation only. No SAM-2 endpoint test, PostgreSQL source registration, live collection, Staging deployment, Telegram publication or production activation occurred. No CI/runtime test is claimed.
 - **Acceptance decision:** accept this increment as a partially verified documentation tranche after post-write retrieval, source-ID uniqueness, internal-link and category-consistency checks. Uganda remains partially mapped because university-level opportunity channels and specialist environmental data agencies remain outstanding. Operational Readiness remains unaccepted and Staging remains closed.
+
+
+## 10. Regional scope lock and current checkpoint (2026-12-13)
+
+**Active scope:** North Africa; the Middle East including the Levant; the Gulf and Arabian Peninsula; East Asia; South Asia; and all of Europe. All other regions are out of active scope. Existing records for those regions are legacy reference only: do not extend, refresh, or count them as active coverage. Do not create new inventories or duplicate source entries.
+
+**Current checkpoint:** the numbered implementation sequence reached Stage 52. Stage 52 Runtime CI run `48997151305` (#341) succeeded. The latest repository head reviewed for this register is `863682fefb6f6a850bc21e9cb7c7ebb78d86b9c8`; the subsequent Uganda changes are documentation-only and have no associated CI run. Stage 52 is CI-verified, not staging-verified. The Stage 50–52 metrics capability remains optional and has not been installed or enabled on a host.
+
+**Next controlled work:** finish the existing in-scope country/source mapping without duplication, then reconcile it against source-governance requirements and the existing Staging Operations Pack (56). No source registration, endpoint activation, live collection, external alert routing, Telegram publishing or production deployment is authorized by this documentation checkpoint.
