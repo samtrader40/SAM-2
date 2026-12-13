@@ -3,7 +3,7 @@
 **Document ID:** SCI-TECH-SRC-001  
 **Status:** Initial research candidates only — none are registered, endpoint-tested, approved for collection, or enabled.  
 **Research date:** 2026-12-13  
-**Active geographic scope:** North Africa; the Middle East including the Levant; the Gulf and Arabian Peninsula; East Asia; South Asia; and all of Europe. Global scholarly services and cross-border funders may be retained where relevant to these regions; country-specific expansion outside the approved scope is not active.  
+**Active geographic scope:** all 22 League of Arab States members across Africa and Asia, plus East Asia, South Asia and all of Europe. Global scholarly services and cross-border funders may be retained where relevant to these regions; country-specific expansion outside the active scope is not active.  
 **Language baseline:** Arabic and English discovery; Arabic-first reporting while preserving original titles, names, terminology, and source links.
 
 ## 1. Purpose and non-activation rule
