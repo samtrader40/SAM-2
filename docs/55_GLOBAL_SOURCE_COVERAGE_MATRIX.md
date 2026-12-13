@@ -1,7 +1,7 @@
-# SAM-2 Global Source Coverage Matrix
+# SAM-2 Approved Regional Source Coverage Matrix
 
 **Document ID:** GOV-SRC-055  
-**Status:** Cross-domain discovery baseline; not exhaustive and not an onboarding approval.  
+**Status:** Active regional gap-control register; not exhaustive and not an onboarding approval.  
 **Research date:** 2026-12-13  
 **Domains:** Education & Opportunities; Climate & Environment; Scientific Research & Technology.  
 **Active geographic policy:** North Africa; the Middle East including the Levant; the Gulf and Arabian Peninsula; East Asia; South Asia; and all of Europe. Arabic/English discovery with local-language preservation.  
@@ -43,60 +43,23 @@ This matrix consolidates country/region coverage across the three SAM-2 domains.
 
 States are not interchangeable. An identified source is not authority-verified; an official web page is not an endpoint test; an endpoint test is not permission; governance approval is not activation.
 
-## 4. Regional coverage matrix
+## 4. Active regional coverage matrix
 
-The entries below are official starting points or clearly labelled discovery leads. They do not imply complete national coverage or eligibility for foreign applicants.
+This is the only active country/region gap-control table. Detailed evidence and source URLs remain in the linked domain inventories; do not copy source records into this matrix. Country inclusion is not a claim of complete coverage.
 
-| Region | Country / group | Verified starting points | Coverage interpretation and remaining work |
+| Approved region | Countries / country set | Existing documented baseline | Remaining work and status |
 |---|---|---|---|
-| MENA | Yemen | Ministry of Higher Education announcements: https://www.moheye.net/ministry-ads/ | Education discovery lead only. Verify current ministry domain/mandate, scholarship nomination channels, national research funding owner, universities, environment agencies and local-language pages. |
-| MENA | Iraq | Ministry of Higher Education and Scientific Research: https://mohesr.gov.iq/en; Iraqi Research Management System: https://rms.mohesr.gov.iq/ | Official national research discovery/management portal includes research profiles and funding/proposal workspace. Current open calls and external eligibility remain unverified. |
-| MENA | Palestine | Higher Council for Innovation and Excellence: https://hcie.ps/ | Innovation/research-capacity lead. Separate innovation support from general research grants; map education ministry, universities, research centres and environment authorities. |
-| MENA | Libya | National Authority for Science and Technology: https://www.nast.ly/ | Site advertises research grants but its own 2026 notices say establishing law awaits final parliamentary approval. Pending institutional/legal status; do not classify as established grant authority yet. |
-| MENA | Qatar | QRDI Council: https://qrdi.org.qa/en-US/Scientific-Research; Government Scholarship Platform: https://scholarship.edu.gov.qa | QRDI identifies national research funding and scheme families; the Ministry scholarship platform publishes current-year rules. Verify each programme's call, host and nationality eligibility. |
-| MENA | Bahrain | Country-specific ministry, scholarship, research and environment authority discovery pending | Unresolved, not absent. Do not infer that no national funder or source exists. |
-| MENA | Algeria | DGRSDT: https://www.dgrsdt.dz/en/about_dgrsdt | Research-system authority lead; university and environment source families remain to be mapped. |
-| MENA | Egypt | STDF: https://stdf.eg/ | Research funding lead; add education, university, environment and local-language call sources. |
-| MENA | Jordan | HCST: https://hcst.gov.jo/en/node/196 | R&D support lead; complete university, scholarship, environment and national research institute coverage. |
-| MENA | Lebanon | CNRS-L: https://cnrs.edu.lb/calls/research-programs-calls/ | Research programme/call lead; complete university, scholarship and environment mapping. |
-| MENA | Morocco | CNRST: https://www.cnrst.ma/fr/21-appels-a-projets-en-cours | Research call lead; complete university, scholarship and environment mapping. |
-| MENA | Tunisia | ANPR: https://www.anpr.tn/ | Research-promotion lead; distinguish programme manager from call issuer and map education/environment agencies. |
-| MENA | Kuwait | KFAS: https://www.kfas.org.kw/research/grants | Research grants lead; complete scholarship, university and environment mapping. |
-| MENA | Oman | MoHERI Block Funding: https://mohcsr.gov.om/moheri/bfp/ | Research funding lead; complete scholarship, university and environment mapping. |
-| MENA | Saudi Arabia | RDIA: https://rdia.gov.sa/en/ | National RDI lead; add scheme-specific eligibility, university, scholarship and environmental agency sources. |
-| MENA | UAE | UAE Researcher Platform: https://u.ae/en/about-the-uae/science-and-technology/scientific-research/researcher-platform | Government research-funding discovery; trace each award to its issuer and add education/environment agencies. |
-| Africa | Ghana | Ghana National Research Fund: https://www.gnrf.gov.gh/ | National research funder identified; map national universities, scholarship bodies, environment and local-language sources. |
-| Africa | South Africa | NRF: https://www.nrf.ac.za/funding/ | National research/postgraduate funder identified; map universities, education and environmental regulators. |
-| Africa | Kenya | National Research Fund: https://www.nrf.go.ke/funding-mechanisms-and-eligibility/; NACOSTI mandate: https://www.nacosti.go.ke/mandate-functions/ | NRF is the national research grant funder; NACOSTI sets priorities, regulates/accredits research and liaises with NRF. Map universities, scholarships and environmental agencies separately. |
-| Africa | Nigeria | Federal Ministry of Innovation, Science and Technology: https://fmst.gov.ng/ | STI policy lead; map research funders, scholarship board, NUC, universities and environmental agencies. |
-| Africa | SGCI countries | SGCI: https://sgci.africa/ | Regional network of national science-granting councils; country and thematic eligibility vary. Use to map individual national councils, not as their substitute. |
-| Africa | Other national systems | Ethiopia, Uganda, Tanzania, Rwanda, Senegal, Botswana, Burkina Faso, Côte d'Ivoire, Malawi, Mozambique, Namibia, Sierra Leone, Zambia, Zimbabwe, Togo and others | Individual research councils, scholarship boards, universities, environment ministries and local-language portals remain to be mapped. |
-| South Asia | India | DST calls: https://www.dst.gov.in/offerings/call-for-proposals | National research-call anchor; map other councils, scholarship portals, universities and environment agencies. |
-| South Asia | Pakistan | HEC R&D: https://www.hec.gov.pk/english/services/RnD/Pages/Research-Grants.aspx | Research funding catalogue; many grants require local institutional PI/endorsement. Map foreign-student awards separately. |
-| South Asia | Bangladesh | UGC research grants: https://ugc.portal.gov.bd/ | Official government portal advertises research projects, research assistance and MPhil/PhD/postdoctoral support; verify current notices, eligibility and canonical subpages. |
-| South Asia | Nepal / Sri Lanka | Country-specific higher-education and science agencies | Not yet systematically mapped; do not infer absence of funding or official scholarship sources. |
-| East Asia | Japan | JSPS: https://www.jsps.go.jp/english/e-programs/ | Research grants/fellowships identified; map MEXT, university and environment sources. |
-| East Asia | China | Ministry of Education national HEI list (2026) and MEE environmental portal: https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/t20260618_1441074.html ; https://english.mee.gov.cn/ | National register reports 3,196 mainland HEIs as of 17 June 2026; MEE publishes environmental quality, water, air and climate material. NSFC remains the research-funding authority; university-level international admission and individual calls remain separate checks. |
-| East Asia | Taiwan | NSTC: https://www.nstc.gov.tw/ | National science and technology authority; map scholarship and university systems. |
-| East Asia | Republic of Korea | AcademyInfo university disclosure: https://www.academyinfo.go.kr/ ; MCEE: https://eng.mcee.go.kr/ | National university disclosure system covers 402 institutions (Oct 2026 ministry/KCUE notice) with institution-level data; MCEE covers climate, air, water, ecosystem and waste policy. NRF funding catalogue remains separate; check programme eligibility and host requirements. |
-| Southeast Asia | Indonesia | KNB Scholarship: https://knb.kemdiktisaintek.go.id/; IGTS: https://igts.kemdiktisaintek.go.id/ | Education discovery leads; map BRIN, universities and environment agencies separately. |
-| Southeast Asia | Malaysia | MOHE/JPT public university directory: https://jpt.mohe.gov.my/portal/index.php/en/hei/public-hei/public-universities ; MQA MQR: https://www.mqa.gov.my/mqr/english/eperutusan.cfm ; DOE: https://www.doe.gov.my/en/utama-english/ | MOHE 2026–2035 blueprint reports 20 public universities and 544 HEIs across all categories; MQA maintains accredited-programme register; DOE publishes national air, river and marine monitoring. MTCP remains the international scholarship lead. |
-| Southeast Asia | Thailand / Vietnam / Philippines | National science ministries and research councils | Country-level source mapping remains open; cross-border calls do not replace national authority. |
-| Southeast Asia | Singapore / Brunei / Cambodia / Laos / Myanmar / Timor-Leste | National education, science, environment and university systems | Not yet systematically mapped; discover local-language official sources and country-specific restrictions. |
-| Europe | Germany | DFG: https://www.dfg.de/en/research-funding/funding-opportunities/programmes | Research funder identified; map DAAD, universities, national environment agencies and recognition registers. |
-| Europe | France | ANR: https://anr.fr/fr/appels/ | Research funder identified; map Campus France, universities and environment agencies. |
-| Europe | United Kingdom | UKRI: https://www.ukri.org/opportunity/ | National research-funding family lead; map each research council, scholarships, universities and environment regulators. |
-| Europe | EU-wide | CORDIS: https://cordis.europa.eu/about/services | EU project discovery; not a replacement for national councils or country-specific eligibility. |
-| Europe | Other countries | Spain, Italy, Netherlands, Nordics, Central/Eastern Europe, Balkans, Baltics and smaller states | National councils, education ministries, recognition registers and university calls require separate mapping. |
-| Americas | United States | NSF: https://www.nsf.gov/funding | National science funding lead; add NIH, NASA, agencies, universities and environmental regulators by domain. |
-| Americas | Canada | CIHR: https://cihr-irsc.gc.ca/e/51605.html | Health-research funder lead; add NSERC, SSHRC, federal/provincial scholarship and environment sources. |
-| Americas | Brazil | CNPq: https://www.gov.br/cnpq/pt-br/chamadas/abertas-para-submissao; CAPES: https://www.gov.br/capes/ | National research/postgraduate funding leads; add state FAPs, universities and environmental agencies. |
-| Americas | Colombia | ICETEX: https://snibce.icetex.gov.co/; Minciencias calls: https://minciencias.gov.co/convocatorias/TODAS | Scholarship discovery and official science/technology calls; verify each call issuer, dates and recognition register. |
-| Americas | Mexico / Argentina / Chile / Peru | National science councils and scholarship authorities | Country-level source map remains open; identify national calls, universities, environment agencies and local-language systems. |
-| Americas | Central America | National scholarship, university, science and environment authorities | Not yet systematically mapped; include small-state and regional university systems. |
-| Oceania | Australia | ARC: https://www.arc.gov.au/funding-research/applying-grant | National research funding guidance; awards are made to eligible organisations, not directly to any individual. Map scholarships, universities and environment agencies. |
-| Oceania | New Zealand | Royal Society Te Apārangi: https://www.royalsociety.org.nz/what-we-do/funds-and-opportunities | Research funds/fellowships discovery; map Education NZ, universities and environment authorities. |
-| Pacific | Pacific island countries and territories | National ministries, regional universities and research institutions | Country/territory-specific coverage remains open; do not assume Australia/New Zealand sources cover the Pacific. |
+| North Africa | Algeria, Egypt, Libya, Mauritania, Morocco, Tunisia | National higher-education and environmental authority leads are recorded for all six in document 57. Research-funder leads exist for Algeria, Egypt, Morocco and Tunisia; Libya's authority/legal status remains unresolved. | **Partially mapped.** Reconcile current recognized-institution lists; complete scholarship, university graduate/research, specialist climate/water/meteorology/biodiversity sources, and local-language channels. |
+| Middle East and Levant | Iraq, Jordan, Lebanon, Palestine, Syria; retain any additional Middle East country already present in the approved source inventories pending country-register normalization | National education/environment leads exist for the five listed Levant/Iraq states. Iraq has a research-management lead; Jordan, Lebanon and Syria have research-system leads of differing maturity; Palestine's innovation lead is not a general grant-funder proof. | **Partially mapped.** Complete current university registers, research-funder authority checks, scholarships, specialist environmental data providers, and local-language sources. Do not infer a grant funder from a policy ministry or discovery portal. |
+| Gulf and Arabian Peninsula | Bahrain, Kuwait, Oman, Qatar, Saudi Arabia, United Arab Emirates, Yemen | Education/environment authority leads exist for all seven in document 57. Research or scholarship leads are recorded for several; Bahrain and Yemen retain national research-funder gaps. | **Partially mapped.** Reconcile licensing/accreditation registers and institution types; complete scholarship eligibility, research-funder issuer checks, and climate/water/marine/biodiversity data-provider mapping. |
+| East Asia | China, Japan, Mongolia, Democratic People's Republic of Korea, Republic of Korea, Taiwan | China and Republic of Korea have national education/environment authority leads; Japan has a JSPS research-funding lead; Mongolia has ministry-level university/environment leads; Taiwan has an NSTC lead. | **Partially mapped.** Democratic People's Republic of Korea remains unmapped in the current inventories. For the other systems, complete institution-level graduate/research channels, national scholarship routes, specialist environmental providers and source-governance review. Mongolia is counted here as East Asia, not Central Asia. |
+| South Asia | Afghanistan, Bangladesh, Bhutan, India, Maldives, Nepal, Pakistan, Sri Lanka | Bangladesh, India, Nepal, Pakistan and Sri Lanka have at least one official research, education or scholarship lead in the existing inventories. | **Partially mapped.** Afghanistan, Bhutan and Maldives remain unmapped in the current inventories. For mapped countries, complete recognized-institution registers, university-level admissions/research channels, environmental data providers, and scholarship/funder eligibility. |
+| Europe | All European countries within the project's approved Europe boundary; use the existing country entries in documents 30 and 54 as starting records, not as a complete list | National research-funder leads are documented for a subset of European countries, including Austria, Belgium, Bulgaria, Croatia, Czechia, Denmark, Estonia, Finland, France, Germany, Hungary, Iceland, Ireland, Italy, Latvia, Lithuania, Luxembourg, Netherlands, Norway, Poland, Portugal, Romania, Serbia, Slovakia, Slovenia, Spain, Sweden, Switzerland, Ukraine and the United Kingdom. EU-wide CORDIS is a discovery layer, not a substitute for national authorities. | **Partially mapped.** Europe-wide country enumeration is not yet reconciled. For every country, map education/scholarship authorities, recognized-institution registers, research funders, environmental regulators/data agencies, university-level calls, and local-language channels. Do not treat the listed subset as full European coverage. |
+
+**Scope accounting:** only the six approved regional groups above count toward current completion. Records for sub-Saharan Africa outside North Africa, Southeast Asia, Central Asia, the Americas, Oceania and Pacific remain historical references only and must not be expanded, refreshed or counted as active coverage. Do not create new regional inventories.
+
+**Country-level detail:** Arab-state higher-education/environment evidence is maintained in [document 57](57_ARAB_STATES_UNIVERSITY_AND_ENVIRONMENT_COVERAGE.md); country and university evidence is maintained in [document 30](30_COUNTRY_AND_UNIVERSITY_COVERAGE_REGISTER.md); environmental candidates in [document 27](27_OFFICIAL_SOURCE_CANDIDATE_INVENTORY.md); education/opportunity candidates in [document 29](29_EDUCATION_OPPORTUNITY_SOURCE_CANDIDATES.md); and research/technology candidates in [document 54](54_SCIENTIFIC_RESEARCH_AND_TECHNOLOGY_SOURCE_CANDIDATES.md). Document 55 summarizes gaps only; it is not a second source inventory.
+
 
 ## 5. Cross-domain global discovery sources
 
@@ -117,7 +80,7 @@ The entries below are official starting points or clearly labelled discovery lea
 
 Aggregators and directories are discovery layers. Consequential eligibility, award, event, institutional-recognition and environmental-policy claims require the responsible primary authority.
 
-## 6. Global taxonomy and multilingual coverage
+## 6. Taxonomy and multilingual coverage
 
 At minimum classify scholarships, admissions, fellowships, research positions, research grants, conferences, calls for abstracts, competitions, innovation challenges, climate, biodiversity, pollution, water, agriculture, environmental health, molecular biology, biotechnology, microbiology, infectious disease, genomics, sequencing, immunology, virology, AI/ML, bioinformatics, computational biology, data science, robotics, engineering, energy and interdisciplinary policy.
 
@@ -220,20 +183,6 @@ The entries are programme discovery leads. Their endpoint, parser, terms, access
 These are national scholarship channels for their own eligible populations. They do not imply eligibility for international applicants from other countries.
 
 
-## 7. Global gap register and next coverage pass
-
-This matrix is not complete country coverage. The next research cycle must systematically map every sovereign state and relevant territory:
-
-1. Complete MENA authorities, university directories and environment systems. Qatar, Iraq, Yemen and Bahrain now have partial scholarship/research/environment leads; Palestine, Libya, Syria, Sudan, Mauritania, Somalia, Comoros and Djibouti still need authority-role and source-family completion. Resolve Libya's legal status before treating NAST as an established authority.
-2. Use the official SGCI 20-country directory as the sub-Saharan cross-check, then validate each member's direct grant portal and distinguish ministry/regulator/council roles; expand to North and Central Africa and non-SGCI countries.
-3. Complete South/East/Southeast Asia. Bangladesh, Nepal, Sri Lanka, India, Singapore, Thailand, Vietnam, Philippines and Indonesia now have research-funding leads; China, Republic of Korea, Malaysia, Mongolia, Central Asia and smaller systems remain to be mapped.
-4. Map national research councils and university/recognition systems across Europe beyond the current Germany, France, Poland, Portugal, Romania, Spain, Türkiye and UK leads; Italy, Netherlands, Nordics, Balkans and smaller states remain incomplete.
-5. Map Latin America and Central America national research councils, state/provincial agencies and environmental authorities. Argentina, Brazil, Colombia, Ecuador, Panama, Peru and Uruguay now have starting points; Chile, Mexico and additional Central American systems remain incomplete.
-6. Map Canada/Mexico and US domain-specific federal agency sources.
-7. Map Pacific island states and territories separately from Australia/New Zealand.
-8. For each country, add university-level sources from the competent regulator's institution list; no arbitrary shortlist substitutes for a regulator-derived inventory.
-
-Every follow-up must record last-checked date, official evidence, unresolved authority/endpoint/access questions and source-family state. Do not mark a region complete while any required dimension is unassessed.
 
 ## 8. Non-activation and acceptance boundary
 
@@ -291,21 +240,6 @@ Science Europe's official member directory identifies national research-funding 
 
 The USP is jointly owned by 13 Pacific Island governments, while SPREP and SPC have broader and different membership/mandate boundaries. Do not treat their membership lists as identical or infer that a regional programme covers every Pacific territory. The Australia Awards Pacific Scholarships page currently identifies participating countries and specific study locations; eligibility must be taken from the current official notice.
 
-## 7. Global gap register and next coverage pass
-
-This matrix remains non-exhaustive. The next research cycle must systematically map every sovereign state and relevant territory:
-
-1. Complete MENA authorities, university directories and environment systems. Qatar, Iraq, Yemen and Bahrain have partial scholarship/research/environment leads; Palestine, Libya, Syria, Sudan, Mauritania, Somalia, Comoros and Djibouti still need authority-role and source-family completion.
-2. Continue African national research councils, scholarship boards, universities and environmental regulators. Basic official institutional/discovery records now exist for all 20 SGCI member countries. Direct funder/council checks cover Angola, Botswana, Burkina Faso, Côte d’Ivoire, Ghana, Kenya, Malawi, Mozambique, Namibia, Nigeria, Rwanda, Senegal, South Africa, Tanzania, Uganda, Zambia and Zimbabwe; Ethiopia and Sierra Leone are classified as discovery/coordination systems, and Togo's proposed fund remains under development. Funder-level completeness and non-SGCI systems remain open.
-3. Complete South/East/Southeast Asia, including China, Republic of Korea, Malaysia, Mongolia, Central Asia and smaller systems; keep national and university sources distinct.
-4. Extend European country coverage beyond the current funder leads to national education/scholarship portals, university recognition registers, environment regulators, local-language channels and current programme verification. The funder cross-check does not close national coverage.
-5. Complete Latin American and Central American national research councils, state/provincial agencies, scholarships, universities and environmental authorities; Chile, Mexico and parts of Central America remain open.
-6. Complete Canada and United States domain-specific federal, provincial/state, scholarship, university and environment sources.
-7. Use Pacific regional institutions as cross-border discovery anchors, then map national education, research, university and environment authorities for each Pacific state and territory individually.
-8. For every country, derive university-level coverage from the competent regulator's official institution list; no arbitrary shortlist substitutes for a regulator-derived inventory.
-
-Every follow-up must record last-checked date, official evidence, unresolved authority/endpoint/access questions and source-family state. Do not mark a region complete while any required dimension is unassessed.
-
 
 ## 6.9 Central America, Mexico and Chile funding discovery tranche (2026-12-13)
 
@@ -318,21 +252,6 @@ Every follow-up must record last-checked date, official evidence, unresolved aut
 | Chile | Chile | ANID: https://www.anid.cl/ ; Ministry funding/calls: https://minctci.gob.cl/financiamiento ; scholarship information: https://minctci.gob.cl/becas | ANID administers national research funding and human-capital scholarships; the ministry pages provide official programme discovery. Some national scholarship schemes require Chilean nationality or permanent residence; do not assume open international eligibility. |
 
 **Unresolved country coverage after this tranche:** Belize, El Salvador, Honduras and Nicaragua now have country-level primary authority/discovery leads, but the remaining Central American national university/environment systems are not mapped completely. A country lead is not proof of national research-funder coverage. Preserve Spanish-language originals and distinguish funder, policy ministry, scholarship administrator, university host and external programme issuer.
-
-## 7. Global gap register and next coverage pass
-
-This matrix remains non-exhaustive. The next research cycle must systematically map every sovereign state and relevant territory:
-
-1. Complete MENA authorities, university directories and environment systems. Qatar, Iraq, Yemen and Bahrain have partial scholarship/research/environment leads; Palestine, Libya, Syria, Sudan, Mauritania, Somalia, Comoros and Djibouti still need authority-role and source-family completion.
-2. Complete African national research councils, scholarship boards, universities and environmental regulators beyond the current SGCI cross-check and selected national tranches.
-3. Complete South/East/Southeast Asia, including China, Republic of Korea, Malaysia, Mongolia, Central Asia and smaller systems; keep national and university sources distinct.
-4. Extend European country coverage beyond current funder leads to national education/scholarship portals, university recognition registers, environment regulators, local-language channels and current programme verification.
-5. Complete Latin America and Central America national research councils, state/provincial agencies, scholarships, universities and environmental authorities. Chile and Mexico now have federal science/research leads; Guatemala and Panama have research-funding leads; country-level discovery leads have now been added for Belize, El Salvador, Honduras and Nicaragua; their national university, research-funder and environment sub-agency coverage remains partial, and related national coverage remains open.
-6. Complete Canada and United States domain-specific federal, provincial/state, scholarship, university and environment sources.
-7. Use Pacific regional institutions as cross-border discovery anchors, then map national education, research, university and environment authorities for each Pacific state and territory individually.
-8. For every country, derive university-level coverage from the competent regulator's official institution list; no arbitrary shortlist substitutes for a regulator-derived inventory.
-
-Every follow-up must record last-checked date, official evidence, unresolved authority/endpoint/access questions and source-family state. Do not mark a region complete while any required dimension is unassessed.
 
 
 ## 6.10 Belize, El Salvador, Honduras and Nicaragua — authority coverage update (2026-12-13)
@@ -384,15 +303,17 @@ Every follow-up must record last-checked date, official evidence, unresolved aut
 **Coverage effect:** policy, research-coordination and discovery systems have been directly checked in five additional country systems. These records do not imply a currently open grant or foreign-applicant eligibility.
 
 
-## 6.14 Arab States — complete 22-country coverage baseline (2026-12-13)
+## 6.14 Arab States — historical regional baseline and approved-subregion references (2026-12-13)
 
-The Arab-state coverage scope includes all 22 League of Arab States members across Africa and Asia: Algeria, Bahrain, Comoros, Djibouti, Egypt, Iraq, Jordan, Kuwait, Lebanon, Libya, Mauritania, Morocco, Oman, Palestine, Qatar, Saudi Arabia, Somalia, Sudan, Syria, Tunisia, United Arab Emirates and Yemen.
+The historical Arab-state discovery baseline includes all 22 League of Arab States members across Africa and Asia: Algeria, Bahrain, Comoros, Djibouti, Egypt, Iraq, Jordan, Kuwait, Lebanon, Libya, Mauritania, Morocco, Oman, Palestine, Qatar, Saudi Arabia, Somalia, Sudan, Syria, Tunisia, United Arab Emirates and Yemen.
 
 The detailed country-by-country work register is [docs/57 — Arab States University and Environment Coverage](57_ARAB_STATES_UNIVERSITY_AND_ENVIRONMENT_COVERAGE.md). UNESCO/ENIC-NARIC country authority information, the Association of Arab Universities, INQAAHE and UNEP national focal-point directories are discovery/cross-check layers only. The competent national authority remains primary for recognized university lists and legal environmental mandates.
 
-**Coverage state:** all 22 states are in scope; this baseline does not mark any country complete. National regulator-derived university lists, institution-level graduate/research channels, environmental regulators, climate/meteorological/hydrological/biodiversity agencies, scholarship/research funders and local-language channels remain to be checked country by country. No source registration, endpoint test, live collection or Staging is authorized by this matrix update.
+**Coverage state:** this 22-state baseline is retained as a historical reference. Only the North African, Levant/Iraq and Gulf/Arabian Peninsula states that fall within the approved regional scope count as active. Comoros, Djibouti and Somalia are not active regional workstreams under the current scope. Sudan is not counted as active until it is explicitly classified within the approved North Africa/Middle East boundary in the country register. National regulator-derived university lists, institution-level graduate/research channels, environmental regulators, climate/meteorological/hydrological/biodiversity agencies, scholarship/research funders and local-language channels remain to be checked country by country. No source registration, endpoint test, live collection or Staging is authorized by this matrix update.
 
-## 6.15 East and Southeast Asia — university and environmental authority verification tranche (2026-12-13)
+## 6.15 East Asia and retained historical Southeast Asia references (2026-12-13)
+
+**Active-scope rule:** China and Republic of Korea are in-scope evidence. Malaysia is retained as historical reference only and is not an active coverage task.
 
 | Country | Higher-education authority/register | Environmental authority/data source | Coverage and limitations |
 |---|---|---|---|
@@ -403,7 +324,9 @@ The detailed country-by-country work register is [docs/57 — Arab States Univer
 **Coverage effect:** the previous Asia gap list is narrowed for China, Republic of Korea and Malaysia at the national authority/register level. This does not complete their universities, research-funder schemes, graduate-school opportunities, subnational environmental agencies, or source endpoint validation.
 
 
-## 6.16 Central Asia and Mongolia — national higher-education/environment authority tranche (2026-12-13)
+## 6.16 Mongolia (East Asia) and retained historical Central Asia references (2026-12-13)
+
+**Active-scope rule:** Mongolia is counted under East Asia. Kazakhstan and Uzbekistan are retained as historical references only and are not active coverage tasks.
 
 | Country | Higher-education authority/register | Environmental authority/data source | Coverage and limitations |
 |---|---|---|---|
@@ -421,3 +344,20 @@ The detailed country-by-country work register is [docs/57 — Arab States Univer
 | Uganda | NCHE live licensed-institutions register (https://unche.or.ug/institutions/) and university list (https://unche.or.ug/universities/); Ministry of Education and Sports higher-education page (https://www.education.go.ug/higher-education/). | National Environment Management Authority (NEMA): https://www.nema.go.ug/en/ ; institutional framework: https://www.nema.go.ug/en/institutional-framework/ ; National Environment Act 2019. | NCHE lists 170 mixed higher-learning entries: 64 universities, 21 ODAIs, 68 OTIs and 17 campuses. These categories must not be conflated. NEMA is the principal national environmental regulator; Ministry of Water and Environment and specialist water, meteorological and biodiversity data providers remain separate mapping tasks. |
 
 **Coverage effect:** Uganda's regulator-derived institution list and statutory environmental regulator are now directly identified. Institution-level graduate/research channels and specialist environmental data services remain outstanding. No source registration, endpoint test, live collection or Staging is authorized by this documentation update.
+
+
+## 7. Active in-scope gap register and controlled completion sequence
+
+The current coverage work is **not complete**. The following are the remaining work packages inside the approved regions only:
+
+1. **Country normalization and reconciliation:** reconcile country names, aliases, region assignments and existing source records across documents 27, 29, 30, 54 and 57. Maintain one canonical country identity and do not create a second source record when the same authority already exists.
+2. **University coverage:** for each in-scope country, obtain the competent national regulator's current recognized-institution register; distinguish universities, colleges, campuses, branch campuses and other tertiary institutions. Then map each institution's postgraduate admissions, scholarships, research office, faculty/lab vacancies and official events.
+3. **Environment coverage:** distinguish policy ministry, statutory regulator, meteorological/hydrological service, water authority, biodiversity/protected-area authority and operational data publisher. A ministry homepage alone does not complete this source family.
+4. **Education and opportunity coverage:** complete official scholarship, graduate admission, fellowship, training, conference and competition channels; preserve nationality, residency, host and funding restrictions. Follow each listing to the original issuer.
+5. **Research and technology coverage:** identify national funders, public research institutes, academies, repositories and relevant official research programmes. Do not classify a coordination ministry or aggregator as a grant issuer without evidence.
+6. **Deduplication and quality control:** check canonical institution/source identity, aliases, source IDs, URLs, internal links and repeated country rows. Reuse existing records; add only genuinely new entities.
+7. **Source governance and activation:** only after regional discovery is reconciled, verify exact endpoints, terms, access, parser compatibility, rate limits, owners, reviewers and tests. No candidate is registered or enabled by this matrix.
+
+**Execution order:** finish the country reconciliation first; then close university and environment register gaps by region; then education/opportunity and research/funder gaps; then perform one cross-document deduplication and link audit. Only after those results are accepted should the existing Operational Readiness and Staging gates resume. Do not start a later package while the current package has failed checks.
+
+**Acceptance boundary:** this matrix update is a documentation consolidation only. It does not prove that any country is complete, any endpoint is tested, any source is governance-approved, or any live collection/Staging/Telegram/production capability is enabled.
