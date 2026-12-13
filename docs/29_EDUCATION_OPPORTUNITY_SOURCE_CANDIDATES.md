@@ -371,7 +371,7 @@ Only opportunities and source candidates relevant to the active scope count towa
 
 ## 12. North African education and scholarship scope reconciliation (2026-12-13)
 
-Official education/opportunity channels are now identified for Algeria (EDU-S026), Egypt (EDU-S027), Mauritania (EDU-S028), Morocco (EDU-S029) and Tunisia (EDU-S030). Libya remains an explicit gap: no current, canonical Ministry scholarship or international-student portal was verified in this pass. Do not substitute unofficial scholarship aggregators or the legally unresolved NAST research-authority site for a Ministry scholarship channel. The listed portals are discovery/administration sources, not proof that a current award is open or that an applicant of any nationality is eligible.
+Official education/opportunity channels are now identified for Algeria (EDU-S026), Egypt (EDU-S027), Libya (EDU-S038 and EDU-S046), Mauritania (EDU-S028), Morocco (EDU-S029) and Tunisia (EDU-S030). Libya's Ministry portal is Benghazi-headquartered and must not be treated as the sole nationwide authority without territorial reconciliation; the FDRL scholarship portal is a separate public-fund programme. Yemen's EDU-S017 now includes the direct 2026/2027 scholarship-results portal. The new Arab-state tranche EDU-S031–EDU-S045 adds official channels for 14 other states. Somalia remains an explicit national scholarship-publisher gap. These are discovery/administration sources, not proof that a current award is open or that an applicant of any nationality is eligible.
 
 
 ## 13. Arab-state scholarship-channel discovery update (2026-12-13)
