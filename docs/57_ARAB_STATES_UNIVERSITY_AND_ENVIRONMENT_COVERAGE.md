@@ -1,0 +1,125 @@
+# Arab States — National University and Environmental Authority Coverage Register
+
+**Document ID:** ARAB-COV-057  
+**Status:** Regional coverage-control baseline; country-level records remain discovery work until verified against national primary authorities.  
+**Research date:** 2026-12-13  
+**Scope:** All 22 League of Arab States members across Africa and Asia.  
+**Related documents:** [Country and University Coverage Register (30)](30_COUNTRY_AND_UNIVERSITY_COVERAGE_REGISTER.md) · [Global Source Coverage Matrix (55)](55_GLOBAL_SOURCE_COVERAGE_MATRIX.md) · [Environmental Candidate Inventory (27)](27_OFFICIAL_SOURCE_CANDIDATE_INVENTORY.md) · [Education Candidate Inventory (29)](29_EDUCATION_OPPORTUNITY_SOURCE_CANDIDATES.md) · [Scientific Research & Technology Inventory (54)](54_SCIENTIFIC_RESEARCH_AND_TECHNOLOGY_SOURCE_CANDIDATES.md)
+
+## 1. Scope and governing rule
+
+The Arab-state workstream covers every member of the League of Arab States, not only North Africa and not only the African continent. The 22-state baseline is:
+
+- **African members (10):** Algeria, Comoros, Djibouti, Egypt, Libya, Mauritania, Morocco, Somalia, Sudan and Tunisia.
+- **Asian members (12):** Bahrain, Iraq, Jordan, Kuwait, Lebanon, Oman, Palestine, Qatar, Saudi Arabia, Syria, United Arab Emirates and Yemen.
+
+No Arab member is excluded because it is not yet represented in an inventory. Coverage of a country is not complete merely because one ministry, one university, or one regional directory has been identified.
+
+This register is a coverage-control instrument, not an assertion that all national authorities, universities, or feeds have already been verified. Each country remains open until the required source families below have primary-source evidence.
+
+## 2. Regional discovery authorities — proper use and limitations
+
+| Regional reference | What it can establish | What it cannot establish by itself |
+|---|---|---|
+| League of Arab States membership (22 members): https://www.eeas.europa.eu/node/410253_es | The regional scope baseline used for this workstream. | National source completeness or the current legal remit of a ministry. |
+| UNESCO / ENIC-NARIC Arab States: https://www.enic-naric.net/index/page-arab-states | A country selector and regional framework for locating national higher-education authorities and qualification-recognition bodies. | A substitute for checking the current national regulator's own recognized-institution register. |
+| Association of Arab Universities (AARU): https://aaru.ju.edu.jo/ | Regional university-network discovery and institutional membership leads. | A complete legal register of recognized universities or proof of accreditation in each country. Membership is not national recognition. |
+| INQAAHE member database / Arab States: https://www.inqaahe.org/membership/members-database/ | Quality-assurance agency discovery leads, including Arab-region members. | A complete list of statutory regulators; membership status does not define national legal authority. |
+| UNEP Law and Environment Assistance Platform — National Focal Points: https://leap.unep.org/en/about/nfps | Country-level environmental-law and treaty focal-point discovery leads. | A complete list of environmental regulators, nor proof that a focal point is the competent national regulator. |
+| UNEP Committee of Permanent Representatives directory: https://www.unep.org/en/cpr/member-states-directory | Official diplomatic/environment-ministry contact routing and directory cross-checks. | A substitute for the national ministry, environmental regulator, meteorological or hydrological agency's own publications. |
+
+## 3. Mandatory country-level source families
+
+For each of the 22 countries, research and maintain separate evidence for:
+
+1. **Higher-education governance:** ministry responsible for higher education, statutory regulator, accreditation/quality-assurance body, national qualifications or recognition authority.
+2. **Recognized universities:** the regulator's current public register or official list; institution legal name, public/private status, campus/location and official domain. Record any unavailable or non-public list as a gap rather than substituting a commercial ranking.
+3. **University-level opportunity channels:** postgraduate admissions, graduate schools, international offices, scholarships, research offices, faculty/laboratory pages, jobs, internships, events and innovation/technology-transfer offices.
+4. **Environmental governance:** environment ministry, statutory environmental regulator/agency, environmental impact and compliance authority, protected-area/conservation authority, biodiversity focal point.
+5. **Climate and atmosphere:** UNFCCC national focal point, climate-change directorate, national meteorological service, climate data/early-warning authority.
+6. **Water and hydrology:** water ministry/authority, national hydrological service, river basin and groundwater data authority, where separately mandated.
+7. **Research and innovation:** science/higher-education research council, national research fund, innovation agency, public research institutes and grant portals.
+8. **Scholarships and international access:** national scholarship board, foreign-affairs/bilateral scholarship desk, official international-student routes, and country-specific eligibility rules.
+
+A single ministry may hold several mandates; do not create duplicate agencies when the same legal entity performs multiple roles. Conversely, do not collapse independent regulators, scientific data providers, funders and policy ministries into one generic environment authority record.
+
+## 4. Country-by-country coverage control
+
+Status note: the country is in scope but its complete national authority and institution map has not yet been checked in this tranche. This does not mean that the country lacks the relevant institutions.
+
+| Country | Subregion | Higher-education regulator and official university register | Environmental regulator and ministry | Climate / meteorology / water / biodiversity | Research funding / scholarships | Overall |
+|---|---|---|---|---|---|---|
+| Algeria | North Africa | To verify from national primary sources | To verify from national primary sources | To verify | To verify | Open |
+| Comoros | East Africa / Indian Ocean | To verify from national primary sources | To verify from national primary sources | To verify | To verify | Open |
+| Djibouti | Horn of Africa | To verify from national primary sources | To verify from national primary sources | To verify | To verify | Open |
+| Egypt | North Africa | To verify from national primary sources | To verify from national primary sources | To verify | To verify | Open |
+| Libya | North Africa | To verify from national primary sources | To verify from national primary sources | To verify | To verify | Open |
+| Mauritania | West Africa / Maghreb | To verify from national primary sources | To verify from national primary sources | To verify | To verify | Open |
+| Morocco | North Africa / Maghreb | To verify from national primary sources | To verify from national primary sources | To verify | To verify | Open |
+| Somalia | Horn of Africa | To verify from national primary sources | To verify from national primary sources | To verify | To verify | Open |
+| Sudan | Northeast Africa | To verify from national primary sources | To verify from national primary sources | To verify | To verify | Open |
+| Tunisia | North Africa / Maghreb | To verify from national primary sources | To verify from national primary sources | To verify | To verify | Open |
+| Bahrain | Gulf | To verify from national primary sources | To verify from national primary sources | To verify | To verify | Open |
+| Iraq | Mesopotamia / West Asia | To verify from national primary sources | To verify from national primary sources | To verify | To verify | Open |
+| Jordan | Levant | To verify from national primary sources | To verify from national primary sources | To verify | To verify | Open |
+| Kuwait | Gulf | To verify from national primary sources | To verify from national primary sources | To verify | To verify | Open |
+| Lebanon | Levant | To verify from national primary sources | To verify from national primary sources | To verify | To verify | Open |
+| Oman | Arabian Peninsula / Gulf | To verify from national primary sources | To verify from national primary sources | To verify | To verify | Open |
+| Palestine | Levant | To verify from national primary sources | To verify from national primary sources | To verify | To verify | Open |
+| Qatar | Gulf | To verify from national primary sources | To verify from national primary sources | To verify | To verify | Open |
+| Saudi Arabia | Arabian Peninsula / Gulf | To verify from national primary sources | To verify from national primary sources | To verify | To verify | Open |
+| Syria | Levant | To verify from national primary sources | To verify from national primary sources | To verify | To verify | Open |
+| United Arab Emirates | Gulf | To verify from national primary sources | To verify from national primary sources | To verify | To verify | Open |
+| Yemen | Arabian Peninsula | Existing leads in docs/27 and docs/30 require current mandate/channel verification | Existing leads in docs/27 and docs/30 require current mandate/channel verification | To verify | Existing leads in docs/29 and docs/54 require country-level completion | Open |
+
+## 5. University inventory method
+
+- Start from the competent ministry/regulator and the official recognition/accreditation register.
+- Cross-check with the national qualifications/recognition authority and UNESCO/ENIC-NARIC country profile where available.
+- Use AARU and other university networks to discover institutions missing from the national register, then resolve each candidate against the competent national authority.
+- Capture all recognized institutions, not only public universities, research-intensive institutions, or AARU members. Include private universities and legally recognized university colleges where the national register classifies them as higher-education institutions.
+- For every confirmed institution, identify the official website and its postgraduate, scholarship, research, faculty/lab, careers and events channels.
+- Maintain aliases and historical names as aliases; never create a second university record merely because Arabic, English or transliterated names differ.
+- Where an official list is unavailable, record the gap and the exact attempts made. Do not silently fill the list from rankings, scraped directories or commercial aggregators.
+
+## 6. Environmental authority and data-provider method
+
+Classify each entity by its actual legal or operational role:
+
+- **Policy ministry:** sets national policy and represents the country in intergovernmental processes.
+- **Environmental regulator:** permits, monitors, inspects, enforces or administers environmental law.
+- **Climate authority/focal point:** coordinates climate policy, UNFCCC reporting, NDCs and climate programmes.
+- **Meteorological service:** produces weather observations, forecasts, warnings and climate records.
+- **Hydrological/water authority:** produces water-resource, river, groundwater and hydrological data or regulates water use.
+- **Biodiversity/protected-area authority:** manages biodiversity strategy, protected areas, wildlife and conservation data.
+- **Research/data institution:** conducts research or publishes datasets; it is not automatically a regulator.
+- **Funding body:** awards research or innovation funding; it is not automatically a policy authority.
+
+For each candidate, verify its current official name, legal mandate, parent ministry, national coverage, official domain, publication/data channels, language, access terms and whether it is the primary publisher for the records being monitored. Preserve Arabic and other official local-language names alongside English names.
+
+## 7. Work sequence and acceptance controls
+
+Work through the Arab-state scope in manageable country batches, without changing the existing SAM-2 architecture or source-onboarding gates:
+
+1. Complete the North African country batch: Algeria, Egypt, Libya, Mauritania, Morocco and Tunisia.
+2. Complete the Levant and Iraq batch: Iraq, Jordan, Lebanon, Palestine and Syria.
+3. Complete the Gulf and Arabian Peninsula batch: Bahrain, Kuwait, Oman, Qatar, Saudi Arabia, United Arab Emirates and Yemen.
+4. Complete the remaining African Arab-state batch: Comoros, Djibouti, Somalia and Sudan.
+5. Cross-check all 22 countries for omissions, duplicates, institution aliases, authority roles, local-language channels and broken internal references.
+
+For each batch: inspect existing inventories first; verify each authority from its own official publication or the competent national regulator; update the appropriate existing inventory rather than duplicating records; check unique source IDs and internal links; document evidence and unresolved gaps; then record the acceptance decision. A documentation tranche may be accepted as discovery work only. It does not authorize PostgreSQL source registration, endpoint activation, live collection, Staging, Telegram or production.
+
+## 8. Initial evidence and references
+
+- European External Action Service, League of Arab States and EU: https://www.eeas.europa.eu/node/410253_es
+- United Nations, Groups of Member States — League of Arab States: https://www.un.org/en/node/44631
+- UNESCO/ENIC-NARIC, Arab States and competent higher-education authorities: https://www.enic-naric.net/index/page-arab-states
+- ENIC-NARIC, primary sources for national higher-education information: https://www.enic-naric.net/page-educational-systems-country-profiles-and-tools
+- Association of Arab Universities (AARU): https://aaru.ju.edu.jo/
+- INQAAHE, members database: https://www.inqaahe.org/membership/members-database/
+- UNEP LEAP, National Focal Points: https://leap.unep.org/en/about/nfps
+- UNEP, Member States and environment-ministry/focal-point directory: https://www.unep.org/en/cpr/member-states-directory
+
+## 9. Acceptance status
+
+This document establishes the 22-country scope and the official-registry-first research method. It does not claim that the national university lists or environmental authorities for all 22 states have been individually verified. The country-level inventory remains open. No SAM-2 source or endpoint has been registered, tested or enabled by this document; no live collection, Staging deployment, Telegram publication or production activity is authorized.
