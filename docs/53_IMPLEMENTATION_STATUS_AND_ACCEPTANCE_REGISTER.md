@@ -405,3 +405,21 @@ Update this register with each material phase change. Record commit SHA, exact w
 **Validation performed:** post-write retrieval confirmed all four modified documents. Each new ID has one canonical source row; later occurrences are status cross-references only. This is official-source discovery/documentation only. No endpoint test, source-governance approval, PostgreSQL registration, live collection, CI/runtime test, Staging deployment, Telegram publication or production activation is claimed.
 
 **Acceptance decision:** accept as a partially verified North Africa education/research discovery increment. All six countries remain partially mapped. Institution-level postgraduate admissions, university scholarships, laboratory/research vacancies, events and local-language source coverage remain outstanding. Continue with the existing gaps only; do not duplicate these records.
+
+
+## 14. Environmental scope correction — weather and monitoring data excluded (2026-12-13)
+
+**User-directed scope decision:** remove the meteorological/weather and operational monitoring-data workstream from SAM-2. This is a permanent scope exclusion, not a temporary pause.
+
+**Out of scope in every country and region:**
+- National meteorological centres and weather services as source families.
+- Daily forecasts, city temperatures, weather bulletins, alerts, warnings and storm tracking.
+- Climate observations, climate-data banks, climate bulletins and early-warning products.
+- Hydrological station feeds, rainfall/river-level time series, raw water-quality monitoring series and operational environmental monitoring feeds.
+- Any attempt to build city-level weather/news coverage (for example, daily temperature for Baghdad or any other city).
+
+**Environmental content that remains in scope:** official environmental reports and studies, calls for proposals, grants and funding notices, competitions and awards, fellowships, initiatives, programmes, projects, training, conferences/events, conservation and biodiversity/protected-area publications, environmental policy and regulatory announcements where they carry actionable information.
+
+**Repository cleanup performed:** removed the North African meteorological provider records and monitoring-data-only candidates from document 27, including SRC-C073–SRC-C080, SRC-C074/SRC-C076 and data-only records SRC-C086/SRC-C087. (The listed ranges identify the deleted rows; no new source IDs were allocated.) The Arab-state specialist meteorological/hydrological tranche was removed from document 57. NOAA's broad feed is restricted to relevant environmental research/ecosystem topics; weather/forecast feeds are excluded. Water-sector ministries may remain only as publishers of policy, reports, tenders, programmes and opportunities—not as raw monitoring-data sources.
+
+**Validation and acceptance boundary:** post-write retrieval and static repository-wide searches must confirm no meteorological/weather source records, no weather/forecast/temperature/early-warning work packages, and no raw monitoring-feed requirements remain in active scope. Historical implementation notes may describe the deleted tranche solely to document this reversal. This is documentation/scope governance only: no CI, runtime, endpoint, PostgreSQL, Staging, Telegram or production test is claimed by this correction. Staging remains closed.
