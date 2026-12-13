@@ -380,3 +380,12 @@ Every follow-up must record last-checked date, official evidence, unresolved aut
 | Zimbabwe | RCZ: https://rcz.ac.zw/ ; opportunities: https://rcz.ac.zw/opportunities.php | Research council, grants portal and research-permit regulator. | No current open national grant was confirmed; foreign researcher registration and local affiliation requirements apply. |
 
 **Coverage effect:** policy, research-coordination and discovery systems have been directly checked in five additional country systems. These records do not imply a currently open grant or foreign-applicant eligibility.
+
+
+## 6.14 Arab States — complete 22-country coverage baseline (2026-12-13)
+
+The Arab-state coverage scope includes all 22 League of Arab States members across Africa and Asia: Algeria, Bahrain, Comoros, Djibouti, Egypt, Iraq, Jordan, Kuwait, Lebanon, Libya, Mauritania, Morocco, Oman, Palestine, Qatar, Saudi Arabia, Somalia, Sudan, Syria, Tunisia, United Arab Emirates and Yemen.
+
+The detailed country-by-country work register is [docs/57 — Arab States University and Environment Coverage](57_ARAB_STATES_UNIVERSITY_AND_ENVIRONMENT_COVERAGE.md). UNESCO/ENIC-NARIC country authority information, the Association of Arab Universities, INQAAHE and UNEP national focal-point directories are discovery/cross-check layers only. The competent national authority remains primary for recognized university lists and legal environmental mandates.
+
+**Coverage state:** all 22 states are in scope; this baseline does not mark any country complete. National regulator-derived university lists, institution-level graduate/research channels, environmental regulators, climate/meteorological/hydrological/biodiversity agencies, scholarship/research funders and local-language channels remain to be checked country by country. No source registration, endpoint test, live collection or Staging is authorized by this matrix update.
