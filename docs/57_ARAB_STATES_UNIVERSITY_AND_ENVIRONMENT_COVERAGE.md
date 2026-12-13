@@ -190,3 +190,19 @@ This document establishes the 22-country scope and the official-registry-first r
 The Ministry of Local Administration and Environment's direct portal https://molae.gov.sy/ was opened successfully. The homepage identifies the Ministry, describes its sustainable local/environmental development remit, and exposes official news, legislation, ministry work/projects, decisions/circulars, agreements, job opportunities, tenders and contact details. This resolves the earlier direct-portal gap for the environmental ministry itself.
 
 The Ministry of Higher Education and Scientific Research domain https://mohe.gov.sy/ did not load in the direct check. Ministry-originated foreign-institution recognition decisions and third-party sector summaries are useful evidence, but do not replace the current domestic Syrian university register. Syria therefore remains partially mapped, not complete. No source endpoint has been tested or enabled.
+
+
+### 4.6 North African specialist meteorological and hydrological provider verification (2026-12-13)
+
+This tranche closes part of the specialist climate-data gap without changing the national policy/regulator roles already recorded above. Detailed source identities and URLs are held once in the canonical environmental inventory (document 27); the IDs below are references, not duplicate source records.
+
+| Country | Specialist provider evidence now identified | Coverage interpretation and remaining limitation |
+|---|---|---|
+| Algeria | ONM national meteorological service (SRC-C073); ANRH hydrological/hydrogeological and hydro-climatological monitoring institution (SRC-C074). | Both weather/climate and national water/soil monitoring providers identified. ANRH states that access to some datasets is subject to supervisory-administration rules. Biodiversity, protected-area and additional water-sector roles remain to map. |
+| Egypt | EMA national meteorological issuing authority (SRC-C075); NWRC hydrological research and monitoring provider (SRC-C076), under the water-sector ministry mandate. | Meteorological authority and national hydrological research/monitoring system identified. Clarify exact public data services, water-regulator roles, biodiversity and protected-area agencies. |
+| Libya | LNMC national meteorological issuing authority (SRC-C077). | Weather, marine, satellite and rainfall-bulletin surfaces identified. Current portal data availability is intermittent; national hydrological, water, biodiversity and protected-area providers remain open. |
+| Mauritania | ONM national meteorological authority and its establishing decree (SRC-C078). | Legal identity and meteorological/climate mandate identified. National hydrological, water, biodiversity and protected-area data providers remain open. |
+| Morocco | DGM national meteorological service (SRC-C079); Ministry of Equipment and Water documentation identifies the General Directorate of Hydraulics and national meteorology functions. | Meteorological and central water-sector directorate roles identified. Individual basin agencies and their data services, biodiversity/protected-area providers and access terms remain to map. |
+| Tunisia | INM national meteorological and climatological institution (SRC-C080). | Public meteorological observations, forecasts, climate data and publications identified. National hydrological/water data, biodiversity and protected-area providers remain open. |
+
+**Validation boundary:** these are official institutional and mandate checks from national portals, government documents and WMO authority records. They are discovery-only. No SAM-2 endpoint was tested, no source was registered in PostgreSQL, no RSS/API adapter was approved, and no live collection or Staging activity occurred.
