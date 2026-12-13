@@ -7,7 +7,7 @@
 
 ## 1. Purpose
 
-This document defines SAM-2's second personal-intelligence domain: worldwide discovery and verified reporting of education, academic, research, training, event, innovation, competition, and funding opportunities.
+This document defines SAM-2's second personal-intelligence domain: discovery and verified reporting within the approved regions of education, academic, research, training, event, innovation, competition, and funding opportunities.
 
 The discovery scope is comprehensive within the approved regions. No country, university, institution, provider type, academic level, discipline, delivery format, or opportunity funding model is excluded by default within those regions. Do not add countries or sources from other regions. Coverage is expanded only to close verified gaps in the approved scope; SAM-2 must not claim exhaustive indexing.
 
@@ -239,7 +239,7 @@ No live source collection, production endpoint activation, paid API, external se
 9. New annual/cohort cycles are distinguishable from duplicate reposts.
 10. Source, verification, opportunity lifecycle, review, and delivery states remain separate.
 11. The existing secure collection and source-governance gates are preserved.
-12. The source registry can expand continuously without claiming exhaustive global coverage.
+12. The source registry can expand continuously within the approved regions without claiming exhaustive coverage.
 
 ## 11. Relationship to other documents
 
