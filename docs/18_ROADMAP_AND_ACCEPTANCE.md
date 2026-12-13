@@ -148,3 +148,9 @@ This batch is only partially mapped. Institution-by-institution admissions, post
 The next Arab-state batch now has direct national higher-education and environmental authority leads for Iraq, Jordan, Lebanon and Palestine. The evidence is recorded in docs/30 and docs/27 and summarized in docs/57. Iraq's federal and Kurdistan Region university registers remain separate pending reconciliation; Jordan's AQAC is distinguished from the ministry's university lists; Lebanon's licensing procedures are not treated as a complete institution register; Palestine's reported institution totals retain their 2023/2024 date.
 
 Syria remains open because its current official ministry website and complete institution register were not directly verified. No unofficial directory has been substituted for a national authority. These are discovery-only updates; no source registration, endpoint test, live collection or Staging is authorized. Operational Readiness remains in progress and the Staging gate remains closed.
+
+### Gulf and Arabian Peninsula Arab-state authority verification (2026-12-13)
+
+The Gulf/Arabian Peninsula batch now has national authority or register leads for Bahrain, Kuwait, Oman, Qatar, Saudi Arabia, the United Arab Emirates and Yemen. The sources and limitations are recorded in docs/27, docs/30 and docs/57. The register distinguishes provider reviews from licences, foreign-university recommendations from domestic registers, mixed institution guides from university-only counts, public from private universities, and active from revoked UAE licences.
+
+All seven states remain partially mapped. Yemen's EPA and Ministry of Water and Environment channels require additional direct verification and territorial reconciliation. These updates do not register sources, test endpoints or authorize live collection or Staging. Operational Readiness remains in progress and the Staging gate remains closed.
