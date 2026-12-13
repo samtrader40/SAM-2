@@ -305,7 +305,7 @@ Update this register with each material phase change. Record commit SHA, exact w
 
 ## 10. Regional scope lock and current checkpoint (2026-12-13)
 
-**Active scope:** North Africa; the Middle East including the Levant; the Gulf and Arabian Peninsula; East Asia; South Asia; and all of Europe. All other regions are out of active scope. Existing records for those regions are legacy reference only: do not extend, refresh, or count them as active coverage. Do not create new inventories or duplicate source entries.
+**Active scope:** all 22 League of Arab States members across Africa and Asia, plus East Asia, South Asia and all of Europe. All 22 Arab states remain active even when they fall outside the narrower North Africa/Middle East/Gulf subregions. All other regions are out of active scope. Existing records for those regions are legacy reference only: do not extend, refresh, or count them as active coverage. Do not create new inventories or duplicate source entries.
 
 **Current checkpoint:** the numbered implementation sequence reached Stage 52. Stage 52 Runtime CI run `48997151305` (#341) succeeded. The latest repository head reviewed for this register is `863682fefb6f6a850bc21e9cb7c7ebb78d86b9c8`; the subsequent Uganda changes are documentation-only and have no associated CI run. Stage 52 is CI-verified, not staging-verified. The Stage 50–52 metrics capability remains optional and has not been installed or enabled on a host.
 
