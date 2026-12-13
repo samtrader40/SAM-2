@@ -160,3 +160,11 @@ All seven states remain partially mapped. Yemen's EPA and Ministry of Water and 
 Comoros, Djibouti, Somalia and Sudan now have national higher-education authority/register leads and environmental authority or focal-point leads in docs/30 and docs/27. The register distinguishes Comoros' universities from higher schools, Djibouti's universities from research affiliates, Somalia's 124 HEMIS registered institutions from university-only counts, and Sudan's admission directory from proof of current operating status during conflict.
 
 Somalia has a direct federal environment ministry portal; Comoros, Djibouti and Sudan require further direct legal/portal confirmation for environmental authority mandates. Syria also remains open at direct official portal/register verification. No source registration, endpoint test, live collection or Staging is authorized. Operational Readiness remains in progress and the Staging gate remains closed.
+
+### Syria and East/Southeast Asian authority verification (2026-12-13)
+
+Syria's Ministry of Local Administration and Environment now has a directly verified official portal at molae.gov.sy, resolving the environment-ministry website gap. The Ministry of Higher Education domain did not load during the direct check, so the current domestic university register remains unresolved. The country stays partially mapped.
+
+The next non-Arab Asia tranche identifies official national university/environment systems for China, Republic of Korea and Malaysia. China’s national list reports 3,196 mainland HEIs (including adult and vocational categories); Korea's AcademyInfo disclosure system covers 402 institutions, not 402 universities; Malaysia's 2026–2035 blueprint reports 544 HEIs across multiple categories, while MQA maintains programme accreditation records. These counts must not be conflated with university totals or international admissions eligibility.
+
+No source registration, endpoint testing by SAM-2, live collection or Staging is authorized by this documentation tranche. Continue country-level authority discovery, institution normalization, and scheme/eligibility checks before Operational Readiness can be accepted.
