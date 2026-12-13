@@ -464,3 +464,31 @@ Update this register with each material phase change. Record commit SHA, exact w
 **Validation boundary:** these are official-authority discovery and documentation updates only. Source IDs are reused for existing entities and two new IDs are allocated to distinct official publishers; no source or endpoint was registered, endpoint-tested by SAM-2, enabled, or collected. No CI/runtime/Staging/Telegram/production test is claimed. Comoros, Djibouti, Somalia and Sudan remain partially mapped.
 
 **Acceptance decision:** accept this increment as a partially verified official-authority discovery update. Continue institution-level university-register reconciliation and the remaining environmental report, conservation, biodiversity, programme and opportunity publisher mapping; do not mark any of the four countries complete.
+
+
+## 17. Environmental candidate scope filter — monitoring-data exclusion (2026-12-13)
+
+**User-directed boundary:** environmental coverage is for policy, official reports/studies, biodiversity and protected-area publications, conservation programmes, regulatory notices, calls, competitions, events and actionable opportunities. Do not build weather, forecast, temperature, meteorological, climate-observation, air/water-quality monitoring, hydrological station or raw environmental time-series coverage.
+
+**Repository changes:** docs/27 now describes the in-scope publication role for Qatar MECC, Saudi NCEC, UAE MOCCAE, China MEE, Republic of Korea MCEE, Malaysia DOE and Mongolia MECC without presenting operational monitoring feeds as active candidates. Docs/57 now applies the same boundary to Kuwait, Oman, Saudi Arabia and Somalia. Existing official authority identities are retained; monitoring-only endpoints/data products are excluded.
+
+**Commits:** docs/27 `016b7bfda6c9d1e87ae45f4d4d0f98d048e9626b`; docs/57 `5b1ed6784eee94ce170094854e25915034010ed0`.
+
+**Validation boundary:** documentation/static review only. No source IDs were added or deleted by this wording filter; no source was registered, endpoint-tested, enabled or collected. No CI/runtime/Staging test is claimed. Weather and raw monitoring data remain out of scope in every country.
+
+**Acceptance decision:** accept as an environmental source-description scope correction only. Continue with official environmental authorities and opportunity publishers, not operational monitoring services.
+
+
+## 18. Yemen environmental authority publication-surface verification (2026-12-13)
+
+**Existing identities retained:**
+- `SRC-C020` — Ministry of Water and Environment. The ministry's official portal and mandate page expose the environment sector, protected/reserve sites, laws/regulations, reports and environmental policy/protection responsibilities. The current portal branding and territorial/legal operating arrangements remain to reconcile.
+- `SRC-C021` — Environment Protection Authority (EPA). The direct EPA portal `https://epa-ye.org/` is verified as an official environmental news/events/publication surface. UNFCCC identifies EPA as Yemen's Designated National Authority; GEF lists its Acting Chairman as Operational Focal Point from 17 September 2026.
+
+**Documents updated:** docs/27 and docs/57. The Ministry and EPA remain separate source identities; no Climate Change Unit was merged into either source. No weather/climate-observation or raw monitoring feeds were added.
+
+**Commits:** docs/27 `929798510fb3be6b99ec0d46a3ff8e4e5d1a8d33`; docs/57 `6967a15785d62010dc2f37fdd74d3d1655243584`.
+
+**Validation boundary:** official publication/mandate discovery only. No endpoint transport/parser test, terms approval, PostgreSQL registration, activation, live collection, CI/runtime, Staging, Telegram or production activity is claimed. Yemen remains partially mapped; reconcile Sana'a/Aden institutional and territorial arrangements and map the remaining environmental reports, conservation programmes, calls and events.
+
+**Acceptance decision:** accept the source-identity and publication-surface discovery increment only. Continue country-level coverage reconciliation; do not mark Yemen complete.
