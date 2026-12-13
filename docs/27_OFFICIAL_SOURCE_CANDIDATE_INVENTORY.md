@@ -3,7 +3,7 @@
 **Document ID:** SRC-001  
 **Status:** Research candidates only — none are registered, tested, approved, or enabled in SAM-2.  
 **Research date:** 2026-12-12  
-**Collection boundary:** Global coverage with MENA priority; Arabic and English discovery; RSS/Atom adapters only in the current collector.
+**Active geographic scope:** North Africa; the Middle East including the Levant; the Gulf and Arabian Peninsula; East Asia; South Asia; and all of Europe. Global institutional publishers may be retained where their material is relevant to these regions; country-level expansion outside the approved regions is not active. Arabic and English discovery; RSS/Atom adapters only in the current collector.
 
 ## 1. Purpose and non-activation rule
 
@@ -256,3 +256,8 @@ The following are national primary-source discovery records. Their roles are del
 | SRC-C072 | Uganda | National Environment Management Authority (NEMA): https://www.nema.go.ug/en/ ; institutional framework: https://www.nema.go.ug/en/institutional-framework/ ; National Environment Act 2019: https://nema.go.ug/sites/all/themes/nema/docs/National%20Environment%20Act%2C%202019%20%281%29.pdf | NEMA identifies itself as Uganda's principal statutory agency for coordinating, monitoring, regulating and supervising environmental management. Its institutional framework places it under the ministry responsible for environment (Ministry of Water and Environment) and distinguishes policy direction, NEMA, lead agencies and local authorities. The official portal exposes environmental licensing/permits through ELMIS, compliance and enforcement, environmental standards, wetlands and lakeshore management. The National Environment Act 2019 provides the statutory basis and mandate. | Primary environmental regulator and licensing/compliance discovery source. Ministry policy, water resources, meteorology, biodiversity and protected-area data providers remain separate mapping tasks. Review ELMIS terms and any public data endpoints before technical onboarding. |
 
 **Coverage effect:** Uganda now has a directly verified national environmental regulator and statutory basis in addition to the previously identified NCHE university register. This is discovery/documentation only; no endpoint was tested by SAM-2 or enabled.
+
+
+## 20. Active-scope and historical-record control (2026-12-13)
+
+Only environmental sources relevant to the approved regions are active coverage candidates. The Pacific and Central American sections, the non-North-African African sections, and any other out-of-scope country records are historical references only; do not expand, refresh, or count them toward current coverage. The existing candidate IDs remain stable. A repeated ID in an acceptance note or cross-reference is not a second candidate record; the canonical candidate is the row in section 2 or its explicitly identified later update.
