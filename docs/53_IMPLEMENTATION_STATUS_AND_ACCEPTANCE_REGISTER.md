@@ -359,3 +359,26 @@ Update this register with each material phase change. Record commit SHA, exact w
 **Validation performed:** post-write retrieval confirmed all three modified documents. The eight new source IDs each occur exactly once in document 27. This is an official-source discovery and documentation tranche only. No SAM-2 endpoint/TLS/parser/access test, source-governance approval, PostgreSQL registration, live collection, CI/runtime test, Staging deployment, Telegram publication or production activation is claimed.
 
 **Acceptance decision:** accept as a partially verified North Africa specialist environmental-source discovery increment. All six countries remain partially mapped; this tranche does not complete their water, biodiversity, protected-area, university, scholarship, research-funding or local-language source families. Continue with existing country gaps only; do not duplicate these eight sources.
+
+
+## 13. North Africa water-resource and biodiversity source tranche (2026-12-13)
+
+**Countries covered:** Libya, Mauritania, Morocco and Tunisia.
+
+**Canonical source records added to document 27:**
+- `SRC-C081` — Libya Ministry of Water Resources.
+- `SRC-C082` — Libyan Authority for Heritage and Wildlife.
+- `SRC-C083` — Mauritania Ministry of Hydraulics and Sanitation, including the Hydraulics and Hydrology/Dams directorates.
+- `SRC-C084` — Mauritania national biodiversity clearing-house and CBD focal-point discovery.
+- `SRC-C085` — Morocco National Agency for Water and Forests (ANEF).
+- `SRC-C086` — Morocco Sebou Hydraulic Basin Agency water-data service.
+- `SRC-C087` — Tunisia SINEAU national water-information system / ANPE.
+- `SRC-C088` — Tunisia Ministry of Environment nature/protected-area information.
+
+**Country and matrix updates:** document 57 now records the provider roles, source references and unresolved data-family gaps. Document 55's North Africa summary was updated to reflect the new water and biodiversity leads without duplicating source rows.
+
+**Access and role constraints preserved:** Mauritania's water portal is a ministry/administrative-service lead, not a verified hydrological data API. Morocco's Sebou Basin Agency is one basin-level provider and charges for third-party data; it is not a national all-basin feed. Tunisia's SINEAU page described the system as being in testing/implementation. Libya's ministry portal and biodiversity authority do not establish that operational hydrological datasets or protected-area data are publicly reusable.
+
+**Validation performed:** post-write retrieval confirmed all three modified documents. Each new ID SRC-C081 through SRC-C088 appears once in the canonical environmental inventory. This is official-source discovery/documentation only. No SAM-2 endpoint/API/authentication/TLS/parser/terms test, source-governance approval, PostgreSQL registration, live collection, CI/runtime test, Staging deployment, Telegram publication or production activation is claimed.
+
+**Acceptance decision:** accept as a partially verified North Africa water/biodiversity discovery increment. The six North African countries remain partially mapped. Do not treat any of these leads as a completed national data service; continue only with the remaining source-family gaps and institution-level coverage.
