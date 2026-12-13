@@ -189,7 +189,7 @@ The Ministry of Local Administration and Environment's direct portal https://mol
 The Ministry of Higher Education and Scientific Research domain https://mohe.gov.sy/ did not load in the direct check. Ministry-originated foreign-institution recognition decisions and third-party sector summaries are useful evidence, but do not replace the current domestic Syrian university register. Syria therefore remains partially mapped, not complete. No source endpoint has been tested or enabled.
 
 
-### 4.7 North African water-resource and biodiversity provider verification (2026-12-13)
+### 4.7 North African biodiversity, conservation and environmental-opportunity verification (2026-12-13)
 
 Detailed candidate identities and URLs are maintained once in document 27. This country register records the role-level effect and remaining gaps; the source IDs below are references, not duplicate records.
 
@@ -197,7 +197,7 @@ Detailed candidate identities and URLs are maintained once in document 27. This 
 |---|---|---|
 | Libya | Ministry of Water Resources (SRC-C081); Libyan Authority for Heritage and Wildlife (SRC-C082). | Water-sector ministry and national biodiversity/heritage authority identified. The national protected-area register, biodiversity reports and conservation opportunity publications remain to verify. |
 | Mauritania | Ministry of Hydraulics and Sanitation / Directorate of Hydraulics and Directorate of Hydrology and Dams (SRC-C083); national biodiversity clearing-house and CBD focal-point directory (SRC-C084). | Official water-sector ministry/directorate and national biodiversity discovery framework identified. Official environmental reports, calls, competitions and conservation programme publishers remain to map. |
-| Morocco | National Agency for Water and Forests (SRC-C085); Sebou Hydraulic Basin Agency data service (SRC-C086). | National forest/biodiversity/protected-area authority identified. Basin-level raw water-data services are out of scope; focus on ANEF's official reports, conservation programmes, calls and protected-area notices. |
+| Morocco | National Agency for Water and Forests (ANEF / SRC-C085). | National forest/biodiversity/protected-area authority identified. Focus on official reports, conservation programmes, calls and protected-area notices; basin-level raw water-data services are out of scope. |
 | Tunisia | Ministry of Environment protected-area and nature-protection information (SRC-C088). | Official protected-area legal and nature-protection publications; prioritize reports, programmes, calls and conservation opportunities. |
 
 **Validation boundary:** official ministry, statutory agency, government administrative-service, national clearing-house and basin-agency pages were reviewed. These are discovery records only. No endpoint, API, authentication, rate-limit, terms or parser test was executed by SAM-2; no source was registered or enabled.
