@@ -567,3 +567,18 @@ The top-level delivery register, current blockers and next controlled sequence p
 **Commits:** docs/30 `6c65adfd8bc9b266b91670f791a38ec2cff7e9e0`; docs/57 `7acc592894cc4153062d6f2864cfb0c1a11c5489`.
 
 **Acceptance decision:** accept as a partially verified seven-country directory refresh. Institution-level legal status and current recognition remain unresolved where the public directory does not expose the status directly. No source registration, endpoint activation, CI/runtime/Staging or production test is claimed.
+
+
+## 24. Remaining African Arab-state university-register reconciliation (2026-12-13)
+
+**Countries refreshed:** Comoros, Djibouti, Somalia and Sudan. The existing country table retains the official national starting points and separates universities from colleges, schools, institutes, research centres and affiliated bodies.
+
+**New reconciliation findings:**
+- Comoros: the Ministry of National Education, Higher Education and Scientific Research publishes a licensed-institution list. It names the University of Comoros, island university centres and other higher schools/providers; the categories must not be collapsed into a university count.
+- Djibouti: MENSUR remains the competent ministry authority; its portal and the UNESCO country profile identify the University of Djibouti and separate research/technical affiliates (CERD, ISSS, CEALT, ORREC and the Space Agency). The exhaustive current recognized-institution register still needs retrieval.
+- Somalia: NCHE was established by the Higher Education Law signed 4 December 2024. HEMIS provides individual institution IDs and a public registration-verification service. A count discrepancy was found: the institutions page presents 124 records, while the homepage dashboard reports 95 registered universities and 124 total applications. Therefore, 124 is not accepted as a confirmed active registry count pending reconciliation.
+- Sudan: the Ministry's 2026 digital portal describes its University and Colleges Guide as the unified legal/accreditation reference and reports 37 public universities, 26 private universities, 92 private colleges, 9 institutes/academies, 2 foreign branches and 9 research centres. Keep all institution types separate and reconcile the detailed directory against admission lists and current operating status.
+
+**Commits:** docs/30 `6f0e5e7f96f66faa247a6df3096613347296481e`; docs/57 `ae3c6c3a36a8bedcb62383d4aed060b167cdbd35`.
+
+**Acceptance decision:** accept as a partially verified four-country register refresh. The Somalia count is explicitly unresolved; Djibouti's exhaustive recognized list and current legal statuses remain open; Comoros and Sudan need institution-by-institution type and active-status normalization. No source registration, endpoint activation, CI/runtime/Staging or production test is claimed.
