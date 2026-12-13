@@ -195,7 +195,7 @@ The following are national primary-source discovery records. Their roles are del
 
 **Syria handling (updated 2026-12-13):** the Ministry of Local Administration and Environment's direct official portal https://molae.gov.sy/ has now been opened and verified. It publishes ministry news, legal/legislative material, decisions/circulars, projects, tenders and official contact details; the homepage identifies the ministry and its remit for sustainable local and environmental development. This verifies the ministry publication surface, not the legal detail of every environmental directorate or the existence of machine-readable feeds. The Ministry of Higher Education and Scientific Research domain https://mohe.gov.sy/ did not load in the direct check; retain its official-domain lead but do not claim a verified current institution register.
 
-**Coverage effect:** Iraq, Jordan, Lebanon and Palestine now have direct official environmental ministry/authority portals. Syria remains an explicit primary-source verification gap. This tranche does not establish endpoint access approval or automated collection permission.
+**Coverage effect (updated 2026-12-13):** Iraq, Jordan, Lebanon, Palestine and Syria now have direct official environmental ministry/authority portals identified; Syria's MOLA&E portal was directly opened and checked in the later Syria/Asia tranche. This does not establish endpoint access approval or automated collection permission.
 
 ## 15. Gulf and Arabian Peninsula Arab-state environmental authority tranche (2026-12-13)
 
