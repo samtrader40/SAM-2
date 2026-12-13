@@ -34,7 +34,7 @@ Move the fixture-validated collector toward a controlled staging and production 
 
 ### 3.3 Source onboarding
 
-1. The initial [Environmental Source Candidate Inventory](27_OFFICIAL_SOURCE_CANDIDATE_INVENTORY.md) covers environmental candidates only; it is not the complete SAM-2 source universe. The global Education & Opportunities discovery and verification policy is defined in [28_EDUCATION_AND_OPPORTUNITIES_INTELLIGENCE.md](28_EDUCATION_AND_OPPORTUNITIES_INTELLIGENCE.md). Its initial evidence-backed candidate sources are listed in [29_EDUCATION_OPPORTUNITY_SOURCE_CANDIDATES.md](29_EDUCATION_OPPORTUNITY_SOURCE_CANDIDATES.md); those candidates remain unregistered and disabled. Scientific research and technology candidates are listed in [document 54](54_SCIENTIFIC_RESEARCH_AND_TECHNOLOGY_SOURCE_CANDIDATES.md), with cross-domain country coverage consolidated in [document 55](55_GLOBAL_SOURCE_COVERAGE_MATRIX.md). The staging execution requirements are consolidated in [document 56](56_STAGING_OPERATIONS_PACK.md). None of these planning documents registers or enables a source.
+1. The initial [Environmental Source Candidate Inventory](27_OFFICIAL_SOURCE_CANDIDATE_INVENTORY.md) covers environmental candidates only; it is not the complete SAM-2 source universe. The approved-region Education & Opportunities discovery and verification policy is defined in [28_EDUCATION_AND_OPPORTUNITIES_INTELLIGENCE.md](28_EDUCATION_AND_OPPORTUNITIES_INTELLIGENCE.md). Its initial evidence-backed candidate sources are listed in [29_EDUCATION_OPPORTUNITY_SOURCE_CANDIDATES.md](29_EDUCATION_OPPORTUNITY_SOURCE_CANDIDATES.md); those candidates remain unregistered and disabled. Scientific research and technology candidates are listed in [document 54](54_SCIENTIFIC_RESEARCH_AND_TECHNOLOGY_SOURCE_CANDIDATES.md), with cross-domain country coverage consolidated in [document 55](55_GLOBAL_SOURCE_COVERAGE_MATRIX.md). The staging execution requirements are consolidated in [document 56](56_STAGING_OPERATIONS_PACK.md). None of these planning documents registers or enables a source.
 2. Build and review separate candidate inventories for all three domains. Opportunity discovery must cover all countries and provider types without default exclusions, and must trace discovered listings to the original issuer/organizer before delivery.
 3. For each candidate, document owner, domain, authority role, terms, robots policy, privacy, copyright, access method, endpoint format, expected cadence, and rate limits. Discovery-only sources must never replace an available primary source for consequential opportunity facts.
 4. Keep candidate records proposed/testing and disabled by default.
@@ -112,7 +112,7 @@ sam2-preflight-metrics checks fixed host-readiness conditions, including service
 The canonical status matrix, release gates, and next controlled sequence are in [Implementation Status and Acceptance Register](53_IMPLEMENTATION_STATUS_AND_ACCEPTANCE_REGISTER.md). Do not promote any capability to a later status without its own evidence.
 
 
-## 6. Global inventory and Staging preparation continuation
+## 6. In-scope inventory and Staging preparation continuation
 
 The three source domains now have an expanded, linked discovery baseline:
 
@@ -122,8 +122,13 @@ The three source domains now have an expanded, linked discovery baseline:
 - [Scientific Research & Technology candidate inventory (54)](54_SCIENTIFIC_RESEARCH_AND_TECHNOLOGY_SOURCE_CANDIDATES.md) adds official research-funder anchors across multiple regions.
 - [Global Source Coverage Matrix (55)](55_GLOBAL_SOURCE_COVERAGE_MATRIX.md) is the consolidated country/region and source-family gap-control layer.
 
-These updates improve discovery coverage but do not complete every country's university, environment, research, scholarship, event or local-language source map. They do not verify exact endpoints, terms, adapter fit or eligibility for every source. No candidate is registered in PostgreSQL or enabled.
+These updates improve discovery coverage but do not complete every in-scope country's university, environment, research, scholarship, event or local-language source map. They do not verify exact endpoints, terms, adapter fit or eligibility for every source. No candidate is registered in PostgreSQL or enabled.
 
 The [Staging Operations Pack (56)](56_STAGING_OPERATIONS_PACK.md) consolidates host, identity, secrets, PostgreSQL, process supervision, backup/recovery, metrics, incident response, source-governance and acceptance evidence requirements. It is a preparation document only. There is no recorded staging host, operator-led rehearsal, off-host encrypted backup, staging restore drill, measured RPO/RTO, or staging acceptance in this update.
 
 The source-governance gate remains ahead of source registration. The staging pack must not be interpreted as authorization for live collection, Telegram, external alert delivery or production deployment.
+
+
+## 7. Locked geographic scope (2026-12-13)
+
+Operational readiness and controlled source onboarding apply only to North Africa, the Middle East including the Levant, the Gulf and Arabian Peninsula, East Asia, South Asia, and all of Europe. Do not expand or refresh source discovery in other regions. Existing out-of-scope records are legacy references only. The consolidated matrix (55) is the sole geographic gap-control layer; do not create parallel regional inventories.
