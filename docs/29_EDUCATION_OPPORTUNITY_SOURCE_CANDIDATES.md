@@ -1,4 +1,4 @@
-# Education & Opportunities — Initial Global Source Candidate Inventory
+# Education & Opportunities — Approved-Region Source Candidate Inventory
 
 **Document ID:** EDU-SRC-001  
 **Status:** Initial research candidates; not registered, endpoint-tested, approved for collection, or enabled.  
@@ -7,7 +7,7 @@
 
 ## 1. Purpose and limitations
 
-This is the first evidence-backed tranche of candidate sources for the global Education & Opportunities domain. It is not an exhaustive list of every government, university, funder, research institute, publisher, or organizer worldwide. The source registry must grow continuously through country-by-country and institution-by-institution discovery.
+This is the first evidence-backed tranche of candidate sources for the approved-region Education & Opportunities domain. Country-level discovery is limited to North Africa, the Middle East including the Levant, the Gulf and Arabian Peninsula, East Asia, South Asia, and all of Europe. Cross-border or global publishers may be retained when their opportunities are relevant to those regions. The source registry must grow only through verified country-by-country and institution-by-institution gaps inside the approved scope.
 
 A candidate appearing here does not mean that SAM-2 has verified every opportunity listed on it, tested an endpoint, reviewed all legal/access conditions, or authorized automated collection. For every individual opportunity, the responsible issuer, host, funder, publisher, or organizer remains the primary authority for material facts.
 
@@ -337,3 +337,8 @@ These are cycle-specific or nationality-restricted opportunities. Preserve the o
 **Nicaragua status:** no current, authoritative national postgraduate scholarship board or externally eligible national research-grant call was verified in this pass. The historical CONICYT reference must not be represented as a current council: Nicaragua's official legal record repealed the 1995 decree that created CONICYT in 2022. Continue discovery through the current national science/education governance structure and official university graduate-school notices before adding a current national funder or scholarship issuer.
 
 **Coverage interpretation:** these entries close the initial country-presence gap for official scholarship/research-opportunity discovery in Belize, El Salvador and Honduras, and document the current verification limit for Nicaragua. They do not establish universal eligibility, open calls for foreign applicants, or complete university-by-university coverage. Preserve Spanish originals and issuer/administrator/host distinctions.
+
+
+## 11. Active-scope and historical-record control (2026-12-13)
+
+Only opportunities and source candidates relevant to the approved regions count toward active coverage. The Pacific, Mexico, Central America, and non-North-African African country tranches are retained as historical references only; do not expand, refresh, or count them as active work. Cross-border programmes remain eligible only where the official call includes applicants or hosts from an approved region. Keep one canonical source record and follow each opportunity to its original issuer; do not duplicate source rows in the country register (30) or coverage matrix (55).
