@@ -349,7 +349,7 @@ These are cycle-specific or nationality-restricted opportunities. Preserve the o
 
 ## 11. Active-scope and historical-record control (2026-12-13)
 
-Only opportunities and source candidates relevant to the approved regions count toward active coverage. The Pacific, Mexico, Central America, and non-North-African African country tranches are retained as historical references only; do not expand, refresh, or count them as active work. Cross-border programmes remain eligible only where the official call includes applicants or hosts from an approved region. Keep one canonical source record and follow each opportunity to its original issuer; do not duplicate source rows in the country register (30) or coverage matrix (55).
+Only opportunities and source candidates relevant to the active scope count toward active coverage: all 22 Arab states, East Asia, South Asia and Europe. The Pacific, Mexico, Central America and non-Arab African country tranches remain historical references only; do not expand, refresh or count them as active work. Cross-border programmes remain eligible only where the official call includes applicants or hosts from an active-scope country. Keep one canonical source record and follow each opportunity to its original issuer; do not duplicate source rows in the country register (30) or coverage matrix (55).
 
 
 ## 12. North African education and scholarship scope reconciliation (2026-12-13)
