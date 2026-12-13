@@ -68,7 +68,7 @@ Status note: the country is in scope but its complete national authority and ins
 | Palestine | Levant | MOHE university/college list and national accreditation commission identified | Environment Quality Authority official portal identified | Biodiversity and sensitive-area responsibilities identified; meteorology/hydrology need separate mapping | To verify | Partially mapped |
 | Qatar | Gulf | MOEHE public/private institution and approved-programme lists identified | MECC environmental assessment and permitting department identified | Climate, biodiversity, meteorology and water data providers need separate mapping | To verify | Partially mapped |
 | Saudi Arabia | Arabian Peninsula / Gulf | MOE public-university directory and NCAAA accreditation body identified | NCEC official environmental compliance and permitting portal identified | Air-quality monitoring present; meteorology, water, biodiversity and protected areas need mapping | To verify | Partially mapped |
-| Syria | Levant | To verify from national primary sources | To verify from national primary sources | To verify | To verify | Open |
+| Syria | Levant | Ministry of Higher Education official domain identified but direct site and current national register not verified | MOLA&E direct official ministry portal verified at molae.gov.sy | Ministry publication/news, legal instruments and tenders verified; meteorology, water, biodiversity and protected-area bodies need mapping | To verify | Partially mapped |
 | United Arab Emirates | Gulf | CAA federal institution register and 2025 national-register law identified | MOCCAE federal ministry portal identified | Emirate-level environment agencies and climate/water/marine data providers need mapping | To verify | Partially mapped |
 | Yemen | Arabian Peninsula | CAQA accreditation/institution portal identified; ministry licensing and regional lists require reconciliation | Existing EPA and Ministry of Water and Environment leads retained in docs/27 | EPA biodiversity focal points identified; water and climate data providers need mapping | To verify | Partially mapped |
 
@@ -101,7 +101,7 @@ Official national university and environmental starting points have now been che
 | Palestine | MOHE lists universities and colleges; national accreditation commission licenses institutions, evaluates quality and accredits programmes. The 2023/2024 report counted 51 licensed/accredited institutions across three types. | EQA states its national mandate for monitoring/protecting the environment, biodiversity and sensitive areas, and publishing environmental information. | Refresh institution count and map separate meteorological/hydrological authorities and protected-area management. |
 | Syria | Official ministry-domain lead is referenced in the Ministry's 2026/2027 admissions notices; current direct web access and complete register remain unverified. | Ministry of Local Administration and Environment is a discovery lead, but its current official web publication surface was not directly verified. | Keep both education and environment authority records open until direct official portals and current legal/register evidence are confirmed. |
 
-**Batch state:** four countries have direct primary authority leads in both education and environment. Syria remains unresolved at the direct official-portal level; do not fill that gap with unofficial directories.
+**Batch state:** four countries have direct primary authority leads in both education and environment. Syria's environment ministry portal is now directly verified; the higher-education ministry's current national institution register remains unresolved. Do not fill that gap with unofficial directories.
 
 
 
@@ -183,3 +183,10 @@ For each batch: inspect existing inventories first; verify each authority from i
 ## 9. Acceptance status
 
 This document establishes the 22-country scope and the official-registry-first research method. It does not claim that the national university lists or environmental authorities for all 22 states have been individually verified. The country-level inventory remains open. No SAM-2 source or endpoint has been registered, tested or enabled by this document; no live collection, Staging deployment, Telegram publication or production activity is authorized.
+
+
+### 4.5 Syria official environment portal verification (2026-12-13)
+
+The Ministry of Local Administration and Environment's direct portal https://molae.gov.sy/ was opened successfully. The homepage identifies the Ministry, describes its sustainable local/environmental development remit, and exposes official news, legislation, ministry work/projects, decisions/circulars, agreements, job opportunities, tenders and contact details. This resolves the earlier direct-portal gap for the environmental ministry itself.
+
+The Ministry of Higher Education and Scientific Research domain https://mohe.gov.sy/ did not load in the direct check. Ministry-originated foreign-institution recognition decisions and third-party sector summaries are useful evidence, but do not replace the current domestic Syrian university register. Syria therefore remains partially mapped, not complete. No source endpoint has been tested or enabled.
