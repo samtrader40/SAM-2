@@ -602,3 +602,16 @@ Syria's higher-education register gap is narrowed. The Ministry issued a domesti
 **Commits:** docs/30 `e5f16175219b34d28c08d51d889f11c60ae7deae`; docs/57 `75424923ca75f8b6f650233bcbd39ebea3e7ebf8`; docs/55 `6e9d7b44752f45757b2ee6fc5337d096ea51344a`.
 
 **Acceptance decision:** accept the Ministry-issued domestic list as an official register lead. The 2025 list's post-2025 changes, current institution statuses and territorial/regional coverage still require reconciliation; do not mark Syria complete. No source registration, endpoint activation, CI/runtime/Staging or production test is claimed.
+
+
+## 27. Lebanon and Tunisia university-register evidence refinement (2026-12-13)
+
+**Lebanon:** MEHE's official site exposes an Accredited Universities directory and legal licensing/recognition services. Its freshman-year authorization list is programme-specific and not the full register. A current UNHCR Lebanon directory based on MEHE-accredited lists reports 1 public university, 36 private universities, 9 private university institutes/colleges and 3 religious-studies institutes. The Ministry's 2026 Official Gazette decisions continue to document programme/institution authorization. Keep the categories separate and use MEHE decisions as primary legal evidence.
+
+**Tunisia:** the Ministry's 13-university/206-institution figure remains explicitly historical (2015/2016). Current ministry pages provide a 2025/2026 licensed-private-institution list, 2025/2026 calendar circular, 2026/2027 engineering entrance notices and 2026/2027 scholarship announcements. The consolidated current public university-by-university register remains open.
+
+**Documents updated:** docs/30, docs/55 and docs/57 for Lebanon; docs/30 and docs/57 for Tunisia.
+
+**Commits:** Lebanon docs/30 `478eee0576f7d0f227895d61855dca4e90f9639b`, docs/57 `d4b4b9fbcae8322548123bff4b09eb600388d23b`, docs/55 `725024616c2f888fc0fb89c48dacab329756595c`; Tunisia docs/30 `ccbfcc40161ba47e8e08e5923351da56e173b949`, docs/57 `4bf43da8a4aa4961b0d03212e03c987d1b3fd275`.
+
+**Acceptance decision:** accept as official directory/channel evidence refinement. Lebanon's complete current legal register and Tunisia's consolidated public list remain open; neither country is marked complete. No source registration, endpoint activation, CI/runtime/Staging or production test is claimed.
