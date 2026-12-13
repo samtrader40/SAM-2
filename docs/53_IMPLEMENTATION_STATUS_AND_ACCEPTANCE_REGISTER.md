@@ -443,3 +443,24 @@ Update this register with each material phase change. Record commit SHA, exact w
 **Static validation:** post-write retrieval confirmed the active-scope wording across the roadmap and all three domain inventories; the 22 Arab-state names are present in docs/57 and docs/55; Comoros, Djibouti, Somalia and Sudan are explicitly active in the matrix; the prior matrix exclusions for those states are removed. The existing weather/meteorological/temperature/early-warning and raw environmental monitoring-data exclusion remains in force. This was a documentation-only scope reconciliation: no source was registered, no endpoint was tested, no live collection or Staging was run, and no CI/runtime success is claimed.
 
 **Acceptance decision:** accept the scope-reconciliation increment as a documentation consistency correction only. Country/source coverage remains partially mapped; no country is declared complete. Continue the existing matrix sequence with country normalization and source-family gap closure before any source-governance or Staging gate.
+
+
+## 16. Remaining African Arab-state environmental authority verification (2026-12-13)
+
+**Countries updated:** Comoros, Djibouti and Sudan. Somalia's federal Ministry of Environment and Climate Change remains separately recorded as the direct federal publication surface; federal/member-state authority reconciliation remains open.
+
+**Evidence and source-role decisions:**
+- **Comoros:** updated existing `SRC-C061` rather than creating a duplicate. The official e-government portal links the Ministry of Agriculture, Fisheries, Environment, Tourism and Handicrafts and its ministry subsite; CBD focal-point records identify DGEF, while the national environmental framework law supplies mandate context. The ministry portal's publication freshness and DGEF's post-2025 legal/administrative status remain to verify.
+- **Djibouti:** updated existing `SRC-C062` and added `SRC-C089` for the Prime Minister's Office official ministerial-attributions page. Article 18 confirms the Ministry of Environment and Sustainable Development's national environmental policy, programmes, biodiversity, coastal protection, standards and impact-assessment responsibilities. A direct ministry publication portal and exact report/opportunity channels remain unmapped.
+- **Sudan:** updated existing `SRC-C064` to distinguish HCENR as a technical coordination/publication body and added `SRC-C090` for the Ministry of Environment and Sustainability. The Government of Sudan's 10 December 2026 announcement identifies the Minister and the Ministry's 2027–2037 strategic plan; HCENR's October 2026 notice describes its technical relationship with the Ministry. The current legal allocation of policy, coordination and enforcement powers remains to verify.
+
+**Documents changed:** docs/27 (existing authority rows and new IDs SRC-C089/SRC-C090), docs/57 (country status and remaining limitations), and docs/55 (Other African Arab States matrix status).
+
+**Commits:**
+- docs/27: `4ac4ddc033dff8b7421cd1231abb8b0b4a608663`.
+- docs/55: `3de7e09e2862d616b8c4f85362bdd058b0aaa2b8`.
+- docs/57: `2b90c194e2f6b82e2bfdf995e388efc993b73000`.
+
+**Validation boundary:** these are official-authority discovery and documentation updates only. Source IDs are reused for existing entities and two new IDs are allocated to distinct official publishers; no source or endpoint was registered, endpoint-tested by SAM-2, enabled, or collected. No CI/runtime/Staging/Telegram/production test is claimed. Comoros, Djibouti, Somalia and Sudan remain partially mapped.
+
+**Acceptance decision:** accept this increment as a partially verified official-authority discovery update. Continue institution-level university-register reconciliation and the remaining environmental report, conservation, biodiversity, programme and opportunity publisher mapping; do not mark any of the four countries complete.
