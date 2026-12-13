@@ -310,3 +310,6 @@ Update this register with each material phase change. Record commit SHA, exact w
 **Current checkpoint:** the numbered implementation sequence reached Stage 52. Stage 52 Runtime CI run `48997151305` (#341) succeeded. The latest repository head reviewed for this register is `863682fefb6f6a850bc21e9cb7c7ebb78d86b9c8`; the subsequent Uganda changes are documentation-only and have no associated CI run. Stage 52 is CI-verified, not staging-verified. The Stage 50–52 metrics capability remains optional and has not been installed or enabled on a host.
 
 **Next controlled work:** finish the existing in-scope country/source mapping without duplication, then reconcile it against source-governance requirements and the existing Staging Operations Pack (56). No source registration, endpoint activation, live collection, external alert routing, Telegram publishing or production deployment is authorized by this documentation checkpoint.
+
+
+**Supersession note:** Earlier dated acceptance entries in this register that refer to global coverage, Africa-wide expansion, Pacific, Central America, Central Asia, or other out-of-scope regional work describe historical documentation increments only. They are not current work instructions and do not override the locked geographic scope in this section. Do not continue those regional workstreams.
