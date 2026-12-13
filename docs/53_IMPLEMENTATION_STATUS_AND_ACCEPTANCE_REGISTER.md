@@ -336,3 +336,26 @@ Update this register with each material phase change. Record commit SHA, exact w
 **Validation performed:** post-write retrieval confirmed the scope language in all six updated documents. Document 55 now contains one active section 7 gap register; its active matrix has six regional groups and no out-of-scope region rows. This is a documentation/static consistency check only. No CI run is claimed for these documentation commits; no live endpoint test, PostgreSQL source registration, Staging deployment, Telegram publishing or production activation occurred.
 
 **Acceptance decision:** accept this increment as a documentation governance and deduplication-control improvement only. Do not mark country coverage complete. The next task is country-by-country reconciliation inside the approved regions, beginning with existing country and university records, before adding any genuinely missing source.
+
+
+## 12. North Africa specialist meteorological and hydrological source tranche (2026-12-13)
+
+**Countries covered:** Algeria, Egypt, Libya, Mauritania, Morocco and Tunisia.
+
+**Canonical source records added to document 27:**
+- `SRC-C073` — Algeria, Office National de la Météorologie (ONM).
+- `SRC-C074` — Algeria, Agence Nationale des Ressources Hydriques (ANRH).
+- `SRC-C075` — Egypt, Egyptian Meteorological Authority (EMA).
+- `SRC-C076` — Egypt, National Water Research Center (NWRC).
+- `SRC-C077` — Libya, Libyan National Meteorological Centre (LNMC).
+- `SRC-C078` — Mauritania, Office National de la Météorologie (ONM).
+- `SRC-C079` — Morocco, Direction Générale de la Météorologie (DGM).
+- `SRC-C080` — Tunisia, Institut National de la Météorologie (INM).
+
+**Country register:** document 57 now records the specialist provider roles and the remaining data-family gaps. Document 55's North Africa row reflects the newly identified meteorological services and hydrological leads. Existing IDs were checked before allocation; each new ID appears once in the canonical inventory.
+
+**Official evidence basis:** national ONM/ANRH/EMA/NWRC/LNMC/ONM/DGM/INM portals, the Egyptian Ministry of Water Resources and Irrigation mandate page, and WMO's member authority register for Egypt and Libya. The Mauritanian ONM establishing decree and Moroccan Ministry of Finance climate-budget report are retained as mandate evidence.
+
+**Validation performed:** post-write retrieval confirmed all three modified documents. The eight new source IDs each occur exactly once in document 27. This is an official-source discovery and documentation tranche only. No SAM-2 endpoint/TLS/parser/access test, source-governance approval, PostgreSQL registration, live collection, CI/runtime test, Staging deployment, Telegram publication or production activation is claimed.
+
+**Acceptance decision:** accept as a partially verified North Africa specialist environmental-source discovery increment. All six countries remain partially mapped; this tranche does not complete their water, biodiversity, protected-area, university, scholarship, research-funding or local-language source families. Continue with existing country gaps only; do not duplicate these eight sources.
