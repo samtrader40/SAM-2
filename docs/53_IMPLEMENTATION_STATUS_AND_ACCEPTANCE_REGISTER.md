@@ -591,3 +591,14 @@ Document 55's active matrix now reflects the country-level university-register e
 **Commit:** `eea0dd6d9e3540388976bedbdf8aa381976ae336`.
 
 **Acceptance decision:** accept the matrix update as documentation alignment only. University authority discovery exists for all 22 Arab states, but the university-register subtask is still partially mapped because several legal/current lists and institution statuses remain unresolved. No source registration, endpoint activation, CI/runtime/Staging or production test is claimed.
+
+
+## 26. Syria domestic university register verified from Ministry-issued list (2026-12-13)
+
+Syria's higher-education register gap is narrowed. The Ministry issued a domestic list on 12 February 2025, reported by SANA and published through the Ministry's official channel: 11 public universities, 9 public higher institutes and 39 private universities. The Ministry's official channel also publishes 2026/2027 domestic admission, vacancy and transfer announcements. The October 2026 decision adding 37 international institutions applies to foreign recognition and is not conflated with the domestic register.
+
+**Documents updated:** docs/30, docs/55 and docs/57.
+
+**Commits:** docs/30 `e5f16175219b34d28c08d51d889f11c60ae7deae`; docs/57 `75424923ca75f8b6f650233bcbd39ebea3e7ebf8`; docs/55 `6e9d7b44752f45757b2ee6fc5337d096ea51344a`.
+
+**Acceptance decision:** accept the Ministry-issued domestic list as an official register lead. The 2025 list's post-2025 changes, current institution statuses and territorial/regional coverage still require reconciliation; do not mark Syria complete. No source registration, endpoint activation, CI/runtime/Staging or production test is claimed.
