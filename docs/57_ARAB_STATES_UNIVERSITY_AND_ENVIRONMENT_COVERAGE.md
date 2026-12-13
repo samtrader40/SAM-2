@@ -60,12 +60,12 @@ Status note: the country is in scope but its complete national authority and ins
 | Sudan | Northeast Africa | To verify from national primary sources | To verify from national primary sources | To verify | To verify | Open |
 | Tunisia | North Africa / Maghreb | MES official directory lists 13 universities and 206 supervised higher-education/research institutions | Ministry directory and ANPE, ANGED, APAL, ONAS, CITET and BNG identified | Meteorological and hydrological data authorities and protected-area coverage remain to map | To verify | Partially mapped |
 | Bahrain | Gulf | To verify from national primary sources | To verify from national primary sources | To verify | To verify | Open |
-| Iraq | Mesopotamia / West Asia | To verify from national primary sources | To verify from national primary sources | To verify | To verify | Open |
-| Jordan | Levant | To verify from national primary sources | To verify from national primary sources | To verify | To verify | Open |
+| Iraq | Mesopotamia / West Asia | MoHESR 2025/2026 institutional ranking and KRG university register identified | Ministry of Environment official portal identified | Air quality, climate and nature-reserve data surfaces present; meteorology and hydrology need separate mapping | To verify | Partially mapped |
+| Jordan | Levant | MOHE official/private university lists and AQAC regulator identified | Ministry of Environment official portal and e-services identified | Climate, air/water/soil monitoring and nature-conservation themes present; meteorology/hydrology need separate mapping | To verify | Partially mapped |
 | Kuwait | Gulf | To verify from national primary sources | To verify from national primary sources | To verify | To verify | Open |
-| Lebanon | Levant | To verify from national primary sources | To verify from national primary sources | To verify | To verify | Open |
+| Lebanon | Levant | MEHE licensing and higher-education procedures identified | Ministry of Environment official portal and organizational chart identified | Environmental monitoring and protected-area information present; national climate/water data bodies need mapping | To verify | Partially mapped |
 | Oman | Arabian Peninsula / Gulf | To verify from national primary sources | To verify from national primary sources | To verify | To verify | Open |
-| Palestine | Levant | To verify from national primary sources | To verify from national primary sources | To verify | To verify | Open |
+| Palestine | Levant | MOHE university/college list and national accreditation commission identified | Environment Quality Authority official portal identified | Biodiversity and sensitive-area responsibilities identified; meteorology/hydrology need separate mapping | To verify | Partially mapped |
 | Qatar | Gulf | To verify from national primary sources | To verify from national primary sources | To verify | To verify | Open |
 | Saudi Arabia | Arabian Peninsula / Gulf | To verify from national primary sources | To verify from national primary sources | To verify | To verify | Open |
 | Syria | Levant | To verify from national primary sources | To verify from national primary sources | To verify | To verify | Open |
@@ -88,6 +88,20 @@ Official national university and environmental starting points have now been che
 | Tunisia | MES lists 13 universities and 206 supervised higher-education/research institutions. | Ministry directory identifies ANPE, ANGED, APAL, ONAS, CITET and BNG with distinct mandates. | 206 is not a count of universities; obtain current university-by-university institution list and map meteorological/hydrological data sources. |
 
 **Batch state:** six countries have official starting authorities identified in both education and environment. Their national coverage is only partially mapped; none is complete or ready for source onboarding.
+
+
+
+### 4.2 Levant and Iraq first verification pass (2026-12-13)
+
+| Country | Higher-education evidence | Environmental evidence | Current limitation |
+|---|---|---|---|
+| Iraq | MoHESR publishes a national ranking of public/private institutions; Kurdistan Regional Government maintains a separate regional register. | Ministry of Environment publishes environmental approvals, CITES services, central laboratory, air-quality, climate, reserves and open-data resources. | Reconcile federal and Kurdistan registers; identify the current official complete list of recognized universities and map meteorological/hydrological agencies. |
+| Jordan | MOHE separates official/private universities, university colleges, special-law and regional institutions; AQAC is the current accreditation/quality assurance body. | Ministry portal covers climate, monitoring, waste, nature conservation, biodiversity and water resources; e-services include approvals/licensing. | Retrieve current AQAC institution register and map independent meteorological/hydrological data services. |
+| Lebanon | MEHE publishes legal licensing, university authorization and recognition/equivalency procedures. | Ministry portal and organizational chart identify environmental monitoring, pollution control, natural resources, ecosystems and environmental police. | Obtain the current full licensed institution register; identify protected-area, climate and water data bodies. |
+| Palestine | MOHE lists universities and colleges; national accreditation commission licenses institutions, evaluates quality and accredits programmes. The 2023/2024 report counted 51 licensed/accredited institutions across three types. | EQA states its national mandate for monitoring/protecting the environment, biodiversity and sensitive areas, and publishing environmental information. | Refresh institution count and map separate meteorological/hydrological authorities and protected-area management. |
+| Syria | Official ministry-domain lead is referenced in the Ministry's 2026/2027 admissions notices; current direct web access and complete register remain unverified. | Ministry of Local Administration and Environment is a discovery lead, but its current official web publication surface was not directly verified. | Keep both education and environment authority records open until direct official portals and current legal/register evidence are confirmed. |
+
+**Batch state:** four countries have direct primary authority leads in both education and environment. Syria remains unresolved at the direct official-portal level; do not fill that gap with unofficial directories.
 
 ## 5. University inventory method
 
