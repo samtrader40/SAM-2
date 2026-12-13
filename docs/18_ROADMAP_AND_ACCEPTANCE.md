@@ -14,7 +14,7 @@
 Phases may overlap only when dependencies and acceptance evidence permit. Do not skip foundational gates for visible features.
 
 ## Approved project scope baseline
-- Geography: global coverage, with priority attention to the Middle East and North Africa; no other region is excluded.
+- Geography: restricted to North Africa; the Middle East (including the Levant); the Gulf and Arabian Peninsula; East Asia; South Asia; and all of Europe. No other region is in the active project scope.
 - Collection languages: Arabic and English.
 - Reporting: Arabic first, retaining original titles, organization names, official terminology, dates, and source links.
 - Editorial priority: opportunities and research first, followed by significant environmental and scientific developments; this is a ranking preference, not an exclusion rule.
@@ -180,3 +180,10 @@ Environmental responsibilities are separated between policy ministries/committee
 ### Uganda university and environmental authority continuation (2026-12-13)
 
 The country coverage registers now include Uganda's NCHE licensed-institution register and Ministry of Education higher-education list, preserving the distinction among universities, Other Degree Awarding Institutions, Other Tertiary Institutions and campuses. The environmental inventory records NEMA's statutory national regulatory mandate under the National Environment Act 2019, separately from the Ministry of Water and Environment and specialist data providers. This is discovery/documentation only; institution-level opportunity mapping, specialist environmental data mapping, source governance, endpoint testing and operational onboarding remain outstanding. The Staging gate remains closed.
+
+
+## Regional scope lock and execution checkpoint (2026-12-13)
+
+The active geographic scope is limited to North Africa, the Middle East including the Levant, the Gulf and Arabian Peninsula, East Asia, South Asia, and all of Europe. Do not add or expand coverage in any other region. Existing out-of-scope records in the historical inventories are retained only as legacy reference material; they are not active work, must not be expanded, and must not be counted toward completion. Do not create replacement inventories or duplicate country/source records. Continue from the existing consolidated inventories and the acceptance register.
+
+The current documented implementation checkpoint is Stage 52 (read-only metrics deployment preflight). Stage 52 has CI evidence, but it is not a staging deployment. The next project work remains the existing Operational Readiness and controlled source-onboarding sequence, bounded by the regional scope above. No live source, staging host, external alert route, Telegram publishing, or production deployment is enabled by this checkpoint.
