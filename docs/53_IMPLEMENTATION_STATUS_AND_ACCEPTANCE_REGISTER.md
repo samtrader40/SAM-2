@@ -33,7 +33,7 @@ The implementation checkpoint is Stage 52, `bf572bd140aefdd600b164c61c00a67364aa
 | PostgreSQL schema and source control plane (19–23) | Migrations, source registry/lifecycle, scheduler and run manager | Implemented; CI-tested | Deployment-specific database ownership, credentials, migration rehearsal, operator evidence. |
 | Secure collection runtime (24–25) | Pinned-address HTTPS transport, constrained RSS/Atom parsing, safe persistence, runbook | Fixture-only accepted; CI-tested | Source governance, endpoint-specific test, staging pilot, explicit activation approval. |
 | Operational readiness and onboarding (26) | Health snapshot, durable internal alert lifecycle, procedures | In progress | Staging host rehearsal, external alert route approval/testing, accountable operator, restore drill, source governance. |
-| Candidate inventories and domain policies (27–30, 54–55) | Expanded environmental, education/opportunity and scientific research candidate inventories; cross-domain country coverage register and global source coverage matrix | Existing discovery baseline; in-scope regional completeness remains non-exhaustive and sources are not onboarded | Complete and reconcile only North Africa, the Middle East/Levant, the Gulf/Arabian Peninsula, East Asia, South Asia and Europe. Do not expand other regions. Verify authority, exact endpoint, access terms and adapter fit before any source-specific onboarding. Documentation does not activate a source. |
+| Candidate inventories and domain policies (27–30, 54–55) | Expanded environmental, education/opportunity and scientific research candidate inventories; cross-domain country coverage register and global source coverage matrix | Existing discovery baseline; in-scope regional completeness remains non-exhaustive and sources are not onboarded | Complete and reconcile all 22 Arab League member states across Africa and Asia, plus East Asia, South Asia and all of Europe. Do not expand other regions. Verify authority, exact endpoint, access terms and adapter fit before any source-specific onboarding. Documentation does not activate a source. |
 | Opportunity processing and persistence (31–35) | Deterministic normalization, validation, PostgreSQL persistence, candidate intake, feed extraction/orchestration | Implemented; CI-tested on fixtures | Broader evidence-backed validation and controlled staging source pilot. No live source enabled. |
 | Official evidence and human review (36–40) | Field-level evidence, immutable assessments/decisions, reviewer leases, authenticated API/console, administration/hardening | Implemented; CI-tested | Operational deployment, security review, reviewer ownership and production access approval. |
 | Security events and operational alert lifecycle (41–42) | Append-only security/incident and alert transition records | Implemented; CI-tested | Staging validation and separately approved external delivery/incident escalation. |
@@ -64,13 +64,13 @@ The implementation checkpoint is Stage 52, `bf572bd140aefdd600b164c61c00a67364aa
 - No staging-host deployment or operator-led process restart rehearsal is evidenced by reviewed CI records.
 - No production encrypted/off-host backup arrangement, approved retention, RPO/RTO, or staging restore drill is evidenced.
 - External alert delivery, Alertmanager routing, and incident escalation are not configured or approved.
-- Coverage across the approved regions (North Africa, Middle East/Levant, Gulf/Arabian Peninsula, East Asia, South Asia and Europe) remains non-exhaustive; exact endpoint/access and source-governance verification are outstanding. Out-of-scope regions are frozen as legacy reference material and must not receive further expansion.
+- Coverage across all 22 Arab states, East Asia, South Asia and Europe remains non-exhaustive; exact endpoint/access and source-governance verification are outstanding. Other regions are frozen as legacy reference material and must not receive further expansion.
 - End-to-end scoring/evaluation/reporting/archive delivery is not accepted.
 - Telegram publishing and end-user dashboard delivery remain disabled/not accepted.
 
 ## 6. Next controlled sequence
 
-1. Reconcile the existing inventories against the locked regional scope only: North Africa, the Middle East/Levant, the Gulf/Arabian Peninsula, East Asia, South Asia and all of Europe. Deduplicate country, institution and source records across documents 27, 29, 30, 54 and 55. Do not add or expand any other region.
+1. Reconcile the existing inventories against the locked active scope: all 22 Arab League members across Africa and Asia, East Asia, South Asia and all of Europe. Deduplicate country, institution and source records across documents 27, 29, 30, 54 and 55. Do not add or expand any other region.
 2. Use the Staging Operations Pack (56) to provision and review an isolated staging host, identities, secrets, process supervision, backup target, metrics collector and accountable operators.
 3. Execute operator-led staging rehearsals and record results; do not infer them from CI.
 4. Conduct a staging backup/restore drill and document recovery measurements and approved objectives.
@@ -317,10 +317,10 @@ Update this register with each material phase change. Record commit SHA, exact w
 
 ## 11. Approved-region inventory reconciliation and matrix consolidation (2026-12-13)
 
-**Scope:** North Africa; the Middle East including the Levant; the Gulf and Arabian Peninsula; East Asia; South Asia; and all of Europe. All other regional expansion is frozen as historical reference material.
+**Superseded scope baseline:** North Africa; the Middle East including the Levant; the Gulf and Arabian Peninsula; East Asia; South Asia; and all of Europe. This was superseded by the later user-directed all-22 Arab-state commitment recorded in section 15; Comoros, Djibouti, Somalia and Sudan are active, not historical.
 
 **Completed documentation changes:**
-- Document 55 was converted into the single active regional gap-control matrix. Its active table now groups the six approved regions, summarizes documented baseline coverage and outstanding work, and points to the detailed source inventories instead of copying their source rows.
+- Document 55 was converted into the single active regional gap-control matrix. Its active table now groups seven active coverage sets (North Africa, other African Arab states, the Levant/Iraq, Gulf/Arabian Peninsula, East Asia, South Asia and Europe), summarizes baseline coverage and outstanding work, and points to the detailed source inventories instead of copying their source rows.
 - Three repeated `Global gap register and next coverage pass` sections were removed from document 55 and replaced by one active in-scope gap register and controlled completion sequence.
 - Documents 18, 27, 29, 30 and 54 were aligned to the approved geographic scope. Out-of-scope regional tranches are explicitly historical and must not be expanded, refreshed or counted toward completion.
 - Existing source IDs were preserved. Repeated IDs in evidence/acceptance notes in documents 27 and 54 are cross-references to canonical candidate rows, not new source records; do not create replacement IDs.
@@ -335,7 +335,7 @@ Update this register with each material phase change. Record commit SHA, exact w
 
 **Validation performed:** post-write retrieval confirmed the scope language in all six updated documents. Document 55 now contains one active section 7 gap register; its active matrix has six regional groups and no out-of-scope region rows. This is a documentation/static consistency check only. No CI run is claimed for these documentation commits; no live endpoint test, PostgreSQL source registration, Staging deployment, Telegram publishing or production activation occurred.
 
-**Acceptance decision:** accept this increment as a documentation governance and deduplication-control improvement only. Do not mark country coverage complete. The next task is country-by-country reconciliation inside the approved regions, beginning with existing country and university records, before adding any genuinely missing source.
+**Acceptance decision:** accept this increment as a documentation governance and deduplication-control improvement only. Do not mark country coverage complete. The next task is country-by-country reconciliation across all 22 Arab states, East Asia, South Asia and Europe, beginning with existing country and university records, before adding any genuinely missing source.
 
 
 ## 12. North Africa specialist meteorological and hydrological source tranche (2026-12-13)
