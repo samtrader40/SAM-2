@@ -398,3 +398,10 @@ These direct publisher records strengthen the existing Africa discovery map. The
 | Zimbabwe | RCZ: https://rcz.ac.zw/ ; opportunities: https://rcz.ac.zw/opportunities.php ; foreign researcher procedures: https://rcz.ac.zw/procedures_frc.php | National research council, public opportunities catalogue, grants system and research-permit regulator. | Foreign researchers need local institutional affiliation and prior registration. No current open national research grant was confirmed in the reviewed opportunity list. |
 
 These records clarify the difference between national grant funding, external funding mobilization, research-policy administration and opportunity aggregation. They do not close the national university or environment-source inventory.
+
+
+## 8.16 All 22 Arab States — national university and environmental authority coverage
+
+The Arab-state workstream is explicitly expanded to all 22 League of Arab States members across Africa and Asia, not only North Africa or African members. The country-by-country authority-first control register is [Arab States — National University and Environmental Authority Coverage](57_ARAB_STATES_UNIVERSITY_AND_ENVIRONMENT_COVERAGE.md). It defines the 22-country baseline, regional official discovery references, and the required national university, accreditation, environment, climate, meteorology, water, biodiversity, research and scholarship source families.
+
+This is a scope and control-register update, not a claim that all 22 country maps are complete. Every country remains open until its competent national regulator's university list and its national environmental authority/data-provider roles have been individually verified.
