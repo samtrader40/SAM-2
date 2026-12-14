@@ -59,6 +59,12 @@ def assess_item(database_url: str, item_id: str) -> dict[str, Any]:
                     RETURNING id""",
                     (item_id,ENGINE,VERSION,fingerprint,json.dumps(output,ensure_ascii=False)))
         run_id=cur.fetchone()[0]
+        cur.execute("SELECT observation_id FROM item_observations WHERE item_id=%s", (item_id,))
+        for evidence_row in cur.fetchall():
+            cur.execute("""INSERT INTO analysis_evidence(analysis_run_id,observation_id,evidence_role,note)
+                           VALUES (%s,%s,'input','Linked from the canonical Gold evidence set')
+                           ON CONFLICT (analysis_run_id,observation_id,evidence_role) DO NOTHING""",
+                        (run_id,evidence_row[0]))
         for dimension,result in output.items():
             cur.execute("""INSERT INTO item_assessments(item_id,assessment_dimension,score,
                         assessment_status,rationale,assessment_origin,analysis_run_id)
