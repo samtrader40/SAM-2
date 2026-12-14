@@ -3,7 +3,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-_SCOPE_PATH=Path(__file__).resolve().parents[2]/"config"/"source_coverage_scope.json"
+_SCOPE_PATH=Path(__file__).resolve().parent/"data"/"source_coverage_scope.json"
 def load_scope(path: Path=_SCOPE_PATH) -> dict:
     data=json.loads(path.read_text(encoding="utf-8"))
     members=data.get("arab_league_members",[])
