@@ -68,6 +68,8 @@ jobs:
           trap 'docker compose down -v' EXIT
           docker compose run --build --rm migrate
           docker compose run --build --rm --no-deps --entrypoint sam2-ready api
+      - name: Validate approved geographic source scope
+        run: python scripts/validate-source-scope.py >/dev/null
       - name: Compile runtime
         run: python -m compileall -q src/sam_runtime tests/unit tests/integration
       - name: Run unit tests
