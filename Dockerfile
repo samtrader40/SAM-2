@@ -7,4 +7,5 @@ COPY config ./config
 RUN python -m pip install --no-cache-dir .
 RUN useradd --system --uid 10001 --create-home sam2
 USER 10001:10001
-CMD ["sam2-healthcheck"]
+HEALTHCHECK --interval=30s --timeout=5s --retries=3 CMD ["sam2-ready"]
+CMD ["sam2-ready"]
