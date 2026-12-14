@@ -7,6 +7,10 @@ class ReportTests(unittest.TestCase):
   self.assertNotIn("<img src=x>",output)
   self.assertIn("&lt;img",output)
   self.assertIn("A &amp; B",output)
+ def test_report_renders_independent_assessment_dimensions(self):
+  output=render_html([{"original_title":"Call","assessments":{"urgency":{"score":70},"relevance":{"score":85}}}])
+  self.assertIn("urgency: 70/100",output)
+  self.assertIn("relevance: 85/100",output)
  def test_html_is_arabic_first(self):
   output=render_html([])
   self.assertIn("lang='ar' dir='rtl'",output)
