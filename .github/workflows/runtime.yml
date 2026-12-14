@@ -58,6 +58,16 @@ jobs:
         run: docker build -t sam2-runtime:ci .
       - name: Build database bootstrap container
         run: docker build -f docker/db.Dockerfile -t sam2-db:ci .
+      - name: Exercise fresh Docker database bootstrap and migrations
+        env:
+          SAM_DB_BOOTSTRAP_PASSWORD: ci-bootstrap-password
+          SAM_RUNTIME_DB_USER: sam2_runtime_ci
+          SAM_RUNTIME_DB_PASSWORD: ci-runtime-password
+        run: |
+          set -euo pipefail
+          trap 'docker compose down -v' EXIT
+          docker compose run --build --rm migrate
+          docker compose run --build --rm --no-deps --entrypoint sam2-ready api
       - name: Compile runtime
         run: python -m compileall -q src/sam_runtime tests/unit tests/integration
       - name: Run unit tests
