@@ -1,0 +1,28 @@
+{
+  "policy_version": "geo-scope-v1",
+  "approved_regions": ["all_arab_league_members", "east_asia", "south_asia", "all_europe"],
+  "arab_league_members": [
+    {"iso2":"DZ","name":"Algeria"},{"iso2":"BH","name":"Bahrain"},
+    {"iso2":"KM","name":"Comoros"},{"iso2":"DJ","name":"Djibouti"},
+    {"iso2":"EG","name":"Egypt"},{"iso2":"IQ","name":"Iraq"},
+    {"iso2":"JO","name":"Jordan"},{"iso2":"KW","name":"Kuwait"},
+    {"iso2":"LB","name":"Lebanon"},{"iso2":"LY","name":"Libya"},
+    {"iso2":"MR","name":"Mauritania"},{"iso2":"MA","name":"Morocco"},
+    {"iso2":"OM","name":"Oman"},{"iso2":"PS","name":"Palestine"},
+    {"iso2":"QA","name":"Qatar"},{"iso2":"SA","name":"Saudi Arabia"},
+    {"iso2":"SO","name":"Somalia"},{"iso2":"SD","name":"Sudan"},
+    {"iso2":"SY","name":"Syria"},{"iso2":"TN","name":"Tunisia"},
+    {"iso2":"AE","name":"United Arab Emirates"},{"iso2":"YE","name":"Yemen"}
+  ],
+  "source_domains": [
+    "education_and_opportunities",
+    "environment_and_conservation",
+    "scientific_research_and_technology"
+  ],
+  "excluded_data_families": [
+    "weather_forecasts", "meteorological_observations",
+    "temperature_monitoring", "raw_climate_time_series",
+    "hydrological_monitoring", "raw_environmental_sensor_feeds"
+  ],
+  "operational_rule": "Geographic inclusion is a discovery scope only. It never enables collection or implies endpoint testing, governance approval, applicant eligibility, or an open call."
+}
