@@ -1,8 +1,8 @@
-# SAM — Personal Intelligence System
+# SAM-2 — Personal Intelligence System
 
-SAM is a personal intelligence system spanning three primary domains: Climate & Environment; Education & Opportunities; and Scientific Research & Technology. It discovers, verifies, organizes, analyzes, and communicates relevant developments and opportunities from traceable sources.
+SAM-2 is a PostgreSQL-backed intelligence platform for **Education & Opportunities**, **Environment & Conservation**, and **Scientific Research & Technology**. It provides source lifecycle controls, scheduled collection workers, evidence-backed opportunity intake, human review, deterministic assessment, Silver/Gold records, JSON/HTML reports, a reviewer API, operational readiness checks, and opt-in Telegram delivery.
 
-Its planned primary delivery channel is Telegram, supported by a searchable archive and a future dashboard. The repository contains project specifications and an initial, CI-tested database implementation foundation; application services and automated delivery are still under development.
+The repository is software-implemented and CI-tested. Source discovery inventories are maintained separately from the active source registry: **no external source is automatically activated by geographic inclusion**. Live collection requires individually onboarded, access-tested and governance-approved sources. Telegram publishing is disabled by default.
 
 ## Objectives
 
@@ -43,11 +43,11 @@ The initial controlled taxonomy is defined in [Taxonomy and Classification Frame
 9. Avoid mandatory paid services; justify and approve paid dependencies before adoption.
 10. Keep the system modular, maintainable, auditable, and independent of unrelated projects.
 
-## Conceptual workflow
+## Runtime workflow
 
-Source Registry → Collection → Extraction → Normalization → Validation → Deduplication → Classification and Analysis → Human Review → Canonical Records → Reporting → Telegram / API / Dashboard / Archive.
+Approved Source Registry → Scheduler / Secure RSS-Atom Worker → Observation Intake → Silver Normalization → Gold Snapshots → Deterministic Assessment → Human Verification and Review → JSON / HTML Reports → Optional Telegram Publication.
 
-This is a target design, not an implemented pipeline.
+Not every candidate source is onboarded, and no source is live merely because its country is in scope. Dashboard-grade end-user delivery is not claimed.
 
 ## Documentation index
 
@@ -116,19 +116,13 @@ The specifications and implementation records are maintained in the docs directo
 
 ## Project status
 
-**Implementation baseline:** Stages 01–52 are documented. Their delivery states are not uniform; consult the [Implementation Status and Acceptance Register](docs/53_IMPLEMENTATION_STATUS_AND_ACCEPTANCE_REGISTER.md) for the evidence-based breakdown.
+**Software baseline:** The repository includes runtime services, PostgreSQL migrations, Docker deployment, source lifecycle controls, fixture-based secure collection, opportunity intake and evidence, human review, analysis, reports, readiness checks, and an opt-in Telegram publisher. The current main branch is validated by GitHub Actions; consult the latest workflow run for the exact commit and result.
 
-**Latest reviewed implementation stage:** Stage 52 — Read-only Metrics Deployment Preflight. The repository also contains a separate read-only full systemd inventory preflight with fail-closed state/exit-code validation. Both are advisory checks with automated test coverage; neither has been run against or deployed to a staging or production host.
+**Geographic policy:** The machine-readable scope defines all 22 Arab League members, East Asia, South Asia, and Europe; it includes a validator executed in CI. The policy also defines source domains, required source-family categories, language coverage, and excluded weather / meteorological / raw climate and hydrology data. This closes the geographic configuration and validation code path; it does not certify that every country has a complete set of verified source endpoints.
 
-**Current release posture:** Operational Readiness & Controlled Source Onboarding remains in progress. Secure Collection Runtime & Adapters is accepted for fixture-only operation, not live external collection. No production source endpoint is enabled, and live collection is not active.
+**Source coverage status:** Country and domain inventories remain research candidates and gap-control records. Some regional/country source families are still partially mapped. The active source registry remains fail-closed; no live external source is enabled. Authority verification, endpoint/access tests, terms and governance approval are required per source before onboarding.
 
-The repository includes a growing implementation foundation: PostgreSQL migrations and separated database roles; source registry/lifecycle and scheduler; constrained fixture-based RSS/Atom collection; deterministic opportunity intake and persistence; field-scoped official evidence; human review and authenticated reviewer administration; security and durable internal operational alert records; backup/restore tooling and health checks; and read-only Prometheus metrics artifacts. The existence of these components does not mean the complete intelligence pipeline or production service is ready.
-
-The latest reviewed runtime CI result (run `49238063649`, commit `22f914cd76e48e0d6132f87367b234e740932173`) passed on Python 3.11 and 3.12, including the systemd state/exit-code regression tests. Stage 51 PostgreSQL CI also passed migration, SQL smoke/integration, backup, and isolated restore checks. These are automated test results, not evidence of staging-host deployment, production recovery readiness, or operational approval.
-
-**Outstanding gates:** staging installation and process restart rehearsal; operator-led backup/restore drill and approved encryption/off-host retention/RPO/RTO; approved external alert delivery and ownership; complete source inventories for all three domains (including scientific research and technology); source-by-source governance and a controlled staging pilot; end-to-end scoring/evaluation/reporting/archive; and separately approved Telegram/dashboard delivery.
-
-This is not yet a live production intelligence service, live source collector, Telegram publishing service, or completed end-user dashboard.
+**Operational status:** Docker Compose provisions PostgreSQL, applies migrations, starts the reviewer API, and offers opt-in collection and publishing profiles. CI validates builds, migrations, tests, and the geographic policy. A successful CI run is not a staging-host deployment, production acceptance, source governance approval, or proof of external Telegram delivery.
 
 ## Project independence
 
@@ -139,14 +133,98 @@ SAM is a standalone environmental and sustainability intelligence project with i
 **Design → Discuss → Approve → Document → Implement**
 
 
-## Silver, Gold, analysis and controlled outputs
+## Quick start — Docker Compose
 
-- Apply the ordered SQL migrations in `migrations/` with the dedicated migration role. The Docker Compose stack tracks applied migration filenames in `sam_schema_migrations`.
-- Normalize one persisted observation: `sam2-silver-gold --observation-id UUID`.
-- Create an append-only Gold snapshot: `sam2-silver-gold --snapshot-item-id UUID`.
-- Run independent rule assessments: `sam2-assess --item-id UUID`. Dimensions are separate; no composite score or eligibility guarantee is produced.
-- Export the Gold read model: `sam2-report --format json` or `sam2-report --format html --output report.html`.
-- Check database/schema readiness: `sam2-ready`. The staging smoke script is `scripts/staging-smoke.sh`.
-- Telegram delivery is explicit, opt-in and restricted to machine-verified, human-approved records: `sam2-telegram-publish --dry-run`. Live publishing additionally requires `SAM_TELEGRAM_PUBLISH_ENABLED=true`, a bot token and destination ID; successful deliveries are recorded to prevent routine duplicates.
-- Local container setup: copy `.env.example` to `.env`, replace the bootstrap and runtime secrets, then run `docker compose up --build`. Collection workers and Telegram publishing are opt-in Compose profiles; they are not started by the default stack.
-- Geographic discovery scope is frozen in `config/source_coverage_scope.json`. Inclusion is not source approval or activation. Weather, meteorological observations, temperature monitoring and raw climate/hydrology feeds are excluded.
+Requirements: Docker Engine with the Compose plugin, Git, and OpenSSL.
+
+1. Clone the repository and enter it:
+   ```bash
+   git clone https://github.com/samtrader40/SAM-2.git
+   cd SAM-2
+   ```
+2. Create the private environment file:
+   ```bash
+   cp .env.example .env
+   chmod 600 .env
+   ```
+3. Generate strong secrets:
+   ```bash
+   openssl rand -hex 32
+   ```
+   Set unique values in .env for SAM_DB_BOOTSTRAP_PASSWORD and SAM_RUNTIME_DB_PASSWORD. Use the exact runtime password in both SAM_RUNTIME_DB_PASSWORD and the password segment of SAM_DATABASE_URL. The example uses URL-safe hexadecimal values. Never commit .env.
+4. Build and start the database, migrations, and reviewer API:
+   ```bash
+   docker compose up --build -d api
+   ```
+   Compose starts PostgreSQL and applies pending migrations before starting the API. The API is bound to 127.0.0.1:8080 by default.
+5. Check readiness and view logs:
+   ```bash
+   docker compose run --rm --no-deps api sam2-ready
+   docker compose logs -f db migrate api
+   ```
+6. Stop services (database volume is retained):
+   ```bash
+   docker compose down
+   ```
+   To intentionally delete the local database volume as well, use docker compose down -v.
+
+## Enable controlled source collection
+
+Geographic scope is defined in config/source_coverage_scope.json and validated by:
+
+```bash
+python scripts/validate-source-scope.py
+```
+
+The command reports the configured countries, domains, source families, languages, and exclusions. It does not register or activate sources. Before collection, each source must have an authoritative owner, canonical URL/feed, endpoint and transport test, access/terms/privacy/copyright review, rate limits, cadence, accountable reviewer, and explicit lifecycle approval recorded in the source registry.
+
+After approved sources have been onboarded, start the scheduler and worker explicitly:
+
+```bash
+docker compose --profile collection up --build -d scheduler worker
+docker compose --profile collection logs -f scheduler worker
+```
+
+The profile alone does not make an unapproved source live. The default stack does not start collection workers.
+
+## Configure Telegram delivery
+
+1. Create a Telegram bot through BotFather and obtain its bot token. Determine the destination chat/channel ID and add the bot with the required posting permission.
+2. In the private .env, set:
+   ```dotenv
+   SAM_TELEGRAM_PUBLISH_ENABLED=true
+   SAM_TELEGRAM_BOT_TOKEN=YOUR_BOT_TOKEN
+   SAM_TELEGRAM_CHAT_ID=YOUR_DESTINATION_ID
+   ```
+3. First inspect the eligible queue without sending:
+   ```bash
+   docker compose --profile publishing run --build --rm telegram-publisher sam2-telegram-publish --dry-run
+   ```
+4. When the queue and destination are verified, run the publisher explicitly:
+   ```bash
+   docker compose --profile publishing run --build --rm telegram-publisher
+   ```
+
+Publishing is disabled by default and only selects Gold items that have passed machine verification and the required human approval. The publisher is a one-shot command, not a continuously scheduled Telegram service. Keep the token private and rotate it if exposed.
+
+## Operational commands
+
+```bash
+sam2-ready
+sam2-silver-gold --observation-id UUID
+sam2-silver-gold --snapshot-item-id UUID
+sam2-assess --item-id UUID
+sam2-report --format json
+sam2-report --format html --output report.html
+sam2-telegram-publish --dry-run
+```
+
+Run these commands inside the application container or an installed runtime environment with the required database configuration. Replace UUID with an existing record identifier.
+
+## Configuration and safety
+
+- .env.example is a template only; copy it to .env and never store real credentials in Git.
+- SAM_TELEGRAM_PUBLISH_ENABLED defaults to false; collection and publishing are separate opt-in Compose profiles.
+- Source inventories are not source activation. Keep unverified, inaccessible, or unapproved sources disabled.
+- Geographic discovery includes all 22 Arab League members, East Asia, South Asia, and Europe. Weather forecasts, meteorological observations, temperature monitoring, raw climate time series, hydrological monitoring, and raw environmental sensor feeds are excluded.
+- CI and local Docker tests do not replace a deployment-specific security review, backup/restore rehearsal, staging exercise, or production approval.
