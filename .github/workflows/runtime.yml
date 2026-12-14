@@ -42,6 +42,12 @@ jobs:
       - name: Validate service template syntax and exposure guards
         run: python -m unittest discover -s tests/unit -p 'test_systemd_units.py' -v
       - name: Validate systemd unit files with systemd-analyze
-        run: systemd-analyze verify ops/systemd/*.service ops/systemd/*.timer
+        run: |
+          set -euo pipefail
+          runtime_bin="$(dirname "$(command -v sam2-scheduler)")"
+          temp_units="$(mktemp -d)"
+          cp ops/systemd/*.service ops/systemd/*.timer "$temp_units/"
+          sed -i "s#/opt/sam2/venv/bin#$runtime_bin#g" "$temp_units"/*.service
+          systemd-analyze verify "$temp_units"/*.service "$temp_units"/*.timer
       - name: Validate Prometheus alert rule syntax
         run: docker run --rm --entrypoint=/bin/promtool -v "$PWD/ops/prometheus:/rules:ro" prom/prometheus:v3.5.0 check rules /rules/sam2-alerts.yml
