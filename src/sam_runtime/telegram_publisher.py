@@ -44,9 +44,13 @@ def send_message(token: str, chat_id: str, text: str, timeout: int=15) -> dict:
     url=f"https://api.telegram.org/bot{token}/sendMessage"
     body=urllib.parse.urlencode({"chat_id":chat_id,"text":text,"parse_mode":"HTML","disable_web_page_preview":"true"}).encode()
     req=Request(url,data=body,headers={"Content-Type":"application/x-www-form-urlencoded"},method="POST")
-    with urlopen(req,timeout=timeout) as response:
-        payload=json.loads(response.read(65536).decode("utf-8"))
-    if not payload.get("ok"): raise RuntimeError("Telegram API rejected message")
+    try:
+        with urlopen(req,timeout=timeout) as response:
+            payload=json.loads(response.read(65536).decode("utf-8"))
+    except (HTTPError, URLError, TimeoutError, OSError, ValueError):
+        raise RuntimeError("Telegram delivery failed; response details suppressed") from None
+    if not isinstance(payload,dict) or not payload.get("ok"):
+        raise RuntimeError("Telegram API rejected message")
     return {"message_id":payload.get("result",{}).get("message_id")}
 
 
