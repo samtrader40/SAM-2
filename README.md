@@ -109,6 +109,10 @@ The specifications and implementation records are maintained in the docs directo
 | 51 | [Optional systemd Metrics Scheduling](docs/51_OPTIONAL_SYSTEMD_METRICS_SCHEDULING.md) |
 | 52 | [Read-only Metrics Deployment Preflight](docs/52_READ_ONLY_METRICS_DEPLOYMENT_PREFLIGHT.md) |
 | 53 | [Implementation Status and Acceptance Register](docs/53_IMPLEMENTATION_STATUS_AND_ACCEPTANCE_REGISTER.md) |
+| 54 | [Scientific Research and Technology Source Candidates](docs/54_SCIENTIFIC_RESEARCH_AND_TECHNOLOGY_SOURCE_CANDIDATES.md) |
+| 55 | [Global Source Coverage Matrix](docs/55_GLOBAL_SOURCE_COVERAGE_MATRIX.md) |
+| 56 | [Staging Operations Pack](docs/56_STAGING_OPERATIONS_PACK.md) |
+| 57 | [Arab States University and Environment Coverage](docs/57_ARAB_STATES_UNIVERSITY_AND_ENVIRONMENT_COVERAGE.md) |
 
 ## Project status
 
