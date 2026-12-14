@@ -658,3 +658,14 @@ Syria's higher-education register gap is narrowed. The Ministry issued a domesti
 - **Commits:** implementation `0e2f90017db2403b1c1dad361661b762d1acabc7`; regression tests `22f914cd76e48e0d6132f87367b234e740932173`.
 - **Evidence:** Runtime tests run `49238063649` completed successfully on Python 3.11 and 3.12. Both jobs passed compile, unit tests, service-template exposure guards, `systemd-analyze verify`, and Prometheus rule validation.
 - **Boundary:** this is repository/CI hardening of a read-only preflight. It does not install or exercise systemd units on a staging host, change service state, approve sources, or authorize live collection, alert delivery, Telegram, or production deployment.
+
+
+
+## 12. South Asia country-discovery continuation
+
+- **Countries:** Afghanistan, Bhutan and Maldives.
+- **Repository updates:** country/university register (30), environmental candidate inventory (27), scientific research/technology inventory (54), and the consolidated coverage matrix (55).
+- **Evidence added:** Afghanistan's MoHE legacy public-institution list and NEPA policy/conservation portal; Bhutan's BQPCA/HEQC accreditation authority, National Environment Commission and National Biodiversity Centre; Maldives' current higher-education ministry/legal registration pages, environmental ministry and separate Environmental Regulatory Authority, and MNU's restricted National Research Fund / University Research Grants channels.
+- **Commits:** document 30 `9dcd1139815b5a30a3c8ebaea82b164127aab5df`; document 27 `326c538408c1819045005df6d9e5cf84aab9c5e4`; document 54 `f529bb5d95dca19876097cb43a8c7ec2d266ed57`; document 55 `e47ee6622c80422b10a54abdccaa8aacd5b4b298`.
+- **Acceptance:** accept as a country-discovery and authority-lead tranche only. Afghanistan's current institution status and research-funding system, Bhutan's exhaustive HEI register and research-funder map, and Maldives' current HEI register, national research-council publication portal and scholarship routes remain open. DPR Korea remains an East Asia discovery gap.
+- **Boundary:** no source was registered in PostgreSQL, no endpoint or adapter was tested by SAM-2, and no live collection, Staging, Telegram or external publishing was enabled.
