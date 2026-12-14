@@ -109,6 +109,35 @@ class StagingUnitPreflightTests(unittest.TestCase):
         self.assertEqual(result["status"], "blocked")
         self.assertIn("collection_and_optional_timer_units_inactive", result["failed_checks"])
 
+
+    def test_disabled_text_with_unexpected_success_exit_code_blocks_readiness(self):
+        with tempfile.TemporaryDirectory() as directory:
+            unit_dir = self._unit_directory(Path(directory))
+            def runner(command, **kwargs):
+                if command[1] == "verify":
+                    return subprocess.CompletedProcess(command, 0, "", "")
+                if command[1] == "is-enabled":
+                    return subprocess.CompletedProcess(command, 0, "disabled", "")
+                return subprocess.CompletedProcess(command, 3, "inactive", "")
+            with patch("sam_runtime.staging_preflight.subprocess.run", side_effect=runner):
+                result = collect_staging_preflight({"SAM_STAGING_SYSTEMD_DIR": str(unit_dir)})
+        self.assertEqual(result["status"], "blocked")
+        self.assertIn("collection_and_optional_timer_units_disabled", result["failed_checks"])
+
+    def test_inactive_text_with_unexpected_success_exit_code_blocks_readiness(self):
+        with tempfile.TemporaryDirectory() as directory:
+            unit_dir = self._unit_directory(Path(directory))
+            def runner(command, **kwargs):
+                if command[1] == "verify":
+                    return subprocess.CompletedProcess(command, 0, "", "")
+                if command[1] == "is-enabled":
+                    return subprocess.CompletedProcess(command, 1, "disabled", "")
+                return subprocess.CompletedProcess(command, 0, "inactive", "")
+            with patch("sam_runtime.staging_preflight.subprocess.run", side_effect=runner):
+                result = collect_staging_preflight({"SAM_STAGING_SYSTEMD_DIR": str(unit_dir)})
+        self.assertEqual(result["status"], "blocked")
+        self.assertIn("collection_and_optional_timer_units_inactive", result["failed_checks"])
+
     def test_cli_emits_fixed_json_and_blocked_exit_code(self):
         output = io.StringIO()
         blocked = {"status": "blocked", "checks": [], "failed_checks": ["unit_missing"]}
