@@ -1,6 +1,6 @@
 """Explicitly gated Telegram publisher for human-approved Gold records."""
 from __future__ import annotations
-import argparse, html, json, os
+import argparse, html, json, os, hashlib
 from urllib.request import Request, urlopen
 from urllib.error import URLError, HTTPError
 from sam_runtime.database import connection
@@ -24,7 +24,8 @@ def approved_messages(database_url: str, limit: int=10) -> list[dict]:
              FROM gold_items_current g
              JOIN latest_review r ON r.item_id=g.item_id AND r.decision='approve_verified'
              JOIN latest_verification v ON v.item_id=g.item_id AND v.overall_status='verified'
-            ORDER BY g.updated_at DESC NULLS LAST LIMIT %s""",(limit,))
+            AND NOT EXISTS (SELECT 1 FROM publication_deliveries pd WHERE pd.platform='telegram' AND pd.destination_ref=%s AND pd.item_id=g.item_id AND pd.delivery_status='sent')
+            ORDER BY g.updated_at DESC NULLS LAST LIMIT %s""",(os.getenv("SAM_TELEGRAM_CHAT_ID","").strip(),limit))
         return [{"item_id":str(r[0]),"title":r[2] or r[1],"summary":r[3],
                  "application_url":r[4],"deadline":r[5]} for r in cur.fetchall()]
 
@@ -49,6 +50,16 @@ def send_message(token: str, chat_id: str, text: str, timeout: int=15) -> dict:
     return {"message_id":payload.get("result",{}).get("message_id")}
 
 
+def record_delivery(database_url: str, item_id: str, chat_id: str, message: str, message_id: str | None) -> None:
+    fingerprint=hashlib.sha256(message.encode("utf-8")).hexdigest()
+    with connection(database_url) as conn, conn.cursor() as cur:
+        cur.execute("""INSERT INTO publication_deliveries(item_id,platform,destination_ref,
+                       external_message_ref,delivery_status,payload_fingerprint,delivered_at)
+                       VALUES (%s,'telegram',%s,%s,'sent',%s,now())
+                       ON CONFLICT(platform,destination_ref,item_id) DO NOTHING""",
+                    (item_id,chat_id,str(message_id) if message_id is not None else None,fingerprint))
+
+
 def main():
     p=argparse.ArgumentParser(description="Publish only verified and human-approved Gold items")
     p.add_argument("--limit",type=int,default=10);p.add_argument("--dry-run",action="store_true")
@@ -64,5 +75,8 @@ def main():
     for item in items:
         message=render_message(item)
         if a.dry_run: print(json.dumps({"item_id":item["item_id"],"message":message},ensure_ascii=False))
-        else: print(json.dumps({"item_id":item["item_id"],**send_message(token,chat,message)}))
+        else:
+            result=send_message(token,chat,message)
+            record_delivery(db,item["item_id"],chat,message,str(result.get("message_id")) if result.get("message_id") is not None else None)
+            print(json.dumps({"item_id":item["item_id"],**result}))
 if __name__=="__main__": main()
