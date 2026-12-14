@@ -65,3 +65,13 @@ def assess_item(database_url: str, item_id: str) -> dict[str, Any]:
                         VALUES (%s,%s,%s,'proposed',%s,'rule',%s)""",
                         (item_id,dimension,result["score"],result["rationale"],run_id))
         return {"analysis_run_id":str(run_id),"item_id":str(item_id),"assessments":output}
+
+def main() -> None:
+    import argparse, os, json
+    parser=argparse.ArgumentParser(description="Create rule-based assessments for one Gold item")
+    parser.add_argument("--item-id",required=True)
+    args=parser.parse_args()
+    database_url=os.environ.get("SAM_DATABASE_URL","").strip()
+    if not database_url: raise SystemExit("SAM_DATABASE_URL is required")
+    print(json.dumps(assess_item(database_url,args.item_id),ensure_ascii=False,sort_keys=True))
+if __name__=="__main__": main()
