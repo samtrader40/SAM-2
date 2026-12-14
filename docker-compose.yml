@@ -37,7 +37,7 @@ services:
     command: ["--bind", "0.0.0.0:8080", "sam_runtime.wsgi:app"]
     environment:
       SAM_DATABASE_URL: postgresql://${SAM_RUNTIME_DB_USER}:${SAM_RUNTIME_DB_PASSWORD}@db:5432/sam2
-      SAM_REVIEW_HOST: 127.0.0.1\n      SAM_REVIEW_ALLOWED_HOSTS: localhost,127.0.0.1
+      SAM_REVIEW_HOST: 127.0.0.1
       SAM_REVIEW_ALLOWED_HOSTS: localhost,127.0.0.1
     depends_on:
       migrate: {condition: service_completed_successfully}
