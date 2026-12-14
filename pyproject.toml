@@ -34,3 +34,6 @@ where = ["src"]
 [tool.pytest.ini_options]
 pythonpath = ["src"]
 testpaths = ["tests/unit"]
+
+[tool.setuptools.package-data]
+sam_runtime = ["data/*.json"]
