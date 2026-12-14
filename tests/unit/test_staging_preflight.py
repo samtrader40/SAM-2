@@ -26,14 +26,20 @@ class StagingUnitPreflightTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             unit_dir = self._unit_directory(Path(directory))
             env = {"SAM_STAGING_SYSTEMD_DIR": str(unit_dir)}
-            completed = subprocess.CompletedProcess(["systemd-analyze"], 0, "", "")
-            with patch("sam_runtime.staging_preflight.subprocess.run", return_value=completed) as run:
+            def runner(command, **kwargs):
+                if command[1] == "verify":
+                    return subprocess.CompletedProcess(command, 0, "", "")
+                return subprocess.CompletedProcess(command, 1, "disabled", "")
+            with patch("sam_runtime.staging_preflight.subprocess.run", side_effect=runner) as run:
                 result = collect_staging_preflight(env)
         self.assertEqual(result["status"], "ready")
         self.assertEqual(result["failed_checks"], [])
-        self.assertEqual(len(result["checks"]), len(_UNIT_FILES) + 1)
-        self.assertEqual(run.call_args.args[0][1], "verify")
-        self.assertEqual(len(run.call_args.args[0]) - 2, len(_UNIT_FILES))
+        self.assertEqual(len(result["checks"]), len(_UNIT_FILES) + 2)
+        verify_calls = [call for call in run.call_args_list if call.args[0][1] == "verify"]
+        state_calls = [call for call in run.call_args_list if call.args[0][1] == "is-enabled"]
+        self.assertEqual(len(verify_calls), 1)
+        self.assertEqual(len(verify_calls[0].args[0]) - 2, len(_UNIT_FILES))
+        self.assertEqual(len(state_calls), 4)
 
     def test_missing_unit_blocks_and_does_not_run_analyzer(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -68,6 +74,19 @@ class StagingUnitPreflightTests(unittest.TestCase):
         self.assertIn("complete_systemd_unit_inventory_validation", result["failed_checks"])
         self.assertNotIn("private host detail", str(result))
         self.assertNotIn("secret path", str(result))
+
+    def test_enabled_collection_or_timer_unit_blocks_readiness(self):
+        with tempfile.TemporaryDirectory() as directory:
+            unit_dir = self._unit_directory(Path(directory))
+            def runner(command, **kwargs):
+                if command[1] == "verify":
+                    return subprocess.CompletedProcess(command, 0, "", "")
+                state = "enabled" if command[-1] == "sam2-worker.service" else "disabled"
+                return subprocess.CompletedProcess(command, 0 if state == "enabled" else 1, state, "")
+            with patch("sam_runtime.staging_preflight.subprocess.run", side_effect=runner):
+                result = collect_staging_preflight({"SAM_STAGING_SYSTEMD_DIR": str(unit_dir)})
+        self.assertEqual(result["status"], "blocked")
+        self.assertIn("collection_and_optional_timer_units_disabled", result["failed_checks"])
 
     def test_cli_emits_fixed_json_and_blocked_exit_code(self):
         output = io.StringIO()
