@@ -113,6 +113,9 @@ def snapshot_gold_item(database_url: str, item_id: str) -> dict[str, Any]:
         if row is None:
             raise ValueError("Canonical item does not exist")
         payload = row[0]
+        cur.execute("SELECT id FROM items WHERE id=%s FOR UPDATE", (item_uuid,))
+        if cur.fetchone() is None:
+            raise ValueError("Canonical item disappeared before snapshot")
         evidence_count = int(payload.get("evidence_count", 0))
         official = bool(payload.get("has_official_primary_evidence", False))
         cur.execute(
