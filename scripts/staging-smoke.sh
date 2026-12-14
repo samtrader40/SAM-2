@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 : "${SAM_DATABASE_URL:?SAM_DATABASE_URL is required}"
+sam2-ready
 python -m compileall -q src/sam_runtime tests/unit
 python -m unittest discover -s tests/unit -v
 python - <<'PY'
