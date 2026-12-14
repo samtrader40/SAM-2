@@ -34,7 +34,9 @@ def assess_gold_record(record: dict[str, Any], today: date | None = None) -> dic
     if subtype in {"scholarship","grant","fellowship","research_position","funding_call"}: importance=70.0
     elif subtype in {"training","internship","award"}: importance=55.0
     urgency=20.0
-    if days is not None:
+    if lifecycle in {"closed","withdrawn","superseded","on_hold","archived","expired"}:
+        urgency=0.0
+    elif days is not None:
         urgency=100.0 if days<=0 else (90.0 if days<=7 else 70.0 if days<=30 else 45.0 if days<=90 else 20.0)
     elif lifecycle in {"closing_soon","open"}: urgency=55.0
     return {
