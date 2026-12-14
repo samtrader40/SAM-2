@@ -4,6 +4,8 @@ from sam_runtime.readiness import collect_readiness,REQUIRED_RELATIONS
 
 class _Cursor:
  def __init__(self): self.calls=0
+ def __enter__(self): return self
+ def __exit__(self,*args): return False
  def execute(self,*args): self.calls+=1
  def fetchone(self): return (1,)
  def fetchall(self): return [(x,x) for x in REQUIRED_RELATIONS]
