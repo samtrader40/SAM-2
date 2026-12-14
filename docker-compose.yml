@@ -15,7 +15,8 @@ services:
     restart: unless-stopped
   api:
     build: .
-    command: ["gunicorn", "--bind", "0.0.0.0:8080", "sam_runtime.reviewer_server:app"]
+    entrypoint: ["gunicorn"]
+    command: ["--bind", "0.0.0.0:8080", "sam_runtime.wsgi:app"]
     env_file: .env
     depends_on:
       db: {condition: service_healthy}
