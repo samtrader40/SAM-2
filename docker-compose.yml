@@ -42,6 +42,41 @@ services:
     depends_on:
       migrate: {condition: service_completed_successfully}
     ports: ["127.0.0.1:8080:8080"]
+    healthcheck:
+      test: ["CMD", "sam2-ready"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
     restart: unless-stopped
+  scheduler:
+    build: .
+    profiles: ["collection"]
+    command: ["sam2-scheduler"]
+    environment:
+      SAM_DATABASE_URL: postgresql://${SAM_RUNTIME_DB_USER}:${SAM_RUNTIME_DB_PASSWORD}@db:5432/sam2
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+    restart: unless-stopped
+  worker:
+    build: .
+    profiles: ["collection"]
+    command: ["sam2-worker"]
+    environment:
+      SAM_DATABASE_URL: postgresql://${SAM_RUNTIME_DB_USER}:${SAM_RUNTIME_DB_PASSWORD}@db:5432/sam2
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+    restart: unless-stopped
+  telegram-publisher:
+    build: .
+    profiles: ["publishing"]
+    command: ["sam2-telegram-publish"]
+    environment:
+      SAM_DATABASE_URL: postgresql://${SAM_RUNTIME_DB_USER}:${SAM_RUNTIME_DB_PASSWORD}@db:5432/sam2
+      SAM_TELEGRAM_PUBLISH_ENABLED: ${SAM_TELEGRAM_PUBLISH_ENABLED:-false}
+      SAM_TELEGRAM_BOT_TOKEN: ${SAM_TELEGRAM_BOT_TOKEN:-}
+      SAM_TELEGRAM_CHAT_ID: ${SAM_TELEGRAM_CHAT_ID:-}
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+    restart: "no"
 volumes:
   sam2-postgres:
