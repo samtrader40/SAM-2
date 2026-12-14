@@ -477,3 +477,13 @@ All 22 Arab League member states across Africa and Asia, East Asian, South Asian
 - Tunisia: ANPR remains the research-promotion and project-support lead (SRT-MENA-006); distinguish programme management from the original call issuer.
 
 This is an authority-role reconciliation only. It does not assert that any national grant is currently open or that an individual international applicant is eligible.
+
+
+## 18. South Asia — Maldives national research-funding programme evidence (2026-12-14)
+
+The Maldives National University (MNU) publishes two distinct research-funding routes:
+
+- **National Research Fund — Emerging Research Grants (NRF-ERG):** https://mnu.edu.mv/research-development/national-research-fund/ . MNU's official page states that the initiative is supported by the National Research Council under the Ministry responsible for higher education, with MNU acting as Grant Management Institution. The recorded call opened 13 November 2025 and closed 31 January 2026. External researchers may participate as co-investigators/collaborators, but the principal investigator must be a full-time MNU staff member or postgraduate research student.
+- **MNU University Research Grants (URG):** https://mnu.edu.mv/research-development/research-grants/ . The 2026 Call 2 was open to full-time MNU staff and full-time doctoral or master's-by-research students; the published deadline was 17 October 2026. It is an institutional research grant, not a general international scholarship.
+
+**Authority and eligibility boundary:** these pages establish MNU as the official grant-management/application channel and identify National Research Council support for NRF-ERG. They do not establish a public national grant portal or unrestricted eligibility for foreign individual applicants. Both listed 2026 deadlines have passed as of this register update. Preserve the programme issuer, grant manager, principal-investigator restriction and cycle dates separately. No endpoint was tested by SAM-2, and no source or live collection is enabled.
