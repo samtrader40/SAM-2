@@ -129,3 +129,20 @@ def snapshot_gold_item(database_url: str, item_id: str) -> dict[str, Any]:
         snapshot_id, version = cur.fetchone()
         return {"snapshot_id": str(snapshot_id), "snapshot_version": version,
                 "evidence_count": evidence_count, "has_official_primary_evidence": official}
+
+
+def main() -> None:
+    import argparse
+    from sam_runtime.config import Settings
+
+    parser = argparse.ArgumentParser(description="Run bounded Silver normalization or Gold projection.")
+    group = parser.add_mutually_exclusive_group(required=True)
+    group.add_argument("--observation-id", help="Persisted source observation UUID to normalize into Silver")
+    group.add_argument("--snapshot-item-id", help="Canonical item UUID to snapshot into Gold")
+    args = parser.parse_args()
+    settings = Settings.from_env()
+    if args.observation_id:
+        result = process_observation(settings.database_url, args.observation_id)
+    else:
+        result = snapshot_gold_item(settings.database_url, args.snapshot_item_id)
+    print(json.dumps(result, ensure_ascii=False, sort_keys=True))
