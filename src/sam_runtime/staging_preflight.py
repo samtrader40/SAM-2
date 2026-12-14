@@ -33,7 +33,7 @@ def _unit_is_safely_disabled(systemctl: str, unit: str) -> bool:
     except (OSError, subprocess.TimeoutExpired):
         return False
     state = result.stdout.strip().lower()
-    return state in {"disabled", "masked"}
+    return result.returncode == 1 and state in {"disabled", "masked"}
 
 
 def _unit_is_inactive(systemctl: str, unit: str) -> bool:
@@ -45,7 +45,7 @@ def _unit_is_inactive(systemctl: str, unit: str) -> bool:
         )
     except (OSError, subprocess.TimeoutExpired):
         return False
-    return result.stdout.strip().lower() == "inactive"
+    return result.returncode == 3 and result.stdout.strip().lower() == "inactive"
 
 
 def collect_staging_preflight(environment: dict[str, str] | None = None) -> dict:
