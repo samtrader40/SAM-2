@@ -2,7 +2,7 @@
 
 **Register version:** 1.0  
 **Baseline branch:** main  
-**Latest repository checkpoint reviewed:** 5b6c27913b4fef242f41f9313c7660e30d9d15e9 (main)  
+**Latest repository checkpoint reviewed:** 22f914cd76e48e0d6132f87367b234e740932173 (main)  
 **Status:** Living governance record.
 
 ## 1. Status vocabulary
@@ -649,3 +649,12 @@ Syria's higher-education register gap is narrowed. The Ministry issued a domesti
 - **Static verification:** post-write retrieval confirmed SRC-C091 occurs once in the canonical environmental inventory, SRC-C038 carries the EEAA publication links, and Egypt's country and North Africa matrix summaries reflect the added publishers. Relative Markdown links in docs/27, docs/55 and docs/57 resolved against the repository tree.
 - **Inventory metadata:** document 27 research date refreshed to 2026-12-13 in commit `fedaec11d41b5aef9dbce7b62578a8c5a424e749`.
 - **Test and activation boundary:** this is official-source discovery and documentation only. No RSS/Atom/API endpoint test, source-governance approval, PostgreSQL registration, live collection, Staging, CI/runtime or production test is claimed. HTML surfaces remain discovery-only until the normal source-onboarding gates are satisfied. Weather, meteorological, climate-observation, hydrological and raw environmental monitoring data remain excluded.
+
+
+## 11. Staging preflight fail-closed hardening
+
+- **Implementation:** `src/sam_runtime/staging_preflight.py` now validates both the textual `systemctl is-enabled` / `is-active` state and the documented exit status. Contradictory combinations are blocked instead of being accepted from stdout alone.
+- **Regression tests:** `tests/unit/test_staging_preflight.py` includes explicit cases where `disabled` or `inactive` text is returned with an inconsistent successful exit status; both must remain blocked.
+- **Commits:** implementation `0e2f90017db2403b1c1dad361661b762d1acabc7`; regression tests `22f914cd76e48e0d6132f87367b234e740932173`.
+- **Evidence:** Runtime tests run `49238063649` completed successfully on Python 3.11 and 3.12. Both jobs passed compile, unit tests, service-template exposure guards, `systemd-analyze verify`, and Prometheus rule validation.
+- **Boundary:** this is repository/CI hardening of a read-only preflight. It does not install or exercise systemd units on a staging host, change service state, approve sources, or authorize live collection, alert delivery, Telegram, or production deployment.
