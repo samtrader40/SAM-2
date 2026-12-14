@@ -6,4 +6,4 @@ COPY src ./src
 RUN python -m pip install --no-cache-dir .
 RUN useradd --system --uid 10001 --create-home sam2
 USER 10001:10001
-ENTRYPOINT ["sam2-healthcheck"]
+CMD ["sam2-healthcheck"]
