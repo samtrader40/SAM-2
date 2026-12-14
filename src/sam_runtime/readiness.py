@@ -14,7 +14,7 @@ def collect_readiness(database_url: str) -> dict:
     with connection(database_url) as conn, conn.cursor() as cur:
         cur.execute("SELECT 1")
         database_ok=cur.fetchone()[0]==1
-        cur.execute("SELECT name, to_regclass(name)::text FROM unnest(%s::text[]) AS name", (list(REQUIRED_RELATIONS),))
+        cur.execute("SELECT name, to_regclass(name)::text FROM unnest(%s::text[]) AS rel(name)", (list(REQUIRED_RELATIONS),))
         rows=cur.fetchall()
     missing=[name for name,value in rows if value is None]
     return {"status":"ready" if database_ok and not missing else "blocked",
