@@ -137,3 +137,16 @@ SAM is a standalone environmental and sustainability intelligence project with i
 ## Working method
 
 **Design → Discuss → Approve → Document → Implement**
+
+
+## Silver, Gold, analysis and controlled outputs
+
+- Apply the ordered SQL migrations in `migrations/` with the dedicated migration role. The Docker Compose stack tracks applied migration filenames in `sam_schema_migrations`.
+- Normalize one persisted observation: `sam2-silver-gold --observation-id UUID`.
+- Create an append-only Gold snapshot: `sam2-silver-gold --snapshot-item-id UUID`.
+- Run independent rule assessments: `sam2-assess --item-id UUID`. Dimensions are separate; no composite score or eligibility guarantee is produced.
+- Export the Gold read model: `sam2-report --format json` or `sam2-report --format html --output report.html`.
+- Check database/schema readiness: `sam2-ready`. The staging smoke script is `scripts/staging-smoke.sh`.
+- Telegram delivery is explicit, opt-in and restricted to machine-verified, human-approved records: `sam2-telegram-publish --dry-run`. Live publishing additionally requires `SAM_TELEGRAM_PUBLISH_ENABLED=true`, a bot token and destination ID; successful deliveries are recorded to prevent routine duplicates.
+- Local container setup: copy `.env.example` to `.env`, replace the bootstrap and runtime secrets, then run `docker compose up --build`. Collection workers and Telegram publishing are opt-in Compose profiles; they are not started by the default stack.
+- Geographic discovery scope is frozen in `config/source_coverage_scope.json`. Inclusion is not source approval or activation. Weather, meteorological observations, temperature monitoring and raw climate/hydrology feeds are excluded.
