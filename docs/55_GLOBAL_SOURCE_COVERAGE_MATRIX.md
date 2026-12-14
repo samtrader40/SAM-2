@@ -362,3 +362,14 @@ The current coverage work is **not complete**. The following are the remaining w
 **Execution order:** finish the country reconciliation first; then close university and environment register gaps by region; then education/opportunity and research/funder gaps; then perform one cross-document deduplication and link audit. Only after those results are accepted should the existing Operational Readiness and Staging gates resume. Do not start a later package while the current package has failed checks.
 
 **Acceptance boundary:** this matrix update is a documentation consolidation only. It does not prove that any country is complete, any endpoint is tested, any source is governance-approved, or any live collection/Staging/Telegram/production capability is enabled.
+
+
+### South Asia coverage refinement — Afghanistan, Bhutan and Maldives (2026-12-14)
+
+The initial discovery gaps for Afghanistan, Bhutan and Maldives are narrowed by official leads now recorded in the existing country and domain inventories:
+
+- **Afghanistan:** MoHE legacy government-institution list and NEPA's official environmental policy/conservation publication portal. Current institution status, private-provider recognition and research-funding authority remain unresolved.
+- **Bhutan:** BQPCA/HEQC accreditation and Ministry of Education notices; National Environment Commission policy/report publications and the separate National Biodiversity Centre. An exhaustive current HEI register and national research-funder map remain open.
+- **Maldives:** Ministry higher-education legal/registration publications; Ministry of Climate Change, Environment and Energy and the separate Environmental Regulatory Authority; MNU's National Research Fund grant-management page and institution-only research grants. The current institution register, scholarship routes, and national research-council publication portal remain open.
+
+**Coverage state:** all three countries are now **identified / authority-lead level**, not complete. They remain partially mapped; exact endpoint/access tests, institution-level channels, eligibility and source governance are outstanding. Democratic People's Republic of Korea remains an explicit East Asia discovery gap. This update does not authorize source registration, Staging, live collection or publishing.
