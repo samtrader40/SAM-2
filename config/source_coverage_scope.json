@@ -1,28 +1,241 @@
 {
-  "policy_version": "geo-scope-v1",
-  "approved_regions": ["all_arab_league_members", "east_asia", "south_asia", "all_europe"],
+  "policy_version": "geo-scope-v2",
+  "approved_regions": [
+    "all_arab_league_members",
+    "east_asia",
+    "south_asia",
+    "all_europe"
+  ],
+  "region_definitions": {
+    "all_arab_league_members": {
+      "label": "League of Arab States",
+      "iso2": [
+        "DZ",
+        "BH",
+        "KM",
+        "DJ",
+        "EG",
+        "IQ",
+        "JO",
+        "KW",
+        "LB",
+        "LY",
+        "MR",
+        "MA",
+        "OM",
+        "PS",
+        "QA",
+        "SA",
+        "SO",
+        "SD",
+        "SY",
+        "TN",
+        "AE",
+        "YE"
+      ]
+    },
+    "east_asia": {
+      "label": "East Asia (sovereign country discovery scope)",
+      "iso2": [
+        "CN",
+        "JP",
+        "KP",
+        "KR",
+        "MN"
+      ],
+      "territories": [
+        {
+          "code": "HK",
+          "name": "Hong Kong SAR"
+        },
+        {
+          "code": "MO",
+          "name": "Macao SAR"
+        }
+      ]
+    },
+    "south_asia": {
+      "label": "South Asia",
+      "iso2": [
+        "AF",
+        "BD",
+        "BT",
+        "IN",
+        "MV",
+        "NP",
+        "PK",
+        "LK"
+      ]
+    },
+    "all_europe": {
+      "label": "Europe (sovereign country discovery scope)",
+      "iso2": [
+        "AL",
+        "AD",
+        "AT",
+        "BY",
+        "BE",
+        "BA",
+        "BG",
+        "HR",
+        "CY",
+        "CZ",
+        "DK",
+        "EE",
+        "FI",
+        "FR",
+        "DE",
+        "GR",
+        "HU",
+        "IS",
+        "IE",
+        "IT",
+        "LV",
+        "LI",
+        "LT",
+        "LU",
+        "MT",
+        "MD",
+        "MC",
+        "ME",
+        "NL",
+        "MK",
+        "NO",
+        "PL",
+        "PT",
+        "RO",
+        "RU",
+        "SM",
+        "RS",
+        "SK",
+        "SI",
+        "ES",
+        "SE",
+        "CH",
+        "TR",
+        "UA",
+        "GB",
+        "VA",
+        "XK"
+      ]
+    }
+  },
   "arab_league_members": [
-    {"iso2":"DZ","name":"Algeria"},{"iso2":"BH","name":"Bahrain"},
-    {"iso2":"KM","name":"Comoros"},{"iso2":"DJ","name":"Djibouti"},
-    {"iso2":"EG","name":"Egypt"},{"iso2":"IQ","name":"Iraq"},
-    {"iso2":"JO","name":"Jordan"},{"iso2":"KW","name":"Kuwait"},
-    {"iso2":"LB","name":"Lebanon"},{"iso2":"LY","name":"Libya"},
-    {"iso2":"MR","name":"Mauritania"},{"iso2":"MA","name":"Morocco"},
-    {"iso2":"OM","name":"Oman"},{"iso2":"PS","name":"Palestine"},
-    {"iso2":"QA","name":"Qatar"},{"iso2":"SA","name":"Saudi Arabia"},
-    {"iso2":"SO","name":"Somalia"},{"iso2":"SD","name":"Sudan"},
-    {"iso2":"SY","name":"Syria"},{"iso2":"TN","name":"Tunisia"},
-    {"iso2":"AE","name":"United Arab Emirates"},{"iso2":"YE","name":"Yemen"}
+    {
+      "iso2": "DZ",
+      "name": "Algeria"
+    },
+    {
+      "iso2": "BH",
+      "name": "Bahrain"
+    },
+    {
+      "iso2": "KM",
+      "name": "Comoros"
+    },
+    {
+      "iso2": "DJ",
+      "name": "Djibouti"
+    },
+    {
+      "iso2": "EG",
+      "name": "Egypt"
+    },
+    {
+      "iso2": "IQ",
+      "name": "Iraq"
+    },
+    {
+      "iso2": "JO",
+      "name": "Jordan"
+    },
+    {
+      "iso2": "KW",
+      "name": "Kuwait"
+    },
+    {
+      "iso2": "LB",
+      "name": "Lebanon"
+    },
+    {
+      "iso2": "LY",
+      "name": "Libya"
+    },
+    {
+      "iso2": "MR",
+      "name": "Mauritania"
+    },
+    {
+      "iso2": "MA",
+      "name": "Morocco"
+    },
+    {
+      "iso2": "OM",
+      "name": "Oman"
+    },
+    {
+      "iso2": "PS",
+      "name": "Palestine"
+    },
+    {
+      "iso2": "QA",
+      "name": "Qatar"
+    },
+    {
+      "iso2": "SA",
+      "name": "Saudi Arabia"
+    },
+    {
+      "iso2": "SO",
+      "name": "Somalia"
+    },
+    {
+      "iso2": "SD",
+      "name": "Sudan"
+    },
+    {
+      "iso2": "SY",
+      "name": "Syria"
+    },
+    {
+      "iso2": "TN",
+      "name": "Tunisia"
+    },
+    {
+      "iso2": "AE",
+      "name": "United Arab Emirates"
+    },
+    {
+      "iso2": "YE",
+      "name": "Yemen"
+    }
   ],
   "source_domains": [
     "education_and_opportunities",
     "environment_and_conservation",
     "scientific_research_and_technology"
   ],
-  "excluded_data_families": [
-    "weather_forecasts", "meteorological_observations",
-    "temperature_monitoring", "raw_climate_time_series",
-    "hydrological_monitoring", "raw_environmental_sensor_feeds"
+  "required_source_families": [
+    "education_ministry_or_regulator",
+    "scholarship_and_opportunity_issuer",
+    "university_and_research_institution",
+    "research_funder_or_grant_manager",
+    "environment_ministry_or_regulator",
+    "biodiversity_and_conservation_authority",
+    "official_reports_calls_and_events"
   ],
-  "operational_rule": "Geographic inclusion is a discovery scope only. It never enables collection or implies endpoint testing, governance approval, applicant eligibility, or an open call."
+  "collection_languages": [
+    "ar",
+    "en",
+    "local_language"
+  ],
+  "excluded_data_families": [
+    "weather_forecasts",
+    "meteorological_observations",
+    "temperature_monitoring",
+    "raw_climate_time_series",
+    "hydrological_monitoring",
+    "raw_environmental_sensor_feeds"
+  ],
+  "operational_rule": "Geographic inclusion is discovery scope only. It does not register, test, approve, or enable a source and does not imply eligibility or an open call. Source activation remains fail-closed and requires source-specific governance and endpoint evidence."
 }
