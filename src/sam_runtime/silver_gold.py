@@ -94,11 +94,6 @@ def process_observation(database_url: str, observation_id: str) -> dict[str, Any
              quality_state, json.dumps(issues), fingerprint),
         )
         silver_id, saved_state = cur.fetchone()
-        cur.execute(
-            """UPDATE source_observations SET processing_status=%s
-                 WHERE id=%s AND processing_status IN ('captured','parsed')""",
-            ("rejected" if quality_state == "rejected" else "normalized", observation_uuid),
-        )
         return {"silver_id": str(silver_id), "quality_state": saved_state,
                 "quality_issues": issues}
 
