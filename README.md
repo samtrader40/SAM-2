@@ -114,13 +114,13 @@ The specifications and implementation records are maintained in the docs directo
 
 **Implementation baseline:** Stages 01–52 are documented. Their delivery states are not uniform; consult the [Implementation Status and Acceptance Register](docs/53_IMPLEMENTATION_STATUS_AND_ACCEPTANCE_REGISTER.md) for the evidence-based breakdown.
 
-**Latest reviewed implementation stage:** Stage 52 — Read-only Metrics Deployment Preflight. It is implemented as an advisory, read-only command and has automated test coverage. It has not been run against or deployed to a production host.
+**Latest reviewed implementation stage:** Stage 52 — Read-only Metrics Deployment Preflight. The repository also contains a separate read-only full systemd inventory preflight with fail-closed state/exit-code validation. Both are advisory checks with automated test coverage; neither has been run against or deployed to a staging or production host.
 
 **Current release posture:** Operational Readiness & Controlled Source Onboarding remains in progress. Secure Collection Runtime & Adapters is accepted for fixture-only operation, not live external collection. No production source endpoint is enabled, and live collection is not active.
 
 The repository includes a growing implementation foundation: PostgreSQL migrations and separated database roles; source registry/lifecycle and scheduler; constrained fixture-based RSS/Atom collection; deterministic opportunity intake and persistence; field-scoped official evidence; human review and authenticated reviewer administration; security and durable internal operational alert records; backup/restore tooling and health checks; and read-only Prometheus metrics artifacts. The existence of these components does not mean the complete intelligence pipeline or production service is ready.
 
-The latest reviewed runtime CI result passed on Python 3.11 and 3.12. Stage 51 PostgreSQL CI also passed migration, SQL smoke/integration, backup, and isolated restore checks. These are automated test results, not evidence of staging-host deployment, production recovery readiness, or operational approval.
+The latest reviewed runtime CI result (run `49238063649`, commit `22f914cd76e48e0d6132f87367b234e740932173`) passed on Python 3.11 and 3.12, including the systemd state/exit-code regression tests. Stage 51 PostgreSQL CI also passed migration, SQL smoke/integration, backup, and isolated restore checks. These are automated test results, not evidence of staging-host deployment, production recovery readiness, or operational approval.
 
 **Outstanding gates:** staging installation and process restart rehearsal; operator-led backup/restore drill and approved encryption/off-host retention/RPO/RTO; approved external alert delivery and ownership; complete source inventories for all three domains (including scientific research and technology); source-by-source governance and a controlled staging pilot; end-to-end scoring/evaluation/reporting/archive; and separately approved Telegram/dashboard delivery.
 
