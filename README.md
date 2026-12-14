@@ -159,7 +159,7 @@ Requirements: Docker Engine with the Compose plugin, Git, and OpenSSL.
    Compose starts PostgreSQL and applies pending migrations before starting the API. The API is bound to 127.0.0.1:8080 by default.
 5. Check readiness and view logs:
    ```bash
-   docker compose run --rm --no-deps api sam2-ready
+   docker compose run --rm --no-deps --entrypoint sam2-ready api
    docker compose logs -f db migrate api
    ```
 6. Stop services (database volume is retained):
