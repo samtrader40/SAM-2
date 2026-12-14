@@ -23,6 +23,19 @@ def _result(name: str, passed: bool) -> dict:
     return {"name": name, "status": "pass" if passed else "fail"}
 
 
+def _unit_is_safely_disabled(systemctl: str, unit: str) -> bool:
+    """Return true only for explicitly disabled or masked units; never change state."""
+    try:
+        result = subprocess.run(
+            [systemctl, "is-enabled", unit],
+            check=False, capture_output=True, text=True, timeout=10,
+        )
+    except (OSError, subprocess.TimeoutExpired):
+        return False
+    state = result.stdout.strip().lower()
+    return state in {"disabled", "masked"}
+
+
 def collect_staging_preflight(environment: dict[str, str] | None = None) -> dict:
     """Check installed unit files and syntax without starting or changing services."""
     env = dict(os.environ if environment is None else environment)
@@ -54,6 +67,18 @@ def collect_staging_preflight(environment: dict[str, str] | None = None) -> dict
         except (OSError, subprocess.TimeoutExpired):
             syntax_ok = False
     checks.append(_result("complete_systemd_unit_inventory_validation", syntax_ok))
+
+    protected_units = (
+        "sam2-scheduler.service",
+        "sam2-worker.service",
+        "sam2-backup.timer",
+        "sam2-metrics.timer",
+    )
+    systemctl = env.get("SAM_STAGING_SYSTEMCTL", "systemctl")
+    disabled_ok = all(
+        _unit_is_safely_disabled(systemctl, unit) for unit in protected_units
+    ) if all_installed else False
+    checks.append(_result("collection_and_optional_timer_units_disabled", disabled_ok))
 
     failed = [item["name"] for item in checks if item["status"] == "fail"]
     return {
