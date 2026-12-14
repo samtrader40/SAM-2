@@ -36,6 +36,18 @@ def _unit_is_safely_disabled(systemctl: str, unit: str) -> bool:
     return state in {"disabled", "masked"}
 
 
+def _unit_is_inactive(systemctl: str, unit: str) -> bool:
+    """Return true only for explicitly inactive units; never change state."""
+    try:
+        result = subprocess.run(
+            [systemctl, "is-active", unit],
+            check=False, capture_output=True, text=True, timeout=10,
+        )
+    except (OSError, subprocess.TimeoutExpired):
+        return False
+    return result.stdout.strip().lower() == "inactive"
+
+
 def collect_staging_preflight(environment: dict[str, str] | None = None) -> dict:
     """Check installed unit files and syntax without starting or changing services."""
     env = dict(os.environ if environment is None else environment)
@@ -79,6 +91,10 @@ def collect_staging_preflight(environment: dict[str, str] | None = None) -> dict
         _unit_is_safely_disabled(systemctl, unit) for unit in protected_units
     ) if all_installed else False
     checks.append(_result("collection_and_optional_timer_units_disabled", disabled_ok))
+    inactive_ok = all(
+        _unit_is_inactive(systemctl, unit) for unit in protected_units
+    ) if all_installed else False
+    checks.append(_result("collection_and_optional_timer_units_inactive", inactive_ok))
 
     failed = [item["name"] for item in checks if item["status"] == "fail"]
     return {
